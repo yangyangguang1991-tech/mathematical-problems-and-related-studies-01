@@ -1,0 +1,8 @@
+[
+  {
+    "engine": "python",
+    "path": "support/case-01/verify_partitions.py",
+    "requires": "",
+    "args": []
+  }
+]

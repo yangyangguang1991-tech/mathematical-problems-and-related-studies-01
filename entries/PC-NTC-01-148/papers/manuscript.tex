@@ -1,0 +1,170 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,hyperref,fancyhdr}
+\definecolor{inkblue}{HTML}{12625F}
+
+\renewcommand{\headrulewidth}{0.25pt}
+
+\newcommand{\topic}[1]{{\LARGE\bfseries #1}\par}
+\newcommand{\secname}[1]{\par\smallskip{\large\bfseries #1}\par}
+\newcommand{\src}[2]{\href{#1}{#2}\quad}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\M}{\mathcal M}\newcommand{\F}{\mathcal F}\newcommand{\T}{\mathbb T}
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\den}{\operatorname{den}}
+\newcommand{\PP}{\mathbb P}\newcommand{\E}{\mathbb E}
+
+\raggedbottom
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{ntc}{HTML}{195955}
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\hypersetup{pdftitle={A high-probability form of Problem 14.3},pdfauthor={Yang-Guang Yang},colorlinks=true,urlcolor=ntc,linkcolor=ntc}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={A high-probability form of Problem 14.3},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-148}{PC-NTC-01-148}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright A high-probability form of Problem 14.3\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We study counted mergers for generalized Collatz maps with random remainder tables. For $m\ge2$, $(m,L)=1$, $m^{L-1}<L^L$ and $1\le B\le\exp(2^{-21}L)$, the obstruction index is one and the finite merger condition holds with probability tending to one exponentially fast in the modulus. We give a quantitative bound on the length of the required words.\par\medskip
+
+Fix a sufficiently large integer $L$. Take integers $m\ge2$ and $B\ge1$ with
+\[
+ (m,L)=1,\qquad m^{L-1}<L^L,\qquad B\le\exp(\beta L),\qquad \beta=2^{-21}.
+\]
+Draw a table uniformly from the set of all integer tuples with
+\[
+ r_0=0,\qquad r_j\equiv-mj\pmod L,\quad mj+r_j>1,\quad |r_j|<LB
+ \quad(1\le j<L).
+\]
+Keep the table fixed throughout the dynamics. For $j=x\bmod L$ put
+\[
+ F(x)=(m^{\mathbf1_{\{j\ne0\}}}x+r_j)/L,\qquad
+ R=\max_j|r_j|,\qquad C_0=R(L+1)/(L^2-m).
+\]
+The index $d$ is the largest positive divisor of
+$\gcd((L-1)r_1,r_2-r_1,\ldots,r_{L-1}-r_1)$ coprime to $Lm$.
+A word for $c$ specifies successive residues for a start $x$ such that $x,x+c$ end at the same value with equal numbers of nonzero branches. The finite condition $(A_r)$ requires such words for every $0<|c|\le C_0$ divisible by $d$.
+
+\secname{Theorem}
+With probability at least $1-\exp(-2^{-18}L)$ the table has $d=1$ and $(A_r)$. More precisely, for each $1\le |c|\le\max(1,C_0)$ there is a word of length at most
+\[
+                  L+1+\lfloor\log_L(1.02B)\rfloor
+\]
+in which the two paths take the same branch type at every step. All constants and the lower threshold on $L$ are uniform in $m,B$. For $B\ge2$ the result also holds for independent, possibly nonuniform choices satisfying the point bounds in Section 1 on the same admissible support.
+
+If one table is sampled for every allowed pair $(m,B)$ at a given $L$, these conclusions hold simultaneously with probability at least $1-\exp(-2^{-19}L)$, regardless of dependence \emph{between} tables. Indeed $m\le L+2\log L$ for large $L$, by exponentiating $\log L/(L-1)$, so the union bound costs at most $2L\exp(\beta L)$.
+
+\secname{Consequences and scope}
+By \href{https://arxiv.org/pdf/2611.39424v1\#page=102}{Petojevi\'c and Tamura, Definition 13.36 and Theorem 13.38}, for each successful table almost every Haar input in $\varprojlim\Z/L^n\Z$ coalesces with every integer translate, by a countable intersection. Different offsets may require different times. The sampling question is a variant of \href{https://arxiv.org/pdf/2611.39424v1\#page=113}{their Problem 14.3}. Exceptional tables, including tables outside this height range, remain outside the conclusion.
+
+\topic{1. Independent choices and a reduction rule}
+For $1\le j<L$ let $t_j$ be the representative of $-mj\bmod L$ in $[1,L-1]$. Write
+\[
+ r_j=t_j+LU_j,\quad b_j=\min(B,\lceil mj/L\rceil-1),\quad
+ U_j\in\{-b_j,\ldots,B-1\}.
+\]
+These intervals give precisely the admissible support since $mj+t_j=L\lceil mj/L\rceil$. The uniform table has independent uniform coordinates. Every atom has probability at most $1/B$, and each integer in $[0,B-1]$ has probability at least $1/(2B)$. For $B\ge2$ we use only independence and these point bounds.
+
+For a positive current difference $c$ not divisible by $L$, each directed edge $j\to t$ with $t=j+c\bmod L$ and $j,t\ne0$ permits a joint nonzero step to the difference
+\[
+ h_j(c)+U_t-U_j,\qquad
+ h_j(c)=\frac{mc+t_t-t_j}{L}\in\{\lfloor mc/L\rfloor,\lceil mc/L\rceil\}.                 \tag{1}
+\]
+If $L\mid c$, a joint zero step gives $c/L$. At every stage one can prescribe the next residue of the first input. Adding $L^n z$ to the start preserves its first $n$ residues and changes the endpoint by $m^q z$, where $q$ counts nonzero steps. This also proves that the eventual words can be realized by arbitrarily large positive starts. Reversing the labels handles negative differences. Modulo $d$, each joint step multiplies the difference by a unit, either $m/L$ or $1/L$. A word of this kind for $1$ forces $d=1$.
+
+\secname{Small heights}
+Suppose $B<1024$. Then $C_0<B+1$ for sufficiently large $L$. For $1\le c\le B$ discard edges with $h_j(c)>c$. If $m<L$ there are none. Otherwise $0<(m-L)c<L$ for large $L$, and (1) shows that only $t_j<(m-L)c$ can be discarded. This loses at most $2B\log L$ edges.
+
+For $B\ge2$, require $U_t=U_j$ if $h_j(c)<c$ and $U_t=U_j-1$ otherwise. Counting just nonnegative values gives probability at least $(B-1)/(4B^2)\ge1/(8B)$ of strict reduction to a nonnegative difference. For $B=1$ restrict further to $\lceil2L/3\rceil\le j\le L-2$. Then $b_{j+1}=1$ and the event $U_j=0$, $U_{j+1}=-h_j(1)$ has probability at least $1/4$.
+
+Greedily choosing an edge and discarding all edges sharing its endpoints loses at most four edges at a time. Thus at least $L/16$ disjoint edges remain available for independent trials. The probability that any of the required reductions fails is at most
+$B\exp(-L/(128B))$. This is below $\exp(-2^{-18}L)$ for large $L$. Success gives words of length at most $B$ by induction on $c$.
+
+\topic{2. Exposing only part of the table}
+Assume $B\ge1024$. Put
+\[
+               J=\{c\in\Z:B/4\le c\le B/2,\ L\nmid c\}.
+\]
+Then $.24B\le |J|\le.251B$ for large $L$, by removing at most $B/(4L)+1$ multiples. Partition the nonzero residues into $A,T,P$ with the following properties.
+\begin{itemize}
+\item $|T|\le.36L$. Every nonzero difference modulo $L$ has at least $.03L$ mutually vertex-disjoint directed edges inside $P$.
+\item For $t\in T$ put $n_t=\#\{c\in J:t-c\bmod L\in A\}$. Then $\sum_{t\in T}n_t\ge BL/40$.
+\end{itemize}
+To see existence, color vertices independently and equally with three colors. For a fixed difference the $L-2$ edges form disjoint paths and cycles, counting a pair of opposite edges as a two-cycle. A component of $e$ edges supplies a matching of size at least $e/3$. A preselected matching has independent indicators for both endpoints lying in $P$, of mean $1/9$. The first property therefore fails with probability $O(L e^{-c_1L})$ for some $c_1>0$, by binomial concentration. The second sum is at most $BL$ and has expectation $(L-2)|J|/9$. Even after removing outcomes violating the first property, its unnormalized expectation exceeds $BL/40$. Fix one such partition before sampling the table.
+
+\secname{Distinct targets}
+Expose $U_j$ for $j\in A$ only. For each $t\in T$ take the $n_t$ candidates
+\[
+               w(c)=U_j-h_j(c),\qquad j=t-c\bmod L\in A,
+\]
+and let $D_t$ count the distinct values in $[0,\lfloor B/3\rfloor]$. For a fixed integer $w$ there, meeting the target requires $U_j=w+h_j(c)$. These values lie in $[0,B-1]$ since $h_j(c)\le1.01B/2+1$. For the same $j$ the different $c$ differ by multiples of $L$, and the required values differ by nonzero multiples of $m$. Thus within a coordinate the events are disjoint, and across coordinates they are independent. The probability of covering $w$ is at least
+\[
+              1-\exp(-n_t/(2B))\ge n_t/(2.2B).
+\]
+The last step uses $n_t\le.251B$ and $1-e^{-x}\ge x-x^2/2$. Consequently $\E\sum D_t\ge BL/264$.
+
+Changing one exposed coordinate changes at most $|J|$ candidate positions, since each $c$ determines its endpoint $t$ from $j$. Replacing one candidate changes its distinct count by at most one. The bounded differences inequality therefore gives
+\[
+ \Pr\left(\sum_{t\in T}D_t<BL/320\right)
+ \le \exp\left(-2L\left(\frac{1/264-1/320}{.251}\right)^2\right)
+ <e^{-10^{-5} L}.                                                     \tag{2}
+\]
+For clarity, expose the coordinates successively in the conditional expectation of the sum. Each centered increment has conditional range of length at most $.251B$. Its exponential moment is at most $\exp(\lambda^2(.251B)^2/8)$ by the bounded-variable lemma, and optimization over $\lambda$ gives (2).
+
+\topic{3. Growth of the set of attainable differences}
+Condition on the exposed values with $\sum D_t\ge BL/320$. Start with $S=\{0\}$ and process each $t\in T$ once in a fixed order. Every member of $S\subseteq\{0\}\cup J$ already has a word. Stop at $z=|S|\ge B/256$.
+
+At the current vertex choose one witness $c(w)$ for each of the $D_t$ values. These witnesses are distinct. Expose $U_t$. For every $v\in S$ with $U_t-v=w$ add $c(w)$ to $S$ using (1), which gives exactly $v$. Different successful $v$ give distinct witnesses. Each $v$ succeeds with conditional probability at least $D_t/(2B)$ since $0\le w+v\le5B/6$. Each old witness is obtained again with probability at most $z/B$ by the upper atom bound. If $X_t$ counts genuinely new elements, then, conditional on the past,
+\[
+       0\le X_t\le z,\qquad \E(X_t/z\mid\text{past})\ge D_t/(2B)-1/256=:a_t.
+\]
+Put $Y_t=X_t/z$ before stopping and $Y_t=1$ thereafter. The lower bounds $a_t$ depend only on the first exposure. In particular
+\[
+             \sum a_t\ge L/640-.36L/256=L/6400.
+\]
+The chord inequality $e^{-y}\le1-(1-e^{-1})y$ for $0\le y\le1$ implies
+\[
+              \E e^{-\sum Y_t}\le\exp(-(1-e^{-1})L/6400)
+\]
+by iteration, including any negative $a_t$. If the process never reaches the target, the product of $1+Y_t$ is less than $B$. Since $\log(1+y)\ge y\log 2$ on this interval, the probability of failure is at most
+\[
+         \exp\left(\frac{\log B}{\log2}-(1-e^{-1})L/6400\right)<e^{-L/12000}.
+\]
+Each round increases maximum word length by at most one. No entry of $P$ has been read.
+
+\topic{4. Completing the finite list}
+At success $S^+=S\setminus\{0\}$ contains at least $3B/1024$ elements. Consider every integer $1\le c\le1.02B$ with $L\nmid c$. This deterministic list covers the required differences since $C_0<LB(L+1)/(L^2-m)\le1.02B$. For each of the fixed disjoint edges inside $P$ of difference $c\bmod L$, we have
+\[
+                  0\le h_j(c)\le1.04B,\qquad |v-h_j(c)|\le.8B
+                  \quad(v\in S^+).
+\]
+For each $v$ there are at least $B/5$ pairs of nonnegative values below $B$ with $U_t-U_j=v-h_j(c)$. These pairs have probability at least $1/(4B^2)$ each. The events for distinct $v$ are disjoint. Thus each independent edge succeeds with probability at least $3/20480$. The union bound for all three stages is
+\[
+              e^{-10^{-5}L}+e^{-L/12000}
+                +2B\exp(-.03L\cdot 3/20480)\le e^{-2^{-18}L}
+\]
+for large $L$, since $.09/20480-2^{-21}>2^{-18}$. Dividing out initial powers of $L$ by zero branches adds at most $\lfloor\log_L(1.02B)\rfloor$ steps. This proves the stated length bound and the theorem.
+\end{document}

@@ -1,0 +1,3 @@
+New period constructions 15
+Largest difference table depth 729
+Shifts of binomial exponents 6488

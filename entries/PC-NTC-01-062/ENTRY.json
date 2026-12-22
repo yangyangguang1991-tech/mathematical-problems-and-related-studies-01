@@ -1,0 +1,32 @@
+{
+  "id": "PC-NTC-01-062",
+  "title": "Approximation of Fibonacci and factorial constants",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Digits and Diophantine approximation"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For every integer evaluation base at least two, the Fibonacci digit series has irrationality exponent five and fifth-power lower limit nine. The factorial digit series has irrationality exponent two.",
+  "sources": [
+    {
+      "name": "dresden.academic.wlu.edu",
+      "identifier": "lnzd2.pdf",
+      "url": "https://dresden.academic.wlu.edu/files/2017/08/lnzd2.pdf#page=9"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

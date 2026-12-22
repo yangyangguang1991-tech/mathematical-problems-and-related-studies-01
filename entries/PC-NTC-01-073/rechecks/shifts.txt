@@ -1,0 +1,3 @@
+Block comparisons: 27711
+Divisor rows: 693
+All sampled identities hold. These are finite tests only.

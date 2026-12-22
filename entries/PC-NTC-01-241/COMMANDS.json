@@ -1,0 +1,17 @@
+[
+  {
+    "path": "dickman_records/certificate.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "dickman_records/distinct.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "dickman_records/rank.py",
+    "args": [],
+    "optional": false
+  }
+]

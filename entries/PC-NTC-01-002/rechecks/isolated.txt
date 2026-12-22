@@ -1,0 +1,8 @@
+n-1: 1.500000000000 <= I <= 1.726442035268; residual factor count <= 120
+n+0: 2.000103522048 <= I <= 2.138239397918; residual factor count <= 57
+n+1: 2.645833333333 <= I <= 3.041686054556; residual factor count <= 119
+n+2: 2.000889679774 <= I <= 2.134073229434; residual factor count <= 55
+n+3: 1.500000000000 <= I <= 1.726442035268; residual factor count <= 120
+D6 primes in n and n+2 = [72, 73]; extra exponents (prime,offset,extra) = [(5, 0, 1), (7, 2, 1), (59, 2, 1), (97, 2, 1)]
+D6 core in n+0: 2.000001115437 <= I <= 2.000001115438
+D6 core in n+2: 2.000012205864 <= I <= 2.000012205865

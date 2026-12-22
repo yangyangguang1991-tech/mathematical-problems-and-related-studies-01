@@ -1,0 +1,634 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,fancyhdr,hyperref,booktabs}
+\definecolor{ink}{HTML}{162C46}\definecolor{teal}{HTML}{006963}\definecolor{blue}{HTML}{154E81}
+\definecolor{light}{HTML}{ECF5F4}
+
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}\newcommand{\B}{\mathcal B}\newcommand{\G}{\Gamma}
+\newcommand{\trd}{\operatorname{trdeg}}\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sec}[1]{\section{#1}}
+\newcommand{\thm}[1]{\noindent{\bfseries\color{teal}#1}\quad}
+\newcommand{\refline}[2]{\par\noindent\href{#1}{#2}\quad}
+\newcommand{\asinh}{\operatorname{arsinh}}
+\newcommand{\ab}{\overline{\mathbb Q}}
+\newcommand{\ph}{P^{\#}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Var}{\operatorname{Var}}
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{ntc}{HTML}{195955}
+
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\setcounter{secnumdepth}{0}
+\definecolor{volink}{HTML}{195955}
+\hypersetup{colorlinks=true,linkcolor=volink,citecolor=volink,urlcolor=volink,pdfauthor={Yang-Guang Yang}}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Interpolation at integer zeros of real recurrences},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-099}{PC-NTC-01-099} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-106}{PC-NTC-01-106} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-109}{PC-NTC-01-109} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-110}{PC-NTC-01-110} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-116}{PC-NTC-01-116} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-118}{PC-NTC-01-118} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-126}{PC-NTC-01-126}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Interpolation at integer zeros of real recurrences\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We classify the zero sets of fourth-order recurrences with two real roots and a rational characteristic polynomial. We then allow arbitrary real roots, derive effective bounds for exceptional configurations and exclude both exceptional families without a bound on their span. A separate reflection construction gives attainable parity counts in higher orders. The classification in Sections 15 and 16 assumes only total reality of the modulus ratio.
+
+\subsection{The rational classification}
+Let $(u_n)_{n\in\Z}$ be a two-sided linear recurrence with a monic minimal characteristic polynomial of degree four and exactly two distinct roots, both real and nonzero. We study the entire zero set in $\Z$. When the characteristic polynomial is rational and its roots have opposite signs and distinct absolute values, the table lists all zero sets of cardinality at least four, up to translation. For multiplicities $3+1$ reverse time if necessary so that the simple root has the larger absolute value. For two double roots either orientation is allowed. Write $x>1$ for the ratio of the larger absolute value to the smaller.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}\toprule
+ Multiplicities & Parameter condition & Complete zero set up to translation\\ \midrule $3+1$  &  $x=3$  &  $\{0,1,2,4\}$ \\
+$2+2$ & $x+x^{-1}=3$ & $\{0,1,3,5,6\}$\\
+$2+2$ & $x+x^{-1}=4$ & $\{0,1,3,4\}$\\ \bottomrule
+\end{tabular}
+\end{center}
+A centered example for the unique five-point pattern is
+\[
+                mL_m-6F_m,\qquad m\in\Z,
+\]
+where $F_m,L_m$ denote the Fibonacci and Lucas numbers, respectively. Its zeros are exactly $0,\pm2,\pm3$. Sections 1--5 give the rules for fewer than four positions and for same-sign or equal-modulus roots. With a fixed rational characteristic polynomial every attainable set has a realization with rational initial values, even when complex initial values are allowed in the question. If only total reality of $x$ is assumed, the table gains one row, namely $3+1$ with $x=(3+\sqrt5)/2$ and positions $\{0,2,3,5\}$.
+
+\subsection{Results for arbitrary real roots}
+Sections 6--10 analyze five points up to translation and odd dilation. The finite check in Section 14 treats spans through 512. For arbitrary spans the appendix proves that a triple and a simple root of opposite signs and different moduli admit at most four integer zeros. For two double roots the proof in the accompanying paper \emph{Five integer zeros with two double characteristic roots} (\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-104}{PC-NTC-01-104}) forces central symmetry. These arguments eliminate both exception tables independently of the finite check.
+Sections 11--14 treat higher orders. Their analytic inputs are included in the accompanying \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-098}{PC-NTC-01-098}.
+
+\Sec{1. Minimal order and the equal-modulus case}
+Write $u_n=\alpha^n P(n)+\beta^n Q(n)$. For multiplicities $r,s$ the exact degrees are $\deg P=r-1,\ \deg Q=s-1$. This is the minimal order condition, because the shift operator minus the corresponding characteristic root reduces the order of that term by one while preserving the order of the other term. Two non-zero roots ensure invertibility. Multiplying by a non-zero constant, multiplying by a non-zero geometric factor, translation, or reversal of the index all preserve the number of zeros. The last two operations translate or reflect the set of zeros.
+\subsection{Roots of the same sign and distinct absolute values}
+After division by one of the geometric factors the zero equation becomes
+\[
+ P(t)+\exp(\lambda t)Q(t)=0,\qquad \lambda=\log(\beta/\alpha)\in\mathbb R\setminus\{0\}.
+\]
+For real coefficients, differentiating $r$ times eliminates $P$ and gives $\exp(\lambda t)(\frac{d}{dt}+\lambda)^rQ(t)$. The polynomial factor has degree $s-1$ because its leading coefficient is multiplied by $\lambda^r\ne0$. Rolle's theorem, with multiplicities, therefore bounds the number of real zeros by $r+s-1$. If one summand vanishes identically, use the polynomial bound directly. For complex coefficients multiply by a phase and take the real part, avoiding the finitely many phases that annihilate a nonzero leading coefficient. This preserves every prescribed real zero with at least its original multiplicity.
+
+For any three distinct prescribed integer positions, the three homogeneous linear equations in the four coefficients have a nonzero solution. A drop in either degree would leave total order at most three, allowing at most two zeros. Hence both degrees are exact and there is no fourth zero. The next section addresses smaller sets.
+\subsection{Opposite roots of equal absolute value}
+Write the two roots as $\alpha,-\alpha$, and remove $\alpha^n$.
+
+
+\thm{Two double roots.} The even and odd classes use $P+Q$ and $P-Q$. Each can independently give no zeros, one prescribed zero or the entire class, except that both polynomials cannot vanish identically. For an empty class use a line with nonintegral root. Choose the two slopes neither equal nor opposite, so $P$ and $Q$ have degree one.
+
+\thm{A triple root and a simple root.} Let $\alpha$ be the triple root. Completing the square on each class gives $(n-c)^2=L_0$ or $(n-c)^2=L_1$ with $L_0\ne L_1$. If both classes have at most one zero, use a rational $c$ with $2c\notin\Z$. Use the required squares on nonempty classes and distinct negative values on empty ones. If one class contains a pair, its midpoint $c$ is integral. The other class can be empty, have a pair with the same midpoint or consist just of $c$ if its parity permits. These conditions suffice, since radii in different classes have different parities.
+
+For a rational characteristic polynomial, distinct multiplicities make both roots rational by conjugacy. In the equal-modulus $2+2$ case $\alpha^2$ is rational. Choose rational lines on the even class and rational lines divided by $\alpha$ on the odd class, still avoiding the two forbidden slope relations. This makes the sequence rational at every integer.
+
+\Sec{2. Three positions and smaller sets}
+For opposite signs and distinct moduli put $w=-x$ (or its reciprocal after reversal). The normalized evaluation rows are
+\[
+ (1,n,n^2,w^n),\qquad (1,n,w^n,nw^n).
+\]
+Any three have rank three. In the first case this is Vandermonde. In the second, if $w^n$ agrees with an affine function at three points, its slope is nonzero by injectivity, so $nw^n$ agrees with a genuine quadratic. Otherwise the first three columns suffice.
+
+\subsection{Exact triples for the rational classification}
+The solution for three prescribed positions is unique up to scale. A triple contained in a translate of the applicable row of the table forces the entire row. Apart from such completions, a triple fails precisely when a degree drops. For $3+1$ this requires $(-x)^n$ to be affine there. For $2+2$ the same test also applies to $(-x)^{-n}$, equivalently to the reversed triple.
+
+Translate to $0,a,b$ with $0<a<b$. Affine interpolation requires
+\[
+ ((-x)^a-1)/a=((-x)^b-1)/b .
+\]
+Mixed parities give opposite signs and two even offsets violate strict convexity. For two odd offsets we require $b(1+x^a)=a(1+x^b)$. The reversed triple has offsets $b-a,b$, so both orientations cannot fail. If $x$ is irrational but $x+x^{-1}$ rational, conjugation would force both, excluding a degree drop.
+
+Write $x=p/q>1$ in lowest terms and put $d=b-a$. Clearing denominators gives $p^a\mid d$ and $q^d\mid a$. Since $d\ge2^a$, necessarily $q=1$. Thus
+\[
+ d=\frac{ap^a(p^d-1)}{p^a+1}\ge\frac23(2^d-1).
+\]
+The positive even integer $d$ must equal two, forcing $a=1$ and $p=2$. Substitution confirms this exception. Hence at $x=2$ exclude translates of $\{0,1,3\}$, and for two double roots exclude their reversals as well. Four points never admit affine interpolation, since the first and last triples cannot both have two odd offsets. The same applies after reversal.
+
+\subsection{Zero, one or two positions}
+Impose the prescribed zeros in the four-dimensional real space of initial data. Every additional integer zero defines a proper subspace of the kernel by the three-row rank result. A drop in either degree also cuts out a proper subspace, since the remaining order-three space still has a root with a constant and a linear term, hence independent evaluations at any two positions. Avoid this countable union of proper subspaces over $\R$. The resulting full-degree sequence stays nonzero outside a fixed finite interval under small perturbations, uniformly on a sufficiently small neighborhood. Indeed, the terms from the largest and smallest modulus respectively dominate at the two ends, with leading coefficients bounded away from zero. The finitely many remaining strict conditions persist by continuity. For a rational recurrence the kernel has a rational basis, so rational data can be chosen in this neighborhood. For three or more positions a one-dimensional rational kernel suffices. The same-sign case uses the rank result of Section 1.
+
+\Sec{3. A triple root and a simple root}
+For $w=-p/q$ with $p>q\ge1$ coprime, translate four positions to $0,a,b,c$ with $0<a<b<c$. For quadratic interpolation of $w^n$ the third divided difference must vanish. Set
+\[
+ A=(c-b)(b-a)(c-a),\quad B=bc(c-b),\quad C=ac(c-a),\quad D=ab(b-a).
+\]
+The condition is
+\begin{equation}
+ -Aq^c+B(-p)^a q^{c-a}-C(-p)^b q^{c-b}+D(-p)^c=0 .\label{eq:31}
+\end{equation}
+At the two ends we obtain $p^a\mid A,\ q^{c-b}\mid D$. Cancelling powers of $q$ coprime to $p$ gives
+\[
+ p^b\mid B(-p)^a-Aq^a,\qquad p^c\mid -Aq^b+B(-p)^a q^{b-a}-C(-p)^b .
+\]
+The first right side is nonzero since $B>A$ and $p>q$, and the second by the final term of \eqref{eq:31}. Their absolute values are less than $2c^3p^a$ and $3c^3p^b$. Thus
+\[
+ k=\max(a,b-a,c-b),\qquad 2^k\le p^k\le3c^3\le81k^3.
+\]
+This fails at $20$ and $2^k/k^3$ increases thereafter. Hence $k\le19$.
+
+For each of the $19^3=6859$ gap triples, enumerate $p\ge2$ with $p^k\le3c^3$ and every coprime $1\le q<p$. One may stop before $p=200$ since $200^k>81k^3$ for all $k\ge1$. With the two endpoint divisibilities, \texttt{four.py} makes 745 tests. Without this filter \texttt{recheck.py} makes 9560 tests using consecutive secant slopes $s_0,s_1,s_2$ and the identity $(s_1-s_0)(c-a)=(s_2-s_1)b$. Both yield only
+\[
+               (p,q,a,b,c)=(3,1,1,2,4).
+\]
+Every four-point subset would have span four, precluding five zeros. A realization is $\alpha^n(1-12n+8n^2-(-3)^n)$.
+
+\Sec{4. Two double roots and the determinant gaps}
+Write the characteristic polynomial as $(X^2-sX+t)^2$. Comparing coefficients gives $s,t\in\Q$. Put
+\[
+ x+x^{-1}=2-s^2/t=u/v>2,\qquad \gcd(u,v)=1,\quad v>0,\qquad w=-1/x.
+\]
+The determinant condition is invariant under replacing $w$ by its reciprocal. By reversal take positions $0,A,A+B,T=A+B+C$ with $A\ge C$. Put $P=AC,\ R=BT,\ M=P+R=(A+B)(C+B)$. Expanding the determinant and dividing out a monomial gives
+\begin{align}
+ H(w)&=P-Mw^B+R(w^{B+C}+w^{B+A})-Mw^T+Pw^{T+B}\notag\\
+ &=P(1-w^B)(1-w^T)-Rw^B(1-w^A)(1-w^C)=0 .\label{eq:22}
+\end{align}
+Since $-1<w<0$, $B$ must be even.
+
+\subsection{Nonvanishing on either side of a gap}
+For the positive gaps among $B,C,A-C$ the respective prefixes are
+\[
+ P,\quad P-Mw^B,\quad F_3(w)=P-Mw^B+Rw^{B+C}.
+\]
+We prove nonvanishing even without rationality of $s,t$. If the second prefix vanishes, $x^B=M/P$. Substitution into \eqref{eq:22} gives $w^{-A}+w^{-C}=1+w^B$. Let $e$ be the least positive integer with $x^e\in\Q$. All conjugates of $x$ have the same modulus. Taking the absolute value of the norm shows $x^{[\Q(x):\Q]}\in\Q$, so $[\Q(x):\Q]=e$ and $e\mid B$. In the basis $1,x,\ldots,x^{e-1}$ a nonconstant term on the left cannot cancel. If the two exponents have the same residue and differ, their magnitudes differ, and if they are equal their signs agree. Thus $e\mid A,C$. At a prime dividing the numerator of $x^e$ the left side is integral while $1+w^B$ has negative valuation, a contradiction.
+
+Finally $H(w)=F_3(w)+w^{T+B}F_3(w^{-1})$. Vanishing of either prefix here forces both, giving
+\[
+ P(1-w^B)=R w^B(1-w^C)=R w^{-C}(1-w^C)
+\]
+in contradiction to $|w|<1$. The second prefix at $w^{-1}$ is nonzero since $M>P$.
+
+\Sec{5. Denominators and the rational enumeration}
+Write $H(X)=F(X)+X^{j+d}G(X)$ for a prefix of degree $j$ and next gap $d>0$. Set $\widetilde F(X)=X^jF(X^{-1})$. Then
+\[
+ N_0=F(w)F(w^{-1})=-w^dG(w)\widetilde F(w)\ne0.
+\]
+The left side is an integer polynomial of degree at most $j$ in $w+w^{-1}=-u/v$, by the recursion for $w^n+w^{-n}$. Write it as $a/b$ in lowest terms with $b>0$. Thus $b\mid v^j$.
+
+Both distinct roots of $L(X)=vX^2+uX+v$ annihilate $bX^dG(X)\widetilde F(X)+a$ and $H(X)$. By Gauss's lemma the primitive polynomial $L$ divides both over $\Z$, even when reducible. For $v>1$, start with $y=0\bmod v$. A solution modulo $v^l$ lifts modulo $v^{l+1}$ by adding a multiple of $v^l$ since $L'(y)\equiv u\bmod v$ is a unit. Lifting to $v^d$ and substituting into the first polynomial gives $v^d\mid a$, whence $b=1$. Similarly $H$ gives $v^B\mid P$. The conclusions are immediate for $v=1$.
+
+The sums of absolute coefficients $S_1,S_2$ of the two pieces satisfy $S_1+S_2=4M$. Hence
+\[
+ v^d\le |N_0|\le S_2 x^{-j-d}S_1x^j\le4M^2x^{-d}.
+\]
+For $k=\max(B,C,A-C)$ we have $M\le6k^2$, so $(vx)^k\le144 k^4$. If $v=1$, then $x\ge(3+\sqrt5)/2$. For $v\ge2$, $vx=(u+\sqrt{u^2-4v^2})/2>5/2$. At $k=19$ we have $(5/2)^k>144k^4$ and the ratio increases subsequently. Thus $k\le18$ and $u^k\le2^k4M^2$.
+
+Enumerate $B=2,4,\ldots,18$, $1\le C\le18$ and $0\le A-C\le18$. These are 3078 triples. For positive coprime $u,v$ with $2v<u$ and the stated bound, imposing $v^B\mid P$ gives 11230 evaluations using $r=vw$, $r^2=-ur-v^2$. Omitting the divisibility filter gives 20418 evaluations by the integer recurrence for $v^n(w^n+w^{-n})$. Both give only $v=1$ and
+\[
+ (u,A,B,C)=(3,1,4,1),(3,2,2,1),(3,3,2,1),(4,1,2,1).
+\]
+For $u=3$ restoring both orientations gives precisely the five deletions from the five-point row of the table. The roots are $s(1\pm\sqrt5)/2$. For any center $c$, the sequence $s^n((n-c)L_{n-c}-6F_{n-c})$ realizes the five positions, with no extras by Section 6. Three-row rank gives uniqueness up to scale. For $u=4$ all quadruples have span four, excluding a fifth zero. Start with $(X^2-2X-2)^2$ and initial values $(0,0,1,0)$, then multiply the $n$th term by $(s/2)^n$.
+
+\Sec{6. Real parameters and four-point interpolation}
+Consider opposite signs and different moduli. The two real functions $P(t)\pm e^{\lambda t}Q(t)$ for even and odd positions have at most three real zeros each with multiplicity, by Section 1. Their signs agree near one end of the line and disagree near the other, so the counts have opposite parity. There are at most five zeros in total. Complex coefficients reduce to the real case by the phase argument of Section 1. At four zeros the degree cannot drop by Section 2.
+
+For $3+1$, use the orientation with the simple root larger in modulus. For positions $0<a<b<c$ in addition to zero, write the parities of $a,b,c$ as a binary string. Exactly the following alternatives work, each at a unique $x>1$:
+\[
+                      100,\qquad011,\qquad110\text{ with }c>a+b.
+\]
+This is the divided-difference test proved in Section 1 of the appendix. For $2+2$ the middle gap $B$ must be even and at least one of $A,C$ odd. Again the ratio is unique. Here is a direct check. For $\ell=\tfrac12\log x$ set $f_j=\sinh(j\ell)/j$ for even $j$, and $f_j=\cosh(j\ell)/j$ for odd $j$. Equation \eqref{eq:22} says $f_B f_T/(f_A f_C)=1$. Section 4 forces $B$ even. Four positions of the same parity are impossible. For two odd outer gaps the ratio increases from zero to infinity because $G(t)=t\coth t>t>F(t)=t\tanh t$ for $t>0$, and these functions give the logarithmic derivatives times $\ell$ for even and odd indices. If $A$ is odd and $C$ even, the starting ratio is $A/T<1$ and the limit is infinity. Its logarithmic derivative times $\ell$ is
+\[
+ G(B\ell)+F(T\ell)-F(A\ell)-G(C\ell)>0
+\]
+by strict superadditivity of $F$, $G(t)>1$ and $0<G(t)-F(t)<1$. Reversal treats the remaining case.
+
+Every deletion from five positions has to pass the four-point test. For $3+1$ the positive offsets must have parities $1100$, with $0<c<d<a<b$ and $a>c+d$. For $2+2$ the four gaps must be odd, even, even, odd.
+
+\Sec{7. Symmetric configurations and height estimates}
+For $2+2$ a symmetric five-point set centered at zero consists of $0,\pm a,\pm b$ with $0<a<b$, $a$ even and $b$ odd. Conversely solve
+\[
+             a\coth(a\ell)=b\tanh(b\ell)=v .
+\]
+The first expression decreases from infinity to $a$, the second increases from zero to $b$. Direct substitution gives the five zeros of $(n+v)+(-1)^n e^{2n\ell}(n-v)$, with no others by Section 6. If the gaps are $A,B,B,D'$, apply the four-point criterion to the first four positions and the last four reversed. Both $t=A,D'$ satisfy $\cosh((t+2B)\ell)/(t+2B)=\cosh(t\ell)/t$. Strict convexity of $\log(\cosh(t\ell)/t)$ gives $A=D'$. Thus asymmetry requires distinct inner gaps.
+
+\subsection{A height inequality}
+Four positions force $x$ algebraic. Write $h$ for absolute logarithmic Weil height. For an integer polynomial $P=F+X^{j+d}G$ with $\deg F\le j$, $d>0$, $P(w)=0$ and $F(w)\ne0$, we have
+\[
+                       d h(w)\le\log\|P\|_1.
+\]
+Indeed, for $|w|_\nu>1$ use $G(w)=-w^{-j-d}F(w)$ and for $|w|_\nu\le1$ estimate $G(w)$ directly. The bound is $\max(1,|w|_\nu)^{-d}$ times one at finite places or $\|P\|_1$ at infinite places. Apply the product formula to $G(w)\ne0$ with local degree weights. Compare the gap theorem of Lenstra cited in Section 14.
+
+For $3+1$ the three prefixes are nonzero by $B>A$, $x>1$ and the nonzero final term in Section 3. For $2+2$ use Section 4. For span $S$ the largest available gap is at least $S/3$ in the first case and $S/4$ in the second, since $A+B+C=(A-C)+2C+B$ for $A\ge C$. Thus $S h(x)\le4\log(4S^3)$. For five positions of type $3+1$ and total span $T$, deleting either the first or the third interior point merges two gaps. These two merged lengths sum to $T$. The four-point coefficient sum for span $c$ is
+\[
+ A+B+C+D=2b\{c(c-b)+a(b-a)\}\le2b(c-b/2)^2\le16c^3/27.
+\]
+Consequently $T h(x)\le2\log(16T^3/27)$.
+
+\Sec{8. Short relations on five positions}
+For $2+2$ write the gaps as $A,B,C,D'$ with $A\ge D'$ by reversal. Deleting each interior position in turn gives available determinant gaps whose maximum $k$ satisfies
+\[
+ k\ge\max\{B+C,D',A+B-D',\min(A,C+D')\}.
+\]
+Indeed these come respectively from the middle gap after the middle deletion, the smaller outer gap and outer difference after the first deletion, and the smaller outer gap after the last deletion. If $A\le C+D'$, then $T=A+(B+C)+D'\le3k$. Otherwise $T\le(A+B-D')+2(C+D')\le3k$. The coefficient sum is at most $4T^2$, so $T h(x)\le3\log(4T^2)$.
+
+\subsection{Primitive configurations}
+Translate the first position to zero and divide the offsets by their common divisor, which is odd by mixed parity. Passage to this subsequence raises the ratio to the corresponding odd power and preserves multiplicities. Conversely take the positive odd root of the ratio and rescale the polynomial arguments. Section 6 excludes extra zeros. Henceforth write $0=n_0<n_1<\cdots<n_4=T$ with $\gcd(n_1,\ldots,n_4)=1$, and let $x$ denote the ratio for these primitive positions. Put $y_i=(-x)^{n_i}$. Then $\Q(y)=\Q(x)$ by the gcd condition. Write $D_x=[\Q(x):\Q]$.
+
+The rank-three lattice $\Lambda=\{m\in\Z^5:\sum m_i=\sum m_i n_i=0\}$ has determinant
+\[
+ \det\Lambda=\sqrt{\sum_{i<j}(n_i-n_j)^2}\le\sqrt6\,T .
+\]
+The minors of the two defining rows have gcd one. The Hodge dual of their exterior product therefore gives the primitive exterior product of a kernel basis up to sign. The bound follows by maximizing the convex quadratic separately in each coordinate on $[0,T]$, leaving at most six nonzero pairs. Minkowski's second theorem with ball volume $4\pi/3$ gives independent vectors $a,b$ at the first two minima with
+\[
+ \|a\|_2\|b\|_2\le(6\sqrt6\,T/\pi)^{2/3},\qquad
+ d_m=\tfrac12\|m\|_1\le\sqrt{6/5}\|m\|_2\quad (m\in\Lambda).
+\]
+For the first bound use that the third minimum dominates the geometric mean of the first two. The second follows by Cauchy--Schwarz separately on the positive and negative entries, whose counts sum to at most five. Hence $d_a d_b<3.37T^{2/3}$.
+
+For $3+1$ in the torus $y_0=1$ impose $y^a=y^b=1$ and require $y$ to lie in the column space of $1,n,n^2$. These give two binomials of degrees at most $d_a,d_b$ and two linear equations. If $y$ is isolated, so are its $D_x$ distinct conjugates. The isolated-point form of B\'ezout's theorem gives $D_x\le d_a d_b$.
+
+\Sec{9. Excluding common curve components}
+\subsection{A triple root and a simple root}
+Suppose an irreducible curve passes through $y$. The point lies in the identity component of the two binomial equations, since the saturation of the relation lattice is still orthogonal to $n$. This component is a two-dimensional torus. In torus coordinates $U,V$ write $y_i=U^{E_{i1}}V^{E_{i2}}$. The five lattice points $E_i$ span the plane affinely because $E_0=0$ and the coordinates generate its character lattice. They are distinct since coincidence would give $n_i=n_j$.
+
+On the smooth projective model of the curve, every nonzero direction $(\nu U,\nu V)$ of orders of vanishing minimizes the pairing on a proper face of the convex hull. Divide the vector by a local uniformizer raised to the minimum order and take residues. The nonzero residue vector is still in the column space of $1,n,n^2$ and has at least three nonzero entries. Thus the minimizing face is an edge containing at least three of the five points. The order vectors sum to zero and some are nonzero. Two directions alone would require opposite edges and at least six points. Three or more distinct directions require at least three vertices and three further points interior to edges. Both conclusions are impossible.
+
+\subsection{Two double roots}
+At a solution both affine polynomials have degree one by Section 2. They cannot be proportional since that gives at most two zeros. Hence
+\[
+ y_i=\gamma(n_i-z)/(n_i-p),\qquad z\ne p,\qquad \gamma=p/z.
+\]
+No position equals $z$ or $p$. Three pairs determine the fractional linear map rationally, so $\Q(z,p)=\Q(y)$. For $m=a,b$ put $f_m(t)=\prod_i(t-n_i)^{m_i}$. We have $f_m(z)=f_m(p)$. Clearing denominators and dividing by the diagonal factor gives bidegree at most $(d_m-1,d_m-1)$. If $(z,p)$ is isolated, removing common components away from the point and using the intersection number on $\mathbb P^1\times\mathbb P^1$ gives $D_x\le2(d_a-1)(d_b-1)$.
+
+Suppose instead a common curve passes through the pair. Both coordinates are nonconstant there and generically distinct. The map $(f_a,f_b)$ has degree $d\ge2$ onto the normalization of its image, a projective line by L\"uroth's theorem. Let $S$ be the union of the zeros and poles of the two coordinate functions on that line. Its inverse image has size $N'\le5$. Independence of the divisors gives $|S|\ge3$. Riemann--Hurwitz gives $d|S|-N'\le2d-2$, hence $|S|=3$.
+
+\Sec{10. Effective finiteness and exact counting}
+Choose coordinates so $S=\{0,1,\infty\}$. Both functions on the target line are constant multiples of $t^i(t-1)^j$ with independent exponent pairs. Their logarithmic derivatives cannot both vanish off $S$. On the source line infinity does not lie above $S$, but both pullbacks have vanishing differential there. Indeed in the coordinate $u=1/t$ each is $\prod(1-n_i u)^{m_i}=1+O(u^2)$. Thus infinity is ramified. The extra ramification gives $d\le N'-3\le2$. Consequently $d=2$, $N'=5$, and the two branch points on the source are infinity and a single $n_i$. The nonidentity deck involution fixes both, so is $t\mapsto2n_i-t$. It permutes the five positions. Therefore every asymmetric solution is isolated.
+
+\subsection{Explicit bounds independent of the later exclusions}
+For $3+1$ one has $D_x\le3.37T^{2/3}$. If $x^{-1}$ were conjugate to $x$, the interpolation equations would hold at the reciprocal. Reversing would change the positive parity string $1100$ to $0110$, contradicting Section 6. Thus $D_x h(x)>0.28$ by Smyth's bound for nonreciprocal algebraic integers, or by the lower bound $\log2$ from the leading coefficient for a nonintegral number. With $t=\log T$ the height estimates imply
+\[
+             e^{t/3}\le (6\cdot3.37/0.28)t,\qquad T<2^{32}.
+\]
+For an asymmetric $2+2$ pattern $D_x\le6.74T^{2/3}$. For $n=\max(2,D_x)$ we use $h(x)\ge 2/(n\log^3(3n))$ (Section 14), with $h(x)\ge\log2$ in degree one. Thus
+\[
+ e^{t/3}\le10.11(\log4+2t)(\log20.22+2t/3)^3,\qquad T<2^{78}.
+\]
+At $t=32\log2$ the first left side exceeds 1625 and its upper bound is below 1602. At $t=78\log2$ the second left side is $67108864$ and its upper bound is below $66000000$. Each right side has logarithmic derivative below $1/3$ from the corresponding threshold onward. These finite bounds allow enumeration by taking polynomial gcds and isolating their real roots.
+
+\subsection{Removing the exceptions entirely}
+The four-point theorem proved in the appendix excludes every $3+1$ pattern of size five. The two-double-root theorem in the accompanying \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-104}{PC-NTC-01-104}, Sections 1--14, forces every $2+2$ pattern of size five to be symmetric. Both primitive exception tables are therefore empty. Neither implication uses the numerical search in Section 14.
+
+Let $X$ be a nonnegative integer. For each multiplicity pattern separately, with fixed orientation for $3+1$, let $C_j(X)$ count distinct exact zero sets with $j$ positions contained in $[1,X]$. Put $W(s)=(X-s)_+$ and $S=\sum' W(2b)$, where the prime denotes $0<a<b$ with $a$ even and $b$ odd. Let $A_4$ be the sum of $W$ of the span over all gap triples passing Section 6. Set $\delta=0$ for $3+1$ and $\delta=1$ for $2+2$. Then
+\[
+ C_5=\delta S,\qquad C_4=A_4-\delta\left(3S+2\sum'W(a+b)\right).
+\]
+Four positions determine any extension uniquely. Deleting one of three interior positions preserves the span. Deleting an endpoint leaves span $a+b$, so the subtraction includes completions outside the window. The counts are quasipolynomials by lattice counting in rational polytopes, using inclusion and exclusion on faces and the parity classes. We have $S\sim X^3/96$ by summing over odd $b$ and the $(b-1)/2$ choices for $a$. Among all quadruples the limiting fractions passing Section 6 are $5/16$ and $3/8$. Indeed gap parities are asymptotically equidistributed, and the extra strict inequality of the $110$ case selects half by reversing the outer gaps, up to a lower-dimensional equality. The subtractions are $O(X^3)$. Thus the leading terms of $C_4$ are $5X^4/384$ and $X^4/64$, respectively.
+
+\Sec{11. Reflection pairs in higher orders}
+Let $k=2r$ nonzero real roots be indexed by $-r,\ldots,-1,1,\ldots,r$ in strictly increasing order of absolute value. Assume their signs are mixed, $\sigma_{-i}=s\sigma_i$ for fixed $s=\pm1$, and their multiplicities are $d_i+1$ with $d_{-i}=d_i$. The moduli and all polynomial coefficients may vary over the reals, subject to the specified degrees. Write $V$ for the number of adjacent sign changes, and set
+\[
+ N=\sum_i(d_i+1),\quad D=N+k-2,\quad h=V(\sigma).
+\]
+
+\thm{Reflection theorem.} Every pair $e,o$ of nonnegative integers satisfying
+\[
+            e,o\le N-1,\qquad e+o\le\min(2N-2-h,D+1)
+\]
+occurs as the exact counts of even and odd integer zeros, respectively. The bounds $e,o\le N-1$ and $e+o\le2N-2-h$ are necessary. Consequently the classification is complete if $N-k\le h+1$. The construction does not settle all larger totals otherwise.
+
+\subsection{The first total beyond the parameter dimension}
+The necessary bounds and attainment through $D$ follow from Theorem A and its corollary in the local copy of \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-098}{PC-NTC-01-098}. We prove attainment at $D+1$ whenever the other bounds allow it. Thus $N-k\ge h+1>0$, so some $d_i>0$. For $0<\lambda_1<\cdots<\lambda_r$ put
+\[
+ H_a(t)=\sum_{i=1}^r\sigma_i^a
+ \{p_i(t)e^{\lambda_i t}-s^a p_i(-t)e^{-\lambda_i t}\},\qquad a=0,1,
+\]
+where $\deg p_i=d_i$. Write $g=V(\sigma_1,\ldots,\sigma_r)$, $\delta=\mathbf1_{s=-1}$, $b=N/2-1$, $L=D/2$. Then $h=2g+\delta$ and $H_a(-t)=-s^aH_a(t)$.
+
+The sign bound of Section 2 in the cited paper counts the polynomial degrees together with a contribution at a transition if the right-hand sign of the earlier polynomial differs from the left-hand sign of the later one. On the positive half, each adjacency with equal root signs can contribute to both functions by choosing successive leading signs. At each of the other $g$ adjacencies we may choose which function gets the contribution. Allocate $j$ to $H_0$ and $g-j$ to $H_1$. Reflection duplicates these contributions. The central adjacency contributes $1,1-\delta$. After subtracting the forced zero at zero for each odd function, the upper bounds for positive zeros with multiplicity are
+\[
+                t_0=b-g+j,\qquad t_1=b-j,\qquad 0\le j\le g .
+\]
+
+Take $\lambda_i=i$ and $p_i(t)=\varepsilon_i e^{-i^2R}\prod_{\ell=1}^{d_i}(t-2iR-r_{i\ell})$ with the chosen leading signs $\varepsilon_i$ and distinct $r_{i\ell}\in(-1,1)$ for each $i$. At $t=2iR+u$ with $|u|\le1$, dividing by the dominant exponential weight makes every other term $O(R^{\max d_i}e^{-R})$ uniformly, up to a fixed factor. Thus $d_i$ zeros occur near this center, by sign changes on disjoint small intervals about the offsets. Each selected transition gives another between successive center intervals. Reflection and the central zeros exhaust the multiplicity bounds, so all zeros are simple. Common positive zeros can be separated by small perturbations as shown in Section 13.
+
+\Sec{12. Independence of positive zero positions}
+Work on an open parameter box of polynomial coefficients $c$ and slopes $\lambda$ where the selected $m$ positive simple root branches $\tau_j$ are distinct. We prove algebraic independence of their germs over $\C(c,\lambda)$. We use the differential exponential lemma in Section 5 of the accompanying \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-098}{PC-NTC-01-098}. If $q$ analytic germs are linearly independent over $\Q$ modulo constants, adjoining them and their exponentials has transcendence degree at least $q$ over the rational function field of the independent coordinates.
+
+\subsection{Commensurable slopes}
+Fix $\lambda_i=\eta\nu_i$ for $\eta>0$ and strictly increasing positive integers $\nu_i$, and define
+\[
+ P_a(T,Z)=\sum_i\sigma_i^a\{p_i(T)Z^{\nu_i}-s^ap_i(-T)Z^{-\nu_i}\}.
+\]
+For each positive integer $l$, $P_a(T,W^l)$ is irreducible over $\overline{\C(c)}$ in the Laurent polynomial ring in $W$ with polynomial variable $T$. To see this, take $d_j=\max d_i=d>0$ and write $\theta_i=W^{l\nu_i}-s^aW^{-l\nu_i}$, $\psi_i=W^{l\nu_i}+s^aW^{-l\nu_i}$. The even and odd parts of $p_j$ allow the specialization
+\[
+ F=\frac{\theta_j(W)}{\theta_j(2)}
+        \frac{(T-1)^d+(-T-1)^d}{2}
+    +\frac{\psi_j(W)}{\psi_j(2)}
+        \frac{(T-1)^d-(-T-1)^d}{2}.
+\]
+We have $F(T,2)=(T-1)^d$ and $F_W(1,2)\ne0$ because $(\theta_j/\psi_j)'(2)\ne0$. If $j\ne r$, \emph{add} a sufficiently small nonzero multiple of $\theta_r(W)-\theta_r(2)\theta_j(W)/\theta_j(2)$. This leaves the specialization at two unchanged, preserves the nonzero derivative and includes both extreme powers of $W$.
+
+For $d\ge2$ the leading two coefficients in $T$ are nonzero multiples of $\theta_j,\psi_j$ in some order. They have no common nonzero root. For $d=1$ the constant coefficient stays nonzero at the finitely many nonzero roots of the leading coefficient under a small perturbation. After clearing powers of $W$ the two extreme columns ensure primitivity also at zero. Shift $T$ by one and use Eisenstein at $W-2$. This proves irreducibility of a specialization of full bidegree. On the open set with that bidegree the reducible locus is closed, by bihomogenizing and using the finitely many projective multiplication maps for pairs of nonconstant bidegrees. Hence the generic polynomial is absolutely irreducible.
+
+\subsection{No rational relation modulo constants}
+Each positive branch varies with a constant coefficient, since $e^{\lambda_i t}-s^ae^{-\lambda_i t}$ never vanishes for $t>0$. Choose a maximal independent family $\tau_1,\ldots,\tau_q$ over $\Q$ modulo constants. The differential exponential lemma applied to $\eta\tau_j$ gives transcendence degree at least $q$ for the pairs $(\tau_j,e^{\eta\tau_j})$ over $\C(c)$. Each pair lies on its irreducible curve, so together they are generic on the product. Any further branch must be $\tau_*=h'+A\tau_1/B$ after reindexing, where $A/B\ne0$ is in lowest terms, $B>0$, and $h'$ is a rational combination of the remaining branches plus a real constant. Then $C'=e^{\eta h'}$ is algebraic over the field generated by the remaining pairs and $\C(c)$.
+
+\Sec{13. Differential rank}
+Over the algebraic closure of that field the pair $(\tau_1,e^{\eta\tau_1/B})$ has transcendence degree one. Hence $P_{a_1}(T,W^B)$ and $P_{a_*}(h'+AT/B,C'W^A)$ are associates, by irreducibility including substitution of $W^{-1}$ for negative $A$. The widths in $W$ force $|A|=B=1$, and symmetry of the exponent ranges excludes any monomial shift. Comparing the ratios of the leading coefficients in $T$ in the two extreme columns gives $(C')^{2\nu_r}=s^{a_*-a_1}$, also when the columns interchange because the original ratio is a sign. Since $C'>0$, we have $C'=1$, hence $h'=0$. This would identify two positive branches or make them negatives, both impossible.
+
+\subsection{Variable slopes}
+A rational linear relation modulo constants among the $\lambda_i\tau_j$ would persist after restricting to commensurable slopes in the box. These can be chosen to avoid the hyperplane defined by a nonzero column of coefficients, contradicting the preceding argument. Write $Z_{ij}=e^{\lambda_i\tau_j}$ and replace $Z^{\nu_i}$ in $P_a$ by $Z_i$ to obtain $Q_a$. This hypersurface is geometrically irreducible. Indeed any factorization would specialize by $Z_i=W^{M^i}$ for sufficiently large integral $M$ to a factorization in Section 12, since distinct exponent vectors of each factor remain distinct and both factors remain nonunits. This uses that $Q_a$ itself has coefficients in $\C(c)$.
+
+The differential exponential lemma now gives joint transcendence degree at least $rm$ for $(\tau_j,Z_{\cdot j})_{j=1}^m$ over $\C(c,\lambda)$. This is the dimension of the product of their hypersurfaces. Their projections to $T$ are dominant, proving independence of the positions.
+
+\subsection{Variations and common roots}
+Varying parameters changes the positive column $p_i(T)$ to $\delta p_i(T)+Tp_i(T)\delta\lambda_i$, with the reflected change in the negative column. A variation vanishing everywhere on the hypersurface must be divisible by $Q_a$. The extreme powers in each $Z_i$ force the quotient to depend only on $T$ and it has degree at most one. Reflection makes it even, hence constant. The top coefficients then force every $\delta\lambda_i=0$, and the remaining variation merely rescales all coefficients. Modulo this direction the space of variations has dimension $N/2+r-1=L$. Thus evaluation on each hypersurface spans its full dual. Select independent evaluation rows successively on the prescribed hypersurfaces. Joint genericity and the simple-root derivative formula imply rank $\min(m,L)$ on a dense open subset of the parameter box.
+
+At a common positive zero of the two functions, their equations have independent variation rows. For $s=1$ use two constant coefficients with opposite root signs. For $s=-1$ and $r>1$ the ratios for two different constant coefficients are $\sigma_i\coth(\lambda_i t)$, necessarily distinct. For $s=-1,r=1$, a linear coefficient is available and the determinant with the constant coefficient is $-4\sigma_1t$. This proves separation by perturbation as used in Section 11.
+
+\Sec{14. Integer positions and finite checks}
+Suppose $e+o=2L+1$. Choose an integer $C$ of the parity with odd count. Subtract one from that count and divide both counts by two, in the order of even and odd offsets from $C$, to obtain $u,v$. Then $u,v\le b$ and $u+v=L\le2b-g$ by the total bound. Choose $0\le j\le g$ so $u\le b-g+j$ and $v\le b-j$. Select those numbers of positive roots in the two functions. The rank theorem permits their positions $z$ to be local coordinates after fixing one nonzero coefficient for scale.
+
+For large positive integers $T$ take $u_n=H_{(n-C)\bmod2}((n-C)/T)$. Expanding gives exactly the signs and multiplicities required. Prescribe selected positive roots on their respective offset lattices of mesh $2/T$. The center counts once. Each additional positive root is an analytic function $\phi(z)$. At least one partial derivative is not identically a rational constant by algebraic independence, since otherwise $\phi$ would be affine. Normalize the other coefficients by scale without changing any root branches.
+
+Fix $J\ge1$ and a compact coordinate box inside the chart. For the chosen partial derivative remove a neighborhood of the points where one of its first $J$ positive integer multiples is integral. This exceptional set has measure zero by analyticity and compactness bounds the possible integers. Use a finite union of boxes of arbitrarily small total volume. On the compact remainder the multiples stay uniformly away from integers. If two retained grid points on the same coordinate line within $j\le J$ steps both made $T\phi$ an integer of its prescribed parity, then $j$ times the average derivative between them would be integral. Uniform continuity makes this impossible for sufficiently large $T$. The fraction of bad points is thus at most the relative removed volume plus $O(1/J)+o(1)$. Let $T$ increase, shrink the volume and then let $J$ increase. The finitely many additional branches can all be avoided, and reflection deals with negative roots. This proves the theorem of Section 11.
+
+\subsection{Exact separation through span 512}
+The command \texttt{python -B isolate.py 512} uses $y=1/x\in(0,1)$. For $3+1$ it fixes the odd positions $c,d$ of Section 6 and compares the positive roots for the admissible even fourth positions. For $2+2$ it fixes the two distinct even inner gaps, smaller first after reversal, and compares the first quadruple with the last quadruple read backwards. For each normalized polynomial the sign changes from positive to negative at the unique root in this interval. Floating point only proposes separating dyadic points. On a grid with denominator $2^b$, truncating products downward when evaluating the $k$th power incurs error less than $k$ grid units by induction, since all factors lie in $[0,1]$. Multiply the bounds by the absolute coefficients and sum them. An inconclusive sign triggers exact integer evaluation. Failed separation triggers 88-bit bisection, with overlapping intervals reported as an error.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+ Type & Polynomials & Certified separators & Candidate patterns\\\midrule
+ $3+1$ & 1,389,761 & 1,373,632 & 88,083,136\\
+ $2+2$ & 2,747,264 & 2,731,135 & 88,083,136\\\bottomrule
+\end{tabular}
+\end{center}
+Each type has 16,129 groups and used no fallback bisection. The program also compares the pattern counts with independent sums over the inner parameters. These finite checks have a different scope from the two unrestricted arguments in Section 10.
+
+\subsection{Sources for the bounds}
+For the logarithmic height lower bound and the related gap estimate see \href{https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1999a/art.pdf\#page=4}{H. W. Lenstra, Jr., Propositions 2.2 and 2.3}. The nonreciprocal bound is given in \href{https://arxiv.org/pdf/math/0701397\#page=7}{C. Smyth's survey, formula (15)}. For related questions on sparse polynomials see \href{https://arxiv.org/abs/1412.8059}{Amoroso, Sombra and Zannier}. Section 9 uses the \href{https://stacks.math.columbia.edu/tag/0C1B}{Riemann--Hurwitz formula} in characteristic zero.
+
+The \href{https://mathreports.ca/article/zeros-of-a-real-linear-recurrence-of-degree-ngeq-4/}{journal abstract of T. R. Hagedorn} assumes simple real nondegenerate characteristic roots. Its full text has yet to be compared. \href{https://arxiv.org/pdf/2612.23443\#page=10}{R. Rajaei, Theorem 10} states sharpness of $2d-3$ for every order $d\ge2$ in the simple real nondegenerate setting. The repeated roots and prescribed zero positions here require separate arguments. \href{https://arxiv.org/abs/2612.20482}{Jian and He, Theorem 1.1} concerns an input integer recurrence. We vary the recurrence subject to prescribed positions. No decision algorithm for the former problem is used here.
+
+\Sec{15. Totally real modulus ratios}
+Keep opposite signs and different moduli, allowing real or complex initial values. Suppose $x>1$ is algebraic and all its conjugates are real. The table at the start of the paper gains precisely one row
+\[
+ 3+1,\qquad x=(3+\sqrt5)/2,\qquad \{0,2,3,5\}\quad\text{up to translation}.
+\]
+The triple criterion must exclude forced completions to this row as well.
+
+\subsection{Bounding the degree}
+Given four integer zeros, every conjugate $x'$ satisfies the same determinant equation as $x$. None equals $0,1,-1$ by irreducibility. Negative $x'$ would give the positive base $-x'$, impossible by Section 1. In $(1,\infty)$ there is at most one value by Section 6, and reversal shows the same in $(0,1)$. Thus $x$ is rational or quadratic. For two double roots the determinant is reciprocal, so a second positive conjugate must be $1/x$. In either case $x+x^{-1}$ is rational and Sections 4 and 5 apply.
+
+For the three-point degree drop at odd offsets $a<b$, the equation is $aX^b-bX^a-(b-a)=0$. Its derivative is negative on $(0,1)$ and positive on $(1,\infty)$, and the value at zero is negative. Negative conjugates are excluded by strict convexity for a positive geometric base distinct from one. Total reality therefore forces rationality. This recovers Section 2, also for reversed triples. For at most two positions one can avoid the countable union of proper subspaces directly.
+
+\subsection{The extra quadratic case}
+For a triple and a simple root, the existence of roots on both sides of one requires parity string $011$ by the signs in Section 1 of the appendix. Write the primitive irreducible quadratic as $pX^2-qX+r$ with $p,r\ge1$ and $q>p+r$. Then $2h(x)=\log(px)$ because the conjugate lies in $(0,1)$. Moreover $px=(q+\sqrt{q^2-4pr})/2>5/2$, using $q\ge p+r+1$.
+Set $L=A+B+C+D$ as in Section 3. The largest gap $k$ gives
+\[
+ (5/2)^k<(px)^k\le L^2\le(16c^3/27)^2\le256k^6.
+\]
+This fails at $28$ and the ratio of the outside terms increases thereafter. The gaps must therefore be even, odd, even in that order, each at most 27. Also $p\mid D,\ r\mid A$ by Gauss's lemma, and $q<2px$.
+
+\Sec{16. Two exact enumerations}
+For $f=-A+BX^a+CX^b-DX^c$ the script \texttt{totally\_real.py} runs through the $13\cdot14\cdot13=2366$ gap triples of Section 15. Both methods discard triples failing the height inequality and omit nonprimitive quadratics and those of square discriminant.
+
+\thm{First method.} Let $m$ be the greatest integer with $m^k\le L^2$. Since $px$ is irrational, $p<px$ and $r=pxx'<px$, we have $p,r\le m$, $q\le2m+1$. Divide $f$ by its content and take divisors of the absolute leading and constant coefficients. Apply Horner reduction with $pX^2=qX-r$, clearing powers of $p$ at every step. Both remainder coordinates must vanish. This gives 18,847 tests.
+
+\thm{Second method.} Use $q\ge3$ with $q^k\le2^k L^2$ and let $p,r$ range over divisors of the original absolute endpoint coefficients with $p+r<q$. The irreducible quadratic is nonzero at one and two. Check divisibility of the evaluations at these integers, then use integer polynomial long division. This gives 54,642 tests.
+
+Both methods yield only $(a,b,c,p,q,r)=(2,3,5,1,3,1)$, with
+\[
+ f=-6(X+1)^3(X^2-3X+1),\qquad
+ u_n=1+\frac{59x-26}{6}n+\frac{10-25x}{6}n^2-(-x)^n.
+\]
+Substitution using $x^2=3x-1$ verifies the four positions. Since each four-point subset would have span five, a fifth point is impossible.
+
+\subsection{Sequence identifications}
+For the example with five positions, $(nL_n-6F_n)/5$ is \href{https://oeis.org/A001629}{A001629}$(n)-F_n$ for $n\ge0$, as follows by differentiating the Lucas generating function. The second example of Section 5 has generating function $z^2(1-4z)/(1-2z-2z^2)^2$. Thus for $n\ge0$ it is $b_{n-2}-4b_{n-3}$ where $b$ denotes \href{https://oeis.org/A073388}{A073388} and negative coefficient indices here mean zero. This coefficient convention is separate from bilateral continuation by recurrence.
+
+\clearpage
+{\LARGE\bfseries Appendix. Exclusion of five positions for a triple root and a simple root\par}
+\medskip
+For completeness we include the argument of Sections 1--8 of \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-100}{PC-NTC-01-100}. Section references within this appendix use local numbering.
+\Sec{1. A quadratic and a negative geometric progression}
+\thm{Four-point theorem.} For $x>1$ and a complex polynomial $P$ of degree at most two, the equation $P(n)=(-x)^n$ has at most four integer solutions. This bound is attained. The proof in Sections 1--8 uses no upper bound on the span.
+
+With a triple real root and a simple real root of opposite signs and different absolute values, reverse time if necessary so that the simple root has larger modulus. Dividing by its nonzero coefficient and by the power of the triple root gives this equation, with $P$ quadratic for minimal order four. Indeed the shift minus a characteristic root lowers the degree of its own polynomial and acts invertibly on all other terms.
+
+\subsection{Four prescribed positions}
+Translate the first position to zero, rescaling the polynomial accordingly. For positions $0<p<q<r$ in addition to zero put
+\[
+ A=(r-q)(q-p)(r-p),\quad B=qr(r-q),\quad C=pr(r-p),\quad D=pq(q-p).
+\]
+The third divided difference vanishes precisely when
+\begin{equation}
+                  -A+B(-x)^p-C(-x)^q+D(-x)^r=0.       \label{quad}
+\end{equation}
+The parity strings of $(p,q,r)$ giving a solution $x>1$ are exactly
+\[
+                   100,\qquad 011,\qquad 110\text{ with }r>p+q .
+\]
+In each case that solution is unique. Indeed the expression for positive base $x$ is positive by the strictly positive third derivative of $x^t$. This gives positivity for 000 and 010. For 111 the expression is the negative of the positive-base expression minus $2A$, and 101 is negative term by term. For 001 the first three terms sum to $-D$ at 1 and decrease for $x\ge1$ because $pB<qC$. For 100 the value at 1 is negative, the leading coefficient positive and there is one sign variation. For 011 the signs at $0,1,+\infty$ are $-,+,-$ and there are two variations. For 110 the value at 1 is $2r(q-p)(p+q-r)$ and there is one variation. Descartes' rule gives the claims.
+
+An affine interpolant is impossible at four positions. For three positions starting at zero the two positive offsets would both have to be odd. Opposite parities give slopes of opposite signs, and two even offsets give distinct slopes by strict convexity. Applying this necessary condition to the first and last triples gives a contradiction.
+
+\subsection{Five positions}
+If five points are possible, every three-symbol subsequence of the four positive parities must be in the displayed list. Only 1100 works, and the inequality for 110 gives
+\begin{equation}
+             0<c<d<a<b,\qquad c,d\text{ odd},\quad a,b\text{ even},\qquad a>c+d. \label{ord31}
+\end{equation}
+Divide all positions by their odd greatest common divisor $g$, replacing $P(n)$ by $P(gn)$ and $x$ by $x^g$. We can therefore assume the differences have greatest common divisor one. By \eqref{quad}, $x$ is algebraic, and interpolation at three points puts the coefficients in $\Q(x)$. Embed this field in $\overline{\Q}_2$, with valuation $v(2)=1$, $v(0)=+\infty$. Write $A\equiv_s B$ for $v(A-B)\ge s$. Reduction to the residue field, denoted by a bar, is weaker than congruence at precision 1 in a ramified extension.
+
+\Sec{2. Secants in the unit case}
+We first exclude interpolation at three even and two odd positions with primitive differences for any unit $w$ that is not a root of unity, applied here to $w=-x$. Among the three even points the valuations of the pairwise differences are $r,r,f$ with $f>r\ge1$, by factoring out the smallest power of two. Translate one endpoint of the closest pair to zero and normalize its value to 1. The five positions are
+\[
+          0,t,q,j,k,\quad v(t)=r,\quad v(q)=f,\quad
+          j,k\text{ odd},\quad L=k-j,\quad l=v(L)\ge1 .
+\]
+Offsets may be negative. Write $P(n)=1+Un+Vn^2$ and $F(n)=(w^n-1)/n$ for $n\ne0$. For two distinct positions $a,b$ the secant relation is
+\begin{equation}
+                         w^a F(b-a)=U+(a+b)V.              \label{sl31}
+\end{equation}
+Let $e$ be the odd order of $\bar w$, and set
+\[
+       u=v(w^e-1),\qquad y_i=v(w^{e2^i}-1),\qquad G_i=F(e2^i).
+\]
+If $e\nmid n$, then $v(F(n))=-v(n)$. For $e\mid n$ and $i=v(n)$,
+\begin{equation}
+                  v(F(n))=y_i-i,\qquad F(n)/G_i\equiv_{y_i}1 . \label{inside31}
+\end{equation}
+Indeed for the odd integer $a=n/(e2^i)$ the expression $(Y^a-1)/(a(Y-1))$ is a Laurent polynomial with 2-adically integral coefficients and value 1 at $Y=1$. Substitute $Y=w^{e2^i}$. Squaring gives
+\begin{equation}
+ y_{i+1}=\begin{cases}
+ 2y_i& y_i<1,\\
+ \text{at least }2& y_i=1,\\
+ y_i+1& y_i>1,
+ \end{cases}
+ \qquad G_{i+1}/G_i=1+(w^{e2^i}-1)/2.                  \label{step31}
+\end{equation}
+Thus two $F$ values for multiples of $e$ at the same level $i$ have ratio congruent to 1 at precision $y_i$. At different levels with lower index $i$ and $y_i>1$, the precision is at least $y_i-1$. No monotonicity of $y_i-i$ is assumed.
+
+\Sec{3. Two auxiliary estimates and negative quadratic valuation}
+\subsection{A derivative test}
+Suppose $u<1$, $R\in\Z[X,X^{-1}]$ and $R(w)\equiv_1 0$. Then $\overline{R'(w)}=0$. Indeed choose $a>0$ with $e\mid2^a-1$. The quotient modulo 2 has characteristic two, so
+$R(w^{2^a})\equiv_1 R(w)^{2^a}\equiv_1 0$. But $v(w^{2^a}-w)=u$ by oddness of $(2^a-1)/e$. A unit derivative would give a unit difference quotient, since the two arguments coincide in the residue field. The valuation of the difference would be $u<1$, impossible. The same argument applies to Laurent powers since $w$ is a unit.
+
+\subsection{The quadratic coefficient from two even offsets}
+Assume $e\mid t,q$ and set $g=\gcd(t,q)>0$, $X=w^g-1$, $y=v(X)=y_r$ and $h=y-r$. For $y\ge1$ we have
+\begin{equation}
+        v(V)=2h-1,\qquad v\bigl(V-F(g)^2/2\bigr)\ge2h.       \label{V31}
+\end{equation}
+For any nonzero integer $a$, the convergent expansion is
+\[
+ \frac{F(ag)}{F(g)}=1+\frac{a-1}{2}X+
+       \sum_{\nu\ge3}\binom{a-1}{\nu-1}\frac{X^{\nu-1}}{\nu}.
+\]
+For $\nu\ge3$ each summand has valuation at least $(\nu-1)y-v(\nu)\ge y$. Subtract the expansions for $q/g$ and $t/g$, multiply by $F(g)$ and divide by $q-t$. The result is $V$ by \eqref{sl31}. The linear term gives $F(g)^2/2$ and the error has valuation at least $h+y-r=2h$, proving \eqref{V31}.
+
+\subsection{The case of negative valuation of the quadratic coefficient}
+Assume $H=v(V)<0$. Since $j$ is odd and $F(j)=U+jV$ is integral, cancellation of the terms of negative valuation forces $v(U)=H$. Applying \eqref{sl31} to same-parity pairs gives
+\begin{equation}
+ v(F(t))=v(F(q))=v(F(L))=H,\qquad
+ \frac{F(q)}{F(t)}\equiv_1\frac{w^j F(L)}{F(t)}\equiv_1 1. \label{neg31}
+\end{equation}
+Indeed the relevant differences are $V(q-t)$ and $V(j+k-t)$ of valuation at least $H+1$.
+
+If $e\mid t$, then $H>-r$, so $e\mid q$ as $f>r$. We have $h=H$. For $y\ge1$, \eqref{V31} gives $H=2H-1$, impossible. For $y<1$, $H=y-r$ is nonintegral, forcing $e\mid L$. Since $y_l=l-r+y>0$ we have $l\ge r$. For $l=r$ we get $F(L)/F(t)\equiv_y1$. For $l>r$, $y_l,y_f\ge1+y$ give $F(L)/F(q)\equiv_y1$. By \eqref{neg31} either case yields $w^j\equiv_y1$. Yet for odd $j$ the valuation of $w^j-1$ is zero or $u=y/2^r<y$, a contradiction.
+
+\Sec{4. Negative valuation when the residue order misses the first offset}
+Now $e\nmid t$ and $H=-r$. By $f>r$ and \eqref{neg31},
+\[
+                    e\mid q,\qquad y_f=f-r,\qquad v(w^L-1)=l-r\ge0.
+\]
+We must have $y_{r+1}\le1$, since otherwise \eqref{step31} gives $y_f>f-r$. Thus $u\le 2^{-r-1}<1$. Set $B(n)=2^rF(n)$ and $X=w^t$. As $t/2^r$ is odd, \eqref{neg31} gives
+\begin{equation}
+             B(q)\equiv_1 w^j B(L)\equiv_1 B(t)\equiv_1 X-1 . \label{b31}
+\end{equation}
+All four are units.
+
+If $l=r$, then $w^k-w^j\equiv_1 w^t-1$. Apply the derivative test to $R(Z)=Z^k-Z^j-Z^t+1$. We have $\overline{wR'(w)}=\bar w^k-\bar w^j\ne0$ since $v(w^L-1)=0$, impossible.
+
+If $l>r$, then $e\mid L$ and $y_l=l-r$. When $l=f$ or $\min(l,f)\ge r+2$, equations \eqref{inside31} and \eqref{step31} give $F(L)/F(q)\equiv_1 1$. This forces $w^j\equiv_1 1$, impossible for odd $j$ and $u<1$.
+
+It remains that $l\ne f$ and $M=\min(l,f)=r+1$, with $y_M=1$. Order $q,L$ as $n_0,n_1$ by increasing valuation. Then
+\[
+                   B(n_1)\equiv_1 B(n_0)(1+B(n_0)).
+\]
+Indeed the first step ratio in \eqref{step31} is $1+e\,2^r G_M$. It is a unit since the two scaled values are units and later ratios are units. Later ratios are congruent to 1 at precision 1, and \eqref{inside31} gives $2^r G_M\equiv_1 B(n_0)$.
+
+For $n_0=q$, substitution in \eqref{b31} and cancellation of $B(q)$ give $w^j(1+B(q))\equiv_1 1$, hence $w^{j+t}\equiv_1 1$, impossible since $j+t$ is odd. For $n_0=L$ we obtain $w^j\equiv_1 1+B(L)$, hence $w^{2j}-w^j\equiv_1 w^t-1$. The derivative test for $R(Z)=Z^{2j}-Z^j-Z^t+1$ fails because $\overline{wR'(w)}=-\bar w^j\ne0$. This exhausts negative valuations.
+
+\Sec{5. Integral quadratic coefficient in the unit case}
+Let $v(V)\ge0$, allowing $V=0$. Then $F(j)$ shows that $U$ is integral. Applying \eqref{sl31} to the same-parity pairs gives $e\mid t,q,L$. Thus $h=y_r-r=v(F(t))\ge0$ and $y_r\ge1$. By \eqref{V31}, $v(V)=2h-1$, so $V\ne0$ and $h\ge1/2$.
+
+Since $v(tV)\ge2h>h$, $v(U)=h$. Likewise $v((j+k)V)\ge2h$, giving $v(F(L))=h$ and $w^jF(L)/F(t)\equiv_h1$. Now $y_l=l+h$ and $y_r=r+h$ are both at least $1+h$, so Section 2 gives $F(L)/F(t)\equiv_h1$. Thus $v(w^j-1)\ge h$ and $e\mid j$. Together with $e\mid t,q,L$ and primitivity this gives $e=1$ and $u=v(w-1)\ge h$.
+
+For $h<1$ the equation $F(j)=U+jV$ gives $v(w^j-1)=2h-1<h$, impossible. For $h=1$ we have $u=1$, since $u>1$ would give $y_r=r+u$. Write $w=1+2z$ for a unit $z$. Since $y_r=r+1$, repeated squaring gives $y_1=2$. Thus $w^2=1+4z(1+z)$ and
+\[
+ F(g)/2\equiv_1 F(t)/2\equiv_1 F(2)/2=z(1+z),\qquad F(j)/2\equiv_1 z.
+\]
+Using $v(tV)\ge2$ and \eqref{V31} gives
+\[
+              U/2\equiv_1 z(1+z),\qquad V/2\equiv_1 z^2(1+z)^2.
+\]
+Reducing $F(j)/2=(U+jV)/2$ in the residue field yields $\bar z=\bar z(1+\bar z)+\bar z^2(1+\bar z)^2=\bar z+\bar z^4$, impossible.
+
+For $h>1$ we have $u>1$. Put $X=w-1$ and expand $w^n=\sum_{m\ge0}\binom nm X^m$ at each of the five integer nodes, including negative nodes. Apply the fourth divided difference term by term. On a polynomial this functional gives the quartic coefficient of the remainder modulo the monic polynomial with the five nodes as roots. It therefore takes integral values on integer-coefficient polynomials, vanishes in degrees below four and takes value 1 on a monic quartic. The first nonzero term is $X^4/24$, of valuation $4u-3$. For $m\ge5$ the remaining terms have valuations at least $mu-v(m!)\ge mu-(m-1)>4u-3$. This contradicts quadratic interpolation, finishing the unit case.
+
+\Sec{6. Nonunits and divisibility of gaps}
+Use the ordering \eqref{ord31} and set $w_*=-x$. For $v(w_*)>0$ put $w=w_*$. For $v(w_*)<0$ replace $w_*$ by $w=w_*^{-1}$ and the polynomial by $P(b-i)/w_*^b$ at the new argument $i$. Write $s=v(w)>0$. Label the odd and nonzero even positions by
+\[
+ (C,D,A,B)=
+ \begin{cases}
+  (c,d,a,b), & v(w_*)>0,\\
+  (b-d,b-c,b-a,b),&v(w_*)<0.
+ \end{cases}
+\]
+In both cases $C<D<B$, $A<B$ and $\gcd(C,D,A,B)=1$. Let $L=D-C$ and $H=B-A$.
+
+Interpolate at $C,D,K$ for $K=A,B$ to recover the value at zero,
+\[
+ 1=\frac{DK\,w^C}{(C-D)(C-K)}
+   +\frac{CK\,w^D}{(D-C)(D-K)}
+   +\frac{CD\,w^K}{(K-C)(K-D)}.
+\]
+The three valuations are $v(K)-v(L)+sC$, $v(K)-v(L)+sD$ and $sK$. The second exceeds the first and the third is positive. The first must therefore be zero, giving
+\[
+       v(A)=v(B)=r\ge1,\qquad v(L)=r+m,\qquad m=sC\in\Z_{>0}.
+\]
+Interpolating at $C,A,B$ gives
+\[
+ 1=\frac{AB\,w^C}{(C-A)(C-B)}
+   +\frac{CB\,w^A}{(A-C)(A-B)}
+   +\frac{CA\,w^B}{(B-C)(B-A)}.
+\]
+The valuations are $m+2r$, $r-v(H)+sA$, $r-v(H)+sB$. The second must be zero. Thus $v(H)=r+n$, $n=sA\in\Z_{>0}$, and $2^r\mid n$ since $s=m/C$ with $C$ odd.
+
+Let $E$ be the denominator of $s$ in lowest terms. It is odd and divides $C,A$. Put
+\[
+                     Z=w^E/2^{sE},\qquad y=sL,\qquad z=sH .
+\]
+This $Z$ is a unit. Substitute $w^C=2^mZ^{C/E}$ and $w^A=2^nZ^{A/E}$ in the two interpolation formulas, obtaining
+\begin{align}
+ 1&=\alpha_K Z^{C/E}+\beta_K Z^{C/E}w^L+\gamma_K w^K
+       \quad(K=A,B),\label{powK}\\
+ 1&=\lambda Z^{C/E}+\mu Z^{A/E}+\nu Z^{A/E}w^H .\label{powH}
+\end{align}
+All coefficients are rational 2-adic units except $\lambda$, with $v(\lambda)=m+2r$.
+
+\Sec{7. Integrality of the two precisions}
+Take a finite unramified extension $F/\Q_2$ whose residue field contains $\bar Z$. Its value group is $\Z$. We use the simple-root form of Hensel's lemma in $F$. The lifted root remains unique in its residue class in any algebraic extension, since the difference quotient between two distinct lifts would be a unit and zero simultaneously. See the Stacks Project on \href{https://stacks.math.columbia.edu/tag/04GE}{henselian local rings} and \href{https://stacks.math.columbia.edu/tag/09E9}{unramified extensions}.
+
+If $y$ is integral, $E\mid L$. Equation \eqref{powK} at $K=A$ becomes
+\[
+               1=\alpha_A Z^{C/E}+\beta_A2^y Z^{D/E}+\gamma_A2^n Z^{A/E}.
+\]
+Modulo the maximal ideal only $1=\bar\alpha_A\bar Z^{C/E}$ remains, and $C/E$ is odd. This simple-root condition gives $Z\in F$. Thus $w^C,w^D,w^A\in F$ and interpolation gives $w^B\in F$. It follows that $z=v(w^B)-n$ is integral.
+
+Suppose instead that $y$ is nonintegral. Equation \eqref{powK} for $K=B$ and $sB>y$ give $v(\alpha_B Z^{C/E}-1)=y$. Take $Z_0\in F$ with $\alpha_B Z_0^{C/E}=1$ and $\bar Z_0=\bar Z$ by simple-root lifting. The difference quotient of the odd power is a unit, so $v(Z-Z_0)=y$.
+
+For any positive integer $N$ with $v(N)=r$,
+\[
+      v(Z^N-Z_0^N)=\rho=2^j y+r-j,\qquad 0\le j\le r,\quad \rho\le y+r .
+\]
+Indeed odd powers preserve the valuation of the difference. Each squaring takes a valuation $h$ to $h+\min(h,1)$ unless $h=1$. The reduced denominator of $y$ is odd and greater than one. Thus no $2^j y$ is integral and the critical value never occurs. In particular $\rho$ is nonintegral and the same for all such $N$.
+
+Let $R(T)=1-\lambda T^{C/E}-\mu T^{A/E}$. Since $v(A/E)=r$, \eqref{powH} gives
+\[
+                      v(R(Z)-R(Z_0))=\rho,\qquad v(R(Z))=z .
+\]
+The $\lambda$ term in the difference has valuation $m+2r+y>y+r$. If $z$ were integral we would have $E\mid H$. Then $S(T)=R(T)-\nu2^zT^{B/E}$ vanishes at $Z$, and $v(B/E)=r$ gives a difference of valuation $z+\rho>\rho$ in the additional term. This would give $v(S(Z_0))=\rho$ despite $S(Z_0)\in F$. Thus $z$ is nonintegral. Since $v(R(Z_0))$ is integral or infinite we must have $z=\rho$.
+
+\Sec{8. Comparison with real growth}
+If both $y$ and $z$ are nonintegral, their ordinary rational 2-adic valuations satisfy
+\[
+                 v_2(y)=v_2(m)+r+m,\qquad v_2(z)=v_2(m)+r+n .
+\]
+Both are at least $r+1$. Thus $z=2^jy+r-j$ forces $2^{r+1}\mid r-j$, whence $j=r$ and $H=2^rL$. Comparison of valuations gives $n=m+r$. In the original orientation $A>2C$ gives $n>2m$, so $r>m$ and $0<n<2r\le2^r$, contradicting $2^r\mid n$. In reverse orientation $A<C$ gives $n<m$, again impossible.
+
+Hence $y,z$ are both integral. Since $E\mid C,A,L,H$, primitivity forces $E=1$ and $s$ is a positive integer. The gap valuations yield
+\begin{equation}
+                      L\ge2^{C+1},\qquad H\ge2^{A+1}.      \label{long31}
+\end{equation}
+Return to the original ordering and put $P(n)=1+Un+Vn^2$, $\tau=\log x>0$, $J=(x^d-x^c)/(d-c)$. Interpolation gives
+\[
+ U+V(c+d)=-J,\qquad Vcd=1+x^c-cJ,\qquad V(a-c-d)=J+(x^a-1)/a .
+\]
+Thus $V>0$, and $J\ge\tau x^c$, $e^{c\tau}(1-c\tau)\le1$ give $Vcd\le2$. In particular
+\begin{equation}\label{realbound31}
+ x^b=V(b-c)(b-d)-x^c-(b-c)J<\frac{2(b-c)(b-d)}{cd}.
+\end{equation}
+First $\tau\ge3/a^2$. This follows from $a\ge6$ when $\tau a\ge1/2$. Otherwise $J<2\tau$, $(x^a-1)/a<2\tau$ and $cJ<1/2$ since $2c<a$. Then $Vcd>3/2$, and $cd<a^2/4$, $a-c-d\ge2$ imply $4\tau>2V>12/a^2$.
+
+In the original orientation $d-c\ge2^{c+1}$ gives $a\ge8$. We have $b>2^{a+1}$, whereas \eqref{realbound31} implies $3b/a^2<\log(2b^2)$. At $b_0=2^{a+1}$ one already has $3b_0/a^2\ge2a+3>\log(2b_0^2)$. The first inequality holds at $a=8$ and persists since the left side grows by a factor at least $128/81$ per unit increase of $a$. For fixed $a$ the difference $3b/a^2-\log(2b^2)$ increases for $b\ge b_0$ since $3/a^2>2/b_0$. This is a contradiction.
+
+In reverse orientation $C=b-d$. The function $e^{\tau t}-P(t)$ vanishes at $0,a,b$ and has strictly positive third derivative. The divided difference at $0,a,b,b$ gives a positive derivative of the difference at $b$. Moreover $P'(b)>(P(b)-P(d))/(b-d)>x^b/C$, so $\tau>1/C$. By \eqref{long31}, $d>2^{C+1}\ge C^2$. Since $b=d+C<2d$, \eqref{realbound31} gives $e^{b/C}<4C$, whereas $e^{b/C}>e^{1+C}>4C$. Both orientations are excluded.
+
+This proves the four-point theorem. Equality occurs at $0,1,2,4$ for $x=3$ and $P(n)=1-12n+8n^2$. $\square$
+\end{document}

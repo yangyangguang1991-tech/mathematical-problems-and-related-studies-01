@@ -1,0 +1,8 @@
+Three polynomial disks checked
+Chebyshev remainders at 1, 4 and 13 checked
+The two logarithm disks and the coefficients pass
+Derivative components exceed 0.34 at the centers
+Intervals excluded by the midpoint test 1028
+Intervals covered by monotonicity 7
+Largest denominator of an interval endpoint 8192
+Exactly seven simple real zeros, at 0, +/-1, +/-4, +/-13

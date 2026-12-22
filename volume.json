@@ -1,0 +1,41 @@
+{
+  "series": "Mathematical Problems and Related Studies",
+  "title": "Mathematical Problems and Related Studies, Volume I",
+  "identifier": "NTC-01",
+  "volume": 1,
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Additive and multiplicative sets",
+    "Carmichael numbers and pseudoprimes",
+    "Covering sequences and network reliability",
+    "Digits and Diophantine approximation",
+    "Divisibility and power sums",
+    "Exponential sums and recurrence zeros",
+    "Extremal problems for logarithmic measure",
+    "Integer dynamics and coalescence",
+    "Mahler functions and special constants",
+    "Modular geometry and special integrals",
+    "Partitions and combinatorial identities",
+    "Primes and multiplicative functions",
+    "Probability and asymptotic laws"
+  ],
+  "description": "A collection of 248 mathematical studies, with individual articles, proofs, source references and reproducible calculations.",
+  "language": "English",
+  "entries": 248,
+  "guide": "GUIDE.md",
+  "catalog": "CATALOG.md",
+  "licenses": {
+    "manuscripts": "CC-BY-4.0",
+    "software": "MIT"
+  },
+  "volume_type": "general",
+  "version": "1.0.0",
+  "downloads": [
+    {
+      "file": "mathematical-problems-and-related-studies-01-v1.0.0.zip",
+      "label": "Complete edition with source files (ZIP)"
+    }
+  ]
+}

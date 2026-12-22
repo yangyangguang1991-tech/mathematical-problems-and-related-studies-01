@@ -1,0 +1,8 @@
+[
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "python-flint==0.8.0",
+    "path": "support/set-01/rational_models.py"
+  }
+]

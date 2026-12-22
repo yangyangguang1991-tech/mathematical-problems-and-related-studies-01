@@ -1,0 +1,12 @@
+Coefficients through degree 213 agree after padding by zeros.
+Minima and maxima by block of 20:
+0 0 7
+20 9 452
+40 155 3295
+60 702 7397
+80 1818 7837
+100 947 6047
+120 79 1618
+140 0 55
+160 0 12
+Images checked: 6243

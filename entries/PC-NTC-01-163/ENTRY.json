@@ -1,0 +1,32 @@
+{
+  "id": "PC-NTC-01-163",
+  "title": "Higher-degree parameter families for ternary remainder tables",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Integer dynamics and coalescence"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For ternary multipliers four and five, paired words correct the preceding round. The paper identifies all offsets for two families with inequalities on the exponents and the coefficients.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "2611.39424v1",
+      "url": "https://arxiv.org/pdf/2611.39424v1#page=113"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

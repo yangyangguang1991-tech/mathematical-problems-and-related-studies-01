@@ -1,0 +1,12 @@
+[
+  {
+    "path": "reliability/dodecagon.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "reliability/small_graphs.py",
+    "args": [],
+    "optional": false
+  }
+]

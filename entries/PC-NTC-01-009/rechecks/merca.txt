@@ -1,0 +1,13 @@
+Cardinality at 109 1 108
+Representatives through prime 23 1 1552
+Missing, single, multiple 1 18913 73132 6691
+Cardinality at 109 3 108
+Representatives through prime 23 3 1552
+Missing, single, multiple 3 18782 73817 5940
+Cardinality at 109 5 54
+Representatives through prime 23 5 1552
+Missing, single, multiple 5 18756 73988 5903
+Cardinality at 109 7 108
+Representatives through prime 23 7 1552
+Missing, single, multiple 7 18696 74100 5908
+Norm checks 1001

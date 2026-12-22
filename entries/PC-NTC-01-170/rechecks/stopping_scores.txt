@@ -1,0 +1,5 @@
+Small inputs and budgets 32766
+Score at depth 14 -2715128
+Large histogram size and arithmetic bounds checked.
+Certified lower bounds 0.23303898 0.9669702
+Theoretical row [0.69566, 0.43399, 0.11764, 0.00175]

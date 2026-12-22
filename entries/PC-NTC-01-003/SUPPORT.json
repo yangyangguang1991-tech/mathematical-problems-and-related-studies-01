@@ -1,0 +1,14 @@
+[
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-01/verify_patterns.py"
+  },
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-01/verify_thirteen.py"
+  }
+]

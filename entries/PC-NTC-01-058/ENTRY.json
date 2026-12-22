@@ -1,0 +1,30 @@
+{
+  "id": "PC-NTC-01-058",
+  "title": "The spectrum of geometric covers of arithmetic progressions",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Covering sequences and network reliability"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "The minimum density occurs at integer starts and the next value at denominator two. We obtain a first-order asymptotic over denominators and determine the corrections for irrational starts.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "1311.4331v1",
+      "url": "https://arxiv.org/pdf/1311.4331v1#page=2"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

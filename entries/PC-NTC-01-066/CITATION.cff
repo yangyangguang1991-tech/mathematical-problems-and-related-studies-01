@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+type: dataset
+message: "Cite this work by author, entry identifier, title and version. Cite the original sources separately."
+title: "PC-NTC-01-066 · Consecutive words in three-term sums and ordinary integers"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "Let d(n) be the last nonzero decimal digit of n^n + (n + 1)^n + (n + 2)^n. All factors of length L in this digit sequence have equal frequency exactly when L = 500 × 10^j for an integer j ≥ 0. The paper also counts the distinct factors of every length."
+url: "https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-066"

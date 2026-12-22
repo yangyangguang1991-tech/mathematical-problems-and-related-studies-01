@@ -1,0 +1,5 @@
+Largest first witness above 5: 411361
+With witnesses, excluded, no witness within finite bound: 36 29 0
+Counts by length and number of primes one modulo four: [((3, 0), 1), ((3, 1), 6), ((3, 3), 7), ((4, 2), 14), ((4, 4), 2), ((5, 3), 3)]
+Direct powers and local criteria: 2772
+Optimal base-15 support sizes at lengths 41 and 42: 6 8

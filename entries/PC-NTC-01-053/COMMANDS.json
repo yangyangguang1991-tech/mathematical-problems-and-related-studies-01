@@ -1,0 +1,12 @@
+[
+  {
+    "path": "frequency_classification/outlier.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "frequency_classification/verify.py",
+    "args": [],
+    "optional": false
+  }
+]

@@ -1,0 +1,70 @@
+{
+  "id": "PC-NTC-01-089",
+  "title": "Smith factors of generalized Hilbert matrices and A122251",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Divisibility and power sums"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "The rational Smith factors of rectangular Hilbert matrices on an arithmetic progression have a two-lcm formula. At fixed sum of dimensions the shorter lists are prefixes. The entries may have either sign and denominators must be nonzero.",
+  "sources": [
+    {
+      "name": "OEIS",
+      "identifier": "A122251",
+      "url": "https://oeis.org/A122251"
+    },
+    {
+      "name": "Hisataka Sakakibra",
+      "identifier": "A122251, submitted revision 6",
+      "url": "https://oeis.org/history?seq=A122251"
+    },
+    {
+      "name": "Christian Berg",
+      "identifier": "Theorem 4.1 and equation (37)",
+      "url": "https://arxiv.org/pdf/math/0609283v1#page=11"
+    },
+    {
+      "name": "seanm27lol",
+      "identifier": "Research notes, lines 104-140",
+      "url": "https://github.com/seanm27lol/left-to-solve-research/blob/1d51d9a54ca13ca6e694c7e6010a115b2132f6e8/notes/06-own.md#L104-L140"
+    },
+    {
+      "name": "TrureTuring",
+      "identifier": "Smith factors of the integer Hilbert matrix",
+      "url": "https://www.trureturing.org/knowledge/node/d3416638a755bdd557f9e6e50316c9498e64afee9b76e4ec2406a5e7ef2b662a/"
+    },
+    {
+      "name": "TrureTuring",
+      "identifier": "NestedResidueMatching.lean",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/687878cf845802aba2692eeb304cb960d1306431/D5/S3/Arith/Lattices/HilbertSmith/NestedResidueMatching.lean#L355"
+    },
+    {
+      "name": "Open Math Agents",
+      "identifier": "PR 6028",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/6028"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py",
+  "extension": {
+    "title": "Smith factors of rectangular Hilbert matrices on an arithmetic progression",
+    "article": "extension/Note.pdf",
+    "proof": "extension/Note.tex",
+    "text": "extension/Note.md",
+    "program": "extension/verify089.py",
+    "expected": "extension/expected.txt"
+  }
+}

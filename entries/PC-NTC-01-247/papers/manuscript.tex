@@ -1,0 +1,305 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={A single crossing for the total degrees of truncated random structures},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-247}{PC-NTC-01-247}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright A single crossing for the total degrees of truncated random structures\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We compare the total degree from independent geometric factors of bounded degree with the total length from independent Poisson cycle counts. The normalized masses cross exactly once. We give a finite expression for their total variation distance, a uniform oscillating correction and limiting profiles for the unmatched parts, with an $L^1$ error bound after smoothing. The same formulas hold for primitive necklaces over any finite alphabet of size at least two.\par\medskip
+
+\section*{1. Objects and result}
+
+Let $q\ge2$ be any prime power and $r\ge1$ an integer. Denote by $I_q(j)$ the number of monic irreducibles of degree $j$ in $\mathbb F_q[X]$. Use
+
+\[
+P(z)=\exp\left(\sum_{j=1}^r z^j/j\right),\qquad
+ A(z)=\prod_{j=1}^r (1-(z/q)^j)^{-I_q(j)},\qquad
+ A(z)/P(z)=e^{\Delta(z)}.
+\]
+
+
+The $m$-th coefficients of $P,A$ are respectively the probability that a uniform permutation in $S_m$ has no cycle longer than $r$, and that a random monic degree-$m$ polynomial has no irreducible factor of degree greater than $r$. These familiar identities follow from cycle enumeration and unique factorization. See \href{https://arxiv.org/pdf/2211.11023v4\#page=3}{Gorodetsky, (1.7)--(1.9)}, and the earlier analysis of the quotient in \href{https://arxiv.org/pdf/2203.04657}{his Lemma 2.1}. The objects compared here are the separately normalized distributions of the totals.
+
+Let $D_{q,r}$ be the total variation distance, in the half-$\ell^1$ convention, between the laws with probability generating functions $P/P(1)$ and $A/A(1)$. The former is the law of $\sum_{j\le r}jX_j$, independent $X_j\sim\mathrm{Pois}(1/j)$. The latter is that of $\sum_{\pi}(\deg\pi) G_\pi$ over monic irreducibles of degree at most $r$, where independently $\Pr(G_\pi=k)=(1-q^{-\deg\pi})q^{-k\deg\pi}$ for $k\ge0$.
+
+Write $H_r=\sum_{j=1}^r1/j,\ \epsilon=r\bmod2,\ M=q^{-\lfloor r/2\rfloor}/(q-1)$, and
+
+\[
+k(a)=\lfloor(a+\epsilon)/2\rfloor,\qquad
+ L_q(r)=\sum_{a\ge1}\min(a,r q^{-k(a)}).
+\]
+
+
+\textbf{Theorem.} The two normalized masses have a single crossing on the lattice, with no ties, between $r$ and $2r$ inclusive. The second mass is strictly larger from $2r$ onward. There is an exact finite formula below. As $r\to\infty$, uniformly in all prime powers $q$,
+
+\[
+\boxed{\displaystyle
+ D_{q,r}=e^{-H_r}M\left[1-\frac{L_q(r)}{r^2}
+       +O\!\left(\frac{\log^3(2r)}{r^3}\right)\right].} \tag{1}
+\]
+
+
+Let $x>0$ solve $2xq^x=r$, and set $\theta=\{x\}$. Then, also uniformly in $q$,
+
+\[
+L_q(r)=2x^2+x\left(3-2\epsilon-4\theta+\frac{4q^\theta}{q-1}\right)+O(1).
+ \tag{2}
+\]
+
+
+For every fixed $q$, the periodic term gives a genuine oscillation separately on both parity classes. For joint growth, use (1) with the exact $L_q(r)$ even when $x$ stays bounded.
+
+\section*{2. Exact sign and finite evaluation}
+
+Writing $p_m=[z^m]P(z)$ with $p_m=0$ for $m<0$, one has $p_m=1$ for $0\le m\le r$, $mp_m=\sum_{j=1}^r p_{m-j}$ for $m\ge1$, and
+
+\[
+p_m-p_{m-1}=-p_{m-r-1}/m.
+\]
+
+
+All $p_m$ for $m\ge0$ are positive and nonincreasing. The identity $\sum_{d\mid j}dI_q(d)=q^j$, by logarithmically differentiating the full Euler product, gives
+
+\[
+\Delta(z)=\sum_{j>r}\delta_j z^j,\qquad
+ \delta_j=\frac1{j q^j}\sum_{\substack{d\mid j\\d\le r}}d I_q(d)>0.
+\]
+
+
+Equivalently, with $t_d=\lfloor r/d\rfloor+1$,
+
+\[
+\Delta(z)=\sum_{d\le r} I_q(d)\sum_{t\ge t_d}\frac{(z/q)^{dt}}{t}.
+\]
+
+
+Set $b=\lfloor r/2\rfloor+1$. Since $d(t_d-1)\ge b$, $dI_q(d)\le q^d$, $dt_d\ge r+1$ and $1/(1-q^{-d})\le2$,
+
+\[
+U:=\Delta(1)\le \frac{2r}{r+1}q^{-b}.
+\]
+
+
+For the first inequality above, $d\lfloor r/d\rfloor>r/2$ since $r/d<2\lfloor r/d\rfloor$. For each $d$, the sum restricted to $dt>2r$ loses at least $t_d-1$ initial terms. Shifting the summation index and using the decreasing denominator yields $\sum_{j>2r}\delta_j\le q^{-b}U$.
+
+Put $\Lambda=e^U-1$, $Q_j=\lbrack z^j\rbrack (e^{\Delta(z)}-1)$. Thus $\sum Q_j=\Lambda$, and $Q_j=\delta_j$ through $2r$, taking zero coefficients through $r$. We claim
+
+\[
+\sum_{j\le 2r}Q_j>\Lambda/2. \tag{3}
+\]
+
+
+For $r\ge2$, $q^{-b}\le1/4$, $U\le1/2$, so the left side is at least $3U/4$ while $(e^U-1)/(2U)\le e^{1/2}-1<3/4$. For $r=1,q\ge3$ the same argument uses $q^{-b}\le1/3$, $U\le1/3$, and $(e^{1/3}-1)/(2/3)<2/3$. For $r=1,q=2$, $Q_2=1/4$, $\Lambda=4/e-1<1/2$, since $e>8/3$.
+
+The sign of the second mass minus the first at $m$ equals that of
+
+\[
+W_m=\sum_{j\le m}Q_jp_{m-j}-\Lambda p_m.
+\]
+
+
+This is negative through $r$. For $m\ge2r$ use $p_m\le r p_{m-r}/m$ and $p_{m-j}\ge p_{m-r}$ when $r<j\le2r$. Then (3) gives strict positivity. For $1\le a\le r$,
+
+\[
+W_{r+a}/\Lambda=h_a-T_a,\qquad h_a=H_{r+a}-H_r,\qquad
+ T_a=\Lambda^{-1}\sum_{j>r+a}Q_j.
+\]
+
+
+This is strictly increasing, since $p_{r+a}=1-h_a$ and every nonzero term of the convolution uses $p_{r+a-j}=1$. Hence
+
+\[
+\boxed{\displaystyle D_{q,r}=e^{-H_r}(1-e^{-U})
+ \left(r+1+\sum_{a=1}^{r}(T_a-h_a)_+\right).} \tag{4}
+\]
+
+
+To compute these $T_a$ one needs only $\Lambda=A(1)e^{-H_r}-1$ and the partial sums of the rational $\delta_j$ through $2r$. In fact no tie occurs. Equality would force $e^{H_r}$ rational by comparing nonzero rational coefficients of $A/A(1)$ with $p_m e^{-H_r}$, impossible by transcendence of $e$ since $H_r$ is positive rational.
+
+For the asymptotic, $T_r<1/2\le h_r$ by (3). Extend $T_a,h_a$ for all $a\ge1$ by their defining sums. Summation of the tail probabilities gives
+
+\[
+r+1+\sum_{a\ge1}T_a=\frac{e^U\Delta'(1)}{\Lambda}.
+\]
+
+
+Consequently the exact cancellation formula is
+
+\[
+\boxed{\displaystyle e^{H_r} D_{q,r}=\Delta'(1)
+       -(1-e^{-U})\sum_{a\ge1}\min(T_a,h_a).} \tag{5}
+\]
+
+
+This identity keeps the leading normalization exact.
+
+\section*{3. Proof of (1)}
+
+The quadratic powers in the logarithm of the Euler product control all terms on the scale of the error in (1). Introduce $\tilde\delta_{2d}=q^{-d}/(2d)$ for $d\ge b$, zero otherwise, and put $\eta=q^{-(r-2)/6}$. Uniformly for $r\ge2$,
+
+\[
+\sum_j j|\delta_j-\tilde\delta_j|\ll q^{-2(r+1)/3}\ll M\eta. \tag{6}
+\]
+
+
+Indeed, outside the divisor $j/2$ every proper divisor of $j$ is at most $j/3$, and the sum of their contributions is at most $2q^{j/3}$ before division by $q^j$. Also $0\le q^d-dI_q(d)\le2q^{d/2}$ by the same divisor identity. If $d>r$, the missing quadratic terms have first moment $O(q^{-r-1})$. Sum the geometric tails, and use $M=\sum_{d\ge b}q^{-d}$ and $2(r+1)/3-b\ge(r-2)/6$. No constant depends on $q$.
+
+Thus $\Delta'(1)=M(1+O(\eta))$. The intensity of the quadratic approximation
+
+\[
+\widetilde U=\sum_{j}\tilde\delta_j
+ =\sum_{k\ge0}\frac{q^{-b-k}}{2b+2k}
+ =\frac Mr(1+O(1/r))
+\]
+
+
+uses the bounded mean of a geometric variable with ratio $q^{-1}\le1/2$. Equation (6) gives $U=\widetilde U+O(M\eta/r)$, and so $(1-e^{-U})/M=r^{-1}(1+O(1/r))$. Moreover
+
+\[
+\sum_j j(Q_j-\delta_j)=\Lambda\Delta'(1)=O(M^2/r).
+\]
+
+
+The summands are nonnegative. Since $M\le2q^{-b}$, we have $\sum j|Q_j-\tilde\delta_j|\ll M\eta$. Both vectors vanish through $r$, hence the unweighted error is $O(M\eta/r)$, and their total masses are asymptotic to $M/r$. Dividing by the respective masses gives
+
+\[
+\sum_j j\left|Q_j/\Lambda-\tilde\delta_j/\widetilde U\right|\ll r\eta,\qquad
+ \sum_{a\ge1}|T_a-\widetilde T_a|\ll r\eta
+\]
+
+
+where $\widetilde T_a=\sum_{j>r+a}\tilde\delta_j/\widetilde U$.
+
+Exactly $k=k(a)$ initial sites of the quadratic series are omitted from $\widetilde T_a$. Comparing the remaining terms with the original terms shifted by $k$ gives
+
+\[
+\frac{b}{b+k}q^{-k}\le\widetilde T_a\le q^{-k},
+ \qquad
+ \frac{a}{r+a}\le h_a\le\frac ar.
+\]
+
+
+For $1\le a\le N=\lceil 10\log_2(2r)\rceil$ both comparisons have relative error $O(a/r)$. Taking the minimum preserves this bound even at equality, and its absolute contribution is $O(a^2/r^2)$. Beyond $N$ both clipped sums are bounded by a geometric tail $O(2^{-N/2})$. Since a minimum is 1-Lipschitz in either argument,
+
+\[
+\sum_{a\ge1}\min(T_a,h_a)
+ =\frac{L_q(r)}r+O\left(\frac{\log^3(2r)}{r^2}\right).
+\]
+
+
+The same split yields $L_q(r)\ll\log^2(2r)$. Equation (5) proves (1), with the errors from $\eta$ exponentially small.
+
+\section*{4. Moving cutoff and phase laws}
+
+For a finite expression let $d$ be the largest nonnegative integer such that $d q^{k(d)}\le r$. The tail after $d$ starts either at the first or the second site of a pair. Thus
+
+\[
+L_q(r)=\frac{d(d+1)}2+r q^{-k(d+1)}
+ \left(1+\mathbf1_{2\mid d+1+\epsilon}+\frac2{q-1}\right).
+\]
+
+
+The unpaired site $a=1$ appears when $\epsilon=0$, in which case $d\ge1$. The remaining pairs are $a=2k-\epsilon,2k+1-\epsilon$ for $k\ge1$. Put $s=\lfloor x\rfloor$. For $k\le s$ we have $rq^{-k}\ge 2k$. Take the two linear terms of the minimum. For $k>s$ take the two geometric terms. Only $k=s,s+1$ can involve a discrepancy of at most one per pair. Hence
+
+\[
+L_q(r)=1-\epsilon+2s^2+(3-2\epsilon)s+\frac{2rq^{-s}}{q-1}+O(1),
+\]
+
+
+which proves (2).
+
+For fixed $q$, put $F_q(t)=-4t+4q^t/(q-1)$ on $[0,1]$ with endpoints identified. It is continuous and strictly convex on the interval. The residual
+
+\[
+V_{q,r}=\frac{r^2(1-e^{H_r}D_{q,r}/M)-2x^2}x-3+2\epsilon
+\]
+
+
+is $F_q(\{x\})+o(1)$. On either parity class the set of subsequential limits is the full interval
+
+\[
+[F_q(t_*),F_q(0)],\qquad
+ t_*=\log_q((q-1)/\log q)\in(0,1).
+\]
+
+
+Indeed $x(r)$ increases to infinity and $x'(r)=1/(r(\log q+1/x))$, so the increments between consecutive terms of a parity class tend to zero. Logarithmically weighted empirical measures on each parity converge to the law of $F_q(U_0)$ for $U_0$ uniform on $[0,1]$. For a continuously differentiable test the sum with weights $1/r$ differs by $O(1)$ from half its integral, because the integrand is continuous and its derivative on each smooth piece is $O(r^{-2})$. Substitute $dr/r=(\log q+1/x)\,dx$, then use periodicity. Uniform approximation on a bounded interval covers continuous tests.
+
+Ordinary empirical averages do not converge, even for the identity test on $V_{q,r}$. Along $R\to\infty$ with $x(R)\bmod1\to t$ the limiting mean on either parity is
+
+\[
+A(t)=\int_0^1 F_q(\{t+\log_q v\})\,dv.
+\]
+
+
+On any $v\in[\varepsilon_0,1]$, $x(Rv)-x(R)\to\log_q v$ uniformly by the defining relation, which gives this formula by Riemann sums and boundedness near the omitted endpoint. Substitution $v=q^{-w}$ gives $A'(t)=(\log q)(F_q(t)-A(t))$. A constant $A$ would make $F_q$ constant. This distinguishes the logarithmic and ordinary sampling laws.
+
+\section*{5. Where the two totals differ}
+
+Without separate normalization, coefficient positivity already gives the exact full absolute mass $A(1)-P(1)=e^{H_r}(e^U-1)$. After normalization the two masses both sum to one. The cancellation in (5) then has an interpretation in terms of optimal couplings.
+
+
+Let $\mu,\lambda$ denote the laws with generating functions $P/P(1),A/A(1)$ respectively. Write $D=D_{q,r}$. Match the common mass at each integer, and on the event of disagreement use the residual probabilities
+\[
+  \mu_-=(\mu-\lambda)_+/D,\qquad
+  \lambda_+=(\lambda-\mu)_+/D
+\]
+as the two conditional marginal laws. They may for instance be sampled independently. By the sign result every residual pair is strictly ordered. This coupling attains both the minimum probability of disagreement $D$ and the minimum mean absolute displacement, since the latter is bounded below by the difference of the means. Consequently the Wasserstein distance of order one is $\Delta'(1)$, by differentiating the generating functions at 1, and the conditional mean displacement equals $\Delta'(1)/D$.
+
+\textbf{Theorem.} Replace any residual integer $m$ by $(m+U_0)/r$, using a fresh independent uniform variable $U_0$ on $[0,1]$. The resulting laws from $\mu_-$ and $\lambda_+$ have respective densities within $O(1/r)$ in $L^1$, uniformly in $q$, of
+\[
+    {\bf1}_{[0,1]}(x),\qquad
+    {\bf1}_{(1,\infty)}(x)\big(\rho(x-1)-\rho(x)\big).
+\]
+Here $\rho$ is the Dickman function, zero on the negative axis, one on $[0,1]$, with $x\rho'(x)=-\rho(x-1)$ for $x>1$.
+
+\textit{Proof.} Let $\mathcal J$ be this linear smoothing operation on measures. Write $c=e^{-\gamma}$ where $\gamma$ is Euler's constant. The delay equation gives $x\rho(x)=\int_{x-1}^{x}\rho(t)\,dt$ for $x>0$, by differentiation and the initial condition. This identity rules out a first positive zero, so $\rho$ decreases weakly and $\rho(j)\le1/j!$ for positive integers $j$. For completeness, if $L(s)$ is its Laplace transform, the identity gives $-L'(s)=(1-e^{-s})L(s)/s$. Since $sL(s)\to1$ as $s\to\infty$ and $\int_0^s(1-e^{-t})\,dt/t=\log s+\gamma+o(1)$, it follows that $L(0)=e^\gamma$. The integral asymptotic follows by integration by parts and $\Gamma'(1)=-\gamma$.
+
+By induction in the recurrence for $p_m$, one has $p_m\ge\rho(m/r)$ for all $m\ge0$. Indeed for $m>r$ the left rectangle sum of $\rho$ on $[m/r-1,m/r]$ dominates its integral. It follows that the step function $p_{\lfloor rx\rfloor}$ on $x\ge0$ dominates $\rho(x)$, with integral $e^{H_r}/r=e^\gamma+O(1/r)$. Normalizing gives $\|\mathcal J\mu-c\rho\|_1=O(1/r)$, where we identify smoothed laws with their densities.
+
+Let $J$ have probabilities $Q_j/\Lambda$. By the first moment and intensity estimates in Section 3,
+$\mathbb E J=e^U\Delta'(1)/\Lambda=r+O(1)$ and $J>r$. The law $\lambda$ is a mixture of $\mu$ and the convolution of $\mu$ with this jump, with respective weights $e^{-U}$ and $1-e^{-U}$. Translation by $J/r$ commutes with smoothing of the integer shift by $J$. As $\rho$ has total variation two on the line, its $L^1$ translation error from shift one is at most $2|J/r-1|$. Averaging gives
+\[
+ \left\|\frac{\mathcal J\lambda-\mathcal J\mu}{1-e^{-U}}
+      -c\big(\rho(\cdot-1)-\rho\big)\right\|_1=O(1/r).
+\]
+Smoothing uses disjoint cells and hence preserves the positive and negative parts. Each operation of taking a part is Lipschitz in $L^1$. The limiting parts have integral $c$, so dividing each by its own mass proves the theorem. This argument is independent of any higher order local limit estimate.
+
+\section*{6. All integer alphabet sizes}
+
+The standard identity for irreducible counts is recalled in \href{https://arxiv.org/pdf/1505.05745\#page=7}{Lagarias, Section 2.1, Proposition 2.1}. For any \textbf{integer} $q\ge2$, let $I_q(d)$ count length-$d$ words on $q$ letters up to cyclic rotation, restricted to those having $d$ distinct rotations. Index the independent geometric variables in Section 1 by these primitive necklaces, using their lengths in place of degrees.
+
+\textbf{Corollary.} In this model the conclusions about the normalized laws in Sections 1--5, the integer rule and the all-order expansion hold for every integer $q\ge2$. In the integer rule there is exactly one further exception, $(q,r,a_*,a_0)=(6,12,2,3)$.
+
+\textbf{Proof.} Group the $q^j$ words of length $j$ by their least cyclic period $d\mid j$. Each word is a repetition of a primitive word of length $d$, and each primitive necklace contributes exactly $d$ such words. Hence $\sum_{d\mid j}dI_q(d)=q^j$. Every $I_q(d)$ is positive, as witnessed for $d>1$ by a word containing one occurrence of one letter and $d-1$ of another. For prime powers this divisor identity uniquely recovers the finite-field counts. For general integers it gives the same Euler product identities, nonnegative integral exponents and rationality used in the sign proof. The bounds and asymptotic expansions use only those identities and $q\ge2$. The finite verification of the integer rule already includes every integer alphabet size in its residual ranges and records the extra exception. This completes the extension.
+
+\textbf{Supplementary proofs.} The integer comparison and its complete table of exceptions are in the first local supplement. The second gives an alternating enclosure to arbitrary order at the exact crossing. The program \texttt{crossing.py} verifies every remaining case of the integer comparison by outward rounding.
+\end{document}

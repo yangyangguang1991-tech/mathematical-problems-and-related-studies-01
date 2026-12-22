@@ -1,0 +1,108 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\hypersetup{pdfauthor={Yang-Guang Yang}}
+\allowdisplaybreaks
+
+\raggedbottom
+\usepackage{amsthm}
+\newtheorem*{theorem}{Theorem}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Permutations with cube sums in A006063},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-005}{PC-NTC-01-005}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Permutations with cube sums in A006063\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We give a certificate-based verification of Wang and Dong’s classification of cube-sum permutations. The admissible sizes are consecutive from 173 onward. In A006063 the first index of the resulting linear tail is 49.\par\medskip
+Call a nonnegative integer $N$ admissible if there is a permutation $\pi$ of $\{1,\ldots,N\}$ such that $i+\pi(i)$ is a perfect cube for every $i$. The empty permutation makes $N=0$ admissible. OEIS A006063 lists the positive admissible sizes. Qichao Wang and Daoyu Dong established this classification and also proved that at least three permutations exist for every $N\ge175$. The argument here gives an auditable proof of the existence threshold. It uses explicit permutations and neighbor deficits for the finite base. Multiplicity is outside its scope.
+
+\begin{theorem}
+Every $N\geq173$ is admissible, and $172$ is not admissible. More precisely, the admissible positive integers less than $173$ are exactly
+\begin{align*}
+&7,19,26,37,44,56,63,66,68,80,82,85,87,98,100,103,105,110,112,115,\\
+&116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,\\
+&132,133,135,147,149,150,151,152,155,156,159,171.
+\end{align*}
+Consequently the $r$-th term of A006063 is $r+124$ for every $r\geq49$.
+\end{theorem}
+
+\begin{proof}
+We first describe the finite certificates, and then the argument extending them to arbitrarily large $N$.
+
+\textbf{Finite base, with independently checkable certificates.}
+The accompanying file \texttt{a006063\_certificates.json} contains one record for each $1\leq N\leq364$. For every admissible size it gives the complete permutation. A separate verifier, \texttt{check.py}, checks that each entry is an integer in $[1,N]$, that all $N$ entries are distinct, and that all $N$ sums are cubes. It uses integer enumeration of cubes, without floating point cube-root tests. All $192$ sizes $173\leq N\leq364$ pass these checks.
+
+For each inadmissible size below $173$, the certificate instead gives a subset $S\subseteq[1,N]$ and its entire neighbor set
+\[
+ T=\{j\in[1,N]: i+j\text{ is a cube for some }i\in S\},
+\]
+with $|T|<|S|$. The verifier recomputes $T$ from scratch and checks the strict inequality. Any purported permissible permutation would inject $S$ into $T$, contradicting the pigeonhole principle. Thus these are certificates of impossibility, not failures of a heuristic search. The independent program \texttt{regenerate\_cube.py} constructs a matching or a strict deficit anew for every size before comparing classifications. Verification of the original certificates does not depend on the matching algorithm.
+
+In particular, for $N=172$ a certificate is
+\begin{align*}
+S={}&\{1,5,8,13,20,31,35,38,42,43,45,92,96,99,104,111,\\
+&122,126,129,133,134,136,153,157,160,165,172\},\\
+T={}&\{3,7,14,19,21,22,26,29,33,44,51,56,59,63,80,82,\\
+&83,87,90,94,105,112,117,120,124,171\}.
+\end{align*}
+These sets have sizes $27$ and $26$. Only cubes $8,27,64,125,216,343$ can occur for this $N$, so this particular obstruction is also easy to check directly.
+
+\textbf{Extension lemma.}
+If $K$ is admissible, $0\leq K<N$, and $K+N+1=q^3$, then $N$ is admissible. Keep a permissible permutation on $[1,K]$ and define
+\[
+ \pi(i)=q^3-i\qquad(K+1\leq i\leq N).
+\]
+The latter map reverses the interval $[K+1,N]$, so the combined map is a permutation; every sum on the new interval equals $q^3$.
+
+\textbf{An available cube for every $N\geq365$.}
+For $q\geq9$, let
+\[
+ I_q=\left[\left\lceil\frac{q^3}{2}\right\rceil,\ q^3-174\right]\cap\mathbb Z.
+\]
+If $N\in I_q$, then $N+174\leq q^3\leq2N$. These intervals cover every integer from $365$ onward: $I_9=[365,555]$, and there is no gap between consecutive intervals because
+\[
+ (q+1)^3\leq2q^3-346\qquad(q\geq9).
+\]
+To verify this last inequality, its right side minus left side is
+$f(q)=q^3-3q^2-3q-347$. We have $f(9)=112>0$ and
+$f(q+1)-f(q)=3q^2-3q-5>0$ for $q\geq9$. In particular,
+$\lceil(q+1)^3/2\rceil\leq q^3-173$, which is at most one beyond the upper endpoint of $I_q$.
+
+Now apply strong induction. The certificates establish admissibility for $173\leq N\leq364$. For $N\geq365$, choose $q$ with $N+174\leq q^3\leq2N$ and put
+\[
+ K=q^3-N-1.
+\]
+Then $173\leq K\leq N-1$. The induction hypothesis makes $K$ admissible, and the extension lemma makes $N$ admissible. This proves the claim for all $N$, with no upper bound.
+
+The finite positive and negative certificates for $1\leq N\leq172$ give exactly the displayed list of $48$ sizes. Thus $173$ is the $49$th term, and all following terms are consecutive, giving the stated indexing formula.
+\end{proof}
+\paragraph{Verification.}
+The files in \texttt{support/set-01} contain the 364 certificates and a Python verifier. Run \texttt{python -B check.py} there. The test covers 240 permutations and 124 strict deficits. In particular the positive sample below 173 has 48 elements, so $173$ is term $49$. The induction proves the remaining terms.
+
+\paragraph{References.}
+\href{https://oeis.org/A006063/internal}{OEIS A006063} records the problem and the earlier conjecture of R. Israel. The bound on the index and the bound on the size of the permutation differ.
+Q. Wang and D. Dong, \href{https://raw.githubusercontent.com/dongxuelian2/oeis-papers/63291da75bfab50f564f17d030e032c6e82f4b75/papers/A006063/main.pdf}{Cube-Sum Permutations: An Explicit Finite-Certificate Proof of Eventual Existence and Multiplicity}, establish this classification, uniqueness for $N=173,174$ and the stronger lower bound of three permutations for every $N\ge175$.
+\end{document}

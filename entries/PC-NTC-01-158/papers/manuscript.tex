@@ -1,0 +1,360 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\X}{\mathcal X}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\dd}{\Delta}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries #1}\par}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Extrema and growth by level in A398793},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-158}{PC-NTC-01-158}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Extrema and growth by level in A398793\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We derive a pointwise asymptotic for the first balanced coalescence of two adjacent Collatz trajectories. The ratio of consecutive nonzero layer counts tends to two and is eventually strictly increasing. We obtain asymptotics for all fixed differences of the probabilities. The proof couples two copies observed at different times and uses the resulting regularity to differentiate a known survival asymptotic. We also study the count and path laws at a specified merger time and the extremal coefficients for the more general odd multiplier map.
+
+\heading{1. The ratio problem}
+Let $T_q$ send even $x$ to $x/2$ and odd $x$ to $(qx+1)/2$, where $q\ge3$ is odd. Write $K_x(t)$ for the number of odd inputs during the first $t$ iterations, including the initial input if odd. A pair $x,x+c$ with nonzero integer $c$ merges at the first time $A$ when both the current values and the two counts agree. The agreement persists. Let $B_{t,k}$ count the classes of $x$ modulo $2^t$ with $A=t$ and common count $k$. Put $B_t=\sum_k B_{t,k}$ and take $B_{t,k}=0$ for $k\notin[0,t]$. With a Haar input on the 2-adic integers, each such class has mass $2^{-t}$.
+
+Through Section 7 take $q=3$. In the adjacent case $c=1$, \href{https://oeis.org/A398793/internal}{OEIS A398793}, revision 19, asks about convergence of the ratio for $a(n)=B_{n+1}$, $n\ge1$. The associated cumulative count is \href{https://oeis.org/A398792}{A398792}. For $p_t=\Pr(A=t)$ we have $a(n)=2^{n+1}p_{n+1}$. Write $\dd_d f(t)=f(t+d)-f(t)$ and $(x)^{\overline j}=\prod_{i=0}^{j-1}(x+i)$.
+
+\textbf{Theorem 1.} Let $\kappa=\lim_{t\to\infty}\sqrt t\,\Pr(A>t)>0$, as determined by Leen. For each fixed $j=0,1,\ldots$,
+\[
+  \dd_1^j p_t\sim \frac{\kappa}{2}(-1)^j(3/2)^{\overline j}t^{-3/2-j}.
+\]
+In particular, with $\rho_n=a(n+1)/a(n)$ for $n\ge2$,
+\[
+ \boxed{\quad a(n)\sim \kappa\,2^n(n+1)^{-3/2},\qquad
+ \rho_n=2-\frac3n+o(n^{-1}),\qquad \rho_{n+1}-\rho_n\sim\frac3{n^2}.\quad}
+\]
+The probability formula holds with the corresponding survival constant for every fixed nonabsorbed integer pair state and for full merger of any fixed finite family of distinct integer translates of size at least two.
+
+This question concerns the shortcut grid, with both counts retained. No conclusion about reaching 1 is needed. For background on the residue classes see
+\href{https://doi.org/10.5281/zenodo.23003524}{O.\ J.\ Said Duran, \emph{Consecutive integers coalesce with density one under the Collatz map}}, Proposition 2.2 and Corollary C.
+We use two estimates from \href{https://doi.org/10.5281/zenodo.23268751}{D.\ Leen, \emph{Exact rates in Collatz synchronization}} (abbreviated ER). We give specific locators in Section 2. The coefficient $\kappa$, as well as convergence of the cumulative density to one, belongs to that work. A tail equivalent alone would allow periodic oscillations of the first differences. The main step here compares rows of the transition kernel at two different times.
+
+\heading{2. State, tail inputs and a comparison in time}
+Give each path a grade equal to its initial grade plus its accumulated odd count. At a pair state $s=(h,D)$ let the grades, after subtracting the smaller, be $0,h$ with $h\ge0$. In this order the values have the form $U,3^hU+D$, where $U$ is Haar and $D$ is an integer. At a tie we may exchange the labels so $D\ge0$. The initial pair gives $(0,|c|)$, and $(0,0)$ is absorbing. We always retain the absorbing state. For general $q$ use $q^h$ in the same convention.
+
+Here is the kernel $P$ with $q$ displayed. Given the lower parity $j$, the other parity is $i=(D+j)\bmod 2$. Put $g=h+i-j$. By substitution the successor satisfies
+\[
+ \begin{array}{c|c|c}
+       &h'&2D'\\\hline
+ g\ge0 &g&q^iD+i-q^g j\\
+ g=-1  &1&1-qD
+ \end{array}
+ \tag{1}
+\]
+with absolute value taken at a tie. After any prescribed prefix of $v$ input bits every current value is an affine function of the unread Haar quotient with slope a power $q^k$ with $k\ge0$. Thus each current parity is individually fair, and $j$ selects exactly one next bit of the original input. This proves the class count interpretation and the fresh Haar description even after reordering. For fixed original labels the signed grade difference is a martingale with increments of absolute value at most one. The recorded $h$ is its absolute value.
+
+For $q=3$ set $R=|D|/3^h$, $Z(s)=1+h+\log(1+R)$. In ER see the lemma
+\href{https://github.com/dleen/math/blob/f5d4445b0005beabf0d688cf851b7227eef967d7/preprints/collatz-synchronization-rates/collatz-synchronization-rates.tex#L602-L664}{on remaining absorption}
+and the theorem on
+\href{https://github.com/dleen/math/blob/f5d4445b0005beabf0d688cf851b7227eef967d7/preprints/collatz-synchronization-rates/collatz-synchronization-rates.tex#L2445-L2462}{harmonic capacity}.
+For some $0<\alpha<1$ and an absolute $C$, these give
+\[
+ \Pr_s(A>t)\le C(1+h+R^\alpha)/\sqrt t,\qquad
+ \sqrt t\,\Pr_s(A>t)\longrightarrow
+ \kappa_s=\frac{2}{\sqrt\pi}(h+\E_s M).                         \tag{2}
+\]
+The bound is uniform for $t\ge1$. The limit is for fixed $s$, with $M$ counting all future departures from height zero at odd offset. The coefficient is positive off the absorbing state.
+
+We need the logarithmic version at arbitrary height. We include the short extension of the contraction argument of ER, Theorem 2.11. By (1), $R'\le(3^jR+1)/2$ even at a reversal. Consequently
+\[
+ \E_s R_v^\alpha\le\theta^v R^\alpha+C,\qquad
+ \theta=(1+3^\alpha)/2^{1+\alpha}<1.
+\]
+The strict inequality is strict concavity at 1 and 3. Also $\E_s(h_v-h)^2\le v$ by the signed martingale. Take $v=\lceil C_1\log(2+R)\rceil$ with $C_1$ large enough to bound $\theta^v R^\alpha$. Apply (2) at $v$ if $t>2v$, and use the trivial bound otherwise. This yields
+\[
+       \Pr_s(A>t)\le C\sqrt{(1+h^2+\log(1+R))/t}.               \tag{3}
+\]
+We have $Z(s_d)\le Z(s)+Cd$ deterministically. For fixed $b>0$, uniformly in $s$ and $0\le v\le bN$,
+\[
+ \Pr_s\{Z(s_v)>Z(s)+N^{2/3}\}\le C_b\exp(-c_b N^{1/3}).         \tag{4}
+\]
+Indeed a height increase by half the threshold has this bound by Azuma's inequality. For the logarithm apply Markov's inequality to $(1+R_v)^\alpha$.
+
+\textbf{Time comparison.} For integers $L\ge1,d\ge0$,
+\[
+ \|P^{L+d}(s,\cdot)-P^L(s,\cdot)\|_{\tv}
+               \le C\sqrt{(Z(s)+d)/L},                         \tag{5}
+\]
+where total variation is the supremum over events. Related use of a common input to compare different offsets appears in
+\href{https://rstation.ai/problems/collatz/papers/13/v1}{lyapunov\_weaver, \emph{Conditional clocks and source couplings for Collatz synchronization}}. For (5) first run only the longer chain for $d$ steps to $s'=(h',D')$. Now represent $s,s'$ with a single fresh base $U$ of grade zero and run each for $L$ steps. Their base arms are identical. Denote the lower and higher of the two other arms by subscripts $l,u$, ordering by initial grade. They form the pair
+\[
+ V=3^{h_l}U+D_l,\qquad 3^g V+E,\qquad
+ g=h_u-h_l,\quad E=D_u-3^gD_l .
+\]
+Conditionally on $s'$, $V$ is Haar. If these arms merge with their grades by step $L$, the two resulting states coincide. This remains true if either pair has already merged, since one can keep evolving both arms. Now
+\[
+ \E g^2\le d,\qquad
+ \log(1+|E|/3^g)\le h_l\log 3+\log(1+R_l+R_u)\le C(Z(s)+d).
+\]
+Apply (3) to the cross pair and average using concavity of the square root. This proves (5). No conditioning on the endpoint of the common part has been used.
+
+\heading{3. Point probabilities from time comparison}
+Write $p_N(s)=\Pr_s(A=N)$, $N\ge1$, zero at the absorbing state. We have $P^L p_N=p_{N+L}$. The following bound saves a full power of time without using the initial survival probability. For each fixed $C_0$,
+\[
+       \sup_{Z(s)\le C_0 N^{2/3}} p_N(s)\le C(C_0)/N.           \tag{6}
+\]
+
+Set $N_0=N$, $N_{i+1}=\lceil N_i/2\rceil$ and let $J$ be the first index with $N_J<N^{3/4}$, for large $N$. Write $M_i$ for the supremum of $p_{N_i}$ on $Z\le (C_0+i)N^{2/3}$. If $i<J$, take $L=\lfloor N_i/2\rfloor$ in (5). Uniformly in this range $(C_0+i)N^{2/3}=o(N_i)$, since $J=O(\log N)$. Thus, for a sufficiently small constant $\eta>0$, all large $N$ and $0\le d\le\eta N_i$, the right side of (5) is at most $2^{-8}$. Apply the row difference to $p_{N_{i+1}}$. On $Z\le(C_0+i+1)N^{2/3}$ this nonnegative function is bounded by $M_{i+1}$, and the omitted contribution is bounded by (4). Hence
+\[
+ |p_{N_i+d}(s)-p_{N_i}(s)|\le 2^{-8} M_{i+1}+Ce^{-c N^{1/3}}
+\]
+throughout the domain of $M_i$. The sum of the first probabilities over all such $d$ is at most one. Averaging gives
+\[
+ M_i\le(\eta N_i)^{-1}+2^{-8}M_{i+1}+Ce^{-c N^{1/3}}.
+\]
+Iterate using $N_i\ge N2^{-i}$, $2^J>N^{1/4}$ and $M_J\le1$ to obtain (6).
+
+Now fix $s$ and a positive integer $p$. For $1\le d\le n$ we claim
+\[
+ \left|\dd_d^p p_n(s)\right|
+       \le C_{p,s}n^{-3/2}\left(d/n+n^{-1/3}\right)^{p/2}.       \tag{7}
+\]
+Take $b=\lfloor n/4\rfloor$, $\ell=\lfloor n/(4p)\rfloor$ and $r=n-b-p\ell$. The exact expression is
+\[
+     P^b\big[P^\ell(P^d-I)\big]^p p_r(s),
+\]
+where all operators act before evaluation at $s$. Restrict each intermediate endpoint after the prefix and after each bracket to $Z\le2n^{2/3}$. Expanding the brackets gives $2^p$ ordinary path expectations of total length at most $(p+1)n$. Thus by (4) the total cost of these restrictions is $O_{p,s}(\exp(-c_p n^{1/3}))$. The first $b$ steps cost $O_s(n^{-1/2})$ in mass since absorbed states give zero. Each restricted bracket has absolute row sum at most $2C\sqrt{(2n^{2/3}+d)/\ell}$ by (5), and (6) bounds the final function by $O(1/n)$ because $r\ge n/2$. Multiplication proves (7).
+
+For $p=1$ we may also insert a test $F$ of absolute value at most one on the history through $\lfloor(1-\epsilon)n\rfloor$, for any fixed $0<\epsilon<1$. Take this as the prefix and split the remaining time in half. The same proof gives
+\[
+ \left|\E_s F(\mathbf 1_{\{A=n+d\}}-\mathbf 1_{\{A=n\}})\right|
+ \le C_{\epsilon,s}n^{-3/2}(d/n+n^{-1/3})^{1/2}.               \tag{8}
+\]
+Here $F$ uses only the revealed history, including the original labels and parities. Conditional on this history the future pair law still has the stated kernel.
+
+For fixed $0<\delta<1$ average (7) at $p=1$ over $1\le d\le\lfloor\delta n\rfloor$. By (2) the scaled average of $n^{3/2}p_{n+d}(s)$ tends to
+$\kappa_s[1-(1+\delta)^{-1/2}]/\delta$. Its distance from $n^{3/2}p_n(s)$ has limit superior $O_s(\sqrt\delta)$. Sending $\delta$ to zero proves the case $j=0$ of Theorem 1.
+
+\heading{4. Recovering differences of every fixed order}
+A bound at a single spacing from (7) loses powers at the smallest spacings. A dyadic comparison with sufficiently many differences avoids this loss.
+
+Fix $j\ge1$ and an integer $p>6j$. For $j\le i<p$ let $Q_i(X)$ be the Taylor polynomial of $(\log(1+X))^i$ through degree $p-1$. Its lowest term is $X^i$. Since $1+2X+X^2=(1+X)^2$,
+\[
+ Q_i(2X+X^2)=2^i Q_i(X)+X^p R_i(X)
+\]
+for a polynomial $R_i$. Write $F_i(h)=n^{3/2}Q_i(\dd_h)p_n(s)$, with all differences acting on the time index. Compare $h$ and $2h$ using $\dd_{2h}=2\dd_h+\dd_h^2$. By (7) for orders $p$ through $2p-2$, for a power of two $H$ with $\delta n/2<H\le\delta n$ we obtain
+\[
+ |F_i(1)-H^{-i}F_i(H)|
+ \le C_{p,s}\sum_{h<H,\ h=2^k,\ k\ge0} h^{-i}
+                          (h/n+n^{-1/3})^{p/2}.               \tag{9}
+\]
+For clarity, the sum runs over the powers of two strictly below $H$. Multiply by $n^j$. The part from $n^{-p/6}$ is $O(n^{j-p/6})$. The other part is bounded by a constant times
+\[
+ n^{j-p/2}
+ \begin{cases}
+ H^{p/2-i},&i<p/2,\\
+ 1+\log H,&i=p/2,\\
+ 1,&i>p/2.
+ \end{cases}
+\]
+It tends to zero for $i>j$, and is $O(\delta^{p/2-j})$ for $i=j$.
+
+For fixed $\delta$, set $x=H/n$. By the case $j=0$, uniformly for this choice of $H$,
+\[
+ F_i(H)=\frac{\kappa_s}2\left[(-1)^i(3/2)^{\overline i}x^i+O_p(x^p)\right]+o(1).
+\]
+Indeed the scaled mass at $n+kH$ is $(\kappa_s/2)(1+kx)^{-3/2}+o(1)$ for $0\le k<p$. On polynomials of degree below $p$ the translation operator by $x$ is $\exp(x\,d/du)$ in the argument $u$. Hence $Q_i$ of the forward difference on these polynomials is exactly $(x\,d/du)^i$. Apply this identity to the Taylor polynomial of $(1+u)^{-3/2}$ at zero and bound the remainders at $u=kx$.
+
+It follows first with $\delta$ fixed and then with $\delta\downarrow0$ that $n^jF_j(1)$ tends to $(\kappa_s/2)(-1)^j(3/2)^{\overline j}$ and $n^jF_i(1)\to0$ for $i>j$. The triangular basis gives $X^j=Q_j(X)+\sum_{i=j+1}^{p-1}c_iQ_i(X)$. This proves the asserted equivalent. For $t=n+1$, $\rho_n=2(1+\dd_1p_t/p_t)$ and
+\[
+ \rho_{n+1}-\rho_n
+ =2\frac{p_t\dd_1^2p_t-(\dd_1p_t)^2}{p_t p_{t+1}}
+ \sim 2(15/4-9/4)t^{-2}.
+\]
+In particular the ratios are strictly increasing for all sufficiently large $n$. We give no effective onset.
+
+\heading{5. Full merger of a fixed family}
+For finitely many distinct translates, let $A$ be the first time when all values and grades agree. Use the fixed-family survival theorem of
+\href{https://doi.org/10.5281/zenodo.23268753}{D.\ Leen, \emph{Late synchronization and the geometry of Collatz families}} (abbreviated LS). It supplies the finite positive limit $\kappa$ of $\sqrt n\,\Pr(A>n)$ for the starting family. We explain why the time comparison extends to this setting.
+
+Normalize the minimum grade to zero, choosing the lowest label among ties as the fresh base. Keep the full labelled vector $3^{h_i}U+D_i$, including the base itself, with its relative grades $h_i$. This representation is preserved by (1) applied to pairs, retaining the sign at ties for the labelled data. Take $Z$ to be the maximum of the pair sizes $Z(s)$, using absolute offsets at ties for this bound. Each pair projects onto its own chain and (4) follows by a finite union bound. The full merger state is absorbing in these coordinates.
+
+Run $d$ initial steps on one side as before. If $C_i$ is the increment of grade $i$ in these steps, then
+\[
+ |h_i'-h_i|\le 2\max_j|C_j-d/2|,\qquad
+ \E (h_i'-h_i)^2\le 4\sum_j\E(C_j-d/2)^2=O(d).
+\]
+Each count is individually binomial. Use one fresh $U$ across both representations, even if the base labels differ. For each label the cross pair of its two copies satisfies the proof of (5), since each arm's normalized offset is controlled by the pair with its own base. Once all corresponding arms have merged across copies, the two arrays have identical grades and values and therefore identical normalized states. A union bound proves (5) with a family-dependent constant. Equations (6)--(9) now apply unchanged. In these arguments survival from a fixed start is needed only at the original family.
+
+\heading{6. Conditioning on the exact time}
+Return to $q=3,c=1$. Let $H_t=|K_x(t)-K_{x+1}(t)|$ and $S_t=K_x(t)+K_{x+1}(t)-t$. Denote by $\Phi$ the standard normal distribution function.
+
+\textbf{Theorem 2.} Given $A=n$, the following marginal limits hold as $n$ tends to infinity.
+\[
+ \left(\frac{H_{\lfloor un\rfloor}}{\sqrt{n/2}}\right)_{0\le u\le1}
+       \Longrightarrow \text{standard Brownian excursion of length one},
+ \qquad \frac{K_x(n)-n/2}{\sqrt n}\Longrightarrow N(0,1/8).
+\]
+Use linear interpolation and uniform topology for the paths. Equivalently, for the count,
+\[
+    \frac{\sum_{k\le n/2+y\sqrt n}B_{n,k}}{B_n}
+              \longrightarrow\Phi(\sqrt8\,y).
+\]
+
+\textbf{Two conditioning estimates.} Let $I_{n,\delta}=\{n<A\le(1+\delta)n\}$.
+For each fixed $0<\epsilon<1$, on histories through $\lfloor(1-\epsilon)n\rfloor$,
+\[
+ \limsup_{n\to\infty}
+ \|\mathcal L(\cdot\mid A=n)-\mathcal L(\cdot\mid I_{n,\delta})\|_{\tv}
+      \le C_\epsilon\sqrt\delta .                              \tag{10}
+\]
+Indeed average (8), use it also with $F=1$ for the denominators, and divide by $p_n\sim(\kappa/2)n^{-3/2}$.
+
+For either $Y=H$ or $Y=S$ and each $a>0$ we also have
+\[
+ \lim_{\epsilon\downarrow0}\limsup_{n\to\infty}
+ \Pr\left(\max_{(1-\epsilon)n\le v\le n}|Y_v-Y_n|>a\sqrt n\mid A=n\right)=0.
+                                                                    \tag{11}
+\]
+Here $S$ is a martingale with increments bounded by one and the oscillation of $H$ is bounded by that of the signed martingale. Cover the end by intervals $[n-2u,n-u]$ with $u$ a power of two, $n^{19/20}\le u\le\epsilon n$, and the final segment of length at most $2n^{19/20}+2$ (for $n$ large and $\epsilon<1/8$). On each dyadic interval bound the oscillation at threshold $y_u=\sqrt n(u/n)^{1/4}$. Survival to the left endpoint costs $O(n^{-1/2})$. Conditional on the history there the probability of exceeding the threshold is at most $C\exp(-c y_u^2/u)$ by the maximal martingale inequality. At the right endpoint $p_u$ is $O(1/u)$ by (6) when $Z\le n^{3/5}\le u^{2/3}$. By the proof of (4), starting at the fixed initial state, the probability that this size restriction fails at that time is $O(\exp(-c n^{1/5}))$. Dividing by $p_n$ gives an upper bound
+\[
+             C(n/u)\exp(-c\sqrt{n/u})+O(n^{3/2}e^{-c n^{1/5}}).
+\]
+The dyadic sum tends to zero in the order of limits in (11) and $\sum_u y_u=O(\sqrt n\,\epsilon^{1/4})$. The last segment is controlled at threshold $a\sqrt n/2$ by the unconditional maximal inequality divided by $p_n$, with an exponential factor $\exp(-c_a n^{1/20})$. This proves (11).
+
+\textbf{Excursion.} By the theorem on one macroscopic arch in LS, conditional on $A>n$ the scaled gap and $A/n$ converge jointly to a standard meander up to time 1 continued by an independent Brownian motion until its first zero, and to the lifetime $\zeta$ of this path. Here $\Pr(\zeta>t)=t^{-1/2}$ for $t\ge1$. Thus conditioning on $I_{n,\delta}$ restricts this limit to $1<\zeta\le1+\delta$.
+
+For $0<t<1$ put $w=1-t$ and define
+\[
+ g_v(x)=\frac{x e^{-x^2/(2v)}}{\sqrt{2\pi}\,v^{3/2}},\qquad
+ L_v(x)=2\Phi(x/\sqrt v)-1.
+\]
+These are the hitting density and survival probability for Brownian motion started at $x>0$. By reflection and the Markov property, on the meander through time $t$ the new weight at endpoint $x$ is
+\[
+ \frac{\int_w^{w+\delta}g_v(x)\,dv}{L_w(x)(1-(1+\delta)^{-1/2})}
+       \longrightarrow \frac{2g_w(x)}{L_w(x)}.
+\]
+It is bounded uniformly in $x$ for fixed $w>0$, $0<\delta\le1$, using $L_w(x)\ge c_w\min(x,1)$. The limiting law is the restriction of the normalized excursion. Indeed, write $q_v(x,y)=\phi_v(y-x)-\phi_v(y+x)$ with $\phi_v$ the centered Gaussian density of variance $v$. Starting just above zero and conditioning on survival to one gives joint meander densities at $0<t_1<\cdots<t_k=t$ with first factor $2g_{t_1}(x_1)/\sqrt{2/\pi}$, successive killed kernels $q$, and last factor $L_w(x)$. The new last factor $2g_w(x)$ yields exactly the positive bridge densities, by letting both endpoints of the killed bridge tend to zero in $q_1(a,b)\sim\sqrt{2/\pi}\,ab$. This identifies the continuous restriction. Equations (10) and (11), with $H_n=0$ on $A=n$, extend convergence from all compact initial subintervals to the whole path.
+
+\heading{7. Count at merger}
+We give a direct proof using ER so that this part can be read independently of the more general path limit in
+\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-164}{PC-NTC-01-164}. We first derive the count law in a window.
+
+Fix a particular finite history ending immediately before an odd-offset departure from height zero, of probability $w$ and length $r$. Let $R_*$ be the duration from this point to the next return to zero, including departure, and let $K$ be the number of mixed steps after departure through return. In this paragraph probabilities are conditional on the fixed history. At each step it is known before the fresh bit whether the two parities will agree. At a mixed step $S$ does not move. At an equal-parity step its increment is a fair sign. We may draw the mixed and equal-parity bits from independent stacks. Thus $K$ is the hitting time of zero by a simple symmetric walk from one, independent of the entire stack of equal-parity signs. The number $D_*=R_*-K-1$ of such signs used can depend on both stacks.
+
+By the physical excursion tail theorem of ER, for fixed $a>0$,
+\[
+ \Pr(R_*>n)\sim 2/\sqrt{\pi n},\qquad
+ \Pr(|R_*-2(K+1)|>a K,\ K>n)=o(n^{-1/2}).
+\]
+Reflection gives the same tail equivalent for $2(K+1)$ as for $R_*$. The events $\{R_*>n\}$ and $\{2(K+1)>n\}$ therefore have symmetric difference of probability $o(n^{-1/2})$. For the direction from the second to the first, exclude the band $n<2(K+1)\le(1+\eta)n$, then use the relative error estimate and let $\eta\downarrow0$. Equal leading tails give the reverse direction. The argument works at any fixed positive multiple of $n$.
+
+Let $W$ be the walk of equal-parity signs. On $n<R_*\le(1+\delta)n$ we may replace $W_{D_*}$ by $W_{K+1}$ with error $o_{\Pr}(\sqrt n)$ under this conditioning. Indeed replace the conditioning event by the corresponding window for $2(K+1)$ at vanishing total variation cost. There $D_*-K-1=o_{\Pr}(n)$, and the modulus of continuity of the scaled walk on a bounded time interval is tight by the ordinary invariance principle, since the new conditioning uses only $K$. This avoids assuming independence of the random stopping index. Consequently the increment of $S$ in the excursion divided by $\sqrt{R_*/2}$ tends to $N(0,1)$ on this window.
+
+To assemble the excursions, return to unconditional probabilities. The sum of the probabilities $w$ over all finite departure histories is $\E M$. For any finite list the events of the specified prefixes followed by $R_*>n$ are disjoint for large $n$, since two such departures cannot start within the bounded range of these prefixes. They lie in $\{A>n\}$ and have total mass asymptotic to $2\sum w/\sqrt{\pi n}$. By (2) finite lists exhaust survival on this scale. For each fixed prefix, conditional on it and $R_*>n$, $R_*/n$ is tight. On $R_*\le Cn$ the offset size $Z$ at return is at most $n^{2/3}$ with conditional probability tending to one, by summing the estimate underlying (4) over the possible return times with a slightly smaller threshold. Since the height is zero there, (3) shows that $A-r-R_*=o_{\Pr}(n)$ by the Markov property at return. The maximal inequality over the next $\eta n$ steps, followed by $\eta\downarrow0$, makes the remaining change of $S$ negligible on the square root scale. The fixed prefix itself is negligible as well. The conditional limit of $R_*/n$ has no atom at $1+\delta$. We may thus use the window for $A$ in place of the one for $R_*$, with vanishing relative loss after exhaustion. This proves
+\[
+ \mathcal L\big(S_A/\sqrt{A/2}\mid I_{n,\delta}\big)
+                         \Longrightarrow N(0,1).
+\]
+
+To pass to a single time, compare the two laws of $S_{\lfloor(1-\epsilon)n\rfloor}/\sqrt{n/2}$ by (10). Under either conditioning, (11) allows replacement by the terminal value with arbitrarily small error in probability as $\epsilon\downarrow0$ after $\delta\downarrow0$. Indeed for $\delta<\epsilon$ the window law is a mixture over $A=t$ for which the common prefix ends within the last $3\epsilon t$ steps for large $n$, and the bound (11) applies uniformly for all sufficiently large $t$. The two normalizations differ by a factor in $[1,\sqrt{1+\delta}]$. This proves the normal limit at $A=n$ since $S_n=2K_x(n)-n$ there. It also recovers, by summing the pointwise law and (2), for $0<a<b\le\infty$,
+\[
+ \lim_{N\to\infty}\sqrt N\sum_{aN<t\le bN}2^{-t}
+        \sum_{k\le t/2+y\sqrt t}B_{t,k}
+     =\kappa(a^{-1/2}-b^{-1/2})\Phi(\sqrt8\,y).
+\]
+
+\heading{8. Extremal layers and the two finite algorithms}
+For this part allow any odd $q\ge3$ and any nonzero integer offset $c$. We again count first mergers, with $z=t-k$ even steps per arm.
+
+\textbf{Theorem 3.} For fixed $k$ only finitely many $B_{t,k}$ are nonzero. For fixed $z$ the count $B_{t,t-z}$ is eventually polynomial in $t$, eventually zero for $z\le1$, and of degree at most $\lfloor(z-2)/4\rfloor$ for $z\ge2$. Both computations terminate. The degree bound is attained for $q=3,c=1$ at every $z\ge2$.
+
+To see the finiteness, first note that at positive height $\gcd(D,q)=1$ on all paths from height zero. Indeed on entry $2D'\equiv1\bmod q$, and within positive heights (1) gives either that congruence or $2D'\equiv D\bmod q$. Thus $D\ne0$ before absorption. With $k$ fixed we have $h\le k$ and at most $2k$ steps other than double even. At each such step $\max(|D|,q^k)$ grows by at most a factor $q$ by (1). A block of double even steps halves $D$ repeatedly and hence has length at most $\log_2(\max(|c|,q^k)q^{2k})$. These bounds permit exhaustive enumeration.
+
+For fixed $z$ we have $h\le z$ by comparing even counts, and at most $2z$ steps other than double odd. Work backwards from absorption. At a double odd step $D=(2D'-1+q^h)/q$, including at height zero where the sign is preserved. Hence $\max(|D|,2q^z)$ cannot increase backwards at such a step. At each other step $|D|\le2|D'|+1+q^z$, even allowing reversal, so the maximum increases by a factor at most three. Throughout the path $|D|\le2q^z3^{2z}$.
+
+During double odd steps the integer $(q-2)D-(q^h-1)$ is multiplied by $q/2$. If nonzero initially, it must be divisible by $2^r$ for a block of length $r$, giving an explicit finite bound on $r$. If zero, the state is fixed and $D$ is even. Delete all such loops to get a reduced path. Its length is bounded by the preceding estimates. At each visit to such a state before absorption there is one site for the insertion of arbitrarily many double odd steps. In the reduced path it is left by a double even step. If $w(e,s)$ counts reduced paths of length $e$ with $s$ sites, the unique decomposition gives
+\[
+     \sum_{t\ge1}B_{t,t-z}X^t=\sum_{e,s}w(e,s)\frac{X^e}{(1-X)^s}.       \tag{12}
+\]
+Terms with $s=0$ have finite support. The others eventually give polynomials of degree $s-1$ with positive leading coefficient.
+
+\heading{9. How many sites can occur?}
+A run starts with a departure from height zero and ends at the next return. Charge it the number of up steps plus the number of double even steps within it. At height zero outside runs charge one for each double even step. This accounts for exactly $z$, since every mixed step uses one even input, and each run has as many downward as upward steps.
+
+Write $H_h^*=(q^h-1)/(q-2)$. A site requires $D=H_h^*$ with $h>0$. On leaving it the new offset is $H_h^*/2$. The inequality $D\le H_h^*/2$ is preserved within the remaining positive part of the run. For double odd steps use the affine map $D\mapsto H_h^*+(q/2)(D-H_h^*)$. For a rise use $H_{h+1}^*=qH_h^*+(q-1)/(q-2)$. For a descent staying positive use
+\[
+ H_h^*-2q^{h-1}-2H_{h-1}^*=1/(q-2)-q^{h-1}\le0.
+\]
+Double even steps preserve the same upper bound. There is therefore at most one site per run. A run with a site costs at least two. Cost two forces an integral $H_1^*$, hence $q=3$, and leads from $(1,2)$ through $(1,1)$ directly to absorption. For $q\ge7$ a site requires $q-2\mid 2^h-1$, so $h\ge3$ and the cost is at least four.
+
+For $q=3,5$ we need to compensate for cost three. We give the details since a double even step spent on leaving a site cannot be reused elsewhere.
+
+\textbf{Case $q=3$.} A nonterminal cost-three run with a site must have two rises and one double even step. With only one rise, leaving the site would lead to $(1,1)$ and the only descent would absorb. If the site is at height one the next rise after leaving it gives $(2,2)$. If it is at height two, leaving gives $(2,4)$ and then a double odd step gives $(2,2)$. The rest is forced by parity and the exhausted budget,
+\[
+       (2,2)\to(2,-1)\to(1,-2)\to(1,-4)\to(1,-7)\to(0,4).
+\]
+If no cost intervenes before the next run with a site, two double odd steps take the offset from 4 through 6 to 9. The next run with a site must then cost at least five. Indeed only the positive first choice $(1,14)$ is possible, as negative offsets stay negative above zero. If the cost is at most four and there are $r$ rises, at most $3-r$ double even steps can precede the site. With one rise we have $D\ge14/4>2$ before the site. With two rises the lower bounds at successive positive heights $1,2,1$ are $7,43/4,31/8$, allowing one halving in any position. With three rises the bounds are
+\[
+\begin{array}{c|c}
+ 1,2,3,2,1&14,\ 43/2,\ 131/4,\ 95/8,\ 71/16\\
+ 1,2,1,2,1&14,\ 43/2,\ 37/4,\ 115/8,\ 91/16 .
+\end{array}
+\]
+In each row the bounds exceed the corresponding $H_h^*$. They follow by the increasing rise and descent maps in (1), ignoring double odd steps because these only increase offsets above $H_h^*$.
+
+\textbf{Case $q=5$.} A cost-three site must be at $(2,8)$, followed by
+\[
+ (2,4),\ (2,-2),\ (2,-17),\ (1,-11),\ (0,6).
+\]
+With no intervening cost the next run starts from offset 15 and must enter at $(1,38)$ to reach a site. With two rises and at most one extra halving the height-two offset is at least $191/4>8$. With three rises and no extra halving it is at least $191/2$ on the first visit. If height three is reached the bounds there and on the return to two are $957/4,857/8$. If the path first descends to one and rises again they are $181/4,909/8$. As above these bounds exclude all possible sites at cost at most four.
+
+List the runs containing sites in time order. Each cost-three run except the last in this list can be assigned one additional unit from the intervening cost or from the next listed run, which in the latter case costs at least five. No donor is used twice. For $q=5$ a last run with a cost-three site ends away from absorption, so another unit is needed later. This proves
+\[
+ s\le\lfloor(z+2)/4\rfloor\quad(q=3),\qquad s\le\lfloor z/4\rfloor\quad(q\ge5).
+\]
+For $q=3,c=1,z\ge2$ put $s=\lfloor(z+2)/4\rfloor$, $r=z-4s+2$. In the parity $j$ of (1) take the word
+\[
+                         (11)^r(000011)^{s-1}001 .
+\]
+From $(0,1)$ the word $11$ returns at cost one, and $000011$ visits
+$(1,2),(1,1),(2,2),(2,1),(1,-1),(0,1)$ at cost four with one site. The final $001$ absorbs at cost two with one more site. The positive coefficients in (12) now give equality in the degree formula and prove Theorem 3.
+
+\heading{10. The unique top class for the adjacent pair}
+For $q=3,c=1$ the first step is mixed, reaching $(1,2)$ or $(1,-1)$. The last step must be mixed since identical branches are injective and preserve the grade difference. Hence the preceding state is $(1,1)$ by (1). The intervening double odd steps alone cannot connect either first choice to $(1,1)$, so $z\ge2$.
+
+For $z=2$ there are two even inputs left after reserving the first and last steps. A double even step must lead from $(1,2)$ to $(1,1)$, with any number of double odd loops at $(1,2)$. The alternative requires two further mixed steps. They must start at $(1,-1)$ since double odd steps fix $(1,2)$. A return to $(0,1)$ just repeats the initial obstruction. A rise to $(2,-1)$ forces a descent to $(1,-2)$ if the height is to return in time, and the remaining double odd steps preserve negativity. Thus the top class is unique at every $t=j+2$, $j\ge1$, with $k=j$.
+
+Put $b=2+(-1)^{j-1}$. Starting with $b2^j-2,b2^j-1$, the first arm takes an even step then $j-1$ odd steps, the second takes $j$ odd steps, giving $b3^{j-1}-1,b3^j-1$. Both are even. After one halving the parities are odd and even by $b3^j\equiv1\bmod4$. The next step gives the common value $(b3^j-1)/4$. The grades differ by one from the first step until that final step. The initial representative is taken modulo $2^{j+2}$. The output is an ordinary integer.
+
+\textbf{Attribution.} \href{https://oeis.org/history?seq=A398793}{Omar Said's revision 11} corrects the common value for even $j$. Early examples occur in
+\href{https://cms.math.ca/wp-content/uploads/crux-pdfs/Crux_v2n07_Aug.pdf#page=17}{C.\ W.\ Trigg, \emph{Eureka} 2 (1976), p.\ 146}, using the separate odd operation and halving.
+The first family in \href{https://api.zbmath.org/v1/document/1778388}{Ming Luo's review, Zbl 1002.11023}, of J.\ Wu and G.\ Huang, \emph{Math.\ Appl.} 14, suppl.\ (2001), 21--25, has precisely these residues with $i=j-1$ and an additional lower cutoff of 12 on the input. See also \href{https://arxiv.org/pdf/math/0608208#page=41}{J.\ C.\ Lagarias, annotated bibliography, item 125}. The review concerns equal heights. We have checked the review and bibliography only for this paper, and make no priority claim for the family or its classification.
+
+\textbf{Finite checks.} The supplied \texttt{first\_hits.py} compares (12) with direct iteration. For example, at $q=3,c=1,z=6$ it gives
+\[
+ \frac{X^9+X^{10}}{(1-X)^2}+\frac{3X^{10}+2X^{11}}{1-X}.
+\]
+For $q=5,c=1,z=7$ it gives $X^{11}$. The separate \texttt{local.py} recomputes the first 35 OEIS entries, checks both marginals and the cross pair in (5) on small grids and verifies the polynomial identities in Section 4 at selected orders. Its pruning follows from $h'\ge h-1$ and $R'\ge(R-1)/2$ by (1), so reaching zero within $v$ steps requires $h\le v$ and $R\le2^v-1$. These calculations play no role in the limiting arguments.
+\end{document}

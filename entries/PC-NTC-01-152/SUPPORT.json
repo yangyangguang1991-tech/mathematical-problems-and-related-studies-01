@@ -1,0 +1,14 @@
+[
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-01/equality.py"
+  },
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-02/edge.py"
+  }
+]

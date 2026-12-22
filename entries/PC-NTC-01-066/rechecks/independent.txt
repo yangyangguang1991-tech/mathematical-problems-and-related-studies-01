@@ -1,0 +1,1 @@
+066: factor counts on 60000 actual digits, attained 46 of 46 predicted values. Short of the bound at []

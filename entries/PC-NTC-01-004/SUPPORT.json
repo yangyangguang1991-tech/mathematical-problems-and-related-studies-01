@@ -1,0 +1,28 @@
+[
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-01/odd_arithmetic.py"
+  },
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-01/verify_exact_three.py"
+  },
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-01/verify_power_candidates.py"
+  },
+  {
+    "engine": "python",
+    "args": [
+      "1000"
+    ],
+    "requires": "",
+    "path": "support/set-01/verify_powers.py"
+  }
+]

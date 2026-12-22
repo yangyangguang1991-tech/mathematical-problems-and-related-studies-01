@@ -1,0 +1,30 @@
+{
+  "id": "PC-NTC-01-147",
+  "title": "A Dirichlet series for coalescence probabilities",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Integer dynamics and coalescence"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "The coalescence Dirichlet series has abscissa minus one. Applying the higher abc inequality gives two progressions of simple poles and a holomorphic remainder in the half-plane to the right of real part minus 17/8.",
+  "sources": [
+    {
+      "name": "Zenodo 25061681",
+      "identifier": "said-duran-2026-qxr-balanced-merging.pdf",
+      "url": "https://zenodo.org/records/25061681/files/said-duran-2026-qxr-balanced-merging.pdf#page=8"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

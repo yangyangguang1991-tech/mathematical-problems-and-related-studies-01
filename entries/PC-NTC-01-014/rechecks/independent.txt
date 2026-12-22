@@ -1,0 +1,2 @@
+014: the supplied factor and symbol and both quotient-ring identities hold.
+This tests the particular upper witness only.

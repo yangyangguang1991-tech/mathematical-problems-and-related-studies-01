@@ -1,0 +1,6 @@
+Classical coefficients 128 local phases 338
+Magnetic fractional parts 480
+Forced prime 13 first index for 13*37*53 117
+Attainable consecutive pairs 24
+Selected primes 24 independent choices 6414
+Denominator comparisons 100000 total split prime occurrences at offset five 239954

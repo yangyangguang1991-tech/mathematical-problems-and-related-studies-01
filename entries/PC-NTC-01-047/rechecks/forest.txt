@@ -1,0 +1,17 @@
+Forest optima, nonempty graphs and nested edges 480 293 143
+Cyclic product lower bounds 8986
+Balanced replacement cases 171
+W hit at prefix and cofactor 3 187
+W reports before deduplication 1
+Length and counts for N, P and W 3 12 17 134
+W hit at prefix and cofactor 77 533
+W hit at prefix and cofactor 91 451
+W hit at prefix and cofactor 143 287
+W reports before deduplication 3
+Length and counts for N, P and W 4 108 62 1155
+W hit at prefix and cofactor 595 1387
+W hit at prefix and cofactor 665 1241
+W hit at prefix and cofactor 1615 511
+W hit at prefix and cofactor 2261 365
+W reports before deduplication 4
+Length and counts for N, P and W 5 128 69 701

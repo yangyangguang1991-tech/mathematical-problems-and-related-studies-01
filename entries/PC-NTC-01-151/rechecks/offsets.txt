@@ -1,0 +1,5 @@
+j 16 horizon 56 offsets 1 to 64 nodes 89199 classes 85
+j 20 horizon 68 offsets 1 to 64 nodes 125891 classes 85
+j 24 horizon 80 offsets 1 to 64 nodes 168727 classes 85
+j 32 horizon 104 offsets 1 to 64 nodes 272831 classes 85
+Every first time and multiplicity agreed. All classes passed direct replay.

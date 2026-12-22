@@ -1,0 +1,3 @@
+Cases 120
+Prime labels including the small primes 2685
+Prime-power recursions, large primes and kernel coefficients verified

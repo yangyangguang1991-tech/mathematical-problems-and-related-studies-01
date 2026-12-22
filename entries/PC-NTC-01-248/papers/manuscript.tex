@@ -1,0 +1,221 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Two transitions for Poisson mixtures of record sums},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-248}{PC-NTC-01-248}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Two transitions for Poisson mixtures of record sums\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We give relative approximations for both the total variation distance and the overlap of two mixed Poisson laws, uniformly over positive intensities. The first transition depends on the small lattice sites. A periodized Gaussian controls the second. The overlap estimate also covers intensities growing faster than any exponential.\par\medskip
+
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\M}{\mathcal M}\newcommand{\F}{\mathcal F}\newcommand{\T}{\mathbb T}
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\den}{\operatorname{den}}
+\newcommand{\PP}{\mathbb P}\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\Pp}{\mathsf P}
+\newcommand{\nn}[1]{\left\|#1\right\|_1}
+
+Let $X_n=n^{-1}\sum_{j=1}^n jZ_j$, with independent $Z_j\sim\mathrm{Ber}(1/j)$, and let $D$ have the standard Dickman density $f=c\rho$, $c=e^{-\gamma}$. Write $\Pp(t)$ for the Poisson probability vector of mean $t$. Our object is
+\[
+ d_n(\lambda)=\tfrac12\nn{\E\Pp(\lambda X_n)-\E\Pp(\lambda D)},\qquad \lambda>0.
+\]
+The question arises from \href{https://alea.impa.br/articles/v23/23-26.pdf}{Daly (2026), Section 3.2}. We allow an arbitrary intensity sequence, including growth faster than any exponential. At scale $n$, the probabilities of the first few lattice sites become distinguishable. At scale $n^2$, the Poisson standard deviation in the bulk is comparable with the spacing of consecutive means.
+
+\section*{1 \quad A uniform equivalent}
+Let $C(\lambda)$, $H(q)$ and $\Psi(\alpha)$ be the three increasing functions defined below, $C_\infty=C(+\infty)$, $q=\lambda/n$ and $\alpha=\lambda/n^2$. Set
+\[
+ \Theta_s(t)=\sum_{j\in\Z}\frac{e^{-(j-t)^2/(2s)}}{\sqrt{2\pi s}},\quad
+ T(s)=\tfrac12\int_0^1|\Theta_s(t)-1|\,dt,\quad J=\int_0^\infty T(s)\,ds.
+\]
+\textbf{Theorem.} Uniformly over all $\lambda>0$, as $n\to\infty$,
+\[
+ \boxed{\displaystyle d_n(\lambda)\sim
+ \frac{C(\lambda)}{C_\infty}\,\frac{H(q)}n\,\frac{\Psi(\alpha)}{cJ\alpha},
+ \qquad 1-d_n(\lambda)\sim1-\Psi(\alpha).}
+\]
+Here $\sim$ means that the supremum of the absolute deviation of each ratio from one tends to zero. In particular,
+\[
+ \begin{array}{ll}
+  \lambda/n\to\infty,\quad \lambda/n^2\to0
+     & d_n\sim cJ\lambda/n^2,\\[2pt]
+  \lambda/n^2\to\infty
+     &1-d_n\sim 2\E\sqrt D\,\sqrt{\log\alpha/\alpha}.
+ \end{array}
+\]
+The two equivalent formulas track both small probabilities and small overlaps. They need no arithmetic conjecture.
+
+\section*{2 \quad Fixed intensity and the boundary function}
+References [I] and [II] mean the bundled \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-246}{record-sum analysis} (\texttt{related-246.pdf}) and \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-242}{lattice expansions} (\texttt{support-01.pdf}). Use $d_m,K,r,\ell,e$ from [II], with $d_m$ the boundary coefficients, $K$ the signed profile and $r$ its interior sign change. In particular $K=0$ through 1, $K>0$ on $(1,r)$ and $K<0$ above $r$. Put
+\[
+ \nu=c(-\ell\delta_0+K(u)\,du),\quad
+ C(t)=\tfrac12\nn{\int\Pp(tu)\,d\nu(u)},\quad
+ C_\infty=c\int_1^r K(u)\,du.
+\]
+By [II, Sections 20--21], $C(t)$ is strictly increasing to $C_\infty$ and $nd_n(t)=C(t)+O(1/n)$ uniformly on compact positive intervals. Uniformity follows from the bounds on the first two derivatives there.
+
+For $t\downarrow0$, $nd_n(t)=t^2/2+O(t^3)$ uniformly in $n$. The upper bound follows from [II, Section 17]. For the lower bound take the event $\{1\}$ in the stop-loss formula of [II, Appendix B]. The second derivative of $tu e^{-tu}$ is $-2t^2+O(t^3u)$ for $u\ge0$. The density $4n[\E(u-D)_+-\E(u-X_n)_+]$ has first moment $2n(\E D^3-\E X_n^3)/3=5/3-4/(9n)$ by summing the third cumulants $1/3$ and $(n-1)(n-2)/(3n^2)$ and using both variances. Letting $n$ tend to infinity also gives $C(t)\sim t^2/2$.
+
+\subsection*{A signed vector on the lower sites}
+For $q>0$ and $k\ge0$ set
+\[
+ R_q(k)=\sum_{m\ge0}\Pp(qm)_k-1/q,\qquad
+ B_q=\sum_{m\ge0} d_m\Pp(qm)+c R_q,\qquad
+ H(q)=\frac{\nn{B_q}+c\int_1^\infty |K|}{2}.
+\]
+At $q=0$ use $R_0=\delta_0/2$ and $B_0=-c\ell\delta_0$. Thus $H(0)=C_\infty$ as $\int K=\ell$. We show that $H$ is continuous, strictly increasing and $H(q)\sim cJq$ at infinity. Finally let
+\[
+ \Psi(\alpha)=\int_0^\infty f(u)T(u/\alpha)\,du,\qquad
+ \Psi(0)=0,\qquad \Psi(+\infty)=1.
+\]
+
+\section*{3 \quad The intermediate approximation}
+We first prove, with $h=1/n$, uniformly for $\lambda\ge4$,
+\[
+ nd_n(\lambda)=H(q)+O\big(\lambda^{-1}+(1+q^2)/n\big). \tag{1}
+\]
+Write $P(y)=\Pp(qy)$. By [I, (7)] the signed difference multiplied by $n$ is
+\[
+ B_q+ch\sum_{m\ge0}K(mh)P(m)+O_{\ell^1}((1+q^2)/n). \tag{2}
+\]
+Indeed the only further error to estimate, apart from a factor $c$, is the sum minus the integral on $[n,\infty)$ of
+$F(y)=(\rho(y/n)-1)P(y)$. Work coordinatewise since the separate sum and integral need not be in $\ell^1$. For $j\ge1$,
+\[
+ \nn{P^{(j)}(y)}\le\min\{(2q)^j,(jq/y)^{j/2}\}.
+\]
+Differentiation gives a first difference times $q$. The norm of a first difference of $\Pp(t)$ is $\E|N-t|/t\le t^{-1/2}$ for $N\sim\Pp(t)$, also at most 2. Convolve $j$ copies at mean $qy/j$ and take one difference on each.
+
+\subsection*{Grid-aligned Euler summation}
+Apply fourth-order Euler--Maclaurin on intervals with endpoints at multiples of $n$. The endpoint values cancel since $F$ is continuous and $F(n)=0$. At infinity the derivatives vanish coordinatewise. The integrated fourth derivative costs $O(q^2/n)$ for the term where every derivative hits $P$, by integrating $q^2/y^2$. With $i=1,\ldots,4$ derivatives on $\rho(y/n)-1$, the cost is $O(n^{-3}\lambda^{(4-i)/2})$ by piecewise integrability of the derivatives of $\rho$. For the endpoint corrections of orders one and three only terms containing a derivative of $\rho$ survive. The sums of absolute jumps are $O(1/n+n^{-3}(1+\sqrt\lambda+\lambda))$, since the one-sided derivatives are bounded with summable suprema over unit intervals. All these bounds follow directly from the delay equation and factorial decay. They give (2) after summing the absolute remainders over the coordinates.
+
+The remaining steps in (1) are to separate the two terms of (2) in absolute mass, and to take the absolute value inside the second term to the indicated precision.
+
+\section*{4 \quad Separation of the signs}
+For $q>0$, $R_q(0)=(1-e^{-q})^{-1}-1/q$. For $k\ge1$,
+\[
+ R_q(k)=\frac1q\sum_{j\in\Z\setminus\{0\}}(1+2\pi i j/q)^{-k-1}.\tag{3}
+\]
+Periodize the continuous function $\mathbf1_{x\ge0}e^{-qx}(qx)^k/k!$ with period one. Integration gives the displayed Fourier coefficients, absolutely summable, so evaluation at zero proves (3). Write $a_j=(1+4\pi^2j^2/q^2)^{-1/2}$. Then
+\[
+ \sum_{k\ge1}a_j^{k+1}\le 2(q/(2\pi j))^2,\qquad
+ \sum_{k\ge M}|R_q(k)|\ll q(1+q^2)/M \quad (M\ge2).
+\]
+For the second bound use $a_j^{M-1}\ll q^2/(Mj^2)$ when $M\ge3$ by Bernoulli's inequality, or use the first bound for $M=2$.
+
+Split (2) at $k=\lceil\lambda/2\rceil$. The $R_q$ tail above the split costs $O((1+q^2)/n)$. In the $d$ sum, $m>n/4$ costs $O(1/n)$, and the rest leaks past the split by $O(e^{-b\lambda})$ by Poisson concentration, for an absolute $b>0$. The $K$ sum leaks below the split by the same order since $K$ vanishes through 1. These estimates bound the possible cancellation.
+
+To recover the norm of the $K$ sum, test against the sign changing from positive to negative at $k=\lambda r$. For $u=mh$ near $r$, the lost mass per unit weight is at most $2|K(u)|e^{-b\lambda(u-r)^2}$ by the Chernoff bound, with a possibly smaller $b$. Since $K(u)=O(|u-r|)$ here, its rectangle sum with mesh $h$ is $O(\lambda^{-1}+h/\sqrt\lambda)$ by the integral and variation of $|v|e^{-b\lambda v^2}$. Elsewhere the loss is exponentially small after summation. The triangle inequality supplies the reverse bound, and the rectangle sum for $|K|$ differs from its integral by $O(h)$. This proves (1).
+
+\subsection*{Continuity at finite $q$}
+The geometric bound for (3) gives locally uniform summable tails and the nonzero frequencies cost $O(q)$ in norm near zero. Thus $R_q$ is continuous in $\ell^1$ including zero, and so is $B_q$ by absolute summability of $d_m$.
+\section*{5 \quad The two ends of the boundary function}
+For the small end, (3) gives
+$R_q=\delta_0/2+q(\delta_0-\delta_1)/12+O_{\ell^1}(q^2)$.
+Indeed expand the zero coordinate, use $\sum_{j\ne0}(2\pi i j)^{-2}=-1/12$ at 1, and bound all higher coordinates by geometric series. By [II, Section 7],
+\[
+ d(z)=-c\beta+ce(1-z)+(1-z)^2 E(z),\qquad
+ \sum_{j\ge0}|[z^j]E(z)|<\infty.
+\]
+Here the coefficients of $E$ are negatives of the tails of $e_j$. Substituting $\Pp(q)$ for $z$ in the convolution algebra $\ell^1$ gives
+\[
+ B_q=-c\ell\delta_0+c(e+1/12)q(\delta_0-\delta_1)+O_{\ell^1}(q^2).
+\]
+Since $e+1/12<0$ by its elementary formula, $H(q)=C_\infty-c(e+1/12)q+O(q^2)$. Binomial thinning with parameter $0<p<1$ sends $B_q$ to $B_{pq}$, by thinning each Poisson term and the constant sequence $1/q$ separately. The latter becomes $1/(pq)$ by the negative binomial sum. For every $q>0$ both signs must be present, as thinning to a sufficiently small positive intensity exhibits both. Both signs contribute at zero upon any strict thinning, so the norm contracts strictly.
+
+\subsection*{The large end}
+For $s=(k+1)/q^2$ the expansion of each fixed frequency in (3) gives
+\[
+ qR_q(k)=\Theta_s((k+1)/q)-1+o(1)
+\]
+uniformly on $0<\epsilon\le s\le A<\infty$ as $q\to\infty$. Indeed $\Theta_s$ has Fourier coefficients $e^{-2\pi^2 j^2s}$ by the Gaussian transform. Each term before passage to the limit is bounded by $(1+2\pi^2\epsilon j^2)^{-1}$ by Bernoulli's inequality. On this interval averaging a continuous periodic function $F(s,qs)$ with mesh $1/q^2$ gives $\int_\epsilon^A\int_0^1F(s,t)\,dt\,ds$. The Riemann error vanishes by uniform continuity since the phase step is $1/q$. For the integral, freeze the first variable on intervals of length $1/q$.
+
+The large tail $k>Aq^2$ costs $O(q/A)$ by Section 4. Below $L=\lceil\epsilon q^2\rceil$ the norm costs at most $1+2L/q$ by the decreasing function $\PP(\mathrm{Pois}(t)<L)$ of integral $L$. Thus $\nn{R_q}/(2q)\to J$, proving $H(q)\sim cJq$.
+
+\section*{6 \quad The critical scale and the circle}
+Suppose $\alpha\to\alpha_0\in(0,\infty)$. The argument also applies to a bounded continuous probability density $f$ on $[0,\infty)$ with $f(x)\le C e^{-b x}$, $b>0$, and any probability law on $\{m/n:m\ge1\}$ with masses $p_{m,n}$ satisfying
+\[
+ \sum_{m\ge1}|p_{m,n}-f(m/n)/n|=o(1).\tag{4}
+\]
+In our case (4) holds by [I]. We compare the two count vectors on $a\le k/\lambda\le B$ for fixed $0<a<B<\infty$. Replacing the masses in (4) and including the zero site costs $o(1)$ in norm. For $y=k/\lambda$, the continuously mixed mass times $\lambda$ is $\E f(G)$ for a gamma variable of shape $k+1$ and rate $\lambda$, hence $f(y)+o(1)$ uniformly on the compact interval.
+
+For the discrete mixture, the corresponding scaled mass is
+\[
+ q\sum_{m\ge0} f(m/n)\Pp(qm)_k
+ = f(y)(1+qR_q(k))+o(1).
+\]
+Indeed $q\sum_m\Pp(qm)_k$ is uniformly bounded by Section 5. Outside $|m/n-y|\le\epsilon$, each summand without $f$ decreases away from the mode as a function of the mean, and the whole tail is bounded by the gamma tail plus one rectangle at each boundary. The gamma tail tends to zero by concentration, while the two rectangles are $O(q e^{-b_\epsilon\lambda})$ by Poisson concentration. On the remaining interval use uniform continuity, then let $\epsilon\downarrow0$.
+
+Apply the averaging in Section 5 with $s=(k+1)/q^2$, $y=\alpha s-1/\lambda$. After summation the limiting contribution to total variation is $\int_a^B f(y)T(y/\alpha_0)\,dy$. The excluded ends cost arbitrarily little as $a\downarrow0,B\uparrow\infty$. In fact the input laws converge weakly by (4) and Riemann sums, and conditional Poisson concentration on bounded input sets implies the same weak convergence for counts divided by $\lambda$. Thus
+\[
+ d_n(\lambda)\longrightarrow\Psi(\alpha_0).
+\]
+The critical scale depends on the bulk density and the grid. Its limit is insensitive to the first-order signed boundary coefficients.
+
+\section*{7 \quad Resolving individual sites}
+For $\alpha\to\infty$, even arbitrarily fast, assume (4) and the exponential density bound of Section 6. The overlap $1-d_n$ is the sum of the coordinatewise minima. Put $L=\log\alpha$ and fix $0<\epsilon<1$. Around every $x=m/n$, $m\ge1$, form the two windows
+\[
+ |k-\lambda x|\le (1\pm\epsilon)\sqrt{\lambda x L}.
+\]
+The minimum Poisson mean is $\lambda/n=n\alpha$, which dominates $L^3$. Thus the discrete mixture outside the union of the wider windows is at most $2\exp(-(1+\epsilon)^2 L(1+o(1))/2)=o(\sqrt{L/\alpha})$ by Chernoff, uniformly over the sites.
+
+For the continuous mixture the gamma representation bounds the mass at $k$ by $C\lambda^{-1}(1+b/\lambda)^{-k-1}$. Inside a window $k/\lambda\ge x/2$ for large $n$. Consequently the sum over windows with $x$ outside $[a,B]$ is bounded by a constant times
+\[
+ \sum_{x\notin[a,B]} e^{-b'x}
+ \left(\lambda^{-1}+\sqrt{x L/\lambda}\right),\qquad b'>0,
+\]
+where the sum runs over the positive grid sites. The first term gives $O(n/\lambda)=o(\sqrt{L/\alpha})$, and the second is arbitrarily small on that scale by taking $a$ small and $B$ large. Inside $[a,B]$ the windows are disjoint and the continuous mass is $(f(x)+o(1))/\lambda$ per site uniformly. Counting the integers in the wider windows and taking Riemann sums yields an upper limit for $(1-d_n)/\sqrt{L/\alpha}$ of at most $2(1+\epsilon)\int\sqrt{x}f(x)\,dx$.
+
+\subsection*{A matching lower bound}
+Use only narrower windows in $[a,B]$ with $f(x)\ge\eta>0$ and $p_{m,n}\ge f(x)/(2n)$. The latter condition removes $o(n)$ sites by (4). The contribution omitted by the former is $O_{a,B}(\eta)$ after scaling. Stirling's formula, with log remainder $O((1+L^{3/2})/\sqrt{\lambda x})=o(1)$, gives throughout a retained window
+\[
+ p_{m,n}\Pp(\lambda x)_k\gg_{a,B,\eta}
+ \frac1{n\sqrt{\lambda}}\,\alpha^{-(1-\epsilon)^2/2}\gg \lambda^{-1}.
+\]
+The ratio to $\lambda^{-1}$ diverges. Thus the minimum equals the continuous mass there. Repeat the count with $1-\epsilon$, then let $\eta,a,\epsilon$ decrease to zero and $B$ increase to infinity. This proves the overlap equivalent.
+
+\section*{8 \quad Matching the regimes}
+Convolution of the circle Gaussian with any positive-time circle Gaussian strictly decreases its distance from uniform, by strict cancellation of both signs of $\Theta_s-1$. Hence $\Psi$ increases strictly. Its endpoint limits are 0 and 1 by dominated convergence, using concentration at small $s$ and Fourier decay at large $s$. In fact $0<T(s)\le1$ and $T(s)=O(e^{-2\pi^2s})$ for $s\ge1$, so $0<J<\infty$ and
+\[
+ \Psi(\alpha)=cJ\alpha+O(\alpha e^{-2\pi^2/\alpha})\quad(\alpha\downarrow0)
+\]
+by changing variables to $s=u/\alpha$ and using $\rho=1$ up to 1.
+
+As $s\downarrow0$ the overlap $1-T(s)$ is asymptotic to $2\sqrt{s\log(1/s)}$. On $[-1/2,1/2]$ omitting the other Gaussian images costs exponentially little in integral. The central Gaussian crosses height one at $\pm\sqrt{s\log(1/(2\pi s))}$ and its tail beyond the crossings is $O(\sqrt{s/\log(1/s)})$ by the Gaussian tail bound. This also gives the all-$s$ bound $1-T(s)\ll\sqrt{s(1+\log^+(1/s))}$. Dominated convergence with weight $\sqrt u(1+\sqrt{|\log u|})f(u)$ gives
+\[
+ 1-\Psi(\alpha)\sim 2\E\sqrt D\,\sqrt{\log\alpha/\alpha}
+ \qquad(\alpha\to\infty).
+\]
+
+\subsection*{Proof of uniformity}
+Take any intensity sequence and pass to a subsequence where $\lambda,q,\alpha$ have limits in the extended positive half-line including zero. At finite $\lambda$ use Section 2, including the relative estimate near zero. If $\lambda\to\infty$ and $\alpha\to0$, the error in (1) divided by $H(q)$ tends to zero since $H(q)\asymp1+q$. In both cases the two ratios in Section 1 tend to one. For a positive finite limit of $\alpha$, use Section 6 and $H(q)\sim cJq$. At infinity use Section 7 and the last display. This exhaustive subsequence test proves both uniform assertions.
+
+\subsection*{Relation to earlier bounds}
+{\small [I] uses the record-position model and its local expansion. [II] proves fixed-intensity results and a finite-$n$ bound. For the relation between convex order and probability metrics see \href{https://doi.org/10.1239/AAP/1025131222}{Boutsikas and Vaggelatou (2002)}. A direct proof of Daly's inequality, including the Stein factor, and an exact finite formula for $0<\lambda\le1/4$ appear in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-240}{PC-NTC-01-240}. We do not require that formula here.}
+\end{document}

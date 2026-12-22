@@ -1,0 +1,14 @@
+[
+  {
+    "engine": "python",
+    "path": "support/case-01/verify_partitions.py",
+    "requires": "",
+    "args": []
+  },
+  {
+    "engine": "python",
+    "path": "support/case-02/verify_thresholds.py",
+    "requires": "",
+    "args": []
+  }
+]

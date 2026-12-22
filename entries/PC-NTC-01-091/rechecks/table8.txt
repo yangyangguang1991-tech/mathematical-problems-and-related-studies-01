@@ -1,0 +1,6 @@
+Independent check below 50000: 282
+m prime composite
+3 10 4
+4 28 56
+5 152 361
+6 837 2812

@@ -1,0 +1,37 @@
+{
+  "id": "PC-NTC-01-051",
+  "title": "Complete-graph reliability and A052121",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Covering sequences and network reliability"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "Independent edge parameters give sharp zero-free radii of one half for complete graphs and one third after deleting a matching. This bounds the moduli of all roots of the tree inversion polynomials by two.",
+  "sources": [
+    {
+      "name": "evidencepress.org",
+      "identifier": "complete-graph-reliability-zeros",
+      "url": "https://evidencepress.org/releases/complete-graph-reliability-zeros/"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A052121",
+      "url": "https://oeis.org/A052121/internal"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "PC-NTC-01-217",
+  "title": "Three families of Plouffe constants and partition identities",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Partitions and combinatorial identities"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For the values in A388933, A388800 and A388471 we determine the complete ideal of polynomial relations over the algebraic numbers, even after adjoining pi. A two-column matrix gives the transcendence degree for products at rationally related imaginary quadratic arguments.",
+  "sources": [
+    {
+      "name": "OEIS",
+      "identifier": "A388933",
+      "url": "https://oeis.org/A388933/internal"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A388800",
+      "url": "https://oeis.org/A388800/internal"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A388471",
+      "url": "https://oeis.org/A388471/internal"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

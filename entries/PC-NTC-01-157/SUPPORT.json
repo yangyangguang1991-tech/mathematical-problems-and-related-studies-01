@@ -1,0 +1,22 @@
+[
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-01/base.py"
+  },
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-01/probcheck.py"
+  },
+  {
+    "engine": "python",
+    "args": [
+      "11"
+    ],
+    "requires": "numpy and gmpy2",
+    "path": "support/set-01/sieve.py"
+  }
+]

@@ -1,0 +1,8 @@
+Positive and two-sided factors, prefix match, count
+1 1 False 622
+1 1 True 3818
+2 1 True 4463
+2 2 False 1
+2 2 True 20584
+4 2 True 1232
+Strict prefix gcds brought to equality by additional terms 623

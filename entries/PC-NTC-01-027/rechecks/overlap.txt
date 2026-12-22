@@ -1,0 +1,4 @@
+Strict margins approaching the even-length exponent: 20
+Patterns and identity atoms: 186 672
+Local correlations including coincidences: 2238
+Subset laws by coset and cardinality: 154

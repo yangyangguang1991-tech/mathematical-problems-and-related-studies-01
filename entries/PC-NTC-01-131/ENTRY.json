@@ -1,0 +1,35 @@
+{
+  "id": "PC-NTC-01-131",
+  "title": "Uniform bounds for common complex zeros",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Exponential sums and recurrence zeros"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "For a coprime family with linear phases the number of common complex zeros is bounded in terms of total order. A norm argument extends the estimate to phases proportional to one polynomial with arbitrary polynomial coefficients.",
+  "sources": [
+    {
+      "name": "math.mit.edu",
+      "identifier": "schanuel",
+      "url": "https://math.mit.edu/~drew/schanuel/"
+    },
+    {
+      "name": "DOI",
+      "identifier": "10.4171/CMH/328",
+      "url": "https://doi.org/10.4171/CMH/328"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

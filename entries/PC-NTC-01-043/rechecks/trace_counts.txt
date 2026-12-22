@@ -1,0 +1,2 @@
+Carmichael inputs through 200000 22
+quadratic local checks including seven extra prime coordinates [('exceptional', 65), ('regular', 247)]

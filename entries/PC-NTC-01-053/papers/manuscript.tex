@@ -1,0 +1,132 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Orders of vanishing of exponential sums at algebraic frequencies},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-053}{PC-NTC-01-053}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Orders of vanishing of exponential sums at algebraic frequencies\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For a sum with integer coefficients and exponents $a+imb$ we prescribe the excess order of vanishing at the origin as the nonzero real algebraic parameter $m$ varies. Rational conjugacy of $im$ gives the only obstruction. We determine the least generic order, and achieve it with no further real zeros at these frequencies. A second construction locates all additional real zeros at arbitrary frequencies.\par\medskip
+
+\section*{The classification and the least order}
+Write $\mathcal A=(\overline{\mathbb Q}\cap\mathbb R)\setminus\{0\}$.
+Consider a nonempty finite sum
+\[
+ f_m(t)=\sum_j c_j e^{(a_j+imb_j)t},\qquad c_j,a_j,b_j\in\mathbb Z,
+ \qquad c_j\ne0,\quad a_j\ \text{pairwise distinct}.
+\]
+Let $\nu(m)$ be its order at zero, taking order zero for a nonzero value. For real $m$ the function is never identically zero, since its term of largest real exponent dominates at $+\infty$.
+
+\textbf{Theorem 1.} Let $h:\mathcal A\to\mathbb Z_{\ge0}$ have finite support. There is a sum as above and an integer $v\ge0$ such that $\nu(m)=v+h(m)$ on $\mathcal A$ if and only if
+\[
+ im,\ im'\ \text{conjugate over }\mathbb Q\quad\Longrightarrow\quad h(m)=h(m').
+ \tag{1}
+\]
+In the admissible case let $H_0$ be the product of the distinct primitive minimal polynomials of the $im$ for which $h(m)>0$, normalized to positive leading coefficient. The minimum $v$ is $d=\deg H_0$. One can realize every $v\ge d$ while excluding every nonzero real zero for all $m\in\mathcal A$.
+
+\textbf{Lower bound.} Put $T_r(W)=\sum_j c_j(a_j+b_jW)^r$, so $f_m^{(r)}(0)=T_r(im)$. The first nonzero polynomial $T_v$ exists by the distinctness of the $a_j$ and the Vandermonde determinant at $W=0$. It gives the order outside a finite set. Conjugates annihilate exactly the same rational polynomials. Moreover $H_0$ divides $T_v$, whose degree is at most $v$.
+
+\textbf{Interpolation at the minimum.} For empty support take $f_m(t)=1$ at order zero. Otherwise put $H=\max h$, $R=d+H$, $k=R+1$. For $0\le j\le H$ let $H_j$ be the product of the distinct minimal polynomials for which the prescribed excess exceeds $j$. In particular $H_H=1$. First allow rational coefficients. Prescribe
+\[
+ T_r=0\quad (r<d),\qquad T_{d+j}=H_j\quad(0\le j\le H). \tag{2}
+\]
+These data specify arbitrary values for the sums $\sum c_\nu a_\nu^p b_\nu^q$ with $p+q\le R$, by dividing the coefficient of $W^q$ in $T_{p+q}$ by $\binom{p+q}q$.
+
+In the variables $U,Z$ start with the monomial $U^{k^2}Z^k$ of coefficient one. Subtract its moments from (2). Solve for the remaining coefficients on
+\[
+ (a,b)=(kb+j,b),\qquad 0\le b\le R,\quad 0\le j\le R-b .
+\]
+There are $\binom{R+2}2$ nodes with distinct first coordinates, all below $k^2$. Evaluation of polynomials of total degree at most $R$ at these nodes is invertible. Indeed the restriction to $b=0$ of a polynomial in the kernel vanishes at $R+1$ points. Divide by $b$, then successively by $b-1,b-2,\ldots,b-R$ using the remaining rows. The total degree forces the original polynomial to vanish. The transposed evaluation map therefore solves the moment problem over $\mathbb Q$.
+
+\section*{Excluding further real zeros}
+Clear denominators by a positive integer $M$, obtaining $P(U,Z)$ with leading coefficient $MU^{k^2}$ in $Z$. Its moments are $M$ times (2). For an integer $c$ set
+\[
+ P_c(U,Z)=P(U,Z)+cU^{k^2+1}(U-1)^k,\qquad
+ P_c^*(U,Z)=Z^kP_c(U,Z^{-1}).
+\]
+The new exponents in $U$ are disjoint from the old ones, and substituting $U=e^t$, $Z=e^{imt}$ leaves the moments through order $R$ unchanged. Discard any zero coefficients.
+
+Among $c=1,\ldots,2k+1$ at least one gives relatively prime polynomials $P_c(2,Z),P_c^*(2,Z)$. In fact a common root cannot be zero because $P_c^*(2,0)=M2^{k^2}$. Every other common root must annihilate
+\[
+ Z^k\big(P(2,Z)-P(2,Z^{-1})\big).
+\]
+This has degree $2k$ and nonzero leading coefficient. Each of its roots excludes at most one $c$ by the first equation.
+
+For this choice the resultant in $Z$ is a nonzero polynomial in $U$. To see this even if the reciprocal drops degree, use the Sylvester determinant with formal degrees $k,k$. At $U=2$ the first polynomial retains degree $k$ and the second is nonzero at all its roots, so the product formula is nonzero. For real $t,m$, the relation $P_c(e^t,e^{imt})=0$ also gives $P_c^*(e^t,e^{imt})=0$ by conjugation. Thus $u=e^t$ is algebraic and $z=e^{imt}$ is algebraic as well, since $Mu^{k^2}\ne0$. If $t\ne0$ and $m\in\mathcal A$, the Gelfond--Schneider theorem makes $u^{im}$ transcendental, a contradiction. Here $u>0$, $u\ne1$ and the real logarithm is used.
+
+The first nonzero moment at $im$ now occurs at $d+h(m)$ by (1) and (2). The construction uses at most $\binom{R+2}2+k+2$ terms. Increasing the baseline by $s\ge1$ is possible by multiplication by $(e^{Lt}-1)^s$, with integral $L$ larger than the original spread of the real exponents. The translated supports are disjoint and the new factor has no nonzero real zero. This proves Theorem 1.
+
+\textbf{Examples.} Prescribing excess two at $\pm\sqrt2$ and one at $\pm\sqrt3$ requires baseline four. The three target polynomials are $(W^2+2)(W^2+3)$, $W^2+2$ and $1$. The program \texttt{minimum\_order.py} produces $37$ terms with scale $1440$ and $c=1$. For excess five at $\pm\sqrt2$ alone the least baseline is two. The intervening target polynomials can also be set to zero for this example, since the first nonzero value at the exceptional pair is still at order seven.
+
+\section*{A product with explicit zeros at every real frequency}
+For nonempty support take the polynomial $Q$ formed from $H_0$ by raising each distinct factor to its prescribed excess. More generally let $Q(W)=q_D\prod_w(W-w)\in\mathbb Z[W]$ have positive degree $D$, with roots repeated in the product. Write $\mu(w)$ for the multiplicity, zero away from the roots. Choose a positive integer $S>2\max_w|w|$ and $L=(D+1)S$. Set
+\[
+ A=LU^SZ-DS-SU^L,\quad B=U^L-1,\qquad
+ P=B^D Q(A/B)=q_D\prod_w\big(LU^SZ-(DS-w)-(S+w)U^L\big).
+\]
+The homogeneous expression has integer coefficients. It defines another sum by $U=e^t,Z=e^{imt}$.
+
+\textbf{Theorem 2.} The sum has $\binom{D+2}2$ terms with distinct real exponents. Its order at zero is $D+\mu(im)$ for every real $m$. Every nonzero algebraic real frequency has no other real zero.
+
+Indeed let $\alpha=DS-w,\ \beta=S+w$. For real $w$ the coefficients of $\alpha+\beta X+LY$ are positive. For a nonreal conjugate pair their product has all six coefficients positive, since $\Re\alpha,\Re\beta>0$ and
+\[
+ \Re(\alpha\overline\beta)=DS^2+(D-1)S\Re w-|w|^2>0.
+\]
+Every monomial $X^\ell Y^j$ with $\ell+j\le D$ therefore occurs. Substituting $X=U^L,Y=-U^SZ$ and multiplying by $(-1)^Dq_D$ gives distinct real exponents $S(j+(D+1)\ell)$.
+
+Each factor at time $t$ is $Le^{St}(e^{imt}-g_w(t))$ with
+\[
+ g_w(t)=\frac{\alpha e^{-St}+\beta e^{DSt}}{L}.
+\]
+Here $g_w(0)=1$, $g_w'(0)=w$ and $g_w''(0)-w^2=\alpha\beta\ne0$. The factor has order one except for $im=w$, when it has order two. Also
+\[
+ L^2|g_w(t)|^2=|\alpha|^2e^{-2St}
+ +2\Re(\alpha\overline\beta)e^{(D-1)St}+|\beta|^2e^{2DSt}.
+\]
+The squared modulus is strictly convex and tends to infinity at both ends. Its derivative at zero is $2\Re w$. If $\Re w=0$, only $t=0$ has modulus one. Otherwise there is one further crossing $t_w$, of sign opposite to $\Re w$. The modulus equation is a nontrivial Laurent polynomial equation in $u_w=e^{t_w}$ with algebraic coefficients. Both $u_w$ and $z_w=g_w(t_w)$ are algebraic. Gelfond--Schneider excludes the crossing for $m\in\mathcal A$, as before.
+
+\textbf{All remaining frequencies.} For each distinct root with $\Re w\ne0$ let
+\[
+ \Lambda_w=\{(\arg z_w+2\pi j)/t_w:j\in\mathbb Z\}.
+\]
+The choice of argument has no effect. Each such factor contributes a zero at $t_w$ precisely for $m\in\Lambda_w$. This zero of the factor is simple, since the derivative of the squared modulus is nonzero at the crossing while $|e^{imt}|$ is constant. For fixed $t\ne0$, $g_w(t)$ is affine in $w$ with nonzero real slope $(e^{DSt}-e^{-St})/L$. Thus distinct roots cannot contribute the same nonzero time for fixed $m$. The two counts are
+\[
+ \begin{aligned}
+ N_{\rm distinct}(m)&=1+\sum_{\Re w\ne0}\mathbf 1_{\{m\in\Lambda_w\}},\\
+ N_{\rm total}(m)&=D+\mu(im)+\sum_{\Re w\ne0}\mu(w)\mathbf 1_{\{m\in\Lambda_w\}},
+ \end{aligned}
+\]
+where both sums run over distinct roots. At $m=0$ the crossing requires $g_w(t_w)=1$, hence $w$ real by the slope calculation. Conversely $g_w$ is positive for real $w$, so precisely the nonzero real roots contribute.
+
+For $Q=(W^2+2)^2(W^2+3)$ the $28$-term product has just the origin at every real frequency, now with baseline six. For $Q=W^4-2$ there are $15$ terms and $m=0$ gives three distinct zeros of total multiplicity six. The script \texttt{verify.py} in the frequency directory expands products and checks successive common factors of the Taylor polynomials.
+
+\section*{Relation to the real-zero problem}
+\href{https://journals.msp.org/mscand/article/download/348/347/379\#page=18}{Fr\"oberg and Shapiro, Problem 7}, ask for a bound depending only on the number of terms. See also \href{https://staff.math.su.se/shapiro/Articles/RealRoots.pdf\#page=2}{Shapiro, Problem 3}. The five-term examples in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-124}{PC-NTC-01-124} address that bound. The present classification concerns variation of the order at one point and allows the number of terms to vary. It does not minimize the number of terms. The two supplements treat a signed set of bases and a restricted family of bilinear factors. For more general reflection factors see \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-125}{PC-NTC-01-125}.
+\end{document}

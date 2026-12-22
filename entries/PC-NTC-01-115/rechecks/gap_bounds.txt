@@ -1,0 +1,6 @@
+Gap range 57/100 57/100 57/25 verified
+Gap range 7/20 7/4 7/4 verified
+Gap range 3/5 9/5 9/5 verified
+Norm inequalities and endpoint tests verified
+Quadratic witness verified
+Exact sets in a window of 32, four points 11200 five points 280

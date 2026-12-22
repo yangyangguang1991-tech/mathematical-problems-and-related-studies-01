@@ -1,0 +1,7 @@
+function choose(n,k){let a=1n;for(let i=1;i<=k;i++)a=a*BigInt(n-i+1)/BigInt(i);return a}
+function build(nmax){let ps=[[],[1n]];for(let n=2;n<=nmax;n++){let a=Array(n*(n-1)/2+1).fill(0n);a[0]=1n;for(let k=1;k<n;k++){let c=choose(n-1,k-1),o=k*(n-k);for(let j=0;j<ps[k].length;j++)a[j+o]-=ps[k][j]*c}ps.push(a)}return ps}
+function shift(a){let b=a.slice();for(let j=b.length-2;j>=0;j--)for(let i=j;i<b.length-1;i++)b[i]+=b[i+1];return b}
+function varcount(a){let last=0,n=0;for (let x of a){let s=x<0n?-1:x>0n?1:0;if(s){if(last*s<0)n++;last=s}}return n}
+function test(a){let b=a.map((v,j)=>j%2?-v:v),at1=b.reduce((x,y)=>x+y,0n);let l=shift(b.slice().reverse()).reverse(), r=shift(b);return [varcount(l),Math.sign(Number(at1>0n)-Number(at1<0n)),varcount(r)]}
+function cert(b){let n=0,branches=0,bd=0,depth=0;let stack=[[b,'']];let leaves=[];while(stack.length){let [v,k]=stack.pop();let s=varcount(v);if(s<=1){leaves.push([k,s]);n+=s;depth=Math.max(depth,k.length);continue}if(k.length>40)throw Error('depth');let at=v.reduce((x,y)=>x+y,0n);if(!at)throw Error('rational boundary root');branches++;stack.push([shift(v),k+'R']);stack.push([shift(v.slice().reverse()).reverse(),k+'L']);}return {n,branches,depth,leaves}}
+const nmax=Number(process.argv[2]||64);if(!Number.isSafeInteger(nmax)||nmax<2)throw Error("bad bound");const rows=build(nmax).slice(2).map((a,i)=>{let n=i+2,c=cert(a.map((v,j)=>j%2?-v:v));if(c.n!==+(n%4===0||n%4===3))throw Error("unexpected at "+n);return {graph_order:n,negative_zeros:c.n,leaves:c.leaves}});console.log(JSON.stringify(rows,null,2));

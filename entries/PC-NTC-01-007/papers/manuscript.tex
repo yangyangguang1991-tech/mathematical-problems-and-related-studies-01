@@ -1,0 +1,147 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,mathtools,fancyhdr,microtype,xcolor,hyperref,xurl}
+\usepackage{geometry}
+\definecolor{ink}{HTML}{154F52}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},pdftitle={Simultaneous dominance in prime fields}}
+
+\raggedbottom\allowdisplaybreaks
+\widowpenalty=8000\clubpenalty=8000
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\G}{\mathbb F_p^\times}
+\newcommand{\reff}[2]{\href{#1}{#2}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Simultaneous sum and product dominance in prime fields},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-007}{PC-NTC-01-007}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Simultaneous sum and product dominance in prime fields\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For a prime $p$ we determine when a subset of $\G$ can have both more sums than differences and more products than quotients. The exact threshold is $p=23$ and the maximum cardinality is $(p-3)/2$. An explicit construction uses odd representatives with seven changes, except at $p=29$. We also give an exponential lower bound for the number of such subsets.
+\par\medskip
+\section{The extremal problem}
+For $A\subseteq\G$, form the four images of ordered pairs in $A^2$ under addition, subtraction, multiplication and division, respectively. The two inputs may coincide. Following the question in Section 7 of Shetty and Shankar \cite{ss}, call $A$ simultaneously dominant when
+\begin{equation}
+ |A+A|>|A-A|\qquad\text{and}\qquad |AA|>|A/A|. \label{goal}
+\end{equation}
+
+\begin{thm}\label{prime}
+A simultaneously dominant set in $\G$ exists if and only if $p\ge23$. For every such prime the largest possible cardinality is $(p-3)/2$.
+\end{thm}
+For instance, in $\F_{23}$ take $A=\{1,2,3,5,13,14,16,22\}$. Direct enumeration gives
+\[
+\begin{array}{rlrl}
+\F_{23}\setminus(A+A)&=\{11,20,22\},&
+\F_{23}\setminus(A-A)&=\{5,7,16,18\},\\
+\F_{23}^\times\setminus AA&=\varnothing,&
+\F_{23}^\times\setminus(A/A)&=\{4,6\}.
+\end{array}
+\]
+The set is $12(H+2)$ modulo 23 for the additive model
+$H=\{0,1,2,3,4,7,8,19\}$ of Herrmann \cite{herr}. Translation preserves the additive inequality but can change the multiplicative one, so the choice of translate matters. The signed-integer problem in Chu \cite{chu} and the positive-integer problem of Bloom \cite{bloom} impose different conditions. For a signed example and the small-cardinality analysis see the enclosed companion paper \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-001}{PC-NTC-01-001}.
+
+\section{The upper bound and the finite end of the range}
+Suppose \eqref{goal} holds. In characteristic two sums and differences coincide. For odd $p$, choose a missing difference $\delta\ne0$. Arrange the field in cyclic order with step $\delta$. Every cyclic gap between selected vertices is at least two, whence $|A|\le(p-1)/2$. In the equality case all gaps would be two except for one gap of three. Starting after this gap gives an arithmetic progression of step $2\delta$, whose sum and difference sets both have $2|A|-1$ elements. This contradiction proves the asserted upper bound.
+
+Multiplying by an element of $\G$ preserves all four cardinalities. For a nonempty set we can therefore insist that $1\in A$. The following table gives an exhaustive check for $p<23$.
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+$p$&2&3&5&7&11&13&17&19\\
+\midrule
+Subsets containing 1&1&2&8&32&512&2048&32768&131072\\
+Satisfying \eqref{goal}&0&0&0&0&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The code in \file{modular.py} visits the $2^{p-2}$ subsets by appending elements in increasing order. At each extension by $x$ it inserts $2x,0,x^2,1$ in the respective images and processes the pairs $(x,y)$ and $(y,x)$ for every old element $y$. The separate program \file{countsmall.py} recomputes each image from scratch.
+
+At $p=23$ the same normalization gives $2^{21}$ sets. To recover counts of all sets of size $k$, multiply each normalized count by $22/k$. Indeed dilation acts transitively on nonzero elements, and each $k$-set has $k$ choices of a marked element. The program \file{count23.py} finds $15,224$ product-dominant sets in total. Exactly 154 satisfy both inequalities, with 22 of size eight, 66 of size nine and 66 of size ten.
+
+\section{A construction attaining the bound}
+For $p\ge23$ other than 29 put
+\[
+ J=\{5,7,\ldots,p-6\},\qquad A_p=J\cup\{2,p-3,p-1\}.
+\]
+For the exceptional prime take
+\[
+ A_{29}=\{1,3,5,7,9,11,14,16,19,21,23,25,27\}.
+\]
+In the generic construction, $J$ omits four of the $(p-1)/2$ odd representatives. The three inserted elements are even, so $|A_p|=(p-3)/2$. The set contains neither adjacent nor opposite residues. Indeed the neighbors and negatives of the three inserted elements lie outside $A_p$, and two members of $J$ cannot be opposite or adjacent. Thus $\pm1$ are absent from the difference set and $-1$ is absent from the quotient set.
+
+The sums in $J+J$ cover the even representatives $10,\ldots,p-1$ and the odd representatives $1,\ldots,p-12$. The missing small even representatives $2,4,6,8$ occur in $J+(p-3)$. The odd representatives $7,\ldots,p-4$ occur in $J+2$, and $(p-1)+(p-1)=p-2$ in the field. Hence $A_p+A_p=\G$.
+
+For the 1,892 primes in $23\le p<16384$, the finite calculation in \file{modular.py} checks cardinality, absence of adjacent and opposite pairs, and coverage of all nonzero elements by both sums and products, with the separate set at 29. The sum check uses cyclic rotations of a bit mask. For products the program enumerates the powers of a generator of $\G$ and adds exponents modulo $p-1$. The generator test uses each distinct prime divisor of $p-1$. A second check in \file{products.py} uses ordinary modular multiplication.
+
+\subsection{Coverage for the remaining primes}
+Fix $t\in\G$. In the notation of Bourgain, Cochrane, Paulhus and Pinner \cite{bcpp}, $N_{-1}(-t)$ counts even representatives $x$ for which $-t/x$ has odd representative. The map $x\mapsto(u,v)=(-x,-t/x)$ gives exactly the ordered representations $uv=t$ with both representatives odd. By Theorem 1.1, equation (1.4) and the odd-exponent estimate following it, using $\Phi(-1)=1$ and $\Phi(-1,1)\le2\sqrt p$, we have
+\[
+ \left|N_{-1}(-t)-\frac p4\right|
+ \le \frac{\log(5p)}{2\pi}
+       +\frac{2\sqrt p\,\log^2(5p)}{\pi^2}.
+\]
+For $p\ge16384$ both $\log(5p)/p$ and $\log^2(5p)/\sqrt p$ decrease, as follows by differentiation. At $p=16384$ we have $\log(5p)<23/2$ and $\pi>3$. The first inequality follows, for instance, by retaining the terms through degree 16 in the exponential series for $e^{23/2}$. The right-hand side divided by $p$ is less than
+\[
+ \frac{23}{196608}+\frac{529}{2304}<\frac{15}{64}.
+\]
+Consequently $N_{-1}(-t)>p/64>8$. Removing $1,3,p-4,p-2$ destroys at most eight ordered representations, since any given element can occur at most once in each coordinate for fixed product $t$. Thus $JJ=\G$. Together with the finite checks this proves Theorem~\ref{prime}.
+
+\section{Many solutions}
+\begin{thm}
+For $p\ge8192$ at least $\tfrac12(4/3)^{(p-1)/10}$ subsets of $\G$ satisfy \eqref{goal}.
+\end{thm}
+\begin{proof}
+Join each nonzero residue to the distinct nonzero members of $\{x-1,x+1,-x\}$, where $x$ denotes that residue. This simple graph has degrees between one and three. Assign independent uniform labels in $[0,1]$ and keep the vertices whose labels are strictly smaller than those of all their neighbors. The retained set is independent. If it realizes every nonzero sum and product, then the missing differences $\pm1$ and missing quotient $-1$ give \eqref{goal}.
+
+Two distinct nonadjacent vertices are both kept with probability at least $1/16$. Given their labels $u,v$, each common neighbor must exceed $\max(u,v)$, which has conditional probability at least $(1-u)(1-v)$. Multiplying over distinct neighbors and integrating gives the lower bound
+$1/((1+\deg x)(1+\deg y))$.
+
+For a target sum $s\ne0$, start from the involution $x\mapsto s-x$. Exclude $0,s$, at most one fixed point and at most two inputs whose partners differ by one. Opposite partners are impossible. This leaves a matching of at least $(p-5)/2$ eligible pairs. For a target product $t\ne0$ use $x\mapsto t/x$ on $\G$. The conditions $x=y$, $x=-y$, $x-y=1$ and $x-y=-1$ each exclude at most two inputs by quadratic equations. At least $(p-9)/2$ pairs remain.
+
+For either matching, select a pair and delete all pairs with an endpoint at graph distance at most two from one of its endpoints. Each ball of radius two has at most $1+3+6=10$ vertices and each vertex belongs to at most one matching pair. Hence one selection removes at most 20 pairs including itself. The process yields at least $(p-9)/40$ pairs whose retention events use disjoint sets of labels. Independence holds across these selected pairs. The failure probability for any one target is at most $\exp(-(p-9)/640)$. By the union bound the probability that some target fails is at most
+\[
+ 2(p-1)\exp(-(p-9)/640)<1/2.
+\]
+Indeed the expression decreases for $p\ge8192$, and at the endpoint $(p-9)/640>12$ and $e^{12}>(5/2)^{12}>32768$.
+
+Finally choose vertices greedily at mutual distance at least three. This gives at least $(p-1)/10$ vertices whose retention indicators are independent. Each retention probability is between $1/4$ and $1/2$, so the probability of any specified outcome for these indicators is at most $(3/4)^{(p-1)/10}$. This also bounds the probability of any specified retained set. Dividing the lower bound $1/2$ on the total success probability by the latter upper bound proves the claim.
+\end{proof}
+
+For related forbidden-graph methods for product and quotient comparisons in finite groups, see \cite{amit}. Here the same random set must satisfy both additive and multiplicative requirements.
+
+\begin{thebibliography}{9}
+\bibitem{ss} A. Shetty and B. R. Shankar, \href{https://jangjeonopen.or.kr/public/upload/1730504359-pjms27-4-\%20\%2818\%29.pdf\#page=9}{When sets can or cannot be product-dominant}, Proc. Jangjeon Math. Soc. 27 (2024), 743--752, p.~751.
+\bibitem{herr} Y. Herrmann, \href{https://arxiv.org/html/2608.22189v2}{A classification of small MSTD sets in arbitrary fields}, Theorem 1.4.
+\bibitem{chu} H. V. Chu, \href{https://arxiv.org/pdf/1908.00057v3\#page=13}{On sets with more products than quotients}, Section 6.
+\bibitem{bloom} T. Bloom, \href{https://arxiv.org/pdf/1406.3558v13\#page=32}{CANT problem 2014.3.2}.
+\bibitem{bcpp} J. Bourgain, T. Cochrane, J. Paulhus and C. Pinner, \href{https://math.k-state.edu/about/personal/pinner/lehmer11.pdf\#page=2}{On the parity of $k$-th powers mod $p$. A generalization of a problem of Lehmer}, Theorem 1.1. \href{https://doi.org/10.4064/aa147-2-6}{Journal article}.
+\bibitem{amit} Y. Amit et al., \href{https://arxiv.org/abs/2610.12912}{Product and quotient set dominance in finite groups}.
+\end{thebibliography}
+\end{document}

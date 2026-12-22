@@ -1,0 +1,30 @@
+{
+  "id": "PC-NTC-01-012",
+  "title": "Theorem 3.12 of Bower and collaborators",
+  "type": "Correction",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Additive and multiplicative sets"
+  ],
+  "status": "Correction proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "Negative squares are exactly the exceptions to the stated pair of conclusions. The reversed character condition requires a different dyadic factor, even for some nonsquares.",
+  "sources": [
+    {
+      "name": "math.colgate.edu",
+      "identifier": "n31.pdf",
+      "url": "https://math.colgate.edu/~integers/n31/n31.pdf#page=11"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

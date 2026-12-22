@@ -1,0 +1,6 @@
+Input classes 87750
+Inverse 2 3 1 cost threshold 80 words 3833 groups 97
+Inverse 3 2 1 cost threshold 48 words 2224 groups 53
+Inverse 5 6 4 cost threshold 125 words 1410 groups 139
+Inverse 4 3 -3 cost threshold 39 words 3140 groups 93
+Five scaled digit sets checked.

@@ -1,0 +1,12 @@
+Coprime harmonic steps and extension verified 3360
+Local factor, tenths of shift, lower margin in thousandths 2 128/175 18 970
+Local factor, tenths of shift, lower margin in thousandths 6 64/175 21 3036
+Local factor, tenths of shift, lower margin in thousandths 10 96/175 21 1783
+Local factor, tenths of shift, lower margin in thousandths 14 64/105 21 649
+Local factor, tenths of shift, lower margin in thousandths 30 48/175 24 3904
+Local factor, tenths of shift, lower margin in thousandths 42 32/105 24 2738
+Local factor, tenths of shift, lower margin in thousandths 70 16/35 24 1460
+Local factor, tenths of shift, lower margin in thousandths 210 8/35 28 1293
+Through 1048576 upper numerators with denominator 1000000000000 [351359236349, 103812812, 1362623402, 42046015] 352867718578
+Upper millionths beyond the cutoff 1120
+Total strictly below 88/100

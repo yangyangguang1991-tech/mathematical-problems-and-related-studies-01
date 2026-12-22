@@ -1,0 +1,32 @@
+{
+  "A053253": {
+    "url": "https://oeis.org/A053253",
+    "count": 50,
+    "digest": "29e217b02f594e083a87b2c59a99658867b9da775327a73699544aed655a8c97"
+  },
+  "A053254": {
+    "url": "https://oeis.org/A053254",
+    "count": 62,
+    "digest": "b41e4a1e3afff46922c5c6cc9adf6dc02a3000a006bb4c763360c93e71203611"
+  },
+  "A067357": {
+    "url": "https://oeis.org/A067357",
+    "count": 63,
+    "digest": "906f98bb316a92a24c7fa5cc02d1b310c973c06cdf3f8b105725a900ee902740"
+  },
+  "A085140": {
+    "url": "https://oeis.org/A085140",
+    "count": 51,
+    "digest": "486eb32abf6fc88b69643870b184c3dfd2e332cf049add6d832cedb34aac6494"
+  },
+  "A376628": {
+    "url": "https://oeis.org/A376628",
+    "count": 66,
+    "digest": "22f1bbc742477519dd971bd646fd9497c70bf51ae840a549a53a13eeaae2e887"
+  },
+  "A388471": {
+    "url": "https://oeis.org/A388471",
+    "count": 87,
+    "digest": "cf24f9b0c87f9cb87d7e88231278e9a4171f58165175d7ac94e2e4a8cff14f65"
+  }
+}

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+type: dataset
+message: "Cite this work by author, entry identifier, title and version. Cite the original sources separately."
+title: "PC-NTC-01-168 · Ordering coalescence probabilities on dyadic intervals"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "The Mersenne endpoint uniquely maximizes each dyadic band from the first possible merger onwards. The leading non-Mersenne multipliers for the unweighted probability are 5, 21, 9, 51 and 17 from time 27 onwards."
+url: "https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-168"

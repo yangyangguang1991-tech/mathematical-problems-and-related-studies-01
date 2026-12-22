@@ -1,0 +1,40 @@
+[
+  {
+    "engine": "node",
+    "args": [],
+    "requires": "",
+    "path": "support/set-01/cubic.cjs"
+  },
+  {
+    "engine": "node",
+    "args": [
+      "--quick"
+    ],
+    "requires": "",
+    "path": "support/set-01/examples.cjs"
+  },
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-02/prime_roots.py"
+  },
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-02/uniform.py"
+  },
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-02/witness.py"
+  },
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-03/modular.py"
+  }
+]

@@ -1,0 +1,94 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Four residue conditions for Carmichael numbers of given length},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-035}{PC-NTC-01-035}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Four residue conditions for Carmichael numbers of given length\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We determine which progressions contain a Carmichael number of prescribed, sufficiently large length. The criterion is uniform for moduli up to any fixed power of the logarithm of the length. Removing the length condition recovers Larsen's classification. We give a count for those progressions and a more precise estimate for fixed modulus and length on a specified scale.\par\medskip
+
+\section*{Which lengths can occur?}
+Let $R$ be the number of distinct prime factors, $m\ge1$ an integer, $b$ any integer, $B=(b,m)$ and $r=R-\omega(B)$. Use Carmichael's function with $\lambda(1)=1$. For every fixed $K>0$, all sufficiently large $R$ and $m\le(\log R)^K$, there is a Carmichael number $N\equiv b\bmod m$ of length $R$ if and only if the following four conditions hold.
+
+\textbf{(i)} $B$ is odd and squarefree.
+
+\textbf{(ii)} $(m,\lambda(B))\mid b-1$.
+
+\textbf{(iii)} If $3\mid m/B$ and $b\not\equiv1\bmod3$, then $b/B\equiv(-1)^r\bmod3$.
+
+\textbf{(iv)} If $4\mid m$ and $b\equiv3\bmod4$, then $b/B\equiv(-1)^r\bmod4$.
+
+Each quotient condition is independent of the representative of $b$. For example, if $m=12$ and $b=11$, both signs force $R$ odd. If $m=36$ and $b=15$, the two signs conflict. For $m=1$ the existence result is due to \href{https://math.colgate.edu/~integers/aap15/aap15.pdf\#page=1}{Larsen and Wright, Theorem 1}. The assertions here concern increasing lengths. They give no infinitude statement at any one fixed length.
+
+\section*{Proof and a completion property}
+Necessity holds for every length. A Carmichael number is odd and squarefree by Korselt's criterion. Its common prime factors with $m$ multiply to $B$. Their predecessors divide $N-1$, proving (ii). Every other prime factor is a unit modulo $m$. In case (iii) it cannot be one modulo three since $3\nmid N-1$. Its residue is therefore minus one. Divide out $B$ and reduce the remaining product modulo three. In case (iv) the same argument works modulo four.
+
+Assume (i) and (ii). A unit $a$ is allowed if $(a-1,m)\mid b-1$. For $q^e\parallel m$ put $j_q=\min(e,v_q(b-1))$, with $v_q(0)=\infty$. When $j_q<e$ we must avoid the class $1\bmod q^{j_q+1}$. When $j_q=e$ there is no restriction. By the Chinese remainder theorem the fraction of units allowed is
+\[
+ d_{m,b}=\prod_{\substack{q^e\parallel m\\ j_q<e}}
+ \left(1-\frac1{\varphi(q^{j_q+1})}\right). \tag{1}
+\]
+It is positive since $j_2=0$ at an even modulus is excluded by (i).
+
+Under (iii) and (iv), any list of $r-2$ allowed units extends to $r$ allowed units with product $b/B$ modulo $m/B$, provided $r\ge2$. Work at $q^e\parallel m$, putting $d=v_q(B)$ and $j=j_q$. If $e=d=1$ the product restriction is empty. When $j=e$, any two units with the correct product will do. Otherwise $e-d\ge j+1$ since $d=1$ implies $j=0$.
+
+In the unit group modulo $q^{j+1}$ we seek two nonidentity elements with a prescribed product $v$ after dividing by the prefix. If the group has size at least three, choose $x$ outside $\{1,v\}$ and use $x,x^{-1}v$. Size two occurs just for three or four. The two final entries must then both equal minus one. Conditions (iii) and (iv) ensure exactly that the desired residual product is one. Size one was excluded above. Lift the penultimate factor arbitrarily, then solve for the last one modulo $q^{e-d}$ and lift it to $q^e$. Its reduction remains allowed. Combining the local choices gives the assertion, also for the trivial modulus.
+
+The list gives quotas $R_a$ in the unit classes of the original modulus. Its product times $B$ is $b\bmod m$. Conditions (ii) and (1) make this product one modulo the least common multiple of $(m,\lambda(B))$ and all occupied $(a-1,m)$. Thus condition (Q) of \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-032}{PC-NTC-01-032}, included locally with its analytic inputs, holds. That theorem realizes the quotas, proving sufficiency. The bound on $m$ ensures $r\ge2$ for large $R$.
+
+\section*{Removing the length restriction}
+In the presence of (ii), (i) is equivalent to $(B,2\varphi(B))=1$. Indeed a common prime of squarefree $B$ and $\varphi(B)$ would divide $\lambda(B)$ as well, contradicting (ii). Conversely an even number or any repeated prime violates the gcd condition.
+
+If both signs apply but $3\nmid B$, we have $b\equiv11\bmod12$. No prime of $B$ can be one modulo three or four by (ii). All are therefore $11\bmod12$, so $b/B$ is one or minus one modulo twelve and the signs agree. If both signs apply and $3\mid B$, we have $36\mid m$ and $b\equiv3\bmod12$. The signs conflict precisely for $b/B\equiv5,7\bmod12$. Conversely these last three requirements activate both signs and make them incompatible. At most one sign alone always admits a parity. This recovers exactly the admissible progressions of \href{https://arxiv.org/pdf/2504.09056v2\#page=5}{D. Larsen, pp.~5--6}, whose Theorem 1 gives the lower bound $X^{1/168-\epsilon}$ for each such fixed progression.
+
+Let $C(X;m,b)$ count all Carmichael numbers through $X$ in the progression. Write $\log_j$ for the $j$th iterated logarithm. Uniformly for admissible progressions with $m\le(\log_2 X)^K$ we obtain
+\[
+ 1-\frac{\log C(X;m,b)}{\log X}
+ =o_K\left(\frac{\log_4 X}{\log_3 X}\right). \tag{2}
+\]
+Indeed for every fixed $A>0$ use (G) in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-032}{PC-NTC-01-032} with $K+1$ and $J=1$. With its $Y$ let $G(R)=R\log Y$. The smooth real extension satisfies $G'/G=(1+o(1))/R$ by differentiation. Choose the largest integer $R$ of an admissible parity for which $G(R)\le\log X$. Then $\log X-G(R)=O((\log X)/R)$, $\log R\sim\log_2 X$ and $m\le(\log R)^{K+1}$. The construction above gives feasible quotas for this $R$. Formula (G) gives
+\[
+ \log C(X;m,b)\ge G(R)-R\log R-O_{A,K}(R\log_2 R).
+\]
+Since $\log R/\log Y\sim\log_4 X/(A\log_3 X)$, the limsup of the left side of (2) divided by $\log_4 X/\log_3 X$ is at most $1/A$. Let $A$ tend to infinity after taking the limsup.
+
+\section*{Fixed modulus and an exact length}
+For fixed $m,t>1$ (also allowing $m=1$), let $C_{b,R}$ count the same numbers through $R^{tR}$ at feasible length $R$. Define
+\[
+ I(s)=\int_1^\infty e^{sv}\rho(v)\frac{dv}{v},\qquad I'(s_t)=tI(s_t),
+\]
+with $\rho$ Dickman's function. Then
+\[
+ \log C_{b,R}=(t-1)R\log R+
+ R\big(1+\log I(s_t)-ts_t+\log d_{m,b}\big)+o_{m,t}(R).
+\]
+In the estimate of \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-049}{PC-NTC-01-049}, included locally, every quota vector has entropy at most $\log(\varphi(m)d_{m,b})$, since it uses only allowed units. At most $(R+1)^{\varphi(m)}$ vectors occur. For the reverse inequality distribute the first $r-2$ factors as evenly as possible among all allowed units. Completing the last two gives entropy within $o(1)$ of this maximum by continuity. This proves both bounds. Moreover for any fixed positive distance from the uniform distribution on the allowed units the entropy has a strict gap by compactness. The proportion of products with normalized quotas at least that far away in total variation is exponentially small in $R$.
+\end{document}

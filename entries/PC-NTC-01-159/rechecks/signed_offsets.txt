@@ -1,0 +1,2 @@
+Prefix pairs checked 142839
+Signed tables, blocked magnitudes and realized exits 1143 288 1571

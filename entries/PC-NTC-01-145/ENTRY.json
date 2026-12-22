@@ -1,0 +1,47 @@
+{
+  "id": "PC-NTC-01-145",
+  "title": "Three intervals separating two extremal problems",
+  "type": "Correction",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Extremal problems for logarithmic measure"
+  ],
+  "status": "Correction proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "At the three available right endpoints 1/4, 7/20 and 13/20, the logarithmic measure and the endpoint functional have different extremizers.",
+  "sources": [
+    {
+      "name": "math.dartmouth.edu",
+      "identifier": "complexity12.pdf",
+      "url": "https://math.dartmouth.edu/~carlp/PDF/complexity12.pdf#page=26"
+    },
+    {
+      "name": "math.dartmouth.edu",
+      "identifier": "complexity12.pdf",
+      "url": "https://math.dartmouth.edu/~carlp/PDF/complexity12.pdf#page=29"
+    },
+    {
+      "name": "math.u-bordeaux.fr",
+      "identifier": "gauthier.pdf",
+      "url": "https://www.math.u-bordeaux.fr/~ybilu/algant/documents/theses/gauthier.pdf#page=69"
+    },
+    {
+      "name": "pure.mpg.de",
+      "identifier": "content",
+      "url": "https://pure.mpg.de/rest/items/item_3185527/component/file_3451085/content#page=25"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

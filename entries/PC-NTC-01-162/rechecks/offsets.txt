@@ -1,0 +1,4 @@
+Polynomial offset pairs 144
+Linear gap divisibility checks 768
+Small proposed gaps excluded by direct modular evaluation 49648
+Binomial bounds 128

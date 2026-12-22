@@ -1,0 +1,84 @@
+[
+  {
+    "coefficient_type": "gaussian",
+    "inputs": [
+      "-2",
+      "1",
+      "3"
+    ],
+    "scales": [
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        9,
+        9
+      ]
+    ],
+    "terms": 27,
+    "sha256_of_coefficient_table": "abe98b9ddeaab9243c94fb19e2767edc9bdfc9ec1d5112df72ab761799420469",
+    "baseline_order": 3,
+    "exceptional_real_frequencies": [
+      "-2",
+      "1",
+      "3"
+    ],
+    "sample_exact_orders": {
+      "-4": 3,
+      "-2": 4,
+      "0": 3,
+      "1": 4,
+      "3": 4,
+      "4": 3
+    }
+  },
+  {
+    "coefficient_type": "integer",
+    "inputs": [
+      "1",
+      "2/3",
+      "7/2"
+    ],
+    "scales": [
+      [
+        6,
+        6
+      ],
+      [
+        36,
+        54
+      ],
+      [
+        210,
+        60
+      ]
+    ],
+    "terms": 125,
+    "sha256_of_coefficient_table": "969a634347fd552ece00e437f43f2bdc04ff768b28d354611d83e724dd492812",
+    "baseline_order": 6,
+    "exceptional_real_frequencies": [
+      "-7/2",
+      "-1",
+      "-2/3",
+      "2/3",
+      "1",
+      "7/2"
+    ],
+    "sample_exact_orders": {
+      "-9/2": 6,
+      "-7/2": 7,
+      "-1": 7,
+      "-2/3": 7,
+      "0": 6,
+      "2/3": 7,
+      "1": 7,
+      "7/2": 7,
+      "9/2": 6
+    }
+  }
+]

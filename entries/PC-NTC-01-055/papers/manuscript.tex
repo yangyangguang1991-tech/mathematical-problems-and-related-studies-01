@@ -1,0 +1,131 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Nearest reliability zeros for networks supported on cacti},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-055}{PC-NTC-01-055}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Nearest reliability zeros for networks supported on cacti\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We determine the least modulus of an all-terminal reliability zero among multigraphs with a cactus as their underlying simple graph, fixing the number of vertices and a lower bound on edge connectivity. We solve the problem for independent edge parameters and for a common parameter. An odd cut bound separates the two radii and at connectivity three changes the equality cases.\par\medskip
+
+\section*{The extremal graphs}
+Let $G$ be a finite connected loopless multigraph. Merge parallel edges into bundles. Assume that the resulting simple graph is a cactus, so each block is a bridge or a simple cycle. Write $C(m_1,\ldots,m_l)$ for a cycle with $m_i$ parallel edges in bundle $i$. The all-terminal reliability polynomial is
+\[
+ R_G(\mathbf q)=\sum_{A\subseteq E:\,(V,A)\ {\rm connected}}
+ \prod_{e\in A}(1-q_e)\prod_{e\notin A}q_e.
+\]
+For at least two vertices define
+\[
+ r_G=\min_{R_G(\mathbf q)=0}\max_e|q_e|,\qquad
+ h_G=\min_{R_G(q,\ldots,q)=0}|q|.
+\]
+The all-ones point is a zero, so both minima exist by compactness.
+
+\textbf{Theorem.} Fix $n\ge3$ and require edge connectivity at least $\lambda\ge2$. Put $k=n-1$, $a=\lfloor\lambda/2\rfloor$, $b=\lceil\lambda/2\rceil$. Let $C_*=C(a,b,\ldots,b)$ have $n$ vertices.
+\begin{enumerate}
+\item The minimum $r_G$ is the unique solution $r\in(0,1)$ of
+\[
+              (k-1)r^b+kr^\lambda=1.
+\]
+Only $C_*$ attains it, up to isomorphism.
+\item For $\lambda=2b$ the least $h_G$ is $k^{-1/b}=r$ with the same unique extremizer.
+\item For $\lambda=3$ the least $h_G$ is $k^{-1/2}$. Precisely $C_*$ and $C(2,\ldots,2)$ of length $n$ attain it.
+\item For $\lambda=2b-1\ge5$ only $C_*$ minimizes $h_G$. Its value $h$ is the smallest root modulus of
+\[
+             P(q)=1+(k-1)q^b-kq^{2b-1}.
+\]
+Exactly one simple conjugate pair attains this modulus. The proof for all $n$ and $b$ is in the accompanying paper \emph{Cactus networks and their extremal zeros}.
+\end{enumerate}
+The same statements hold at connectivity exactly $\lambda$, with the all-two cycle omitted when $\lambda=3$. For every odd $\lambda\ge3$ the two minima differ strictly. For fixed $b\ge2$ and $n\to\infty$ the difference at $C_*$ is
+\[
+ h_{C_*}-r_{C_*}=\frac{1-\cos(\pi/b)}{b(n-1)}+o_b(n^{-1}).
+\]
+
+\section*{An exact polydisc criterion}
+A bundle fails precisely when all its edges fail. Its parameter is $z_i=\prod_{e\in i}q_e$. Under individual bounds $|q_e|\le s_e<1$ this ranges over the entire disc $|z_i|\le S_i=\prod_{e\in i}s_e$, independently across bundles. This follows by fixing all but one factor at their bounds when $S_i>0$, and is immediate if $S_i=0$.
+
+Connectivity is equivalent to simultaneous connectivity of the blocks. Thus the polynomial factors over blocks, first by independence on real probabilities and then by polynomial identity. A bridge bundle contributes $1-z_i$. On a cycle at most one bundle can fail, giving the factor
+\[
+ \prod_i(1-z_i)\left(1+\sum_i\frac{z_i}{1-z_i}\right).
+\]
+For $|z|\le S<1$, the image $w=z/(1-z)$ satisfies $|w|\le S|1+w|$, so $\Re w\ge-S/(1+S)$ with equality only at $z=-S$. Hence the closed polydisc is zero-free precisely when every cycle satisfies
+\[
+                       \sum_i\frac{S_i}{1+S_i}<1. \tag{1}
+\]
+For necessity, if the sum reaches or exceeds one, vary $z_i=-tS_i$ continuously from $t=0$ to $t=1$ to obtain a zero.
+
+With a common bound $x$ write $f_m(x)=x^m/(1+x^m)$. The first cycle for which $\sum_i f_{m_i}(x)=1$ determines $r_G$, since this sum increases strictly from zero to $l/2>1$. Without cycles both radii equal one. At a cycle's critical radius every $z_i$ must be negative real. For a common parameter this is possible precisely when every $m_i/g$ is odd, where $g=\gcd_i m_i$. Indeed $e^{im_i\theta}=-1$ for all $i$ forces $e^{ig\theta}=\pm1$ by B\'ezout and only the negative sign works. Conversely take $\theta=\pi/g$.
+
+Each bridge bundle must have size at least $\lambda$. On a cycle any two sizes must sum to at least $\lambda$. These conditions are sufficient, since any disconnection breaks the connectivity of a block. If the least size $a'\le\lambda/2$, reducing every other size to $\lambda-a'$ can only decrease the critical radius, strictly if any reduction occurs. For this list the critical equation is
+\[
+             (l-2)x^{\lambda-a'}+(l-1)x^\lambda=1.
+\]
+Its solution decreases strictly as $a'$ increases, since $0<x<1$. Thus take $a'=a$. If the least size exceeds $\lambda/2$, the list is bounded below coordinatewise by $(a,b,\ldots,b)$ with a strict difference. Finally the critical radius decreases strictly with cycle length. Equality requires length $n$, leaving no additional blocks. This proves the first assertion. The phase criterion gives the even case and excludes equality at $C_*$ for odd $\lambda$.
+
+\section*{The common parameter at connectivity three}
+Work with a cycle of length $l$ and write $K=l-1$, $R=K^{-1/2}$. If every bundle has size at least two, (1) gives $h_G\ge R$ for this block with equality precisely when all sizes are two. Otherwise there is a single bundle of size one. Among the other $K$ bundles let $t$ have size two and $u=K-t$ have size at least three. When $t=0$, comparison with $(1,3,\ldots,3)$ excludes the closed disc since
+$(K-1)R^3+KR^4=1/K+(1-1/K)/\sqrt K<1$. When $t=K$ the remaining factor after removing $(1-q^2)^{K-1}$ is
+\[
+ 1+(K-1)q^2-Kq^3=(1-q)(1+q+Kq^2).
+\]
+The quadratic has conjugate roots of modulus $R$.
+
+For $1\le t<K$, multiply the bracket in the cycle formula by $1-q^2$. The equation becomes
+\[
+ F(q)+\sum_{m\ge3}v_m(q)=0,\quad
+ F(q)=1+q+tq^2,\quad v_m(q)=q^m(1-q^2)/(1-q^m),
+\]
+where the sum is over heavy bundles with repetitions. The roots of $F$ have modulus $1/\sqrt t>R$. On $|q|=R$, completing the square in $\cos(\arg q)$ gives
+\[
+ |F|\ge uR^2\sqrt{1-1/(4t)},\qquad
+ |v_m|/R^2\le R^{m-2}(1+R^2)/(1-R^m).
+\]
+For $K\ge4$ the latter is at most $5/7<\sqrt3/2$. Thus Rouch\'e's theorem excludes the closed disc.
+
+For $K=2$ one has $t=u=1$. Clearing the last denominator gives $F-q^{m+1}(1+2q)$. With $c=\cos(\arg q)$,
+\[
+ |F|^2-R^8|1+2q|^2
+ =2c^2+\frac{11c}{4\sqrt2}+\frac9{16}\ge\frac{23}{256}.
+\]
+For $K=3,t=2$ the corresponding perturbation is bounded by
+$R^4(1+3R)=(1+\sqrt3)/9<\sqrt{7/8}/3\le|F|$.
+For $K=3,t=1$ there are two heavy bundles. If at least one has size at least four, that term divided in modulus by $R^2$ is at most $1/2$ and the other is less than one. Their sum is below $\sqrt3$. If both have size three, clearing the common denominator leaves perturbation $q^3(1-q-3q^2)$ of modulus at most $R^3(2+R)<1/\sqrt3\le|F|$. These strict comparisons complete the proof for connectivity three, since $K^{-1/2}$ is least when $l=n$.
+
+\section*{The gap and the boundary cases}
+For odd $\lambda$, $R_{C_*}(q)=(1-q^b)^{n-2}P(q)$. Set $N=n-2$, $w=N^{1/b}q$ and $\epsilon=(N+1)N^{-(2b-1)/b}$. The equation becomes $1+w^b-\epsilon w^{2b-1}=0$. Rouch\'e's theorem on $|w|=2$ confines the $b$ small roots there for large $n$. Near each $\zeta^b=-1$ the implicit function theorem gives
+$w=\zeta-\epsilon/b+O_b(\epsilon^2)$. The smallest modulus comes from $\zeta=e^{\pm i\pi/b}$, as these maximize $\Re\zeta$. The independent radius satisfies $N^{1/b}r=1-\epsilon/b+O_b(\epsilon^2)$. Since $N^{-1/b}\epsilon\sim1/(n-1)$, subtraction gives the claimed gap.
+
+If connectivity alone is required, the simple $n$-cycle uniquely minimizes both radii at $1/(n-1)$ by (1). Connectivity exactly one forces a single-edge bridge. For $n\ge4$ the minimizer is a simple $(n-1)$-cycle with one pendant edge and both minima are $1/(n-2)$. For $n=3$ all graphs of connectivity one in this class have both radii one. For $n=2$ there is a single bundle. For $n=1$ the polynomial is one and there is no zero.
+
+The cactus hypothesis matters. At $K_4$ the common polynomial is $(1-q)^3(1+3q+6q^2+6q^3)$. The cubic has positive derivative and its unique real root $-s$ satisfies $s>5/8$ by evaluation there. The nonreal pair has squared modulus $1/(6s)<4/15<(13/25)^2$. Since $2(13/25)^2+3(13/25)^3<1$, these common-parameter zeros already beat the independent cactus minimum at $n=4,\lambda=3$.
+
+\section*{Earlier results}
+\href{https://arxiv.org/pdf/1906.02359\#page=5}{Brown and DeGagn\'e, Theorem 2.2}, solve the unrestricted common-parameter minimum at fixed order. For earlier work on parallel cycles see \href{https://www.mathstat.dal.ca/~dcox/danielle_cox_phd_thesis_2013.pdf\#page=78}{Cox's thesis}. The odd bundle pattern already occurs in \href{https://arxiv.org/pdf/1602.08730\#page=21}{Harris and Srinivasan, Observation 6.6}, for counting cuts. See also \href{https://doi.org/10.1016/0166-218X(95)00043-Q}{Lehel, Maffray and Preissmann} on the maximum number of minimum cuts, \href{https://www.mathnet.ru/eng/ppi824}{Lomonosov and Polesskii} on real reliability, and \href{https://arxiv.org/abs/math/0301199}{Royle and Sokal} on the multivariate Brown--Colbourn property. The cut bound on a sum of absolute partition weights in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-052}{PC-NTC-01-052} concerns a different quantity. The all-order finite certificates for the odd case are specified in the accompanying paper.
+\end{document}

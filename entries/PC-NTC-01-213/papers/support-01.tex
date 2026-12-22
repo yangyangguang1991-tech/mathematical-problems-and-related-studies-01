@@ -1,0 +1,217 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Asymptotics and exact formulas for the missing-integer products},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-213}{PC-NTC-01-213}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Asymptotics and exact formulas for the missing-integer products\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We give an expansion to arbitrary algebraic order, describe all radial limits at roots of unity and find the scale on which the radial approximation is uniform. For exact coefficients we give a finite sum over reduced fractions and Durfee square sizes and an absolutely convergent Bessel series with an explicit truncation bound.\par\medskip
+
+\section*{1. Coefficients and scope}
+For $|q|<1$ write $(x;q)_d=\prod_{j=0}^{d-1}(1-xq^j)$ and use subscript $\infty$ for the convergent product. Put
+\[
+  F_c(q)=\frac{(-cq;q)_\infty}{(-q;q)_\infty},\qquad a_c(n)=[q^n]F_c(q).
+\]
+For $c=2,3$ these are the two parity differences in \href{https://arxiv.org/pdf/2604.12557\#page=17}{Bhoria, Eyyunni and Santra, Question 2}. The interpretation is explained in the accompanying arithmetic paper. The leading term is recorded by V. Kote\v{s}ovec in \href{https://oeis.org/A268498}{A268498} and \href{https://oeis.org/A268499}{A268499}. It also follows from the major and minor arc estimates in \href{https://arxiv.org/pdf/2611.07908\#page=8}{Du and Singh, Section 4}. We use their minor arc bound explicitly. For general asymptotic transfer compare \href{https://arxiv.org/pdf/2109.10394\#page=20}{Bringmann et al., Proposition 4.4}.
+
+Sections 2 and 3 give two coefficient formulas. The first uses residues of rational functions from a Durfee square decomposition. The second uses the Hardy--Ramanujan--Rademacher series for the ordinary partition function in a finite convolution. Neither construction assumes that the original product transforms as a modular form. We do not infer an infinite series of individual cusp contributions for the whole product from its radial behavior.
+
+\section*{2. A finite formula at roots of unity}
+Here $c$ can be any complex number. For $d\ge1$ put
+\[
+ G_d(X)=\frac{1+cX^d}{1-X^d}\prod_{j=1}^{d-1}\frac{1-c^2X^j}{1-X^j}.
+\]
+The specialization $(a,b,c)=(c,-1,1)$ of \href{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1060-6.pdf\#page=3}{Alladi, (3.2), (3.4) and (3.7)} gives
+\[
+          F_c(q)=1+(1-c)\sum_{d\ge1}(-1)^d q^{d^2}G_d(q^2). \tag{1}
+\]
+For clarity, the weight of a partition with $L$ parts and $D$ sizes here is $(-1)^L(1-c)^D$. At Durfee square size $d$, take the conjugate of the region on the right, and take the region below without conjugating. Both resulting partitions have sizes at most $d$. The sign is $(-1)^d$ times the sign from the number of rows below. The distinct positive arm lengths are counted by the distinct heights of the conjugated region. The only correction to the sum of the two distinct-size counts occurs when neither region uses size $d$. In that case the top rows have a part of length $d$ which is absent from the bottom, so add one. For $j<d$ the combined factor is
+$(1-c q^j)(1+c q^j)/((1-q^j)(1+q^j))$. At $j=d$ subtract $c$ from this factor to adjust the empty choice, giving $(1-c)(1+c q^{2d})/(1-q^{2d})$. This proves (1).
+
+Let $\rho=e^{2\pi i h/k}$, $0\le h<k$, $(h,k)=1$, and $s=\lfloor d/k\rfloor$. For $k\le d$ write
+\[
+ W_{d,h,k}(m)=\rho^{-m}[u^{s-1}]
+   \left(u^s G_d(\rho(1-u))(1-u)^{-m-1}\right).
+\]
+For $n\ge1$ one obtains the finite sum
+\[
+\begin{split}
+ a_c(n)={}&(1-c)\sum_{d^2=n,\ d\ge1}(-1)^d\\
+ &+(1-c)\sum_{k\le\sqrt n}\ \sum_{\substack{0\le h<k\\(h,k)=1}}
+       \sum_{\substack{d\ge k,\ d^2<n\\d\equiv n\pmod2}}
+       (-1)^d W_{d,h,k}\bigl((n-d^2)/2\bigr).
+\end{split}\tag{2}
+\]
+Indeed for $m>0$ the rational function $X^{-m-1}G_d(X)$ has zero residue at infinity. At $\rho$ the order of a pole of $G_d$ is at most $s$ even when cancellations occur. The negative residue is the displayed coefficient by $X=\rho(1-u)$. For $m=0$ use $G_d(0)=1$ directly. This proves (2). The separate formula at zero is $a_c(0)=1$. The method of grouping restricted partition residues by primitive roots is classical. See \href{https://arxiv.org/abs/1702.03611}{O'Sullivan on Sylvester waves}. The calculation in \texttt{waves.py} checks (2) in a finite field containing all roots needed through $n=120$.
+
+\section*{3. A convergent Rademacher formula}
+Put $K_c(v)=[q^v](q;q)_\infty(-cq;q)_\infty$. It is an explicit polynomial in $c$. For each $j\in\mathbb Z$ with $g_j=j(3j-1)/2\le v$, sum $(-1)^j c^{L(\lambda)}$ over distinct-part partitions $\lambda$ of $v-g_j$, including the empty partition when appropriate. This is Euler's pentagonal theorem. Write $D_m=24m-1$, $x_m=\pi\sqrt{D_m}/6$ for $m\ge1$ and
+\[
+ H_k(m)=\sum_{\substack{0\le h<k\\(h,k)=1}}
+ e^{\pi i s(h,k)-2\pi ihm/k},\qquad
+ s(h,k)=\sum_{r=1}^{k-1}((r/k))((hr/k)),
+\]
+where $((y))=\{y\}-1/2$ off the integers and zero on them. In particular $H_1(m)=1$. For all complex $c$ and $n\ge0$,
+\[
+ a_c(n)=K_c(n)+2\pi\sum_{k=1}^\infty\frac1k
+        \sum_{1\le m\le n/2}
+   \frac{K_c(n-2m)H_k(m)}{D_m^{3/4}} I_{3/2}(x_m/k). \tag{3}
+\]
+Here $I_\nu$ is the modified Bessel function of the first kind. The series converges absolutely. For each integer $L\ge1$, the error after summing the terms with $k\le L$ is at most
+\[
+             \frac{2\pi^2}{9\sqrt{3L}}
+             \sum_{1\le m\le n/2}|K_c(n-2m)|e^{x_m/(L+1)}. \tag{4}
+\]
+Indeed $F_c(q)=(\sum_vK_c(v)q^v)/(q^2;q^2)_\infty$. Separate $p(0)=1$ and insert \href{https://doi.org/10.1112/plms/s2-43.4.241}{Rademacher's partition formula} for each positive argument. See also the \href{https://isa-afp.org/entries/Rademacher_Series.html}{Isabelle formalization of that classical result}. Use $|H_k(m)|\le k$ and $I_{3/2}(y)\le(y/2)^{3/2}e^y/\Gamma(5/2)$ for $y>0$, by the integral representation. The remaining sum is bounded by $\sum_{k>L} k^{-3/2}\le2/\sqrt L$, proving (4).
+
+\section*{4. An expansion to arbitrary fixed order}
+Let $c\ge2$ be an integer and put
+\[
+ f(x)=\log\frac{1+c e^{-x}}{1+e^{-x}},\quad
+ A=\int_0^\infty f(x)\,dx=-\operatorname{Li}_2(-c)-\pi^2/12>0,
+\]
+\[
+ B=\sqrt{2/(1+c)},\quad b=\frac{c-1}{24(c+1)},\quad N=n+b.
+\]
+The real dilogarithm is defined by $-\int_0^y\log(1-u)\,du/u$ at $y\le1$. Define coefficients by the formal equality
+\[
+ \sum_{j\ge0}h_j z^j=\exp\left(-\sum_{r\ge2}\frac{B_{2r}}{(2r)!}
+                  f^{(2r-1)}(0)z^{2r-1}\right),
+\]
+with $B_{2r}$ Bernoulli numbers. Then $h_0=1$, $h_1=h_2=h_4=0$ and $h_3=c(c-1)/(720(c+1)^3)$. For each fixed integer $J\ge0$,
+\[
+ a_c(n)=B\sum_{j=0}^{J}h_j(A/N)^{(j+1)/2} I_{j+1}(2\sqrt{AN})
+    +O_{c,J}\left(e^{2\sqrt{An}}n^{-3/4-(J+1)/2}\right). \tag{5}
+\]
+In particular $a_c(n)\sim BA^{1/4}e^{2\sqrt{An}}/(2\sqrt{\pi}\,n^{3/4})$ by the large-argument equivalent of $I_1$.
+
+Take $x=\sqrt{A/n}$, $z=x+iy$, $\theta=\pi/(2(\log c+1))$. On $|y|\le\theta x$ the logarithms are analytic, since the arguments have positive real parts up to $x=\log c+1$ by the angle bound and beyond that by the modulus bound. Fixed derivatives decay exponentially at infinity in this sector. Euler--Maclaurin on the ray gives
+\[
+ F_c(e^{-z})=B e^{A/z+bz}
+          \left(\sum_{j=0}^{J}h_j z^j+O_{c,J}(|z|^{J+1})\right).
+\]
+Indeed rotate the ray integral to get $A/z$ and take endpoint term $-f(0)/2=\log B$. With the derivative of order $2r$ in the integral remainder its bound is $O_c(|z|^{2r-1})$ for fixed $r$, so take $2r-1>J+1$. The linear term is $-f'(0)z/12=bz$.
+
+The minor arc integral in the coefficient formula is exponentially smaller by \href{https://arxiv.org/pdf/2611.07908\#page=29}{Du and Singh, Lemma 4.6 and (4.89)}, with precisely this cutoff. On the main arc
+$\operatorname{Re}(A/z+nz)=2A/x-Ay^2/(x(x^2+y^2))$, so the integrated error is $O(e^{2A/x}x^{J+1+3/2})$. Close the upward segment from $x-i\theta x$ to $x+i\theta x$ by the arc on the left of the same vertical line on the circle centered at zero through the endpoints. There $\operatorname{Re}(A/z+Nz)\le Nx+A/(x(1+\theta^2))$, giving exponential saving. The residue of $z^j e^{A/z+Nz}$ at zero is $(A/N)^{(j+1)/2}I_{j+1}(2\sqrt{AN})$ by series expansion, proving (5).
+
+\section*{5. Radial asymptotics at every root}
+Now allow real $c>1$. Set $\lambda=\log c$, $\zeta=e^{2\pi i h/k}$ of exact order $k$, and $\mathcal J=\{1\le j\le k:\zeta^j\ne-1\}$. For these classes let
+\[
+ f_j(v)=\log(1+c\zeta^je^{-v})-\log(1+\zeta^je^{-v}),\qquad
+ C_{h,k}=\exp\left(\sum_{j\in\mathcal J}(1/2-j/k)f_j(0)\right)
+\]
+with logarithms continuous for $v\ge0$ and zero in the limit at infinity. Then $|C_{h,k}|=\sqrt{2/(1+c)}$. As $t\downarrow0$ at fixed $h,k$,
+\[
+ F_c(\zeta e^{-t})= C_{h,k}e^{A_k/t}
+ \begin{cases}
+  1+O_{c,k}(t),& k\text{ odd},\\
+  \sqrt2\cos(\pi\lambda/(kt))(1+O_{c,k}(t)),& k\text{ even},
+ \end{cases}\tag{6}
+\]
+\[
+ A_k=\frac{\lambda^2}2+
+ \begin{cases}
+  (\pi^2/12+\operatorname{Li}_2(-c^{-k}))/k^2,& k\text{ odd},\\
+  (\operatorname{Li}_2(c^{-k})-\pi^2/6)/k^2,& k\text{ even}.
+ \end{cases} \tag{7}
+\]
+The quotient by the cosine extends continuously across its zeros. These zeros occur exactly at $t=2\log c/(k(2r+1))$, $r=0,1,\ldots$, and are simple. Indeed precisely one numerator factor vanishes there. Odd-order radii have no zeros.
+
+\paragraph{Regular classes.}
+Group the factors by indices $k l+j$ with $l\ge0$. Write $u=kt$. Shifted Euler--Maclaurin gives each regular class logarithm as
+\[
+      \frac1u\int_0^\infty f_j(v)\,dv+(1/2-j/k)f_j(0)+O_{c,k}(u).
+\]
+Pair conjugate classes. The real parts of their endpoint contributions cancel, leaving $-f_k(0)/2$ for the real part of the sum. For odd $k$ the sum of the integrands is $\log((1+c^ke^{-kv})/(1+e^{-kv}))$ by the product over the roots. Integrating and using
+$\operatorname{Li}_2(-x)+\operatorname{Li}_2(-1/x)=-\pi^2/6-\log^2(x)/2$
+for $x>0$ gives (7). The identity follows by differentiation and evaluation at one.
+
+\paragraph{The class at minus one.}
+For even $k$ the exceptional class $j=k/2$ contributes, with $Q=e^{-u}$,
+\[
+ Z=\frac{(cQ^{1/2};Q)_\infty}{(Q^{1/2};Q)_\infty}
+  =\frac{\sum_{m\in\mathbb Z}(-1)^m e^{-u m^2/2+\lambda m}}
+          {(Q^{1/2};Q^{1/2})_\infty(c^{-1}Q^{1/2};Q)_\infty}.
+\]
+This is the Jacobi triple product. Poisson summation writes the numerator as
+\[
+  2\sqrt{2\pi/u}\,e^{(\lambda^2-\pi^2)/(2u)}
+     \sum_{l\ge0} e^{-2\pi^2 l(l+1)/u}\cos((2l+1)\pi\lambda/u).
+\]
+The ratio $\cos((2l+1)v)/\cos v$ extends continuously and is bounded in modulus by $2l+1$ by the multiple-angle sine inequality after shifting by $\pi/2$. Thus the sum is $\cos(\pi\lambda/u)(1+O(e^{-4\pi^2/u}))$, including by continuation at the zeros. Dedekind's eta transformation gives the first denominator factor as $\sqrt{4\pi/u}\exp(-\pi^2/(3u)+O(u))$. The logarithm of the other factor is $-\operatorname{Li}_2(c^{-1})/u+O_c(u)$ by the half-step Euler--Maclaurin formula. Hence
+\[
+ Z=\sqrt2\cos(\pi\lambda/u)
+       \exp\left((\lambda^2/2-\pi^2/6+\operatorname{Li}_2(c^{-1}))/u\right)(1+O_c(u)).
+\]
+The coefficient of $1/u$ in the exponent equals
+$\int_0^\infty\log|(1-ce^{-v})/(1-e^{-v})|\,dv$, by splitting at $\lambda$ and factoring out $ce^{-v}$ below this point. Combining this integral with the regular classes gives the integral of $\log|(1-c^ke^{-kv})/(1-e^{-kv})|$. Scaling by $k$ now proves the even case of (7).
+
+\paragraph{Cluster sets.}
+Let $c_*=e^Y$ with $Y$ the unique positive root of
+$\Phi(y)=y^2/2+\operatorname{Li}_2(e^{-y})-\pi^2/6$. Indeed $\Phi(0)=0$, $\Phi'(y)=\log(e^y-1)$, and $\Phi(y)\to\infty$. Also $4<c_*<9$ by $\log 4<1.4$, $\operatorname{Li}_2(1/4)<1/3$ and $\log9>2$. For even $k$, $k^2 A_k=\Phi(k\lambda)$, so the cluster set in the extended complex plane is
+\[
+ \begin{cases}
+  \{0\},& c^k<c_*,\\
+  \sqrt2\,C_{h,k}[-1,1],& c^k=c_*,\\
+  C_{h,k}\mathbb R\cup\{\infty\},& c^k>c_*.
+ \end{cases}
+\]
+For positive $A_k$ the real oscillating factor reaches arbitrarily large positive and negative values and by continuity each fixed real value along a sequence tending to zero. Conversely the relative error tends to zero, so any finite limit lies on the indicated line. The other cases follow directly from (6). For odd $k$, $A_k>0$, so the modulus tends to infinity. At $-1$ the product with $c=2$ tends to zero and the product with $c=3$ has the entire extended real axis as its cluster set.
+
+\section*{6. Uniformity and its limit}
+For fixed $c>1$ the relative errors in (6) tend uniformly to zero over all reduced numerators if $k^2t\to0$. In contrast, for any sufficiently small fixed $\xi>0$, taking $h=1$, $k$ odd and $t=\xi/k^2$ gives errors separated from zero as $k\to\infty$.
+
+For $j\in\mathcal J$ put $s_j=|\cos(\pi h j/k)|$. By shifted Euler--Maclaurin, the logarithmic error from the regular classes is
+\[
+ E=-\frac u2\sum_{j\in\mathcal J} B_2(j/k)f'_j(0)
+   +O\left(u^2\sum_{j\in\mathcal J}
+      \left(|f''_j(0)|+\int_0^\infty|f'''_j(v)|\,dv\right)\right),
+\]
+where $B_2(x)=x^2-x+1/6$. Conjugation and symmetry of $B_2$ allow $f'_j(0)$ in the sum to be replaced by its real part $(1-c^2)/(2|1+c\zeta^j|^2)$, bounded in modulus by $(c+1)/(2(c-1))$. For $g(v)=\log(1+a e^{-v+i\phi})$, $a>0$, with $s=|\cos(\phi/2)|>0$, differentiation gives
+\[
+ |g''(0)|\le\frac1{4s^2},\qquad
+ \int_0^\infty |g'''(v)|\,dv
+ \le\int_0^\infty \frac{1+r}{|1+re^{i\phi}|^3}\,dr=s^{-2}.
+\]
+Use $r=ae^{-v}$ and extend to all $r>0$. The last integral follows by $w=(r-1)/(r+1)$. Spacing of the angles on either side of $\pi$ gives $\sum_{j\in\mathcal J}s_j^{-2}\ll k^2$. Therefore $E=O_c(k^2t+k^4t^2)$. For even $k$ add the relative error $O_c(kt)+O(e^{-4\pi^2/(kt)})$ from the exceptional class after division by the cosine.
+
+For odd $k$ at the stated critical scale, set $P_r(v)=(1-r^2)/|1-r e^{iv}|^2$. Riemann summation gives
+\[
+ \frac1k\sum_{j=1}^k B_2(j/k)\operatorname{Re} f'_j(0)
+   \longrightarrow-\frac12\int_0^1 B_2(y)P_{1/c}(\pi+2\pi y)\,dy
+       =-\frac{\operatorname{Li}_2(-1/c)}{2\pi^2}.
+\]
+Use the absolutely convergent cosine series of $B_2$ with coefficients $1/(\pi^2 l^2)$, $l\ge1$, and the Poisson kernel. It follows that $\operatorname{Re}E=\xi\operatorname{Li}_2(-1/c)/(4\pi^2)+o_k(\xi)+O_c(\xi^2)$. The linear coefficient is strictly negative and the quadratic bound is uniform, proving the assertion. Both exponents in (7) tend to $\lambda^2/2$ as the order grows. In particular a bound of order $k^{-2}$ for all odd radial exponents would fail.
+
+\paragraph{Verification.}
+The program \texttt{verify\_analytic.py} separates exact coefficient checks, rational enclosures for the ordinary partition series, index tests for the zeros and floating-point diagnostics away from zeros. These numerical diagnostics are independent of the analytic proof. For background on root-of-unity expansions compare \href{https://doi.org/10.1007/s11139-020-00266-x}{Garoufalidis and Zagier} and \href{https://doi.org/10.1016/j.crma.2011.06.019}{Zhang}.
+\end{document}

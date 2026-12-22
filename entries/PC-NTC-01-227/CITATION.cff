@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+type: dataset
+message: "Cite this work by author, entry identifier, title and version. Cite the original sources separately."
+title: "PC-NTC-01-227 · Bounds on the optimal constant for general positive deviations"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "The optimal positive deviation constant lies between 1/2 and 0.552. The upper bound improves to 1/2 if the control is at least 1/5 almost everywhere on the first half. If it also stays at most 4/5 there, the ratio is strictly below 479/960. The unrestricted optimum remains open."
+url: "https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-227"

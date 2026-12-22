@@ -1,0 +1,6 @@
+Small cases [[(3, 4, 2, 1)], [(11, 909, 278, 4)], [(11, 771, 275, 3), (11, 1804, 5783, 4)], [(13, 5624, 57350, 4)]]
+window representative 99 [1, 585, 85745, 8085440, 479437, 315, 0]
+window smaller representatives [94, 25920, 1710348, 62030343, 1791494, 3441, 0]
+bounded_weight representative 48 [1, 766, 146973, 1522]
+bounded_weight smaller representatives [43, 16318, 1195477, 8252]
+Both classifications verified.

@@ -1,0 +1,12 @@
+[
+  {
+    "path": "verify_selfpower_blocks.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "verify_tetration.py",
+    "args": [],
+    "optional": false
+  }
+]

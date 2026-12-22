@@ -1,0 +1,4 @@
+Plateau margins 214943/237510000 504479/237510000
+Sparse and dense discriminants -693/2000 -31/400
+Root bracket and all five polynomial comparisons verified
+Two-endpoint comparisons 4145

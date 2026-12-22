@@ -1,0 +1,1 @@
+089: all factors matched integer Smith reduction for 1989 matrices.

@@ -1,0 +1,12 @@
+[
+  {
+    "path": "quadratic/check-witness.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "quadratic/count.py",
+    "args": [],
+    "optional": false
+  }
+]

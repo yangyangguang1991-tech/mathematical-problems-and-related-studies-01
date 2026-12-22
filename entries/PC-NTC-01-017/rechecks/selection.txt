@@ -1,0 +1,3 @@
+Support and truncation cases 1782
+Exact product probabilities 24576
+Products checked after deleting nonunits 51808

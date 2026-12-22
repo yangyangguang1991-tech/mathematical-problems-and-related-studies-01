@@ -1,0 +1,334 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,hyperref,fancyhdr}
+\definecolor{inkblue}{HTML}{12625F}
+
+\renewcommand{\headrulewidth}{0.25pt}
+
+\newcommand{\topic}[1]{{\LARGE\bfseries #1}\par}
+\newcommand{\secname}[1]{\par\smallskip{\large\bfseries #1}\par}
+\newcommand{\src}[2]{\href{#1}{#2}\quad}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\M}{\mathcal M}\newcommand{\F}{\mathcal F}\newcommand{\T}{\mathbb T}
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\den}{\operatorname{den}}
+\newcommand{\PP}{\mathbb P}\newcommand{\E}{\mathbb E}
+
+\raggedbottom
+
+\newcounter{entrytopic}
+\newcommand{\startchapter}[2]{\stepcounter{entrytopic}\pdfbookmark[1]{#1 #2}{entrytopic.\arabic{entrytopic}}\textcolor{inkblue}{\sffamily #1}\par\medskip\topic{#2}\medskip}
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{ntc}{HTML}{195955}
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\hypersetup{hypertexnames=false,pdftitle={Balanced coalescence for polynomial multipliers},pdfauthor={Yang-Guang Yang},colorlinks=true,urlcolor=ntc,linkcolor=ntc}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Balanced coalescence for polynomial multipliers},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-160}{PC-NTC-01-160} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-162}{PC-NTC-01-162}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Balanced coalescence for polynomial multipliers\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We study the first equality of values and odd counts for pairs of trajectories in a generalized Collatz map. For adjacent starts and multiplier $2^j+1$ with $j\ge5$, exactly two first coalescence classes occur by time $5j-3$. The same list is exhaustive without a time bound when each trajectory has at most four odd steps.\par\medskip
+
+For odd $q\ge3$ use $f_q(x)=x/2$ on even integers and $(qx+1)/2$ on odd integers. Start at $X,X+c$ with $c\ne0$. Let $\tau$ be the first time their values and numbers of odd steps both agree. Set $\tau=\infty$ if there is no such time. Under Haar measure on the 2-adic integers, write $P_{q,c}(n)=\Pr(\tau\le n)$ and $L_{q,c}=\Pr(\tau<\infty)$. The probability at horizon $n$ uses uniform sampling of $X\bmod 2^n$.
+
+\secname{Theorem 1. First classes when $q=2^j+1$}
+Let $T=2^j$, $j\ge5$ and $c=1$. Up to time $5j-3$ there are exactly two first coalescence classes. The list is also exhaustive at arbitrary times if each path has at most four odd steps. Each row specifies one initial class modulo $2^n$. Positions start at zero.
+\[
+\begin{array}{c|c|l|l}
+  & n & \text{Odd positions for }X & \text{Odd positions for }X+1\\ \hline
+ A&4j-1&2,2j-2,3j-1,4j-2&0,1,j,2j-2\\
+ B&4j+1&2,j,j+1,4j&0,1,j+2,2j
+\end{array}
+\]
+Thus row A attains both minima, in time and in number of odd steps. The total probability through the stated horizon is $5/(2T^4)$. No primality assumption on $T+1$ is needed.
+
+\secname{Theorem 2. The contribution of later classes}
+For $j\ge5$,
+\[
+             0\le L_{T+1,1}-\frac{5}{2T^4}
+                       \le\frac{13500j^4}{T^5}.                 \tag{1}
+\]
+In particular $T^4L_{T+1,1}\to5/2$. Section 7 includes the four smaller positive exponents. These give existence throughout the family in \href{https://doi.org/10.5281/zenodo.25061681}{Omar Javier Said Duran's Question 7.3}. The question for arbitrary odd multipliers remains open here. \href{https://rstation.ai/r/collatz/posts/206}{The post by \texttt{cassian\_mahler}, Section 4}, gives a four-odd-step witness at $4j-1$ for $j\ge3$ and the final order obstruction. We investigate exhaustiveness and the remaining probability.
+
+\secname{Polynomial families}
+Sections 10--11 give rational generating functions at fixed weight (the number of odd steps on each path) for polynomial multipliers and polynomial offsets evaluated at $2^j$. Section 12 gives a dichotomy for the final gap. Outside an explicit family, a first coalescence needs at least order $j^2$ steps and has probability at most $\exp(-\Omega(j^2))$.
+
+\startchapter{Section 1}{Encoding a pair of parity words}
+For each $t$, an increment $2^t$ to the start preserves the first $t$ parities and changes the next value by $q^a$ where $a$ is the odd count. This odd increment flips the next parity. Induction gives a bijection between length-$n$ words and starting classes. Writing $x_1<\cdots<x_k$ for the odd positions, we have
+\[
+  2^n f_q^n(X)=q^k X+\sum_{i=1}^k 2^{x_i}q^{k-i},\qquad
+         X\equiv-\sum_{i=1}^k2^{x_i}q^{-i}\pmod{2^n}.          \tag{2}
+\]
+Let $X_i=2^{x_i}$ and $Y_i=2^{y_i}$ for the two paths. Put
+\[
+            S_0=c,\qquad S_i=qS_{i-1}+Y_i-X_i.                \tag{3}
+\]
+The words give first coalescence precisely when
+\[
+           k\ge1,\qquad S_k=0,\qquad x_k\ne y_k,\qquad
+                       n=1+\max(x_k,y_k).                     \tag{4}
+\]
+This is the offset form of \href{https://doi.org/10.5281/zenodo.25061681}{Said Duran, Theorem A}. Equation (2) and $S_k=0$ give compatible starting classes and equal endpoints. Equal final parities would imply an earlier balanced equality by injectivity on that branch. Opposite final parities exclude any earlier equality of values, which would persist. The class has mass $2^{-n}$.
+
+No $S_i$ with $i<k$ can vanish. Otherwise the least remaining binary exponent on one side must equal that on the other by the valuation at two. Cancel these terms and repeat to contradict $x_k\ne y_k$. Also
+\[
+        S_i=\sum_{\ell>i}(X_\ell-Y_\ell)q^{i-\ell},\qquad
+        2\min(X_i,Y_i)\mid S_i\quad (1\le i\le k).             \tag{5}
+\]
+The denominators are odd, and both columns strictly increase. Finally $q\mid X_k-Y_k$, so $\operatorname{ord}_q(2)$ divides the nonzero final gap. For $q=T+1$ the order is $2j$ because $2^j\equiv-1\bmod q$ and every proper divisor of $2j$ is at most $j$.
+
+\startchapter{Section 2}{Verifying the rows and deleting redundant pairs}
+Take $c=1$ and $q=T+1$ until Section 8. Direct substitution gives
+\[
+ \begin{array}{c|c|c|c|c}
+ &S_1&S_2&S_3&S_4\\ \hline
+ A&T-2&T(3T/4-1)&T^2(T-1)/4&0\\
+ B&T-2&T(T-2)&T^2(T-1)&0
+ \end{array}
+\]
+The columns increase and the final positions differ. If any pair satisfies $S_i=2S_{i-1}$, it precedes the final pair. Delete it and reduce all subsequent positions in both columns by one. The order is preserved and all subsequent recurrence values are halved. This reduces the time and the weight by one. Call a row reduced if it admits no such deletion.
+
+To reverse the operation insert powers $A',B'$ just after recurrence value $S$ and increase all subsequent positions by one. Necessarily
+\[
+                         A'-B'=(T-1)S.                        \tag{6}
+\]
+For either row $S>0$ before the final pair. If $S=2^a u$ with $u$ odd, then $B'=2^a$ and $(T-1)u=2^b-1$ for some $b>0$. Hence $j\mid b$ by the order of two modulo $T-1$, so $u\equiv1\bmod T$. For $S_1,S_2,S_3$ the only odd parts are $T/2-1$, $3T/4-1$ and $T-1$. None works. Inserting at the start would require $A'=T$ before the shifted first power $8$. Insertion after the final pair violates (4). Thus if A and B are the only reduced solutions in the window, every solution there is listed. Only the last deletion needs to be reversed.
+
+\startchapter{Section 3}{A search through six pairs}
+Set $N=5j-3$, $U=2^N$, $H=U/T$, $G=U/T^2$. For $n\le N$ every power is below $U$, and the final gap puts an entire column below $G$. Moreover $|S_i|\le U/(2(q-1))<H$ by (5). If $X_i\ge G$ at a nonterminal pair, every later difference $X_\ell-Y_\ell$ is positive, hence $S_i>0$. If $Y_i\ge G$ we need $S_i<0$.
+
+Search reduced rows. At a prefix with previous powers $X,Y$ (initially zero) and $S\ne0$, set $V=2^{\nu_2(S)}$. For equal next powers $A$ we need $\max(X,Y)<A<\min(V,G)$ and $|qS|<H$. For unequal powers the smaller one must be $V$ by (3) and (5). If it is in the second column, require $Y<V<G$, put $D=qS+V$ and try powers $A$ in
+\[
+             \max(X,V,D-H)<A<\min(U,D+H).
+\]
+The new value is $D-A$. Reverse columns and negate $S$ for the other direction. Enforce the sign rule above for nonzero values and discard the deletion case. Record zero values and stop those branches. Finding no surviving prefix of length six, even without checking future pairs, rules out every reduced solution of weight at least six.
+
+\startchapter{Section 4}{Reducing the exponent gaps}
+Write each position as $aj+r$, $0\le r<j$. Mark the distinct remainders together with $0,j-3,j$ in increasing order. Keep gaps shorter than eight fixed. Each other gap may be changed to any length at least eight. Move the markers accordingly and replace $j$ by the new total length. The marker $j-3$ stays three units from the end.
+
+To prove invariance expand $q=2^j+1$ in (3). Every exponent has the form $a'j+r$ at a marked remainder. The sum of the absolute coefficients of $S_i$ is at most $3\cdot2^i-2$ by induction. The same bound applies to $S_i-2S_{i-1}$ using $(T-1)S_{i-1}+Y_i-X_i$. Comparisons with $H$ add at most one unit. Thus the budget at six pairs is at most $191<2^8$.
+
+Repeat the markers in every exponent period. Cut the exponent line at each long gap. Across a gap from $d$ to $f$ the sum at exponents up to $d$ has absolute value less than $2^{d+8}\le2^f$, while the upper terms are divisible by $2^f$. A zero sum requires every block to vanish. Otherwise the highest nonzero block determines the sign. Relative positions inside each block are unchanged, including across a period boundary. To test divisibility by $2^{d+1}$ at a marked exponent $d$, omit terms above $d$. All blocks below the block of $d$ must sum to zero, by the same strict bound at the last cut. The remaining test uses only relative exponents.
+
+This preserves (3)--(5) as tests of equality, order and divisibility, as well as all local conditions of Section 3. In particular the algorithmic bounds on $A$ merely implement these conditions. One first position is zero by $c=1$. At most twelve distinct remainders including zero occur through six pairs. With $j-3,j$ there are at most thirteen gaps, at most twelve before $j-3$. Shortening each long gap to eight gives $j\le12\cdot8+3=99$. If the original $j$ exceeds 99, stretch a long gap to attain 99. The two rows are preserved in both directions because their positions lie within two units of a multiple of $j$.
+
+\startchapter{Section 5}{The finite calculation}
+The accompanying Python program \texttt{fermat.py} visits the following numbers of prefixes at depths zero through six when $j=99$, including terminal rows.
+\[
+     1,\quad585,\quad85745,\quad8085440,\quad479437,\quad315,\quad0.
+\]
+The only zero values are A and B, both at depth four. No prefix of depth five extends to depth six.
+
+For smaller $j\ge5$ we may prune as follows. If an unlisted zero or a prefix of length six has a gap of length at least eight, stretch that gap to reach parameter 99. An unlisted row cannot become one of the listed rows, by the reversible marker rule. Consequently only rows with all gaps at most seven could give a counterexample. At depth $i$ the number of additional markers needed for this is at least
+\[
+                        \sum_D\left\lfloor(D-1)/7\right\rfloor,
+\]
+where $D$ ranges over the current gaps. Prune if this exceeds $2(6-i)$. The program checks every parameter down to five with this rule. It finds no new zero or depth-six prefix. Together with the direct row checks and Section 2 this proves the time assertion.
+
+\startchapter{Section 6}{A bound at fixed weight}
+First let $q\ge3$ be any odd integer and $c$ any positive integer. Read $X_i/q^i$ and $Y_i/q^i$ by increasing position into sums $A=0$ and $B=c$, breaking ties arbitrarily. Their final values agree. If $a,b$ terms have been read, at any proper prefix we have $A\ne B$. For $a=b$ use $S_a\ne0$. Otherwise multiply by $q^{\max(a,b)}$ and reduce modulo $q$. Only the last term from the longer list survives and its numerator is a power of two. If the next position is $t$, the same nonzero integer $q^{\max(a,b)}(A-B)$ is divisible by $2^t$ by the remaining sum with odd denominators. Thus
+\[
+                  2^t\le q^{\max(a,b)}|A-B|.
+\]
+Track $M=\max(A,B)$ up to and including the first time either count reaches $k$. At that point $M$ is the common final sum. A term on the side with at least as many previous terms is at most $M/q$. A term on the side trailing by $h\ge1$ is at most $q^{h-1}M$, multiplying $M$ by at most $2q^{h-1}$. Such steps increase $\min(a,b)$ and satisfy $h-1\le k-2-\min(a,b)$ before the increment. Their number is at most $k-1$ and the sum of these exponents at most $\binom{k-1}{2}$. There are at most $2k-1$ steps up to the stopping point. Each term is at most the final common sum. Exchanging the paths covers negative $c$, giving
+\[
+ \max(X_k,Y_k)\le |c|\,2^{k-1}(1+1/q)^{2k-1}q^{k+\binom{k-1}{2}}.       \tag{7}
+\]
+
+Return to $c=1$, $q=T+1$ and $k\le4$. The right side is at most $8(33/32)^{14}T^7<T^8$ for $T\ge32$, so all positions are below $8j$. Expand only the final equation $S_k=0$, with budget at most $46<2^6$. Use the markers $0,j$ and the actual remainders. There are at most eight gaps. Section 4 with threshold six reduces the parameter to at most 48. For smaller parameters use the capacity test in Section 5 with divisor five and budget $2(4-i)$. Here any complete unlisted solution with a long gap would stretch to 48. No deletion rule is used.
+
+At every prefix $i\le3$ test a final unequal pair. Its smaller power is $V=2^{\nu_2(S_i)}$, its larger power is $V+|qS_i|$, and the sign determines their order. Check that both are powers, strictly increase in their columns and are below $T^8$. For the first two nonterminal pairs use just the order and divisibility rules of Section 3 with cap $T^8$ on both columns.
+
+To complete a fourth pair after the third one we must have
+\[
+               |S_3|=2^w C_d,\qquad C_d=(T^{2d}-1)/(T+1),\quad d=1,2,3.
+\]
+Indeed the final gap is a positive multiple of $2j$ less than $8j$. Each $C_d$ is odd, exceeds one and satisfies $C_d\equiv-2d\bmod q$ by the binomial theorem. Thus $q\nmid S_3$, excluding equal powers at the third pair. For unequal powers write $A$ for the larger power and $V=2^{\nu_2(S_2)}$ for the smaller. In either orientation we need
+\[
+              D=A+f\,2^w,\qquad D=\pm qS_2+V,\qquad f=\pm C_d .
+\]
+Since $q\nmid V$, $D\ne0$. If $A\ne2^w$, the smaller of these two powers is $m=2^{\nu_2(D)}$. If they coincide then $D=(1+f)A$. It therefore suffices to test $m,D-fm,D/(1+f)$ whenever they are integral powers of two in range. The final-pair test checks each candidate exactly. The routine \texttt{bounded\_weight} performs this enumeration for $5\le j\le48$ and recovers only A and B. At $j=48$ the numbers of nonterminal prefixes at depths zero through three are $1,766,146973,1522$. At depth three these counts include only the candidates passing the test with $f$.
+
+\startchapter{Section 7}{Small exponents and exact probabilities}
+The routine \texttt{small} iterates every initial class modulo $2^n$ for successive $n$ through the first nonempty layer. These are all representatives at that layer.
+\[
+ \begin{array}{r|r|r|r|r|r}
+ j&q& n_{\min}&X&k& f_q^{n_{\min}}(X)\\ \hline
+ 1&3&3&4&1&2\\
+ 2&5&11&909&4&278\\
+ 3&9&11&771&3&275\\
+ 3&9&11&1804&4&5783\\
+ 4&17&13&5624&4&57350
+ \end{array}
+\]
+The minimum for $j=4$ is earlier than $4j-1$. For $j\ge5$, each class extends to twice as many classes at the next level, so
+\[
+ P_{T+1,1}(n)=
+ \begin{cases}
+ 0,&0\le n<4j-1,\\
+ 2/T^4,&4j-1\le n\le4j,\\
+ 5/(2T^4),&4j+1\le n\le5j-3 .
+ \end{cases}                                                        \tag{8}
+\]
+For $q=33$ the layers begin at 19 and 21 and there are ten coalesced classes modulo $2^{22}$.
+
+\startchapter{Section 8}{Coding later arrivals}
+For any odd $q\ge13$ let the current values be $x,y$, with $h$ more odd steps on the second path. By (2) we have $y=q^h x+D$ with $D$ rational and determined by the prefix. For current parities $a,b$,
+\[
+                  g=h+b-a,\qquad 2D'=q^bD+b-aq^g .
+\]
+In either labeling $D$ is integral when $h\ge0$, and $q\nmid D$ when $h>0$. Indeed $g>0$ implies $h\ge0$. If $b=1$ then $2D'\equiv1\bmod q$. If $b=0$ then $h>0$ and induction applies. The case of equal counts follows directly from (2) and divisibility of the ordinary numerators by the elapsed power of two. Thus $D\ne0$ before coalescence.
+
+At each step order the paths so that $D>0$. Then $Z=D/q^h$, equivalently $Z=\max(D/q^h,-D)$ in either order. Write $w=qZ$ and $H_*=\max(1,w)$. At coalescence use $Z=0$. We have
+\[
+                      2Z'\ge q^a Z-a+b/q^g .
+\]
+If $0<Z<1$ then $h\ge1$, since otherwise the reverse intercept $-Z$ would be integral. Take the default parity $a_*=\mathbf1_{\{4/5\le w\le3/2\}}$. Record a one when $a\ne a_*$ and a zero otherwise. If $\tau=n$ and the record has $e$ ones, then
+\[
+                   2^{n-1}\ge q|c|(q/3)^e.                       \tag{9}
+\]
+
+Indeed $2H_*'\ge H_*$ always. For $a=0$ use the update directly. For $a=1$ use $H_*'\ge1$ if $w\le2$, and $2w'\ge q(w-1)$ otherwise. At $w>3/2$ the odd choice gains an extra factor $q/3$. At $w<4/5$ we have $h\ge2$ because $h=1$ would give integral positive $w$. The odd choice gives
+\[
+          2H_*'\ge-2qD'=q(q^g(1-w)-b)>q(q/5-1)\ge(q/3)^2H_* .
+\]
+An even choice inside the default odd region keeps the orientation and gives $0<w'\le(3/2+1/q)/2<4/5$. Further even choices stay below $4/5$. The next odd choice supplies two factors and pays for this earlier record as well. Such pairs of records are disjoint. The final step has $g=D'=0$. Opposite parities and $D>0$ force $a=1,b=0,h=D=1$, so it is a default step with $H_*=1$ immediately before it. Multiplying through the first $n-1$ steps from $H_*=q|c|$ proves (9).
+
+\startchapter{Section 9}{Summing the coded probabilities}
+Each record determines the next parity of the selected path, hence the next binary digit of the starting class by (2). Thus first-arrival records are prefix-free and a record of length $n$ has mass $2^{-n}$. For $q=T+1$, $s=1-1/j$, set
+\[
+                   v=(q/3)^s(2^{1/j}-1),\qquad u=v(3/q)^s .
+\]
+We have $v>q/(9j)$ since $(q/3)^{1/j}<2$ and $\log2>2/3$. This gives $v>1$ for $j\ge6$. For $j=5$ use $11^{4/5}>34/5$ and $2^{1/5}>39/34$. As $2^{s-1}(1+u)=1$, equation (9) for $c=1$ gives
+\[
+                       2^{-n}v^e\le(2q)^{-s}\frac{u^e}{(1+u)^n}.
+\]
+The fractions on the right are masses under independent bits with odds $u$ for one. They sum to at most one. Since $(2q)^{-s}<2/T$, the total probability of first coalescence with $e\ge4$ is at most
+\[
+                 (2q)^{-s}v^{-4}<13122j^4/T^5.
+\]
+If the first time exceeds $N=5j-3$ and $e\le3$, the first $N$ positions have at most three ones in the record. Their probability is at most
+\[
+   2^{-N}\sum_{i=0}^3\binom Ni
+       \le8(1+5+25/2+125/6)j^3/T^5<315j^3/T^5 .
+\]
+Addition proves (1).
+
+For comparison take $q=T-1$ and $j$ sufficiently large, still with $c=1$. The same code gives total mass $O(j/T^2)$ for records containing at least one deviation, by using $(2q)^{-s}v^{-1}$ with this $q$. The all-default path starts with $X$ even and $X+1$ odd, giving $h=1$, $D=w=T/2$. Both paths then halve until $w=1$, where the first takes an odd step and they merge. The class is $X\equiv T\bmod 2T$ and has mass $1/(2T)$. This recovers $L_{T-1,1}/L_{T+1,1}\sim T^3/5$ using only the leading Mersenne term.
+
+\startchapter{Section 10}{Polynomial multipliers and offsets}
+Let $Q,C\in\Z[z]$, with $Q$ nonconstant of positive leading coefficient and odd constant term, and $C$ nonzero. Choose $j_0\ge1$ so that $q_j=Q(2^j)\ge3$ and $c_j=C(2^j)\ne0$ for $j\ge j_0$. Let $b_k(j,n)$ count starting classes modulo $2^n$ with first coalescence at $n$ and exactly $k$ odd steps on each path.
+
+\secname{Theorem 3}
+For fixed $k\ge1$ the series
+\[
+                  \sum_{j\ge j_0}\sum_{n\ge1} b_k(j,n)u^j v^n
+\]
+is effectively rational with denominator a product of factors $1-uv^a$, $a$ nonnegative integral, possibly repeated. For all large $j$ the total number of classes of weight $k$ over all times is polynomial in $j$ of degree at most $k-1$. Their total probability is a finite sum of $p_a(j)2^{-aj}$ with rational polynomials of degree at most $k-1$.
+
+For each fixed weight either no class exists for all sufficiently large $j$, or its first time is eventually an affine function of $j$ with integer coefficients. The same holds for a fixed upper bound on weight. The least weight over all classes, interpreted as infinity if none exist, is eventually constant or tends to infinity.
+
+\secname{Proof of the time bound}
+Write $d=\deg Q$, $e=\deg C$, and let $A,B$ be the sums of the absolute coefficients of $Q,C$ respectively. With $p=k+\binom{k-1}{2}$, (7) gives
+\[
+          \max(X_k,Y_k)\le2^{3k}BA^p 2^{(e+dp)j}.
+\]
+Thus all positions are below $Rj$ for an effective integer $R$ depending only on $Q,C,k$. In particular one may take $R=e+dp+3k+\lceil\log_2(BA^p)\rceil+1$.
+
+\startchapter{Section 11}{An explicit rational series}
+Divide all positions by $j$. Fix the quotients and the weak ordering of the remainders together with $0,j$. After expanding (3), all terms in $S_k$ have exponent $a'j+r$ at one of the marked remainders and the absolute coefficient sum is at most
+\[
+                         BA^k+2\sum_{i=0}^{k-1} A^i.
+\]
+Choose $D$ such that $2^D$ exceeds this bound. Specify the length of each positive gap shorter than $D$ and write every other gap as $D+z_i$, $z_i\ge0$. As in Section 4 the zero test is independent of the $z_i$. This also covers a polynomial offset divisible by powers of two. No assumption about which first position is zero is needed. There are only finitely many specifications.
+
+With no long gap the parameter is fixed. Otherwise let $m$ be the number of long gaps, in increasing order. With all $z_i=0$ write $j=c_0$ and the largest position as $ac_0+b$. If its remainder follows $s$ long gaps, then
+\[
+        j=c_0+\sum_{i=1}^m z_i,\qquad
+        n=aj+b+1+\sum_{i=1}^s z_i .
+\]
+Distinct specifications or assignments at fixed $j$ give different pairs of words, since each interior marker comes from a position. By (2) and first coalescence this gives a distinct class. Test the final equation and order at $z_i=0$, even if $c_0<j_0$, using just the integer polynomial identity there. Each successful specification contributes
+\[
+                \frac{u^{c_0}v^{ac_0+b+1}}
+                  {(1-uv^{a+1})^s(1-uv^a)^{m-s}} .
+\]
+Remove terms with $j<j_0$ after summation. The result also follows at the level of rationality from the general counting framework of \href{https://arxiv.org/pdf/1211.0020\#page=3}{Kevin Woods, Theorem 1.10} once the gap conditions are expressed in Presburger arithmetic. The form of the factors here gives more precise coefficient information.
+
+At $v=1$ a specification contributes $\binom{j-c_0+m-1}{m-1}$ for large $j$. Each of the first $k-1$ pairs has at most $3Rj$ choices. For equal powers choose a position. Otherwise choose the orientation and the larger position, as (5) fixes the smaller power from the current nonzero $S$. The final pair is unique if it exists. Hence the total is at most $(3Rj)^{k-1}$ and positivity forces $m\le k$. At $v=1/2$ partial fractions now give the asserted degree bound for the probabilities.
+
+Minimize $n$ in each specification by putting the excess $j-c_0$ after the largest position's remainder if $s<m$, or before it if $s=m$. Taking the minimum over finitely many such affine functions gives an eventual affine formula. Each feasible specification with a long gap works for every sufficiently large $j$. If any fixed weight occurs infinitely often, take the least such weight. Otherwise every fixed finite weight bound eventually fails. This proves Theorem 3.
+
+\startchapter{Section 12}{A dichotomy for the final gap}
+Put $r_j=\operatorname{ord}_{q_j}(2)$ and let $F$ be the primitive part of $Q$ with positive leading coefficient. Consider the following divisibility condition.
+\[
+        F(z)\ \mid\ 2^b z^a-1\quad\text{in }\Q[z]
+                  \quad\text{for some }a\ge1,\ b\ge0.            \tag{B}
+\]
+Both parameters are integers.
+
+\secname{Theorem 4}
+If condition (B) holds then $r_j\asymp_Q j$. Otherwise $r_j\gg_Q j^2$ and for every nonzero integer offset $c$, uniformly in $c$,
+\[
+     \tau<\infty\ \Longrightarrow\ \tau\gg_Q j^2,\qquad
+             L_{q_j,c}\le \exp(-\delta_Q j^2)
+\]
+for all large $j$ and some $\delta_Q>0$. For the polynomial offsets of Theorem 3 every such first coalescence has weight $\gg_{Q,C}\sqrt j$. In particular the fixed-weight series are polynomials in this case.
+
+\secname{The linear case}
+Write $Q=gF$ with $g$ positive and odd. By Gauss's lemma $F(2^j)$ divides $2^{aj+b}-1$. Set $H=2^{aj+b}$, $m=\varphi(g)$, with $\varphi(1)=1$. We have $H\equiv1\bmod F(2^j)$ and $H^m\equiv1\bmod g$. Thus
+\[
+             H^{mg}-1=(H^m-1)\sum_{\ell=0}^{g-1}H^{m\ell}
+\]
+is divisible by $gF(2^j)$, even if its two factors $g$ and $F(2^j)$ are not coprime. This gives the upper bound. The lower bound follows from $2^{r_j}\ge q_j+1$.
+
+\secname{A short gap forces a polynomial identity}
+Let $L$ be the leading coefficient of $F$, let $d=\deg F$ and let $M$ be the sum of its absolute coefficients. For every $i\ge0$ there is an integral polynomial $R_i$ of degree below $d$ with
+\[
+          L^i z^i\equiv R_i(z)\pmod{F(z)},\qquad \|R_i\|_1\le M^i .
+\]
+Start at one, multiply by $Lz$ and replace $Lz^d$ by the negative lower terms of $F$. This operation increases the coefficient norm by a factor at most $M$.
+
+Write $r_j=ij+b$ with $|b|\le j/2$ by rounding to the nearest multiple of $j$. For large $j$ we have $i\ge1$. Put $b_+=\max(b,0)$, $b_-=\max(-b,0)$ and
+\[
+                   P(z)=2^{b_+}R_i(z)-2^{b_-}L^i .
+\]
+Now $F(2^j)\mid P(2^j)$. If $r_j\le j^2/(8\log_2(2M))$, then $\|P\|_1\le 2^{1+j/2}M^i<2^{3j/4}$ for all sufficiently large $j$. Consequently $|P(2^j)|<F(2^j)$, since $\deg P<d$. It follows that $P(2^j)=0$, which forces every coefficient to vanish by successive reduction modulo $2^j$. Hence $F$ divides $2^{b_+}z^i-2^{b_-}$ over the rationals. If $b<0$ this is a monic binomial with constant term a signed power of two. The odd constant term of $F$ must then be $\pm1$, and its leading coefficient must be one. A nonconstant monic factor of $z^i-2^{b_-}$ has constant term of absolute value $2^{b_-d/i}>1$, a contradiction. Thus $b\ge0$, proving (B).
+
+\secname{Consequences and an effective test}
+By (4) every first coalescence occurs later than $r_j$. The weight bound follows from $\log_2\max(X_k,Y_k)=O_{Q,C}(jk^2)$ in (7). For large $j$, (9) permits at most $n/8$ deviations by a first coalescence at $n$. The number of records is at most $4^{n/8}(1+1/4)^n$ by the binomial theorem. Multiply by $2^{-n}$ and sum for $n>r_j$. Since $4^{1/8}(5/8)<1$, this gives the exponential bound uniformly in $c$.
+
+Condition (B) is decidable. It requires $F$ squarefree, $|F(0)|=1$ and $L=2^s$ by Gauss's lemma. For each root $\alpha$ its modulus is $2^{-b/a}$, so the product of the moduli gives $s=bd/a$. Consequently $2^s\alpha^d$ is a root of unity of degree at most $d$. Its order $m$ satisfies $\varphi(m)\le d$ and $m\le2d^2$, since $\varphi(m)^2/m\ge1/2$ by multiplying prime-power factors. Put $K=\lcm(1,\dots,2d^2)$. It suffices to test whether $F$ divides $(2^s z^d)^K-1$, using polynomial remainders. Necessity follows from squarefreeness and the root test, and sufficiency is immediate.
+
+For example $Q(z)=z^2+z+1$ divides $z^3-1$, while $z+3$ fails the constant-term test and $(z-1)^2$ fails squarefreeness. The linear case concerns the final-gap obstruction only. A word pair still has to solve the full equation (3).
+
+\secname{An explicit complement}
+Suppose $q\ge13$ and $c>0$ satisfy $qc=2^a-1$. The pair of single odd positions $a,0$ solves (3), giving mass $2^{-a-1}$. No record containing a deviation can be this early by (9), since $qc(q/3)>qc+1$. Thus the class is unique at the minimum and its record is all zeros. Along any such sequence with $a=o(q)$ we have
+\[
+             L_{q,c}=2^{-a-1}\bigl(1+O(a/q)\bigr).
+\]
+Indeed in Section 9 take $s=1-1/a$ and $u=2^{1/a}-1$. Then $v=(q/3)^s u\gg q/a$ since $q^{1/a}\le2$. The total mass with at least one deviation is at most $(2qc)^{-s}/v\ll 2^{-a}a/q$ when $v\ge1$. There is only one possible all-zero record ending at first coalescence. For $Q(z)=z^2+z+1$, taking $C(z)=z-1$ gives this estimate with $a=3j$. This example uses a growing offset.
+\end{document}

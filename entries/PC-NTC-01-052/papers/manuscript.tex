@@ -1,0 +1,225 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Extremal root moduli and dense graphs},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-052}{PC-NTC-01-052}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Extremal root moduli and dense graphs\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We identify the largest root modulus in each tail of the tree inversion polynomials beginning at rows four through eighteen. For dense graphs we estimate the inner radii of the univariate and multivariate reliability zero sets. We also determine the transition of the absolute partition bound and its sharp form for an even minimum cut.\par\medskip
+
+\section*{Reliability and tree inversions}
+For a connected loopless graph $G$ write
+\[
+ R_G(\mathbf q)=\sum_{A\ {\rm spanning,\ connected}}
+     \prod_{e\in A}(1-q_e)\prod_{e\notin A}q_e,\quad
+ r_G=\min_{R_G(\mathbf q)=0}\max_e|q_e|,\quad
+ h_G=\min_{R_G(q,\ldots,q)=0}|q|.
+\]
+In the sum, $A$ ranges over edge subsets. We assume at least two vertices for the radii. The minima exist by compactness after restriction to the closed unit polydisc, which contains the all-ones zero. In particular $r_G\le h_G$. Put $R_n(q)=R_{K_n}(q,\ldots,q)$ and $h_n=h_{K_n}$.
+
+The inversion polynomial $I_n(y)$ in row $n$ of \href{https://oeis.org/A052121}{A052121} counts labelled trees rooted at $1$ by the number of pairs in which the ancestor has the larger label. The identity $\sum_{A\ {\rm spanning,\ connected}}v^{|A|}=v^{n-1}I_n(1+v)$ for $K_n$ gives
+\[
+ H_n(q)=R_n(q)/(1-q)^{n-1}=q^{\binom{n-1}2}I_n(1/q).
+\]
+See \href{https://www.qmul.ac.uk/maths/media/maths/research/sokal.pdf\#page=31}{Sokal, inversion enumerators}. The row is monic of degree $\binom{n-1}2$ with constant term $(n-1)!$. Thus for $n\ge3$ at least one root has modulus greater than one, and the largest modulus is $1/h_n$.
+
+\textbf{Theorem 1.} For $4\le k\le18$, over all rows $n\ge k$ the largest modulus is attained only by a simple nonreal conjugate pair in row $k$. Excluding the root $-2$ of $I_3$, the largest modulus in the entire array is the unique positive root of
+\[
+ M^6-6M^4+18M^2-36=0.
+\]
+Rows one and two are constant. For row four, $I_4(y)=(y+1)^3+3(y+1)+2$ has just one real root $-\alpha$ with $1<\alpha<8/5$. The other two roots have modulus $M=\sqrt{6/\alpha}>\alpha$. Elimination gives the displayed polynomial, strictly increasing for positive $M$.
+
+\section*{A finite certificate and a uniform tail}
+Classify edge sets by the component containing vertex one. With $R_1=1$ this yields
+\[
+ R_n(q)=1-\sum_{j=1}^{n-1}\binom{n-1}{j-1}q^{j(n-j)}R_j(q).
+ \tag{1}
+\]
+For each $n$ in the table the open interval $(a_n,a_n+1)/10^6$ contains $h_n$. The root counts of $H_n$ in discs of the two endpoint radii are zero and two. Neither boundary contains a root.
+\[
+\begin{array}{c|rrrrr}
+ n&4&5&6&7&8\\
+ a_n&515763&569254&571469&620946&633023\\ \hline
+ n&9&10&11&12&13\\
+ a_n&650812&678195&693051&704722&717652\\ \hline
+ n&14&15&16&17&18\\
+ a_n&728031&741155&749434&757528&766081
+\end{array}
+\]
+For $n=19$ there are no roots on or inside the circle of radius $77/100$. All these statements are checked in \texttt{inversiondisks.py} by the following integer algorithm.
+
+At a rational radius $u$ clear denominators in $F(z)=H_n(uz)$. At a step of formal degree $d$ let $a$ be the leading coefficient, $p$ the constant, and $F^*(z)=z^dF(1/z)$. If $|p|>|a|$ take $pF-aF^*$ at formal degree $d-1$. If $|a|>|p|$ take $(aF-pF^*)/z$ at that degree and record one zero. All coefficients are real. Any unit-circle root would persist to the terminal nonzero constant. Hence there are no such roots and Rouch\'e's theorem, using $|F|=|F^*|$ there, justifies both counts even when some leading coefficients vanish.
+
+Use integer centers with a common error bound $E$, initially zero. When the largest absolute center exceeds $4096$ bits, scale all values by a common $2^{-j}$ to retain $4096$ bits and round centers down. Replace $E$ by $\lceil E/2^j\rceil+1$. Accept a comparison only when the difference in absolute centers exceeds $2E$. If $L$ is now the largest absolute center, each new coefficient is a difference of two products and the new error is at most $4LE+2E^2$. The terminal interval excludes zero. For each upper endpoint $u$ in the table the program also checks all coefficients of $(1+x)^{\deg H_n}H_n(-ux/(1+x))$ are positive. Thus no negative root lies between $-u$ and zero. Positive roots below one are excluded by the probability interpretation. The two roots must be simple conjugates.
+
+For the infinite tail set $u=77/100$, $M_1=1$ and
+\[
+ M_n=1+\sum_{j=1}^{n-1}\binom{n-1}{j-1}u^{j(n-j)}M_j .
+\]
+The component argument with edge-dependent weights gives $|1-R_{K_n}|\le M_n-1$ and $|R_{K_n}|\le M_n$ whenever $|q_e|\le u$. Integer arithmetic after multiplication by $100^{\binom n2}$ gives $M_j<413$ through $39$ and $M_j<2$ for $20\le j\le39$. For $n\ge40$, group cuts by the size of the smaller shore. All cuts with smaller shore at least four have at least $4(n-4)$ edges. Inductively,
+\[
+ M_n-1\le413\left(\sum_{j=1}^3\binom nj u^{j(n-j)}
+                +2^{n-1}u^{4(n-4)}\right)<0.630 .
+\]
+The final comparison is checked at 40. The consecutive ratios are $(n+1)u^j/(n+1-j)$ and $2u^4$, all less than one. This completes the proof of Theorem 1. A separate small-order check in the supplement uses $23/40$ for the tail beginning at seven. We do not assume monotonicity of the entire sequence $h_n$.
+
+\section*{The partition bound}
+Let $e_G(\pi)$ count edges between blocks of a set partition $\pi$ of the vertices. The partition-lattice formula is
+\[
+ R_G(\mathbf q)=\sum_\pi(-1)^{|\pi|-1}(|\pi|-1)!
+             \prod_{e\ {\rm between\ blocks}}q_e .
+ \tag{2}
+\]
+Indeed for a fixed state with $j$ connected components the coarsenings of its component partition have total signed weight $j![z^j]\log(1+(e^z-1))=\mathbf1_{\{j=1\}}$. This is the connected-subgraph expansion underlying \href{https://arxiv.org/pdf/0803.1477\#page=11}{Scott and Sokal}. Write
+\[
+ A_G(u)=\sum_{|\pi|\ge2}(|\pi|-1)!\,u^{e_G(\pi)},\qquad A_n=A_{K_n},
+ \qquad A_n(\theta_n)=1 .
+\]
+There is a unique positive solution. On $|q_e|\le u$, $|1-R_G|\le A_G(u)$. Distinct partitions are counted separately even if their monomials coincide.
+
+For $0<u<1$ there is an effective cutoff beyond which $A_n(u)<1$. Designate one largest block of size $n-j$ and order the rest. The number of choices is at most $\binom nj j!2^{j-1}\le(2n)^j$. Since $\sum_B|B|^2\le n(n-j)$, at least $nj/2$ edges cross. Hence $2nu^{n/2}<1/2$ suffices by summing a geometric series. Also require $(1+1/n)\sqrt u<1$ to preserve this inequality. This gives an algorithm for the largest $k$ distinct moduli above one, with no restriction on $k$. For successive $u=1-1/s$, $s=2,3,\ldots$, isolate roots of the finitely many rows below the cutoff and compare their squared moduli as real algebraic numbers. Stop when $k$ distinct values exceed $1/u$. Termination follows because each row from three on supplies a value above one, and only finitely many rows can reach any fixed larger threshold.
+
+\section*{Location of the transition}
+\textbf{Theorem 2.} Put $\ell=\log2$, $c=-2(1+\log\ell)$, $a=1+2\ell$, $b=\log(2\pi)+(1+\ell)c$. Then
+\[
+ -\log\theta_n=\frac{2\log n+c}{n}+\frac{a\log n+b}{n^2}+o(n^{-2}).
+\]
+For $\tau=(2\log n+c)/n+(a\log n+b+x)/n^2$ with fixed real $x$, one has $A_n(e^{-\tau})\to e^{-x/2}$. The supplement gives one further term.
+
+Write $N_j=\binom j2$, $K=\lfloor n/2\rfloor$ and $P_n(z)=\sum_{j=1}^K e^{\tau N_j}z^j/j!$. Since the crossing count is $N_n-\sum_B N_{|B|}$, partitions without a block larger than $K$ contribute
+\[
+ S_n=n!e^{-\tau N_n}[z^n]\big(-\log(1-P_n(z))\big).
+\]
+For a unique block of size $n-j>n/2$, $1\le j<n/2$, the other blocks may be ordered freely. The corresponding contribution is
+\[
+ \binom nj j!\,e^{-\tau(j(n-j)+N_j)}[z^j](1-P_n(z))^{-1}. \tag{3}
+\]
+For every fixed $R$, uniformly on $|z|\le R$,
+\[
+ P_n(z)=e^z-1+\tfrac12\tau z^2e^z+O_R(\tau^2).
+\]
+In fact $j!\ge(j/e)^j$ bounds the $j$th root of a weighted term by $C_R n^{j/n}/j$. For $J\le j\le n/2$ the minimum of the concave function $\log j-(j/n)\log n$ occurs at an endpoint. Choosing $J$ large and then $n$ large gives a bound of $1/2$ on that root. Thus the remainder estimate $\tau^2N_j^2e^{\tau N_j}/2$ is summable after multiplication by $R^j/j!$, and the omitted unweighted Taylor tails are $o(\tau^2)$.
+
+Fix $0<\rho<\ell$. Since $P_n(\rho)\to e^\rho-1<1$, (3) is bounded by a constant times $(ne^{-\tau(3n/4-1/2)}/\rho)^j$. This has ratio $O(n^{-1/2})$, so all large blocks contribute $o(1)$ in total.
+
+Now fix $\ell<R<|\ell+2\pi i|$. By Rouch\'e's theorem $1-P_n$ has one simple root inside $|z|<R$ for large $n$. It is positive, and substitution gives
+\[
+ \rho_n=\ell-\tfrac12\ell^2\tau+O(\tau^2),\qquad
+ \log\rho_n=\log\ell-\tfrac12\ell\tau+O(\tau^2).
+\]
+After subtracting $1/(\rho_n-z)$, the function $P_n'/(1-P_n)$ is analytic inside and uniformly bounded on the boundary by the expansion on a slightly larger disc. Cauchy's estimate applied to the derivative of the logarithm gives, for some $\eta<1$,
+\[
+ S_n=(n-1)!\,e^{-\tau N_n}\rho_n^{-n}(1+O(\eta^n)).
+\]
+Since $n\tau^2=o(1)$, Stirling's formula gives the coefficients of $n$ and $\log n$ in $\log S_n$ as $-1-c/2-\log\ell=0$ and $1/2+\ell-a/2=0$. Its constant term is $[\log(2\pi)+(1+\ell)c-b-x]/2=-x/2$. Adding the large blocks proves the limit. Taking $x=\pm\epsilon$ and using strict monotonicity gives the threshold formula.
+
+\section*{Dense simple graphs}
+\textbf{Theorem 3.} Let $\Delta$ be the maximum degree of the complement of an $n$-vertex connected simple graph. For $u=r_G$ and $u=h_G$ one has
+\[
+ \Delta=o(n)\ \Longrightarrow\ \frac{-n\log u}{2\log n}\longrightarrow1 .
+\]
+If $\Delta=o(n/\log n)$, then
+\[
+ -2+o(1)\le -n\log u-2\log n\le -2(1+\log\log2)+o(1).
+\]
+
+A block of size $s$ misses at most $\Delta\min(s,n-s)\le (2\Delta/n)s(n-s)$ crossing edges. Summing and halving gives $e_G(\pi)\ge(1-2\Delta/n)e_{K_n}(\pi)$. Hence for $2\Delta<n$,
+\[
+ \theta_n^{1/(1-2\Delta/n)}\le r_G\le h_G.
+\]
+For the reverse estimate write $m=|E|$. The coefficient of $q^m$ in $R_G(q)$ equals $\sum_{A\ {\rm spanning,\ connected}}(-1)^{|A|}$. Order the vertices so each after the first has an earlier neighbor. Order the edges by increasing larger endpoint, breaking ties arbitrarily. Call an edge eligible if its endpoints are connected using only larger edges of $A$. Toggle the largest eligible edge. This preserves connectivity and the selected edge, since eligibility at that edge or above is unaffected. Survivors are trees, as a cycle would make its least edge eligible.
+
+Every tree formed by assigning each vertex after the first one earlier parent survives. For an unused edge $ij$ with $i<j$, the tree path contains an edge whose larger endpoint is below $j$, because the only edge of that path with larger endpoint $j$ joins $j$ to its parent and the path has length at least two. Thus there are at least $\prod_{j=2}^n\max(1,j-1-\Delta)=(n-1-\Delta)!$ survivors, all of the same sign. The constant coefficient is one, whence
+\[
+ h_G\le ((n-1-\Delta)!)^{-1/m}.
+\]
+Theorem 2, $m\le\binom n2$ and Stirling's formula give both claims.
+
+
+\section*{A bound in terms of the minimum cut}
+Let $n\ge3$ and let $G$ be a connected loopless multigraph of edge connectivity $\lambda$. Write $b_0=b_1=0$ and $b_j=\sum_{i=2}^j(i-1)!\,\left\{\begin{smallmatrix}j\\i\end{smallmatrix}\right\}$ with Stirling numbers of the second kind. Put
+\[
+ B_n(p)=\sum_{j=0}^n\binom nj p^j(1-p)^{n-j}b_j.
+\]
+
+\textbf{Theorem 4.} For $0<u<1$,
+\[
+ A_G(u)\le B_n(u^{\lambda/2}).
+\]
+Equality at one such $u$ holds precisely when $\lambda$ is even and $G$ is an $n$-cycle with $\lambda/2$ parallel copies of every edge. For odd $\lambda$, let $Z$ start at $n$ and jump from $j$ to $j-1$ at rate $\lceil j\lambda/2\rceil$, stopping at one. Then at $t=-\log u$ one has
+\[
+ A_G(u)\le\mathbb E b_{Z(t)}<B_n(u^{\lambda/2}).
+\]
+The first of the two inequalities for odd $\lambda$ is strict unless $n=3,\lambda=1$ and $G$ is a path.
+
+Give each edge an independent unit-rate exponential clock. The edges that have rung by time $t$ are operational. If there are $C$ components, a partition with no operational crossing edge is precisely a partition of those components. Taking expectations gives $A_G(u)=\mathbb E b_C$. At a state with $j\ge2$ components, each boundary has size at least $\lambda$, so the total merger rate is an integer at least $j\lambda/2$. By memorylessness the next waiting time is a unit exponential divided by this rate, independent of the selected merger. Use the same unit exponentials at each level for the actual chain, the rounded chain and the chain of rates $j\lambda/2$. The last has the law at time $t$ of $\max(1,Y)$ with $Y$ binomial of parameters $n,u^{\lambda/2}$, by considering $n$ independent lifetimes. The component counts are ordered. This is the component domination argument of \href{https://people.csail.mit.edu/karger/Papers/lastrel-stoc.pdf\#page=3}{Karger, Lemma 2.1}. The sequence $b_j$ increases strictly from $j=1$, by extending partitions with the new element and including a new singleton partition.
+
+A strict rate inequality at a reachable state gives strict inequality of expectations at every $t>0$. Follow a positive-probability sequence of mergers to the first such state before $t/2$. There is an interval of positive length for the next unit exponential on which the faster process jumps before $t$ and the slower after $t$. This also proves strictness between the two comparison chains for odd $\lambda$, by considering level three.
+
+For equality in the unrounded bound every reachable state must have the minimum rate. Initially all degrees equal $\lambda$. If an adjacent pair has multiplicity $s$, merging it first decreases the rate by $s$, so $s=\lambda/2$. The support is connected and 2-regular. Conversely the number of failed bundles on that cycle is $Y$, giving $\max(1,Y)$ components.
+
+For equality in the rounded bound at odd $\lambda$, consider any reachable three-component state. Its contracted graph must have degrees $\lambda,\lambda,\lambda+1$, as the degree sum must be $3\lambda+1$. An edge between the two lower-degree vertices would allow their merger, leaving a two-component cut of size $\lambda+1$. Thus both attach solely to the higher-degree vertex and $2\lambda=\lambda+1$. This forces $\lambda=1$. If $n\ge4$, at four components all four degrees would be one, contradicting connectivity. The path at $n=3$ satisfies equality.
+
+In fact at $n=3$ and odd $\lambda$ the maximum is exactly
+\[
+ 2u^\lambda+u^{\lambda+1}+2u^{(3\lambda+1)/2}.
+\]
+Indeed $A_G$ is the sum of $u^{d_i}$ over the three degrees plus $2u^{|E|}$. The degree sum is even. Thus the sorted degrees dominate $(\lambda,\lambda,\lambda+1)$ coordinatewise, and the latter are attained by multiplicities $(\lambda-1)/2,(\lambda+1)/2,(\lambda+1)/2$. For general odd cuts the rounded bound need not be optimal. For each fixed $n,\lambda$ the exact upper envelope can be computed from finitely many polynomials. Truncate every multiplicity to $\lambda$. This preserves the minimum cut since any truncated bundle alone still has size $\lambda$, and it strictly increases $A_G(u)$ if anything changed. Enumerate the remaining multiplicities and compare at the real roots of pairwise differences and on the intervening intervals, ignoring identical polynomials.
+
+\section*{Thresholds and consequences}
+Given $0<s_e\le1$ put $\delta=\max_{\emptyset\ne S\subsetneq V}\prod_{e\in\partial S}s_e$. Use rates $-\log s_e$ up to time one. The weighted minimum cut is $-\log\delta$ and on $|q_e|\le s_e$ we get
+\[
+ |1-R_G(\mathbf q)|\le \sum_{|\pi|\ge2}(|\pi|-1)!\prod_{e\ {\rm between\ blocks}}s_e
+ \le B_n(\sqrt\delta).
+\]
+For $\delta=1$ the conclusion is immediate. Zero bounds follow by continuity. With $0<\delta<1$ and all $s_e>0$, equality in the second inequality occurs precisely when the positive-rate support is a cycle whose bundles each have total rate $-\tfrac12\log\delta$, by the same two-state argument.
+
+Let $p_n\in(0,1)$ be the unique solution to $B_n(p_n)=1$. Existence and strict increase follow by binomial coupling and $b_n>1$. For even $\lambda$, $p_n^{2/\lambda}$ is the exact threshold of the absolute bound across this class. To evaluate its scale, put
+\[
+ F(x)=\sum_{j\ge0}b_j x^j/j!=-\log(2-e^x)-(e^x-1).
+\]
+This identity follows by summing $(e^x-1)^i/i$ for $i\ge2$. Thus $B_n(p)\le F(np)$ for $np<\log2$. In particular $\delta\le1/(4n^2)$ suffices for nonvanishing, since $F(1/2)<1$. For $0<x<\log2$, dominated convergence with majorant $b_j x^j/j!$ gives $B_n(x/n)\to e^{-x}F(x)$. This Poisson expectation increases strictly from zero to infinity. Hence $np_n\to x_*$ where $-\log(2-e^{x_*})=2e^{x_*}-1$ and $0<x_*<\log2$.
+
+Finally let $G$ be simple, $\bar d=2m/n$, $\lambda/\bar d\to1$ and $\log\lambda/\log n\to1$. Then for both radii $u$,
+\[
+ \frac{-\lambda\log u}{2\log n}\longrightarrow1 .
+\]
+Indeed the sufficient condition gives $-\lambda\log r_G\le2\log(2n)$. The number of acyclic orientations satisfies
+\[
+ T_G(2,0)\ge\prod_v ((d_v+1)!)^{1/(d_v+1)}
+\]
+by \href{https://people.computing.clemson.edu/~goddard/papers/siamese.pdf\#page=6}{Goddard, Kenyon, King and Schulman, Theorem 2.5}. For clarity, insert vertices in a chosen order. Given an acyclic orientation of the earlier graph, inserting a vertex with $j$ earlier neighbors in a topological ordering gives at least $j+1$ distinct extensions. Average the logarithm over random orders, where $j$ is uniform from zero to $d_v$. The standard Tutte evaluations count acyclic orientations at $(2,0)$ and the absolute leading coefficient of $R_G$ at $(1,0)$. The latter also follows directly from the spanning-subgraph definition. Nonnegative coefficients and degree $n-1$ in the first variable give $T_G(2,0)\le2^{n-1}T_G(1,0)$. Stirling's formula yields $\log T_G(1,0)\ge n(\log\lambda-O(1))$. Now use $h_G^m\le1/T_G(1,0)$.
+
+\section*{Attribution and computation}
+Equation (1) is the classical component recurrence of \href{https://doi.org/10.1214/aoms/1177706098}{Gilbert}. See \href{https://arxiv.org/html/2604.07541v1}{Buys} for convergence on compact subsets of the open unit disc. The \href{https://evidencepress.org/releases/complete-graph-reliability-zeros/}{Evidence Press manuscript} uses a half-size cutoff and a dominant zero to analyze the true common-parameter inner radius of complete graphs. Theorem 2 adapts those ideas to the unsigned sum, which has a different transition constant. The unweighted logarithmic construction is classical, as in \href{https://algo.inria.fr/flajolet/Publications/FlSo93.pdf}{Flajolet and Soria}. For the real connectivity bound and extremal cycles see \href{https://www.mathnet.ru/eng/ppi824}{Lomonosov and Polesskii}. The component comparison is prior work. The statements here concern the particular expectation in (2) and its equality and rounding conditions.
+
+The program \texttt{inversiondisks.py} checks the table and tail. The local supplements independently check ordered versus explicit partitions through seven vertices and compare the minimum-cut bound on small multigraphs. The absolute criterion only supplies a lower bound for the actual radii. For exact cycle-supported cases see \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-055}{PC-NTC-01-055}.
+\end{document}

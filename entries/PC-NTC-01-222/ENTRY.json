@@ -1,0 +1,42 @@
+{
+  "id": "PC-NTC-01-222",
+  "title": "A general recurrence for formula (47) of Erdős",
+  "type": "Correction",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Primes and multiplicative functions"
+  ],
+  "status": "Correction proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For a fixed number r of prohibited classes per selected prime, bounded shifts give a count asymptotic to x divided by r log x log log x. Unrestricted shifts can yield two different subsequential limits.",
+  "sources": [
+    {
+      "name": "renyi.hu",
+      "identifier": "1961-10.pdf",
+      "url": "https://www.renyi.hu/~p_erdos/1961-10.pdf#page=8"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2611.06798",
+      "url": "https://arxiv.org/abs/2611.06798"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A100564",
+      "url": "https://oeis.org/A100564/internal"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

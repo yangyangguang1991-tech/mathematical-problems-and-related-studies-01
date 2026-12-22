@@ -1,0 +1,35 @@
+{
+  "id": "PC-NTC-01-080",
+  "title": "A shift between A247968 and A005578",
+  "type": "Exposition",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Divisibility and power sums"
+  ],
+  "status": "Prior work",
+  "verification": [
+    "Expository argument"
+  ],
+  "summary": "For every integer n at least 2, A247968(n) = ceil(2^n / 12) = A005578(n - 2). The threshold for a general positive integer denominator N is floor(N / 12) + 1.",
+  "sources": [
+    {
+      "name": "OEIS",
+      "identifier": "A247968",
+      "url": "https://oeis.org/A247968/internal"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A005578",
+      "url": "https://oeis.org/A005578/internal"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

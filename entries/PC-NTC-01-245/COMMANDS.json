@@ -1,0 +1,37 @@
+[
+  {
+    "path": "dickman_refined/check.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "dickman_refined/constants.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "dickman_refined/moving.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "dickman_refined/stoploss.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "dickman_records/certificate.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "dickman_records/distinct.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "dickman_records/rank.py",
+    "args": [],
+    "optional": false
+  }
+]

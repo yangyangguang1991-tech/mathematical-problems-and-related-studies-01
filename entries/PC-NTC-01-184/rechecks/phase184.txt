@@ -1,0 +1,2 @@
+subset comparisons 16352
+binary coefficients 6000

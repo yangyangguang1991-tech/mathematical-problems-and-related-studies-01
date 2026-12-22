@@ -1,0 +1,66 @@
+{
+  "irregular": {
+    "B24": "-236364091/2730",
+    "sum_a2472_mod_103pow4": 91789068,
+    "normalized": 84,
+    "primes_tested": 365,
+    "admissible_pairs": 390,
+    "failures": [
+      [
+        2473,
+        103,
+        24
+      ]
+    ]
+  },
+  "classes": {
+    "sampled_primes": 2761,
+    "witness_moduli": "1..100 coprime to the prime",
+    "least_representatives_to_50": {
+      "2": 3,
+      "4": 5,
+      "6": 7,
+      "8": 89,
+      "12": 13,
+      "16": 17,
+      "18": 19,
+      "20": 461,
+      "22": 1871,
+      "24": 409,
+      "32": 353,
+      "36": 37,
+      "40": 41,
+      "42": 43,
+      "46": 20747,
+      "48": 1489
+    },
+    "empty_even_to_50": [
+      10,
+      14,
+      26,
+      28,
+      30,
+      34,
+      38,
+      44,
+      50
+    ],
+    "first_exception_r_mod12": [
+      1871,
+      22
+    ],
+    "example_3742": {
+      "M": 3498770,
+      "F_of_M": 41162
+    },
+    "selected_counts": {
+      "100": 27,
+      "1000": 173,
+      "10000": 1237
+    }
+  },
+  "finite": {
+    "power_sum_indices": 300,
+    "compatible_classes": 2414
+  }
+}

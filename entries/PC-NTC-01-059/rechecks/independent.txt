@@ -1,0 +1,1 @@
+059: 50000 direct CRT checks and 16 rational density brackets.

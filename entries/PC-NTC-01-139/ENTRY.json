@@ -1,0 +1,57 @@
+{
+  "id": "PC-NTC-01-139",
+  "title": "Optimizing both endpoints in a logarithmic measure ratio",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Extremal problems for logarithmic measure"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For upper endpoint one the optimal mass is constant just to the left of every reciprocal 1/(m+1) with m at least two. The optimal stability exponents are classified.",
+  "sources": [
+    {
+      "name": "pure.mpg.de",
+      "identifier": "content",
+      "url": "https://pure.mpg.de/rest/items/item_3185527/component/file_3451085/content#page=26"
+    },
+    {
+      "name": "ems.press",
+      "identifier": "16019",
+      "url": "https://ems.press/journals/jems/articles/16019"
+    },
+    {
+      "name": "math.dartmouth.edu",
+      "identifier": "aksfinal.pdf",
+      "url": "https://math.dartmouth.edu/~carlp/aksfinal.pdf#page=31"
+    },
+    {
+      "name": "westcoastnumbertheory.org",
+      "identifier": "wcnt-problems-2002.pdf",
+      "url": "https://westcoastnumbertheory.org/wp-content/uploads/2018/02/wcnt-problems-2002.pdf#page=4"
+    },
+    {
+      "name": "math.dartmouth.edu",
+      "identifier": "complexity12.pdf",
+      "url": "https://math.dartmouth.edu/~carlp/PDF/complexity12.pdf#page=29"
+    },
+    {
+      "name": "math.u-bordeaux.fr",
+      "identifier": "gauthier.pdf",
+      "url": "https://www.math.u-bordeaux.fr/~ybilu/algant/documents/theses/gauthier.pdf#page=69"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

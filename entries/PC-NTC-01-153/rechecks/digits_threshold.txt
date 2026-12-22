@@ -1,0 +1,2 @@
+Digit sets with multiplier, sharper cases, seed phases 8630 6604 230524
+Endpoint input classes 4217

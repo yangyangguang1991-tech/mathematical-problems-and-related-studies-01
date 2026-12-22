@@ -1,0 +1,2 @@
+Nodes, traces and maximum 738 7144 2192830
+Label search visits and terminal supports 16644 2656

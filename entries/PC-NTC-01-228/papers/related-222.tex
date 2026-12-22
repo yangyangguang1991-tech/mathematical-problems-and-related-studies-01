@@ -1,0 +1,163 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Counting primes in a greedy sieve with varying residues},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-222}{PC-NTC-01-222}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Counting primes in a greedy sieve with varying residues\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We obtain a common asymptotic when the forbidden classes at each accepted prime come from a fixed finite set of shifts. We compare the result with formula (47) of Erd\H{o}s. With unrestricted residues the normalized counting function can oscillate. The construction gives two explicit subsequential limits.\par\medskip
+
+
+\section*{The rule and its count}
+Fix an integer $r\ge1$ and a prime $Q_1>r+1$. Upon accepting a prime $g$, choose a set $T_g$ of $r$ integers representing distinct nonzero classes modulo $g$. Choices may depend on the entire history. Take $Q_{i+1}$ to be the least prime greater than $Q_i$ satisfying
+\[
+ Q_{i+1}\not\equiv t\pmod{Q_j}\quad(1\le j\le i,\ t\in T_{Q_j}).
+\]
+At least one unit remains at each modulus, so the Chinese remainder theorem and Dirichlet's theorem supply a next term. Write $G=\{Q_i:i\ge1\}$,
+\[
+        A(x)=\#(G\cap[1,x]),\qquad B(x)=\prod_{g\in G,\,g\le x}
+                                    \left(1-\frac r{g-1}\right).
+\]
+\subsection*{Theorem}
+Suppose there is a finite set $\mathcal T$ of nonzero integers with $T_g\subseteq\mathcal T$ for every $g$. Then
+\[
+                   \boxed{\quad\frac{A(x)\log x}{x}\sim B(x)
+                                  \sim \frac1{r\log\log x}.\quad}          \tag{1}
+\]
+The hypothesis permits any finite set of exceptions by enlarging $\mathcal T$. By Theorem 2 in the accompanying \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-226}{paper on consecutive primes}, there are then bounded runs of any fixed length in $G$, even inside each fixed allowed progression. For a prime $P>Q_1$ the avoidance of every forbidden class at all $g\in G$ implies acceptance. With negative shifts the converse need not follow, since a divisor of $P-t$ can be larger than $P$. For $T_g=\{1,\ldots,r\}$ the two tests agree.
+
+\subsection*{Reading the original statement}
+In \href{https://doi.org/10.1017/S144678870002632X}{P. Erd\H{o}s, J. Austral. Math. Soc. 2 (1961), p.~8}, the recurrence preceding (47) displays $Q_i$ in the test for the new term. Taken literally, it tests the current prime, so it would take successive ordinary primes until encountering a forbidden residue and then stop. This must happen by Dirichlet's theorem. The \href{https://www.mathnet.ru/eng/mat340}{Russian translation, p.~164}, retains the printed test and the iterated logarithms. We test $Q_{i+1}$ as in \href{https://api.zbmath.org/v1/document/3163841}{S. Selberg's review, Zbl 0100.27104}.
+
+The printed denominator in (47) is $\log x\,\log_2 x\cdots\log_{r+1}x$, with iterated logarithms. For $r=1$ our result agrees with Erd\H{o}s's theorem and his (36)--(37) for the original sequence. For every fixed $r\ge2$ the ratio of the main term in (1) to the printed main term is $\prod_{i=3}^{r+1}\log_i x\,/r\to\infty$. Thus changing the subscript alone does not repair the assertion.
+
+\href{https://doi.org/10.7146/math.scand.a-11502}{H. G. Meijer, Math. Scand. 34 (1974), pp.~42--43} allowed $r$ nonzero distinct forbidden classes depending on each earlier prime. His sequences need only avoid the classes at earlier primes. He proved that no such sequence can eventually exceed $c x/(\log x\log\log x)$ with $c>1/r$. We attain this constant for all systems of bounded shifts. He also gives a positive upper relative density example for his wider class. Section 4 here keeps the least-prime rule at every step. For the original Golomb sequence, see also \href{https://arxiv.org/pdf/2611.06798#page=2}{R. Agrawal, Theorems 1.2--1.4}, on the known asymptotic, unit fractions and progressions. We use ordinary prime distribution below.
+\section*{1. Small divisors and slow variation}
+All implicit constants may depend on $r,Q_1,\mathcal T$. For any fixed $b,c>0$ we first show
+\[
+          \sum_{x^b<g\le cx,\,g\in G}\frac1g=o(1),\qquad
+          B(x^b)\sim B(cx).                                             \tag{2}
+\]
+Here the first assertion concerns $0<b\le1$, and for $b>1$ one interchanges the endpoints. If $B$ has a positive limit then the reciprocal sum converges. Otherwise test membership using only $g\le T$ for a fixed cutoff $T$. By the prime number theorem in progressions the upper relative density is at most $B(T)$. Letting $T$ tend to infinity gives $A(y)=o(y/\log y)$. Partial summation on any fixed power interval proves (2). Also $B(x)\gg_r(\log x)^{-r}$ by Mertens and $g>r+1$.
+
+\subsection*{A small-divisor estimate}
+Let $1<c\le2$ be fixed. Given $\epsilon>0$, choose a sufficiently small fixed $a>0$. The number of primes $x<q\le cx$ avoiding $q\equiv t\bmod g$ for $g\in G$, $g\le x^a$, $t\in T_g$ is
+\[
+          (1\pm\epsilon) B(x^a)(\pi(cx)-\pi(x))                           \tag{3}
+\]
+for all sufficiently large $x$. Here $1\pm\epsilon$ denotes two inequalities. We give details to ensure the error is relative.
+
+Group the primes by $(x^{a/2^{i+1}},x^{a/2^i}]$, $i\ge0$. Each group has $\sum r/(g-1)\le C_r$ and its product is bounded below in terms of $r$ by Mertens. Take the even Bonferroni upper polynomial $U_i$ of order $J+2i$ and its preceding lower polynomial $L_i$. An upper and a lower bound are
+\[
+                 \prod_i U_i,\qquad
+                 \prod_i U_i-\sum_i(U_i-L_i)\prod_{j\ne i}U_j.
+\]
+This follows by telescoping against the exact indicators between $L_i$ and $U_i$, using $U_i\ge0$. For independent residues the relative total error tends to zero as the fixed even $J$ increases, since the individual absolute gaps are at most $C_r^{J+2i}/(J+2i)!$.
+
+Take $a$ with $a\sum_{i\ge0}(J+2i)2^{-i}<0.4$. The moduli $d$ are then at most $x^{0.4}$, with at most $r^{\omega(d)}$ reduced classes each and coefficients bounded by $O(1+\log\log x)$. For the maximum progression error $E(d)$ relative to $(\pi(cx)-\pi(x))/\varphi(d)$ use the \href{https://personal.science.psu.edu/rcv4/Bombieri.pdf}{Bombieri--Vinogradov theorem}. Its sum has arbitrary log savings. By Cauchy--Schwarz, $E(d)\ll x\log x/d$ and $\sum_{d\le x} r^{2\omega(d)}/d\ll_r(\log x)^{O_r(1)}$, the weighted error retains arbitrary log savings. This proves (3).
+
+\section*{2. The large divisors}
+Take first $a<1/4$ as above, then a fixed $\delta\in(0,a/2)$. Suppose a prime surviving (3) is rejected by a larger $g\in G$. We have
+\[
+                    q=t+lg,\qquad t\in T_g,\quad l\ge1.
+\]
+Indeed $q>g$ and $q-t$ is positive for large $x$. Define
+\[
+ G_t=\{g\in G:t\in T_g\},\qquad V_t(y)=\prod_{g\in G_t,\,g\le y}(1-1/g).
+\]
+By (2) each $V_t$ has the same slow variation as $B$. We bound each fixed $t\in\mathcal T$ separately.
+
+\subsection*{Upper sieve for intervals}
+In an interval of length $M\ge x^\lambda$, remove $a_p\le d$ residues for primes $2d<p\le x^b$, with $d,\lambda>0$ fixed. For sufficiently small fixed $b$ the number left is $\ll_d M\prod_p(1-a_p/p)$ over these primes. Indeed repeat the upper truncation of (3) with $a_p/p$ in place of $r/(p-1)$ and $b$ in place of $a$. Each group has bounded reciprocal mass and product bounded away from zero. Require $b\sum_i(J+2i)2^{-i}<\lambda/2$. Each subset gives a different modulus $u$, and the rounding error is at most $\sum_{u\le x^{\lambda/2}}d^{\omega(u)}\ll x^{\lambda/2}(\log x)^{O_d(1)}$, negligible by Mertens. We may omit a fixed initial segment, in particular all primes dividing nonzero differences in $\{0\}\cup\mathcal T$.
+
+\subsection*{Intermediate $g$}
+If $x^a<g\le x^{1-\delta}$, fix $g$ and sieve $l$ in an interval of length $(c-1)x/g$. For primes $p\le x^b$, $0<b<a$ sufficiently small depending on $\delta,r$, exclude $lg+t=0\bmod p$ and, for $p\in G$, also $lg+t-u=0\bmod p$ for $u\in T_p$. The roots are distinct and $p\ne g$. This gives
+\[
+               \ll_{\delta,a,c}\frac{x}{g\log x}B(x^b)
+\]
+possibilities, by Mertens and the exact ratio $(1-(r+1)/p)/(1-1/p)=1-r/(p-1)$. By (2) the total is $o_{\delta,a,c}(x B(x)/\log x)$.
+
+\subsection*{Large $g$}
+For $g>x^{1-\delta}$ fix $l\le L=3x^\delta<x^a$. No prime in $G_t$ divides $l$, since such a divisor would have eliminated $q$ in (3). Sieve $g$ and $lg+t$ for primality to $x^{b_0}$ with $b_0<1/4$ sufficiently small in terms of $r$ alone. The unrestricted interval for $g$ has length $(c-1)x/l\ge x^{1/2}$ for large $x$. Put $b_1=\min(b_0,a)$. For $p\in G$, $p\le x^{b_1}$, also exclude the roots of $lg+t-u$ with $u\in T_p$. For $p\nmid l$ outside the fixed exceptions, the only overlap with the first two roots occurs at $u=t$. With $e_p=\mathbf 1_{\{t\in T_p\}}$, the additional factor is
+\[
+  1-\frac{r-e_p}{p-2}
+     =\left(1-\frac r{p-1}\right)(1-1/p)^{-e_p}(1+O_r(p^{-2})).
+\]
+Discarding primes dividing $l$ costs $O_r((l/\varphi(l))^D)$ for a fixed $D$. Thus the bound per $l$ is
+\[
+ \ll_{c}\frac{x}{l\log^2 x}
+        \left(\frac{l}{\varphi(l)}\right)^D
+        \frac{B(x^{b_1})}{V_t(x^{b_1})}.
+\]
+\section*{3. Recovering the leading constant}
+The corresponding sum satisfies
+\[
+ \sum_{\substack{l\le L\\p\nmid l\ (\forall p\in G_t)}}\frac1l
+          \left(\frac l{\varphi(l)}\right)^D
+ \le\prod_{\substack{p\le L\\p\notin G_t}}
+          \left(1+\frac{(1-1/p)^{-D}}{p-1}\right)
+ \ll_D (\log L)V_t(L).
+\]
+Indeed the unrestricted Euler factors differ from $(1-1/p)^{-1}$ by $O_D(p^{-2})$. For each fixed $\delta>0$, the ratio $V_t(L)/V_t(x^{b_1})$ tends to one, so the total loss is $O_c(\delta xB(x)/\log x)$ with constant independent of $\delta$ and $a$ once $x$ is sufficiently large. The fixed upper sieve on the two prime forms is important for uniformity here. Sending $x$ to infinity, then $\delta$ and $\epsilon$ to zero, proves for each fixed $1<c\le2$ that
+\[
+           A(cx)-A(x)\sim(c-1)x B(x)/\log x.                             \tag{4}
+\]
+Only earlier primes $g<q$ can cause rejection. Enlarging their ranges in upper bounds is harmless.
+
+For $y\in[\sqrt x,x]$, (2) and monotonicity give $B(y)/B(x)\to1$ uniformly. Sum (4) on dyadic intervals down to this range's lower endpoint. The omitted initial part is negligible by the lower bound on $B(x)$, and $\log x/\log y\le2$ on the retained range. Geometric domination yields $A(x)\sim xB(x)/\log x$.
+
+Let $D(x)=1/B(x)$. At $g\in G$ its jump is $r/((g-1)B(g))$. Partial summation using the just-proved estimate for $A$ on $[x,2x]$ gives
+\[
+ \sum_{x<g\le2x,\,g\in G}\frac1g\sim
+             \frac{B(x)\log2}{\log x},\qquad
+ D(2x)-D(x)\sim\frac{r\log2}{\log x}.
+\]
+For the first equivalent the two boundary terms cancel to $o(B(x)/\log x)$ and the integral gives the stated constant. Take $x=2^j$ and sum the increments $r(1+o(1))/j$. Monotonicity between dyadic points gives $D(x)\sim r\log\log x$ and completes (1). \hfill$\square$
+
+
+\section*{4. Two obstructions with unrestricted residues}
+Write $F(X)=X/(r\log X\log\log X)$. For any $r$ and starting prime as above we construct one sequence with subsequential limits
+\[
+  1\quad\text{and}\quad \frac12\left(1+\frac1{r+1}\right)
+  \quad\text{for } A(X)/F(X).
+\]
+After any finite prefix, consider the continuation that always uses $1,\ldots,r$. It satisfies (1). At stage $j$, choose an integer $X=X_j$ larger than twice the previous endpoint and so large that in this continuation both ratios at $X$ and $2X$ are within $1/j$ of one. Keep these decisions through $X$, including the choices of classes there.
+
+List the $M$ primes in $(X,2X]$ that pass every test at $g\le X$. In the proposed default continuation the only further exclusions have the form $q=g+t$ with $g>X$ prime and $1\le t\le r$, since $2g>2X$. The upper sieve of Section 2 applied to $g,g+t$ bounds their number by $O_r(X/\log^2 X)$, omitting the primes dividing $t$. It follows along these stages that $M\sim F(X)$.
+
+Change the choices inside this interval. Take the first remaining candidate $g$ and forbid the next $r$ remaining candidates $q$ by using $q-g$ as residues. These are distinct in $[1,g-1]$. No residue hits any other later candidate, since the interval has length $X<g$. If fewer than $r$ candidates remain after $g$, forbid them all and fill with unused nonzero classes. Iterate. Each full group of $r+1$ contributes its first prime and the last incomplete group, if any, contributes one. The rule is greedy because the classes are fixed as soon as $g$ is accepted. Consequently
+\[
+ A(2X)=A(X)+\lceil M/(r+1)\rceil .
+\]
+Freeze this prefix and repeat. Since $F(2X)\sim2F(X)$, the two asserted limits follow. This construction is compatible with Meijer's upper bound on the lower limit.
+
+In a separate construction, forbid at each accepted $g$ the class of the next ordinary prime and fill any remaining places arbitrarily with other nonzero classes. This excludes every adjacent pair. Thus even the qualitative run conclusion can fail without a restriction on the shifts.
+\end{document}

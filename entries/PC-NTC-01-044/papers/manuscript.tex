@@ -1,0 +1,223 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Simultaneous growth of composite counts and admissible parameters},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-044}{PC-NTC-01-044}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Simultaneous growth of composite counts and admissible parameters\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For fixed $0<A<1-e^{-1/2}$ and $0<D<1$, at least $X^A$ Carmichael moduli through $X$ each have at least $X^D$ choices in three families of quadratic congruences, for all large $X$. The construction uses simultaneous smoothness of the two neighbors of a prime, with separate congruences on their large prime factors. A second estimate gives longer lists with pairwise invertible differences of squares.\par\medskip
+
+\section*{1. Two simultaneous bounds}
+We count the quadratic congruences defined in the included papers \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-024}{PC-NTC-01-024}, \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-033}{PC-NTC-01-033} and \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-043}{PC-NTC-01-043}. Here is a summary of the notation. All moduli $N$ below are Carmichael and coprime to thirty. Let $F(N)$ be the number of $x$ satisfying both Euler conditions and the Fermat and Lucas equations. Let $G(N,a)$ count second parameters for the Two Parameter equations with fixed unit $a$. Let $H(N,c,t)$ count ordered lists of $t$ parameters for the equations with shifted root $L+cx$ and with all pairwise differences of squares units. The scalar congruences and quadratic quotients for these three counts are specified in the local papers. The common modulus note supplies their elementary constructions. Choices in the different counts are independent.
+
+Use natural logarithms and write $\log_i$ for their iterates. Fix a positive integer $c$.
+
+\textbf{Theorem 1.} Fix $0<A<1-e^{-1/2}$ and $0<D<1$. For all sufficiently large $X$ at least $X^A$ different $N\le X$ satisfy, simultaneously,
+\[
+ F(N)\ge X^D,\qquad \min_{(a,N)=1}G(N,a)\ge X^D,\qquad
+ H(N,c,t)\ge X^{Dt}
+\]
+for every positive integer
+\[
+ t\le T=\left\lfloor c_0\sqrt{\log_3 X/\log_4 X}\right\rfloor
+\]
+with a sufficiently small constant $c_0>0$ depending on $c$. The first two parameter counts are at most $X$ and the last is at most $X^t$. Thus their exponents approach the elementary ceilings. We give no matching upper bound for the number of moduli.
+
+\textbf{Theorem 2.} For $A,D>0$ with $A+D<(5/12)\log(3/2)$, one can instead take $T=\lfloor\kappa\log_2 X\rfloor$ for some $\kappa>0$ and obtain, for all large $X$, at least $X^{A/\log_3 X}$ different $N\le X$ satisfying
+\[
+ F(N),\ \min_{(a,N)=1}G(N,a)\ \ge X^{D/\log_3 X},
+ \qquad H(N,c,T)>0 .
+\]
+For example $A=D=0.08$ is allowed. This second result uses the argument of \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-016}{PC-NTC-01-016} with a growing modulus. The first result uses the additional prime estimates in Appendices A and B of the included \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-031}{PC-NTC-01-031}. Those appendices reproduce the necessary arguments of \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-022}{PC-NTC-01-022} and \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-032}{PC-NTC-01-032}. Their external inputs include the prime character bound cited there and \href{https://arxiv.org/pdf/2612.15815v1\#page=2}{Hughes, Theorems 3 and 5}.
+
+\section*{2. Simultaneous smoothness in a progression}
+Let $1/2<\sigma<1$ be fixed, $x$ large, $L=\log x$ and $M\le L^{1/5}$. For either $\nu=\pm1$, the primes $x/2<p\le x$, $p\equiv-1\bmod M$, with $P^+(p+\nu)\le x^\sigma$ number
+\[
+ (1+\log\sigma+o(1))\frac{x}{2\varphi(M)L}, \tag{1}
+\]
+uniformly, where $P^+$ is the largest prime factor. We give details because both signs with a growing progression are needed.
+
+Apply Hughes's Theorem 3 to the complementary condition with $w=L^B$ for a sufficiently large fixed $B$ and the same functions at both endpoints. The indicator of $P^+(v)>x^\sigma$ is one minus a multiplicative function. The condition $v\equiv\nu-1\bmod M$ is a linear combination of bounded multiplicative functions with coefficient norm at most $2^{\omega(M)}=L^{o(1)}$. Indeed write $g=(\nu-1,M)$, impose $g\mid v$ and expand in characters of $v/g$ modulo $M/g$, including the case of modulus one. At each prime power $q^e\parallel g$ the local factor at valuation $j$ is $f(j)=\mathbf1_{j\ge e}\chi(q^{j-e})$, interpreted as zero below $e$. Replace it by $(f+\mathbf1_{\{0\}})-\mathbf1_{\{0\}}$. Both terms have modulus at most one and value one at zero. Expand the product. The factorial bound $\omega(M)!\le M$ gives the stated cost.
+
+Consequently the logarithmically weighted prime count for the complement differs by $O(xL^{-1/3})$ from the analogous sum over $x/2<n\le x$ with weight
+\[
+ \Lambda_w(n)=\prod_{q\le w}\frac q{q-1}\mathbf1_{q\nmid n}
+\]
+over primes. Here we use a fixed $\eta<1/8$ in the comparison. Any convention for the argument zero at $n=1$ when $\nu=-1$ cancels on subtraction.
+
+A number $n+\nu$ in the complement has exactly one prime divisor $q>x^\sigma$. For $q\le x\exp(-\sqrt L)$ impose $n\equiv-\nu\bmod q$, $n\equiv-1\bmod M$. The sum of $\Lambda_w$ on these two classes in the interval is
+\[
+ (1+o(1))\frac{x}{2q\varphi(M)}
+\]
+uniformly. In detail, the primes of $M$ are at most $w$, and for each other sieve prime one class is forbidden. Truncate inclusion-exclusion at consecutive odd and even indices near $50\log_2 w$. By Mertens' theorem and the factorial bound the difference in densities is $o(1/\log w)$ relative to the starting progression. The number of rounding errors before normalization is at most $(1+w)^{O(\log_2 w)}=\exp(o(\sqrt L))$, negligible compared with $x/(qM\log w)$. Thus the sieve product cancels the normalization outside $M$, leaving $M/\varphi(M)$.
+
+For larger $q$ ignore the progression and use $\Lambda_w(n)\ll\log w$. The number of multiples in question is bounded by summing $(x+1)/q$ up to $q\le x+1$. The reciprocal sum on this tail is $O(1/\sqrt L)$ by the prime number theorem. Its weighted contribution is $o(x/\varphi(M))$. The preceding reciprocal sum tends to $-\log\sigma$. Removing the logarithmic weight and subtracting from the prime number theorem in progressions proves (1).
+
+\section*{3. Separating the two sets of prime divisors}
+Take $1<b<e^{1/2}$ with $1-1/b>A$ and choose $e^{-1/2}<\sigma<1/b$. Let $R$ be the largest odd integer with $R^{bR}\le X$. Set
+\[
+ x=R^b/2,\qquad y=x^\sigma,\qquad Y=y^{300}.
+\]
+In particular $R\log x\sim\log X$, $y\log Y=o(R)$ and $Y^{1/2}>x$. Choose a modulus $M$ as in the common modulus note for $m=12$ and the one list $(c,T)$. Use the first $T+1$ primes above five that are three modulo four. A product suffices, including the factors $120$, $24$, $2c+1$, $2\ell$ and $4((c+1)^\ell-c^\ell)$. By the prime number theorem in the fixed progression,
+\[
+ \log M=O_c(T^2\log(2T))\le\tfrac15\log_2 x
+\]
+on choosing $c_0$ sufficiently small. Here $\log_2 x\sim\log_3 X$. For any odd-length Carmichael number with all primes $-1\bmod M$, the local proofs guarantee at least one parameter in each of the first two counts at every prime with signs fixed as in the common construction. They also give at least $T$ distinct admissible squares locally for the last count.
+
+By (1) and the union bound, at least a fixed positive proportion of the primes in the interval and class have both neighbors $y$-smooth. The lower proportion is $1+2\log\sigma+o(1)$. Fix a small $\varepsilon>0$ with $\varepsilon<1/4$ and $1-\varepsilon>D$. We can also require that the part of $p+1$ supported on primes $q>x^\delta$ be at least $x^{1-\varepsilon}$ for some sufficiently small fixed $\delta>0$.
+
+Indeed the mean of the logarithm of the complementary part over the entire progression in the interval is $O(\delta\log x+\log M+1)$. For prime powers $q^j\le x^{1/3}$ with $q\le x^\delta$, Brun--Titchmarsh in modulus $\operatorname{lcm}(M,q^j)$ bounds the proportion with $q^j\mid p+1$ by $O(\varphi(M)/\varphi(\operatorname{lcm}(M,q^j)))$. After the first $v_q(M)$ powers this decays geometrically. Sum with weight $\log q$ and use $\sum_{q\le z}(\log q)/q\ll\log z$. For larger powers, take just the first exceeding $x^{1/3}$ for each $q$. Even counting integers gives at most $O(x^\delta(x^{2/3}+1))$ exceptions, of negligible mean contribution for $\delta<1/6$. Markov's inequality with threshold $(\varepsilon/2)\log x$ proves the assertion since $p>x/2$.
+
+Call the resulting prime set $\mathcal C$. It has size $\gg x/(\varphi(M)\log x)$. We also need a set $\mathcal P$ of primes in $(Y/2,Y]$ congruent to $-1\bmod M$ with $y$-smooth predecessor. The final estimate of Appendix B with fixed exponent $1/300$ gives at least $Y/(\log Y)^{O(1)}$ such primes.
+
+Independently color every prime in $(x^\delta,y]$ red or blue with equal probabilities. Keep a core candidate $p\in\mathcal C$ if all primes of the interval dividing $p+1$ are red and all dividing $p-1$ are blue. Keep a reserve prime $l\in\mathcal P$ if all such primes of $l-1$ are blue. There is a coloring retaining a fixed positive fraction of each set. Indeed for each fixed $p$ the two requirements on that prime are consistent since $(p-1,p+1)=2$. The only conflicts with $l$ occur at the boundedly many primes $q>x^\delta$ dividing $p+1$. They exclude at most $O_\delta(Y/x^\delta+1)=o(|\mathcal P|)$ possible $l$ by counting integers in progressions. For every remaining pair the number of colors prescribed is bounded in terms of $\delta$ and $\sigma$, by taking logarithms. Thus each pair survives with probability bounded below by a positive constant. The expected product of the two surviving sizes is $\gg|\mathcal C|\,|\mathcal P|$, which proves the assertion since neither size can increase.
+
+\section*{4. Completing a core}
+Take
+\[
+ L_0=\prod_{q\le y,\ q\ {\rm prime}}q^{\lfloor\log Y/\log q\rfloor}.
+\]
+The predecessors of all kept primes divide $L_0$. Apply Appendix A with modulus $M$, residue $-1$, $L=L_0$, and the retained reserve as its prime pool. We have $M\mid L_0$ for large $X$, and $(l-1,M)=2$ for all auxiliary primes in the specified class. The pool has size at least $Y^{1-1/250}$, $M\le Y^{1/250}$, and with $h_0=\lceil12\log Y\rceil$,
+\[
+ \log D_0^*=\log(L_0Y^{2h_0})=O(y\log Y)\le Y^{1/180}.
+\]
+The notation $D_0^*$ here denotes the upper bound for the enlarged modulus. All other size conditions follow from $Y=y^{300}$. Use the pairs and modulus $L'$ provided there, and take
+\[
+ r=\lceil12(\log D_0^*+\log Y)\rceil,\qquad n_0=R-r-h_0 .
+\]
+This is in the stated range for sufficiently large $X$, and $(r+h_0)\log Y=o(R)$.
+
+Remove from the red set every prime dividing a predecessor of a paired prime. At most $O((\log Y)^2)$ primes are removed. Discard any core candidate $p$ with $p+1$ divisible by a removed prime, at a cost of $O((\log Y)^2(x^{1-\delta}+1))=o(|\mathcal C|)$. Discard also all core primes dividing $L'$ at cost $O(\log D_0^*)=o(|\mathcal C|)$. Every remaining core prime still has a divisor of $p+1$ at least $x^{1-\varepsilon}$ supported on the remaining red primes. No predecessor used in any part of the construction is divisible by one of these red primes.
+
+Let $b_0$ modulo $L'$ be minus one at every full prime power whose prime is still red or divides $M$, and one at all other prime powers. Thus $b_0\equiv-1\bmod M$. No odd prime of $M$ can divide any predecessor since all the primes selected are $-1\bmod M$. At two every predecessor has valuation one, and the target is odd. Hence each predecessor divides $b_0-1$ in the sense of congruences modulo its own prime powers.
+
+Choose any $n_0$ remaining core primes and write $P$ for their product. It is invertible modulo $L'$. The target for the remaining $r+h_0$ primes is $b_0P^{-1}$ modulo $L'$. Since $P\equiv(-1)^{n_0}\bmod M$ and $R$ is odd, the target is $(-1)^{r+h_0}$ modulo $(L_0,M)=M$, as required by Appendix A. Thus each core can be completed. No core prime can occur in the completion since $\sqrt Y>x$. The completed product $N$ is squarefree and composite, and $N\equiv b_0\bmod L'$ implies Korselt's criterion. Also
+\[
+ \log N\le R\log x+(r+h_0)\log Y\le bR\log R\le\log X.
+\]
+The factor two in $x=R^b/2$ leaves the necessary margin. The core can be recovered by size. The logarithm of the binomial count of cores is at least
+\[
+ n_0(\log x-\log R-O(\log_2 x))\sim(1-1/b)\log X.
+\]
+This gives the required number of distinct moduli.
+
+\section*{5. Counting the parameters}
+For each core prime $p$, put $e_p=(N-p)/(p-1)$, $u_p=(e_p,p+1)$ and $v_p=(N+1,p+1)$. Its red divisor of $p+1$ divides $N+1$ by the target condition, since all its prime powers divide $L_0$. It divides $e_p$ as well, since it is odd and coprime to $p-1$. Thus
+\[
+ u_p,\ v_p\ge x^{1-\varepsilon}.
+\]
+For $F$ use the subgroup of order $(v_p,(p+1)/2)\ge v_p/2$. This keeps the common positive sign at $x'+2$ for a trace parameter $x'$. After deleting at most eight elements and pairing inverses, there are $\gg x^{1-\varepsilon}$ choices. For $G$ the subgroup of order $u_p$ loses at most six elements. The same lower bound holds independently of $a$.
+
+For $H$ set $h=c(c+1)$ and $j=(p+1)/u_p=O(x^\varepsilon)$. In $\mathbb F_{p^2}$ take $\alpha\ne0$ with $\alpha^p=-\alpha$. For $s\in\mathbb F_p$ put
+\[
+ v=(s+\alpha)/(s-\alpha),\qquad w=v^{2j},\qquad T'=w+w^{-1}.
+\]
+The map to $v$ is injective and $v$ has norm one. Hence $w^{u_p}=1$ and $T'+2$ is a nonzero square for $w\ne\pm1$. We need $B(T')=2h+1-hT'$ to be a nonzero square too. Write
+\[
+ f(S)=(c+1)(S-\alpha)^{2j}-c(S+\alpha)^{2j},\qquad
+ B(T')=\frac{f(s)\overline f(s)}{(s^2-\alpha^2)^{2j}},
+\]
+where the bar acts by Frobenius on coefficients. The numerator polynomial over $\mathbb F_p$ is squarefree of degree $4j$. Indeed under the fractional linear change its two sets of roots correspond to $v^{2j}=(c+1)/c$ and $v^{2j}=c/(c+1)$. They are disjoint since $p\nmid2c+1$ and simple since $p\nmid2j$. Here $p>c+1$ and neither target is one.
+
+The \href{https://www.math.toronto.edu/swastik/courses/rutgers/finitefields-F13/weil.pdf\#page=2}{Weil bound for square values, Kopparty, Theorem 2} gives $p/2+O(j\sqrt p)$ nonzero square values counted by their arguments. Apply the upper estimate also to a nonsquare multiple and discard the at most $4j$ zeros. Squarefreeness gives absolute irreducibility of each associated quadratic in the second variable. Since $j=o(\sqrt p)$, a positive proportion remains. Each trace has at most $4j$ preimages. Discard $w=\pm1$ and at most one trace giving $(T'+2)/B(T')=1$. The resulting distinct squares for the shifted equations number $\gg p/j\gg x^{1-\varepsilon}$ by the trace criterion. For $t\le T$ the number of ordered selections at each core prime is at least $(c_1x^{1-\varepsilon})^t$ for a fixed $c_1>0$, by reducing the constant to allow for previous choices.
+
+At the other primes use the common modulus choices from Section 3 with the same signs. Assemble by the Chinese remainder theorem. For the first two counts the logarithmic lower bound is $n_0((1-\varepsilon)\log x+O(1))$, and for the third it is $t$ times this quantity, uniformly in the specified range. Since $n_0\log x\sim\log X$, Theorem 1 follows.
+
+\section*{6. A longer list by a common modulus}
+We prove Theorem 2. The symbols in this proof are local. Write $C=\log(3/2)$ and choose $0<B<5/12$, $0<\alpha<C$ and $\eta>0$ so that
+\[
+ B(C-\alpha)/(1+\eta)>A,\qquad B\alpha/(1+\eta)>D .
+\]
+The strict sum condition permits this by first taking $B$ sufficiently large and $\eta$ sufficiently small. Determine $y>1$ by the continuous increasing equation
+\[
+ \log X=\frac{1+\eta}{2B}e^{5y}y(\log y)^2,\qquad n=e^{5y},\quad Y=y(\log y)^2.
+\]
+Then $\log_2 X\sim5y$ and $\log_3 X=\log y+O(1)$. Let $L_0$ be the product of primes $q\in(y,Y]$ with $q\equiv3\bmod4$ and $P^+(q-1)\le y$. As in the initial prime estimates in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-016}{PC-NTC-01-016}, now with progression just modulo four,
+\[
+ s_0=\omega(L_0)\sim y\log y/2,\qquad
+ \log L_0\sim Y/2,\qquad \sum_{q\mid L_0}1/q=o(1).
+\]
+The prime number theorem gives the count before exclusion. The upper sieve for $r,jr+1$ with $r>y$ prime and even $j\le(\log y)^2$ gives total loss $O(y\log_2 y)$.
+
+Fix $\beta>\alpha$ and take the primes $\ell\equiv3\bmod4$ in $(\beta y\log y,(\beta+\alpha)y\log y]$ as the set $I_0$. Write
+\[
+ M_0=120(2c+1)\prod_{\ell\in I_0}\ell,\qquad
+ D_\ell=(c+1)^\ell-c^\ell,\qquad F_\ell=\operatorname{rad}(D_\ell).
+\]
+We have $|I_0|\sim\alpha y/2$ and $\log M_0\sim\alpha s_0$. For each prime $q\mid D_\ell$ the ratio $(c+1)/c$ modulo $q$ is defined and has exact order $\ell$. Hence $q\ge2\ell+1$ exceeds the right endpoint of the interval of indices and $P^+(q-1)>y$. Thus the $F_\ell$ are pairwise coprime and coprime to $M_0L_0$. Set
+\[
+ x=(L_0M_0\max_{\ell\in I_0}D_\ell)^{1/B}
+\]
+before deleting any exceptions. Then $\log x\sim Y/(2B)$ since $\log D_\ell=O_c(y\log y)$.
+
+Use \href{https://math.dartmouth.edu/~carlp/PDF/paper95.pdf\#page=3}{Alford, Granville and Pomerance, p.~705, (0.3)} with both cutoffs equal to $x$. Every reduced class modulo $d\le x^B$ contains at least $\pi(x)/(2\varphi(d))$ primes through $x$ provided $d$ is divisible by none of a set of $O_B(1)$ exceptions above $\log x$.
+
+For each exception dividing $M_0$ remove from $M_0$ one index prime dividing the exception, omitting that index as well. This is possible since the fixed part is below $\log x$. Call the result $M$. Remove from $L_0$ all primes of $I_0$, then remove one prime of the remaining product from each exceptional divisor of the joint modulus. Such a prime exists since $M$ alone is allowed. Denote the resulting product by $L$, with $s=\omega(L)\sim s_0$, since only $O(y)$ primes are lost. Finally discard each remaining index for which $MLF_\ell$ is divisible by an exception, leaving $M$ unchanged. Each exception costs at most one index since any two extended moduli have gcd $ML$. The surviving set $I$ has $J\sim\alpha y/2$ indices, all dividing $M$.
+
+\section*{7. A positive proportion of usable orders}
+For $d\mid L$ count primes $p\le x$ congruent to $-1\bmod M$, to $1\bmod d$ and to a square unit at each prime of $L/d$. There are $\varphi(L/d)/2^{s-\omega(d)}$ classes modulo $ML$. Put
+\[
+ U_d=\frac{x2^{\omega(d)-s}}{\varphi(M)\varphi(d)\log x}.
+\]
+Say that $p$ contributes at index $\ell$ when $(D_\ell/p)=1$. At least half the reduced lifts of each class to $MLF_\ell$ have this property. Indeed the sign in reciprocity is fixed by $p\bmod4$. If $D_\ell$ is nonsquare, varying the residue at one prime occurring to odd exponent gives both signs equally often. For square $D_\ell$ all signs are positive. Each extended modulus is at most $x^B$, so each index gives at least $(1/4-o(1))U_d$ primes.
+
+Brun--Titchmarsh bounds the total number before the sign restriction by $2U_d/(1-B)$. Removing primes below $\sqrt x$ costs $o(U_d)$ since $U_d\ge x^{1-B}/\log x$. Also discard primes with $((p-1)/d,L)>1$. For $q\mid d$ the condition $dq\mid p-1$ selects one lift modulo $qML$ per class. For $q\mid L/d$ it restricts the $(q-1)/2$ squares to one. Brun--Titchmarsh gives total loss $O_B(U_d\sum_{q\mid L}1/q)=o(U_d)$ since $\log(x/(qML))\gg_B\log x$.
+
+The remaining incidence count is at least $(1/4-o(1))JU_d$. Primes contributing at fewer than $J/16$ indices account for at most $(3/14)JU_d$ since $2/(1-B)<24/7$. Hence $\gg_B U_d$ primes contribute at $J/16$ or more indices. The indices need not agree between different primes.
+
+\section*{8. Counting the products}
+The dyadic argument in the included proof \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-016}{PC-NTC-01-016} applies with the displayed $U_d$. Indeed $\sum_{d\mid L}2^{\omega(d)}=3^s$, so some interval $[D_1,2D_1)$ contributes $\gg3^s/\log x$. Using $\varphi(d)<2D_1$ there, and averaging over at most $x/D_1$ values of $k_0=(p-1)/d$, gives a single $k_0$ coprime to $L$ and at least
+\[
+ r_0\gg_B\frac{(3/2)^s}{\varphi(M)(\log x)^2}
+\]
+different primes in the selected sets. For fixed $k_0$ a prime determines its $d$. In particular $\log r_0\ge(C-\alpha+o(1))s_0$.
+
+We recall the length argument to check the use of growing $M$. These primes lie in the group $G$ of squares among units modulo $L$. Its exponent $\lambda$ is odd with $\lambda\le Y^{\pi(y)}=\exp((1+o(1))y)$, since the maximal prime powers in it are at most $Y$ with primes at most $y$. We have $\log|G|=O(Y)$. Set $R_0=1+\log|G|/\log2$. Whenever a nonprincipal character of the current subgroup is nonidentity on fewer than $r_0/(2R_0)$ of the remaining primes, discard those primes and pass to its kernel. After at most $R_0-1$ steps a subgroup $H_0$ retains $r\ge r_0/2$ primes.
+
+Select them independently with probability $\theta=n/r=o(1)$. The transform of product and length parity is $\prod_p(1-\theta+\theta\xi\chi(p))$ for $\xi=\pm1$ and a character of $H_0$. If $\xi=-1$ every phase differs from one by oddness of $\lambda$. If $\xi=1$ and $\chi$ is nonprincipal, at least $r_0/(2R_0)$ phases differ from one. Each such phase $z$ has $1-\Re z\gg1/\lambda^2$. From $|1-\theta+\theta z|^2=1-2\theta(1-\theta)(1-\Re z)$ the nonprincipal transforms are bounded by
+\[
+ \exp(-c_2 n/(R_0\lambda^2))=o(1/|H_0|)
+\]
+for a constant $c_2>0$. Orthogonality gives probability $(1+o(1))/(2|H_0|)$ of product one modulo $L$ and odd length. The Chernoff bound outside $n(1\pm1/y)$ is $2\exp(-n/(3y^2))=o(1/|H_0|)$. Each qualifying subset has probability at most $\theta^{n(1-1/y)}$, so the logarithm of their number is at least
+\[
+ n(1-1/y)(\log r-\log n)-\log(4|H_0|)
+ \ge(C-\alpha+o(1))ns_0 .
+\]
+Distinct subsets give distinct squarefree products. Each $N$ is one modulo $k_0$ and $L$, so every predecessor $dk_0$ divides $N-1$. Thus $N$ is Carmichael, $N\equiv-1\bmod M$ by parity, and $\log N\le n(1+1/y)\log x\le\log X$.
+
+\section*{9. The longer lists}
+For $m=M/2$ we have $12\mid m$ and $m\mid u_p,v_p$ at every prime divisor, since $(M,p-1)=2$ and $M\mid N-p$. The first two counts are at least $((m-8)/2)^{\omega(N)}$ and $((m-6)/2)^{\omega(N)}$, respectively. Their logarithms are at least $(\alpha+o(1))ns_0$.
+
+For the shifted condition, every index contributing at $p$ gives a nonzero square among the denominators $2c(c+1)+1-c(c+1)T'$ for traces $T'$ of order $\ell$. Indeed $\ell\mid u_p$ and $2\ell\mid p+1$. The product over those $(\ell-1)/2$ traces is $D_\ell$, a square at $p$, and the number of traces is odd. Each $T'+2$ is a square. The fractional transformation from Section 5 is injective since $p\nmid2c+1$. Therefore different indices give different squares and at most one square equals one. There remain at least $J/16-1$ distinct admissible squares at each $p$. Since $J/16\sim(\alpha/160)\log_2 X$, one can take $\kappa=\alpha/200$. Assemble the ordered lists by the Chinese remainder theorem. Finally $ns_0\log_3 X/\log X\to B/(1+\eta)$, proving Theorem 2.
+
+\section*{10. A finite check}
+For $N=8725951759282759=5639\cdot456679\cdot3388439$ the local $u_p$ and $v_p$ are all 40. For $c=1$ the three counts of distinct admissible squares are $9,8,13$. The longest list has length eight. For $c=2,3$ the respective maxima are both seven. This finite example tests the local formulas only. For related counts with different polynomial conditions see \href{https://arxiv.org/abs/1707.05002}{Fiori and Shallue} and \href{https://arxiv.org/abs/2503.17330}{Fiori and Gheisari}. For a different question about many simultaneous Euler bases see \href{https://arxiv.org/abs/2611.33446}{Grantham, Shallue and Webster}.
+\end{document}

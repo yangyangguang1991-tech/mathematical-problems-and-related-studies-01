@@ -1,0 +1,6 @@
+Direct partitions through perimeter 24: 121392
+Column checks, marked Dyck checks, sum and tie checks: 14400 30 240
+Perimeter, one maximizing column, location ratio and size ratio (rounded)
+60 4 1.24944 0.92921
+240 6 0.93708 0.98804
+960 12 0.93708 0.99398

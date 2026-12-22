@@ -1,0 +1,20 @@
+[
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-01/checks.py"
+  },
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-01/cold.py"
+  },
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-01/hot.py"
+  }
+]

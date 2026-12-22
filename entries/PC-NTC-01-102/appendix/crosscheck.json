@@ -1,0 +1,11 @@
+{
+  "exact_frequency_certificates": 77,
+  "floating_sign_checks": 77,
+  "targets_through": 50,
+  "coefficient_vectors_across_both_parities": 65,
+  "largest_observed_candidate_counts": {
+    "five": 6,
+    "even": 5,
+    "odd": 9
+  }
+}

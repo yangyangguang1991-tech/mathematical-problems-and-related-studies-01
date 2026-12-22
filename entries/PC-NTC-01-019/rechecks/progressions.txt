@@ -1,0 +1,5 @@
+Progression indicators 122500
+Short interval sieve counts 662
+Prime power inequalities and difference kernels 240 3052
+Compatible selections including complements 24576
+Cyclic products and exact excess ratios 105000

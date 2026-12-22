@@ -1,0 +1,47 @@
+{
+  "id": "PC-NTC-01-038",
+  "title": "Logarithmic counts of cyclic and Carmichael numbers at fixed positive excess",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Carmichael numbers and pseudoprimes"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "At fixed positive excess the squarefree, cyclic and Carmichael counts share a rate and have exponentially small proportions outside the prescribed prime-factor profile. A reduced class with a growing modulus is allowed.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "2611.21013v1",
+      "url": "https://arxiv.org/pdf/2611.21013v1#page=8"
+    },
+    {
+      "name": "github.com",
+      "identifier": "Challenge.lean",
+      "url": "https://github.com/JENW1N/erdos1057-lean/blob/fd7bc2cac0e0518406be9eb6f07b29cb5239b0e3/standalone/Challenge.lean#L354470"
+    },
+    {
+      "name": "github.com",
+      "identifier": "ExpandedFrontier.lean",
+      "url": "https://github.com/JENW1N/erdos1057-lean/blob/fd7bc2cac0e0518406be9eb6f07b29cb5239b0e3/modular/src/ExpandedFrontier.lean#L97895"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A006931",
+      "url": "https://oeis.org/A006931"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

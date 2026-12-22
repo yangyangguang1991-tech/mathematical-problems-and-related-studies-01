@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+type: dataset
+message: "Cite this work by author, entry identifier, title and version. Cite the original sources separately."
+title: "PC-NTC-01-059 · A repair of Chu's irrationality argument"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "For self-powers indexed by multiples of 10^max(2,k), the proposed exact density of disagreements between terminal k-digit blocks at lag h is 10^(-m) times 14/45, 41/45 or 44/45. Here m is the number of trailing zeros in h. The two-digit case gives a direct proof of Chu's known irrationality conclusion."
+url: "https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-059"

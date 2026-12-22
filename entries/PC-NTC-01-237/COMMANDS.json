@@ -1,0 +1,12 @@
+[
+  {
+    "path": "hildebrand_weight/continued.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "hildebrand_weight/finite.py",
+    "args": [],
+    "optional": false
+  }
+]

@@ -1,0 +1,7 @@
+Cubic resultants 75625 78732
+s 0 singular poles ties
+s 1 singular poles ties
+s 2 singular poles ties -1
+s 3 singular poles ties
+s 4 singular -11/5 1 poles -11/5 ties 1
+s 5 singular poles ties 1

@@ -1,0 +1,14 @@
+[
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-01/verify_local.py"
+  },
+  {
+    "engine": "python",
+    "path": "support/case-01/verify_sumsets.py",
+    "requires": "",
+    "args": []
+  }
+]

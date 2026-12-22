@@ -1,0 +1,40 @@
+{
+  "id": "PC-NTC-01-087",
+  "title": "Proposition 4.4 of He and Shiue and power sums of Orr",
+  "type": "Correction",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Divisibility and power sums"
+  ],
+  "status": "Correction proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "The simultaneous congruence of He and Shiue requires an extra power of the prime in the length. We compute the gcd under translation and under variation of the exponent, and certify 77 pairs of exponents and lengths giving prime sums.",
+  "sources": [
+    {
+      "name": "Notes on Number Theory and Discrete Mathematics",
+      "identifier": "10.7546/nntdm.2024.30.3.557-574",
+      "url": "https://nntdm.net/papers/nntdm-30/NNTDM-30-3-557-574.pdf#page=15"
+    },
+    {
+      "name": "Annals of Communications in Mathematics",
+      "identifier": "10.62072/acm.2026.09053",
+      "url": "https://www.technoskypub.com/wp-content/uploads/2026/12/P6-acm-09053-V2.pdf#page=2"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A074777",
+      "url": "https://oeis.org/A074777"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

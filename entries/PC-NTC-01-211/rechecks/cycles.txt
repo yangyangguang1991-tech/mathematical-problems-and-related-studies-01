@@ -1,0 +1,5 @@
+Exact coefficient, first and second factorial moment checks through 36
+Numerical residuals, rounded. Columns give n, log coefficient, mean, variance.
+100 0.30417 0.41081 0.48510
+400 0.20782 0.27916 0.34085
+1600 0.13729 0.18485 0.23184

@@ -1,0 +1,5 @@
+rational comparisons 14498/33075 693/160 3087/7040
+quadratic example (16, 40, 142)
+quadratic example (8, 92, 1583)
+one exceptional triple (4, 1)
+cutoff, classes, endpoint pairs, pairs with a middle collision 48000 449 28213 11893

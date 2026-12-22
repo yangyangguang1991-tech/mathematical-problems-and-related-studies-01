@@ -1,0 +1,60 @@
+{
+  "id": "PC-NTC-01-016",
+  "title": "A lower bound for Carmichael numbers in arithmetic progressions",
+  "type": "Exposition",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Carmichael numbers and pseudoprimes"
+  ],
+  "status": "Prior work",
+  "verification": [
+    "Expository argument"
+  ],
+  "summary": "We derive Pomerance's lower bound with one cutoff for all combined moduli. A character argument also prescribes the number of prime factors modulo any fixed integer.",
+  "sources": [
+    {
+      "name": "math.colgate.edu",
+      "identifier": "graham19.pdf",
+      "url": "https://math.colgate.edu/~integers/graham19/graham19.pdf#page=4"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2101.09906",
+      "url": "https://arxiv.org/pdf/2101.09906"
+    },
+    {
+      "name": "math.dartmouth.edu",
+      "identifier": "paper95.pdf",
+      "url": "https://math.dartmouth.edu/~carlp/PDF/paper95.pdf#page=3"
+    },
+    {
+      "name": "github.com",
+      "identifier": "README.md",
+      "url": "https://github.com/google-deepmind/formal-papers-2021/blob/44d59df0aa601f2129f6a1eab8d44caedfddbccc/arxiv/2101.09906/README.md"
+    },
+    {
+      "name": "github.com",
+      "identifier": "formalization.yaml",
+      "url": "https://github.com/google-deepmind/formal-papers-2021/blob/44d59df0aa601f2129f6a1eab8d44caedfddbccc/arxiv/2101.09906/formalization.yaml"
+    },
+    {
+      "name": "DOI",
+      "identifier": "10.1112/blms/bdt013",
+      "url": "https://doi.org/10.1112/blms/bdt013"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2504.09056v2",
+      "url": "https://arxiv.org/pdf/2504.09056v2#page=6"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

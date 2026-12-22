@@ -1,0 +1,4 @@
+Distinct vertex images in three coordinates: 10
+A exp(M) and Q: 22113/16000 69/200
+B exp(M) and Q: 273/200 7/20
+Threshold coefficient and log argument: 200 81/80

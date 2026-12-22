@@ -1,0 +1,12 @@
+[
+  {
+    "path": "discrepancies.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "verify_chu_irrationality_repair.py",
+    "args": [],
+    "optional": false
+  }
+]

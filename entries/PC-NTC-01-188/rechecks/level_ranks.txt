@@ -1,0 +1,85 @@
+{
+  "scale": 1000000000000000000,
+  "bounds_integer_units_one_over_scale": true,
+  "limits": {
+    "base": 100000,
+    "prime": 500,
+    "core": 30000000,
+    "squarefull_euler_product": 20000
+  },
+  "local_verified_against_definition_through": 400,
+  "squarefree_parts": 52388,
+  "bases": 384,
+  "retained_cores": 308019,
+  "retained_levels": 114023,
+  "K_P_upper_units": 2463700395956270476,
+  "U_upper_units": 1216209316590768631,
+  "Z_A_lower_units": 2429079200825810059,
+  "Z_A_upper_units": 2429079200825810426,
+  "beta_P_upper_units": 6583033790130316,
+  "omitted_error_upper_units": {
+    "omitted_bases": 3339432355727203,
+    "omitted_large_single_prime": 15990710457939054,
+    "omitted_smooth_large_product": 14493448078807625,
+    "all_rounding_of_retained_terms": 308019
+  },
+  "total_error_upper_units": 33823590892781901,
+  "finite_six_leaders": [
+    {
+      "t": "1",
+      "floor_mass_units": 1849342817270448848
+    },
+    {
+      "t": "2",
+      "floor_mass_units": 739583333333333331
+    },
+    {
+      "t": "4/3",
+      "floor_mass_units": 286874264259132674
+    },
+    {
+      "t": "2/3",
+      "floor_mass_units": 207365982244087251
+    },
+    {
+      "t": "6/5",
+      "floor_mass_units": 168120941558441555
+    },
+    {
+      "t": "8/3",
+      "floor_mass_units": 109193438140806558
+    }
+  ],
+  "certified_eventual_ranks": [
+    {
+      "level": "1",
+      "H_lower_units": 1849342817270448848,
+      "next_and_all_others_H_upper_units": 773406924226115232,
+      "gap_lower_units": 1075935893044333616
+    },
+    {
+      "level": "2",
+      "H_lower_units": 739583333333333331,
+      "next_and_all_others_H_upper_units": 320697855151914575,
+      "gap_lower_units": 418885478181418756
+    },
+    {
+      "level": "4/3",
+      "H_lower_units": 286874264259132674,
+      "next_and_all_others_H_upper_units": 241189573136869152,
+      "gap_lower_units": 45684691122263522
+    },
+    {
+      "level": "2/3",
+      "H_lower_units": 207365982244087251,
+      "next_and_all_others_H_upper_units": 201944532451223456,
+      "gap_lower_units": 5421449792863795
+    },
+    {
+      "level": "6/5",
+      "H_lower_units": 168120941558441555,
+      "next_and_all_others_H_upper_units": 143017029033588459,
+      "gap_lower_units": 25103912524853096
+    }
+  ]
+}

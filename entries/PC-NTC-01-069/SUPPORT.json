@@ -1,0 +1,26 @@
+[
+  {
+    "engine": "python",
+    "path": "support/case-01/verify.py",
+    "requires": "",
+    "args": []
+  },
+  {
+    "engine": "python",
+    "path": "support/case-02/verify_probability.py",
+    "requires": "",
+    "args": []
+  },
+  {
+    "engine": "python",
+    "path": "support/case-03/verify.py",
+    "requires": "",
+    "args": []
+  },
+  {
+    "engine": "python",
+    "path": "support/case-04/verify_digits.py",
+    "requires": "",
+    "args": []
+  }
+]

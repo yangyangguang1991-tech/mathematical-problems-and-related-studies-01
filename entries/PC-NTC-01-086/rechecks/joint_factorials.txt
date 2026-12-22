@@ -1,0 +1,5 @@
+Direct partition, factorization and all criteria through 4000
+Fixed points: 856
+A074845 indices (including 6): 304
+Indices of powerful values greater than one: 6 35 77 143 221 323 437 667 899 1147 1517 1763 2021 2491 3127 3599
+Legendre sieve through 250000 including the index one: 33781

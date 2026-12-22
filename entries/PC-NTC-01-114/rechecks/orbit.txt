@@ -1,0 +1,3 @@
+Unipotent example, hits [1, 2]
+218 positive-spectrum examples, times 0 through 20
+Three-dimensional bound checked for degrees 1 through 100

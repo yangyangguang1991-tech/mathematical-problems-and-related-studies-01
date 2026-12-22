@@ -1,0 +1,339 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+\DeclareMathOperator{\den}{den}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\T}{\mathbb T}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Joint fractional parts of Hurwitz numbers and magnetic Laurent coefficients},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-192}{PC-NTC-01-192}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Joint fractional parts of Hurwitz numbers and magnetic Laurent coefficients\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We study the classical lemniscatic Hurwitz numbers together with the factorial-scaled Laurent coefficients of the magnetic integral. On every fixed arithmetic progression, integer polynomial weights give a purely atomic limiting law in total variation. We identify its support by all polynomial relations, including constant weights on the Hurwitz numbers. The proof isolates one large split prime and varies two independent residues. We also give finite occurrence criteria and asymptotic means for the magnetic denominators.\par\medskip
+
+\section*{1. The two normalizations}
+Throughout, $\T=\mathbb R/\mathbb Z$ and $\{x\}$ denotes the class of $x$ there. Define $E_n$ for $n\ge1$ by the lemniscatic expansion
+\[
+ L_n=(4n)![z^{4n-2}]\wp(z;4,0)=2^{4n}(4n-1)E_n,\qquad
+ (\wp')^2=4\wp^3-4\wp,\qquad \wp(z)\sim z^{-2}.
+\]
+Write $Y_n=(4n)!\,c_n$ for the coefficients of [1, (9)], defined and derived in the appendix. For example $E_1=1/10$, $L_1=24/5$, $Y_1=56/5$. The reduced denominators of $L_n,Y_n$ agree. Their residues need separate treatment.
+
+\textbf{Theorem 1.} Fix any progression $n\equiv a\bmod Q$ with $Q\ge1$. For integer polynomials $P_i,R_i$, $1\le i\le k$, define
+\[
+ Z(n)=\left(\{P_i(n)E_n+R_i(n)Y_n\}\right)_{i=1}^k .
+\]
+The empirical law on positive indices in this progression up to $X$ converges in total variation. Every value attained there has positive mass, and these values carry the entire probability. The topological support is
+\[
+ \left\{z\in\T^k:\ \sum_i h_i z_i=0\ \text{for all }h\in\mathbb Z^k
+ \text{ with }\sum_i h_i(P_i,R_i)=(0,0)\right\}.
+ \tag{1}
+\]
+In particular, $\{E_n\}$ alone has full support. For any distinct nonnegative offsets $s_1,\ldots,s_l$, the vector of $\{E_n\}$ together with all
+\[
+ x_{s_j}(n)=\{(4n+s_j)!\,c_n\}=\{F_{s_j}(n)Y_n\},\qquad
+ F_s(X)=\prod_{j=1}^s(4X+j)
+\]
+has full support. Thus every nonempty open box is visited with positive relative natural density, despite the countable set of atoms. The same conclusion holds with $L_n$ in place of $Y_n$ in the shifted coordinates alone, since $(4X-1)F_s(X)$ have distinct degrees and $\{L_n\}=\{(4n-1)E_n+1/2\}$, as shown below. In this last assertion the additional terms $F_s(n)/2$ are constant on each parity class.
+
+\section*{2. Local contributions and convergence}
+Call $p=4d_p+1$ with $p$ prime a split prime. Write $p=a_p^2+b_p^2$, choosing $a_p$ odd with $a_p\equiv b_p+1\bmod4$, and let $\lambda_p=2a_p$. In a coefficient of denominator dividing $p$ inside $\T$, a residue in $\mathbb F_p$ is represented by any integer lift. By Hurwitz [2] and Clarke [3, pp.~600--601], and by the appendix for $Y_n$, we have
+\[
+ \{E_n\}=\frac12+\sum_{d_p\mid n}\frac{\lambda_p^{k_p}}p,\qquad
+ \{Y_n\}=\sum_{d_p\mid n}\frac{[(1+k_p)\beta_p^{k_p}/2]_p}p,
+ \quad
+ k_p=n/d_p,\qquad
+ \beta_p=(-1)^{d_p}\binom{2d_p}{d_p}^2.
+ \tag{2}
+\]
+Here $[\,]_p$ means reduction modulo $p$, including inversion of 2. For $E_n$ the reduced denominator is $2\prod_{d_p\mid n}p$, and $pE_n\equiv\lambda_p^{k_p}\bmod p$. Formula (2) follows since any rational of squarefree denominator is the sum of its local terms $[px]_p/p$ modulo one. Subtracting them removes every denominator prime. By Gauss's congruence [4] the binomial coefficient is $\pm 2a_p\bmod p$, so $\beta_p\equiv(-1)^{d_p}\lambda_p^2$. The possible sign convention for the odd coordinate disappears on squaring. Since $2^{4n}\equiv1\bmod p$ for $d_p\mid n$ and $4n\equiv-k_p\bmod p$, equation (2) gives both the identity for $L_n$ and
+\[
+ \den L_n=\den Y_n=\prod_{d_p\mid n,\ p\nmid(4n-1)}p .
+\]
+
+Let $\kappa=1-(1+\log\log 2)/\log 2>0$. By McNew, Pollack and Pomerance [5, Theorem 1.2], for $x,y\ge3$ the count of $j\le x$ with some prime $p$ satisfying $p-1>y$, $p-1\mid j$ is $O(x(\log y)^{-\kappa})$. This quantitative form of the Erd\H os--Wagstaff tail estimate is sufficient here. Omitting primes $p>Y$ in (2) changes the vector only if such a divisor occurs for $j=4n$, $y=Y-1$. In our progression the relative frequency is $O_Q((\log Y)^{-\kappa})$ uniformly for large $X$. The truncated vector is periodic with period dividing $2\lcm_{p\le Y}d_pp(p-1)$ over split primes. This period is at most $\exp(CY)$ by the Chebyshev bound, since each of the three factors divides $\lcm(1,\ldots,\lfloor Y\rfloor)$. The same bound works for every polynomial tuple.
+
+In total variation (supremum over events), the periodic laws are Cauchy by the preceding coupling, hence converge. The empirical law of a truncation differs from its periodic law by $O_Q(\exp(CY)/X)$ in the progression. Taking $Y=c\log X$ with $c>0$ sufficiently small therefore gives the rate $O_Q((\log\log X)^{-\kappa})$ for the original law. The limit charges only values actually attained, since that countable set has empirical probability one. This argument also applies simultaneously to all factorial offsets.
+
+\textbf{Avoidance lemma.} Given integers $L,V\ge1$ and a unit class $r\bmod V$, there is a positive natural density of $m\equiv r\bmod V$ satisfying
+\[
+ d_q\mid Lm\ \Longrightarrow\ d_q\mid L\quad\hbox{for every split prime }q.
+ \tag{3}
+\]
+For $d_q\nmid L$ put $b_q=d_q/\gcd(d_q,L)>1$. Omit the $b_q$ sharing a factor with $V$, since their multiples cannot occur in this class. The upper density of multiples of any of the remaining $b_q>Y$ tends to zero, by [5] applied to $4Lm$ since $q-1>4Y$. By Pomerance and Wagstaff [6, Proposition 2] this implies that avoiding all these multiples has positive density. For any finite truncation the period is coprime to $V$ and the class takes exactly $1/V$ of that density. The tail bound passes this equality to the limit.
+
+Apply (3) with $L=n_0$ an attained index and $m\equiv1$ modulo a common multiple of $Q,2$ and $q(q-1)$ for all $d_q\mid n_0$. Then $n=n_0m$ has the given residue class and all old contributions remain fixed. This proves positivity of every attained mass, including for the infinite sequence.
+
+\section*{3. Isolating one variable prime}
+For the constant Hurwitz weight the local phase depends on the exponent modulo $p-1$. Varying that exponent only modulo $p$ cannot settle the support question. We construct a prime for which the two residues can be varied separately.
+
+\textbf{Lemma.} Fix $L\ge1$. For some $\delta>0$ and every sufficiently large $X$, there are $\gg_L X/(\log X)^2$ integers $X<D\le2X$ such that
+\begin{enumerate}
+\item every prime factor of $D$ exceeds $X^\delta$, and $p=4LD+1$ is prime,
+\item among the split primes $q$ with $d_q\mid LD$, the only one with $d_q\nmid L$ is $p$,
+\item $\lambda_p^{4L}\ne1\bmod p$.
+\end{enumerate}
+
+\textit{Proof.} First sieve the sequence $D=(p-1)/(4L)$ with $p$ prime in the indicated interval and progression. At squarefree divisor $b$ the main term is
+\[
+ \frac{\operatorname{Li}(8LX+1)-\operatorname{Li}(4LX+1)}{\varphi(4L)}
+ \,g(b),\qquad g(b)=\frac{\varphi(4L)}{\varphi(4Lb)}.
+\]
+This is multiplicative in $b$ with local values $1/\ell$ for $\ell\mid4L$ and $1/(\ell-1)$ otherwise. These give sieve dimension one by Mertens' theorem. The sum of absolute errors through $b\le X^{1/3}$ is $O_{A,L}(X/(\log X)^A)$ for every fixed $A$ by Bombieri--Vinogradov applied at both endpoints. The fundamental lemma of sieve theory [7, Theorems 3.4 and 3.6] with level $X^{1/3}$ and sifting limit $X^\delta$ gives the required lower bound for condition 1. Indeed $\delta$ can be taken so small that the relative sieve error is below one half and the product is $\asymp_L1/\log X$.
+
+For large $X$ we have $\gcd(D,L)=1$, so any additional divisor in condition 2 has the form $hf$ with $h\mid L$, $1<f\mid D$. If $f=D$ and $h<L$, sieve the three forms $D,4hD+1,4LD+1$. They have three distinct roots in total modulo every prime outside a fixed finite set. Thus $O_L(X/(\log X)^3)$ candidates remain. If $1<f<D$, write $D=fg$ and group $f$ into dyadic ranges $F<f\le2F$. Both factors exceed $X^\delta$. Sieve $f,4hf+1$ to get $O_L(F/(\log X)^2)$ possibilities. For each such $f$, sieve $g,4Lfg+1$ to get $O_L((X/F)/(\log X)^2)$ possibilities. The estimate is uniform because no prime up to $X^\delta$ divides $f$.
+
+For detail on these upper bounds, omit the finitely many exceptional primes and sieve only to $X^\epsilon$ for a fixed sufficiently small $\epsilon<\delta$. In each interval of scale $H\gg X^\delta$ use level $H^{1/2}$. For $j=2,3$ forms the density at a remaining prime $\ell$ is $j/\ell$, and the total interval-counting error is at most $O(\sum_{b\le H^{1/2}} j^{\omega(b)})=O(H^{1/2}(1+\log H)^{j-1})$ by the $j$-fold divisor bound on average. The upper sieve [7] therefore gives $O(H/(\log X)^j)$. The $O(\log X)$ dyadic ranges together cost $O_L(X/(\log X)^3)$.
+
+Finally there are $O_L(\sqrt X)$ possible integers $a_p$. For each, the nonzero integer $(2a_p)^{4L}-1$ has only $O_L(1)$ prime factors of size at least $X$ by its absolute value. This removes $O_L(\sqrt X)$ exceptions, proving the lemma. \hfill$\square$
+
+\section*{4. Support in every progression}
+Suppose first that the pairs $(P_i,R_i)$ are independent over $\mathbb Q$. Take $L=\gcd(a,Q)$ and use the lemma. Put $n=LDm$ and take
+\[
+ V=\lcm\bigl(4L,Q/L,\{q(q-1):d_q\mid L\}\bigr).
+\]
+For large $X$ we have $\gcd(D,V)=1$, $p\nmid V$. Pick a unit $m_0\bmod V$ lifting $D^{-1}a/L\bmod Q/L$, possible by prime-power lifting of units. For every
+$r\in(\mathbb Z/D\mathbb Z)^\times$, $t\in\mathbb F_p^\times$, impose
+\[
+ m\equiv m_0\bmod V,\qquad m\equiv r\bmod D,\qquad m\equiv t\bmod p.
+\]
+The combined class is a unit. Apply (3) with base $LD$ and modulus $VDp$. This gives actual indices in the required progression, with positive density, and no contributors beyond the primes in condition 2. Contributions at 2 and at $q$ with $d_q\mid L$ are fixed for this $D$, since both $n\bmod q$ and $n/d_q\bmod q(q-1)$ are fixed.
+
+Write $u=\lambda_p^m$ in $\mathbb F_p^\times$. We have $n\equiv-t/4\bmod p$ and $\beta_p^m=(-1)^L u^2$, since $D,m$ are odd. By (2), up to a fixed translation our points have coordinates $G_i(u,t)/p$ modulo one with
+\[
+ G_i(u,t)=uP_i(-t/4)+\tfrac12(-1)^L u^2(1+t)R_i(-t/4).
+ \tag{4}
+\]
+Average uniformly over the labels $r,t$. The fraction of nonunits modulo $D$ is at most $\sum_{\ell\mid D,\ \ell\ {\rm prime}}\ell^{-1}=O_\delta(X^{-\delta})$, since $D$ has boundedly many prime factors. We can therefore estimate this average by allowing all $r$ in the formula for $u$, at that cost. This comparison needs no actual indices for nonunits. By the Chinese remainder theorem, $m\bmod 4LD$ then runs once over the residues fixed modulo $4L$. Thus $u$ is uniform on a coset of the subgroup generated by $\lambda_p^{4L}$, independently of $t$. The subgroup has order dividing $D$ and exceeding $X^\delta$ by conditions 1 and 3. In particular it has size at least $p^{\delta/2}$ eventually.
+
+Fix any nonzero integer frequency vector $h$. The pair $(P,R)=\sum_i h_i(P_i,R_i)$ stays nonzero modulo all sufficiently large $p$. If $R\ne0$, some positive-degree coefficient of $(1+t)R(-t/4)$ is nonzero there. In $\sum h_iG_i(u,t)$ the coefficient at that degree can vanish for at most one nonzero $u$ since it has the form $cu+bu^2$ with $b\ne0$. If $R=0$ and $P$ is nonconstant, there are no exceptions. In either case the average of the additive character over $t\ne0$ tends uniformly to zero off the exceptional set by the Weil bound [8] for nonconstant polynomials of bounded degree less than $p$. The exceptional set contributes $O(p^{-\delta/2})$.
+
+The remaining case is $R=0$ and $P$ a nonzero constant. The phase is then linear in $u$ and independent of $t$. The subgroup exponential-sum theorem of Bourgain, Glibichuk and Konyagin [9] bounds the normalized sum by $O(p^{-\eta})$ for some $\eta>0$ depending on $\delta$. A coset only changes the nonzero frequency. This handles the constant weight. Translations preserve absolute Fourier bounds, so the auxiliary point sets tend to Haar measure by Weyl's criterion. Each point used before the comparison with nonunits has positive mass for the original sequence. Every open box therefore contains such an atom. The auxiliary averages locate the support, without identifying the original limiting weights with Haar measure.
+
+In general choose an integer basis of the subgroup generated by the pairs in $\mathbb Z[X]^2$. It is rationally independent. The compact image of its full torus under the matrix expressing the original pairs is the required support. Smith normal form identifies this image with (1), also in rank zero. This proves Theorem 1.
+
+\textbf{An estimate for magnetic coordinates alone.} With $P_i=0$, linearly independent $R_i$ and the same fixed progression, fix any one admissible $r$. For $B$ a box in $\T^k$, the fraction of the $p-1$ labels $t$ whose points lie in $B$ is
+\[
+ \operatorname{vol}(B)+O_{R,k}((1+\log p)^k/\sqrt p).
+\]
+Indeed a nonzero coefficient minor ensures independence modulo large primes. Every nonzero frequency modulo $p$ yields a nonconstant polynomial in $t$, since it vanishes at $-1$ and is not identically zero. Complete the sum at $t=0$ at a cost of one. On a translated grid the normalized Fourier coefficients of an interval are bounded by $1/(2|j|)$ for $0<|j|\le(p-1)/2$ by geometric summation. Multiply the resulting $\ell^1$ bounds and use [8]. The zero frequency differs from the box volume by $O_k(1/p)$.
+
+\section*{5. Exact magnetic values and denominators}
+The following tests concern unrestricted positive indices. Write $B_s(n)=\den(F_s(n)Y_n)$ and $E_p(s)=\{-1,1,\ldots,s\}\bmod p$, consisting just of $-1$ for $s=0$. Then
+\[
+ p\mid B_s(n)\quad\Longleftrightarrow\quad
+ d_p\mid n,\quad n/d_p\bmod p\notin E_p(s)
+ \tag{5}
+\]
+for split primes, by (2). Their individual occurrence densities are $(1-|E_p(s)|/p)/d_p$. For $s=5$ every possible prime is at least 13 and first occurs at $n=6d_p$.
+
+\textbf{Denominator test.} A proposed denominator must be squarefree, with prime set $S$ consisting of split primes exceeding $s$. Set
+\[
+ L=\lcm\bigl(\{d_p:p\in S\}\cup\{p:p\in S,\ p\le s+2\}\bigr),
+ \qquad\lcm\varnothing=1 .
+\]
+The remaining necessary and sufficient condition is that every split prime $q>s$ with $d_q\mid L$ and $q\mid L$ belongs to $S$. This is a finite test over the divisors of $L$.
+
+Indeed if $s=p-2$ or $p-1$, the only allowed residue in (5) is zero. Hence $L\mid n$ is necessary, forcing the stated primes. Conversely set $n=Lm$. For each $q>s$ with $d_q\mid L$, $q\nmid L$, prescribe $n/d_q\equiv-1\bmod q$ for $q\notin S$ and $s+1\bmod q$ for $q\in S$. The latter requires $s\le q-3$, assured by the definition of $L$. These are unit conditions on $m$. Combine them and apply (3). For example at offset 5 the prime 157 forces 13 since $d_{157}=39$. The primes 37 and 53 together force 13 since $\lcm(9,13)=117$, while each can occur alone. The denominator $13\cdot37\cdot53$ first occurs at $117$, by necessity of $117\mid n$ and direct substitution.
+
+\textbf{Exact vector test.} Let $t_i\in\mathbb Q/\mathbb Z$ be prescribed for $\{R_i(n)Y_n\}$. Require squarefree reduced denominators supported on split primes, and let $S$ be the union of their prime sets. Put $M=\lcm_{p\in S}(d_p p(p-1))$. Enumerate $a\bmod M$ and put $g=\gcd(a,M)$. Accept if a class passes both tests below.
+\begin{enumerate}
+\item For every $p\in S$ require $d_p\mid a$ and, with $k=a/d_p$, require
+$[pt_i]_p=R_i(a)(1+k)\beta_p^k/2\bmod p$ for all $i$.
+\item For every split $q\notin S$ with $d_q\mid g$ and $q\mid M$ require $(1+a/d_q)R_i(a)\equiv0\bmod q$ for all $i$.
+\end{enumerate}
+The first reduction is well-defined since $pt_i$ has denominator prime to $p$ and changing a lift adds a multiple of $p$. Necessity follows from (2), since in the second test $q$ and $d_q$ are coprime and their product divides $M$. For sufficiency choose $n=gm$, $m\equiv a/g\bmod M/g$, a unit class. For each remaining split prime $q$ with $d_q\mid g$ and $q\nmid M$ impose $4gm\equiv1\bmod q$, which kills the local contribution. These additional conditions are compatible units. Use (3) at base $g$. For example $(x_0,x_1)=(1/5,0)$ occurs at $n=1$, while $(1/5,1/5)$ cannot occur. The first coordinate forces $n\equiv1\bmod5$ because $\beta_5=1$, making the second coordinate zero in this case.
+
+For the whole sequence of offsets, write $x_0=A/B$ in lowest terms in $[0,1)$. If $B=1$ all coordinates vanish. Otherwise $x_1$ determines $4n+1$ modulo $B$ because $A$ is a unit. Thus $x_0,x_1$ determine every coordinate. All vanish from the largest prime factor of $B$ onward. Section 2 gives total variation convergence and positive mass for every actual sequence. The support in the product topology is the entire countable product of circles by Theorem 1 on finite coordinates.
+
+\section*{6. Means and the end of the counting range}
+Fix $s$. Let $\sum_1$ denote a sum over split primes, $h_p=|E_p(s)|$ and $H_s=\sum_{j=1}^s1/j$. Write $M_1,D_1$ for the constants in the asymptotics of $\sum_{p\le y,1}1/p$ and $\sum_{p\le y,1}(\log p)/p$ after subtracting $\tfrac12\log\log y$ and $\tfrac12\log y$, respectively. By partial summation and the prime number theorem modulo four, the errors are $O_A((\log y)^{-A})$ for every fixed $A>0$.
+With $\gamma$ Euler's constant,
+\[
+ \begin{aligned}
+ X^{-1}\sum_{n\le X}\omega(B_s(n))
+ &=2\log\log X+C_s+\frac{2(\log4+\gamma-1-H_s)}{\log X}
+   +O_s((\log X)^{-2}),\\
+ X^{-1}\sum_{n\le X}\log B_s(n)
+ &=2\log X+K_s+O_{s,A}((\log X)^{-A}),\\
+ C_s&=4M_1-4\sum_1\frac{h_p-1}{p(p-1)},\\
+ K_s&=2\log4+2\gamma-2+4D_1-2H_s-4\sum_1\frac{(h_p-1)\log p}{p(p-1)}.
+ \end{aligned}
+\]
+To see this let $w(p)=1$ or $\log p$, and put
+$A_w(t)=\sum_{d_p\le t}w(p)$,
+$J_w=X^{-1}\sum_{d_p\le X}w(p)\{X/d_p\}$, taking real fractional parts in $[0,1)$. For each prime count $k\le X/d_p$ in (5). Remove $k=1,\ldots,s$ individually whenever present, then count the remaining exclusions. For $d_p\le\sqrt X$ they number $h_pX/(d_pp)+O_s(1)$ by periods, even at the finitely many small primes with repeated excluded residues. For $d_p>\sqrt X$ and large $X$ there are none, since $p-1>X/d_p$. Extending the smooth term over that range costs $O_s(X^{-1/2}\log X)$ after division by $X$. Since $(1-h_p/p)/d_p=4/p-4(h_p-1)/(p(p-1))$, either mean has the form
+\[
+ 4\sum_{p\le4X+1,1}\frac{w(p)}p
+ -4\sum_1\frac{(h_p-1)w(p)}{p(p-1)}-J_w-X^{-1}\sum_{j=1}^s A_w(X/j)
+ +O_s(X^{-1/2}\log X).
+\]
+The convergent tail added here costs $O_s((\log X)/X)$. For any fixed $B>0$, $A_{\log}(t)=2t+O_B(t/\log^B(2t))$ and $A_1(t)=\tfrac12\operatorname{Li}(4t)+O_B(t/\log^B(2t))$ for $t\ge2$. In $J_w$, discard $d_p<X/V$ at cost $O(1/V)$ with $V=(\log X)^b$. The function $\{1/u\}$ on $[1/V,1]$ has variation $O(V)$. Partial summation on the continuity intervals replaces the prime counts by their integrals with error $O_B(V/\log^B X)$, including endpoint errors. As $\int_0^1\{1/u\}\,du=1-\gamma$ by summation over reciprocal intervals, we obtain
+\[
+ J_{\log}=2(1-\gamma)+O_A((\log X)^{-A}),\qquad
+ J_1=2(1-\gamma)/\log X+O((\log X)^{-2}).
+\]
+Here $b,B$ are chosen successively large and the density $2/\log(4Xu)$ in the second integral can be replaced by $2/\log X$ at the stated cost since $|\log(4u)|$ is integrable. Substitution proves the formulas. The terms in $H_s$ come from the individually removed indices, which persist even for arbitrarily large primes.
+
+\section*{Appendix. Magnetic residues from the Laurent expansion}
+We include the local argument used in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-198}{entry PC-NTC-01-198} so that the distribution results can be read independently. Symbols in this appendix are local. In particular $E_4(\tau)$ denotes the normalized Eisenstein series.
+Let $\alpha=(1+i)/2$, $w=(\tau-\alpha)/(\tau-\bar\alpha)$, $M=E_4(\alpha)$,
+$D=(\pi^2 M/24)^2$ and $s=-4Dw^4$. With $\eta$ the Dedekind eta function and $E_j$ the normalized Eisenstein series, set
+\[
+ \psi=64(\eta(2\tau)/\eta(\tau))^{24},\qquad V=(\eta(\tau)\eta(2\tau))^4,\qquad
+ \phi=\frac V2\frac{\psi-1}{\psi+1}.
+\]
+We use the normalization of [1, (9)], namely
+\[
+ H(s)=8\pi^2 i(\tau-\alpha)^2(\tau-\bar\alpha)^2\phi(\tau)
+ =1-2\sum_{n\ge1}c_ns^n,\qquad c_1=7/15.
+\]
+We prove the formula for $Y_n=(4n)!c_n$ in (2).
+
+\textbf{Local parameter.} On $X_0(2)$ the function $\psi=64\Delta(2\tau)/\Delta(\tau)$ has a simple zero at infinity and a simple pole at zero, with no others. This follows from the expansion at infinity and inversion under the Fricke involution $W\tau=-1/(2\tau)$. It is therefore a coordinate. The quotient by $W$ has coordinate $X=(1+\psi)^2/(4\psi)$. The group $\Gamma_0(2)$ has index 3, two cusps and one elliptic point of order 2 at $\alpha$ (equivalently use the genus formula and the order-two stabilizer). The involution fixes $\psi=\pm1$ and interchanges the cusps. As $\psi(\alpha)=-1$, the orders on the quotient at $X=0,1,\infty$ are $4,2,\infty$.
+
+Set $F_0={}_2F_1(1/8,1/8;3/4;X)$ and $F_1={}_2F_1(3/8,3/8;5/4;X)$.
+The ratio $U=X^{1/4}F_1/F_0$ is the ratio of two solutions of the Gauss equation with exponent differences $1/4,1/2,0$. Its Schwarzian derivative and that of a local inverse of the quotient map are single-valued since continuation acts by fractional linear transformations. At a point of exponent difference $\lambda$ each has double-pole coefficient $(1-\lambda^2)/2$, by the power or logarithmic local parameter. Their difference is a quadratic differential on the sphere with at most three simple poles, hence zero by degree. Thus $w$ and $U$ differ by a fractional linear transformation. Both vanish at zero and continuation multiplies both by $i$, forcing a constant multiple.
+
+Write $h=\pi\sqrt M\, w$ and $A=2E_2(2\tau)-E_2(\tau)=(2\pi i)^{-1}\partial_\tau\log\psi$. The evaluations in [1, pp.~17--18] give $E_2(\alpha)=2E_2(2\alpha)=6/\pi$ and $E_4(2\alpha)=-M/4$. Ramanujan's equation $E_2'=2\pi i(E_2^2-E_4)/12$ gives $A(\alpha)=0$, $A'(\alpha)=2\pi i M/6$. Since $\tau-\alpha=iw/(1-w)$, we obtain $-\psi=1+h^2/3+O(w^3)$ and $X\sim-h^4/36$. Hence
+\[
+ s=-h^4/144=\tfrac14 X(F_1/F_0)^4 .
+\]
+Choose $\sqrt\psi=8(\eta(2\tau)/\eta(\tau))^{12}$, equal to $i$ at $\alpha$ by the eta product. We have
+\[
+ A^2=\eta(\tau)^{16}/\eta(2\tau)^8+
+       64\eta(2\tau)^{16}/\eta(\tau)^8
+     =8V(1+\psi)/\sqrt\psi .
+\]
+Indeed $A$ is a logarithmic derivative of a modular function, holomorphic at both cusps as a weight-two form. The eta quotients have weight four and trivial character by the eta-quotient criterion, and their nonnegative orders at the two cusps follow by inversion. The two sides agree through $1+48q$ for $q=e^{2\pi i\tau}$, whereas the valence bound for a nonzero difference is one. Now $\partial_\tau\log X=2\pi i A(\psi-1)/(\psi+1)$ and $\sqrt{1-X}=(\psi-1)/(2i\sqrt\psi)$ equals one at $\alpha$. Using $w/w'=(\tau-\alpha)(\tau-\bar\alpha)/i$ gives
+\[
+ H(s)=\frac{(d\log X/d\log s)^2}{\sqrt{1-X}} .
+\]
+
+Set $X=4y(1-y)$ near $y=0$, $t=y/(1-y)$ and
+\[
+ T_b={}_2F_1(1/2,1/2;b/4;y),\qquad B=T_5/T_3,\qquad K=T_3T_5.
+\]
+The quadratic and Euler transformations of the Gauss equation give $F_0=(1-y)^{1/4}T_3$ and $F_1=(1-y)^{-1/4}T_5$. These identities also follow by substitution in the differential equations with constant term 1. The Wronskian of $F_0,X^{1/4}F_1$ is $\tfrac14 X^{-3/4}(1-X)^{-1/2}$. Consequently $d\log s/d\log X=1/(\sqrt{1-X}\,K)$. We obtain
+\[
+ s=t B^4,\qquad d\log s/d\log t=K^{-1},\qquad H(s(t))=(1-2y)K^2 .
+ \tag{A1}
+\]
+In particular this proves the asserted expansion in $s$ with rational coefficients. Taking the residue of $H(s)s^{-n}ds/s$ in $y$, using $dt/t=dy/(y(1-y))$, gives
+\[
+ -2c_n=[y^n](1-2y)(1-y)^{n-1}T_3^{4n+1}T_5^{1-4n}.
+ \tag{A2}
+\]
+
+\textbf{Odd primes.} Let $p$ be odd and $\mathcal O=\mathbb Z_{(p)}$. The ring of series $\sum u_j y^j$ with $(4j)!u_j\in\mathcal O$ is closed under multiplication by the binomial formula and under inversion for constant term 1 by the geometric series. With $O_j=\prod_{i=0}^{j-1}(2i+1)$ we have
+\[
+ [y^j]T_b=\frac{O_j^2}{j!\prod_{i=0}^{j-1}(4i+b)},\qquad
+ (4j)![y^j]T_5=\frac{4^jO_j^2\prod_{i=0}^{j-1}(4i+2)(4i+3)}{4j+1}.
+\]
+The corresponding factorial multiple for $T_3$ is integral. If $p^e\parallel4j+1$ with cofactor at least three, then $2j-1\ge p^e$, so $O_j$ contains $p^e$. If $4j+1=p^e$ with $e\ge2$, then $2j-1\ge p^{e-1}$ and $2(e-1)\ge e$. The only loss occurs at $4j+1=p$, with valuation $-1$. Thus for $p\equiv3\bmod4$, (A2) gives $Y_n\in\mathcal O$. For any $p>4n+1$, (A2) directly gives $c_n\in\mathcal O$.
+
+Now let $p=4d+1$. Then $T_3\in\mathcal O[[y]]$ even before factorial scaling. For $q=p^e$, each full block of $q$ indices in the coefficient formula contributes twice to numerator and twice to denominator at this level. In a partial block the numerator first gains two at index $(q-1)/2$, before the denominator gains one each at $3(q-1)/4$ and $q-1$, indexing from zero.
+
+Write $z^4=y$, $W^4=s$ and
+\[
+ W=g(z)=z(1-z^4)^{-1/4}B(z^4),\qquad
+ g'(z)=\frac{(1-z^4)^{-5/4}}{T_3(z^4)^2}=\sum_{j\ge0}b_j z^j .
+\]
+The derivative follows from (A1). It belongs to $\mathcal O[[z^4]]$ by the binomial theorem for $p$-integral exponents (approximate by nonnegative integers). Only $[y^d]T_5$ can introduce a factor $p$ in the denominator through degree $d$. Therefore
+\[
+ b_{p-1}=p[z^p]g\equiv p[y^d]T_5
+  \equiv \beta_p:=(-1)^d\binom{2d}{d}^2\pmod p .
+\]
+For the last equality, $\prod_{j=1}^{d-1}(4j+1)\equiv(-4)^{d-1}(d-1)!$.
+Use $O_d=(2d)!/(2^d d!)$, $4d\equiv-1$ and $16^d\equiv1$.
+
+Let $f=g^{-1}$ denote the compositional inverse and $L=W/f(W)$. The equation $f'=1/g'(f)$ implies $j![W^j]f\in\mathcal O$ by iterating $(1/g'(z))\,d/dz$ at zero. Series with such factorial-integral coefficients form a ring and one may substitute $f$ in an ordinary integral series since $f(0)=0$. By (A1),
+\[
+ H(W^4)=L^2(f')^2\frac{1-2f^4}{(1-f^4)^2},\qquad L-WL'=L^2 f'.
+\]
+The expression $f'(1-2f^4)/(1-f^4)^2-1$ belongs to $f^4\mathcal O[[f^4]]$. Consequently $H(W^4)-(L-WL')$ belongs to $W^2 f^2\mathcal O[[f^4]]$ and is factorial-integral.
+
+For $m=4n$ apply Clarke's universal von Staudt theorem [3, Corollary 6] to $g(z)=z+\sum_{j\ge1} b_j z^{j+1}/(j+1)$. Its coefficients $b_j$ are $p$-integral, as required for specialization of the universal polynomial congruence. For $\widehat B_m=m![W^m]L$ we get
+\[
+ \widehat B_m\equiv
+ \begin{cases}-b_{p-1}^{\,m/(p-1)}/p & p-1\mid m,\\0 & p-1\nmid m\end{cases}
+ \pmod{\mathcal O}.
+\]
+Since $-2Y_n\equiv(1-m)\widehat B_m\bmod\mathcal O$, we conclude
+\[
+ p Y_n\equiv
+ \begin{cases}(1+k)\beta_p^k/2& d\mid n,\ k=n/d,\\0&d\nmid n\end{cases}
+ \pmod p,\qquad pY_n\in\mathcal O .
+ \tag{A3}
+\]
+
+\textbf{At two.} This section uses the ordinary valuation $v=v_2$, with $v(0)=+\infty$.
+The product $K=F_0 F_1$ has a particularly useful expansion
+\[
+ K=\sum_{j\ge0}\frac{(1/2)_j^3}{(3/4)_j(5/4)_j j!}X^j .
+ \tag{A4}
+\]
+Here $(b)_j$ denotes the rising factorial. To check (A4), put $\theta=X\,d/dX$. Each of $F_0,X^{1/4}F_1$ is killed by $\theta(\theta-1/4)-X(\theta+1/8)^2$. Applying the product rule three times and eliminating the second derivatives gives
+\[
+ [\theta(\theta-1/4)(\theta-1/2)-X(\theta+1/4)^3](X^{1/4}K)=0.
+\]
+After shifting $\theta$ by $1/4$, the recurrence with $K(0)=1$ is (A4).
+
+For $j\ge1$ the coefficient of $X^j$ in (A4) has valuation $j-v(j!)\ge1$. Thus the coefficient of $[y(1-y)]^j$ has valuation at least $2j+1$, also in $1/K$ by the geometric series. Put $U=B^4$.
+By (A1),
+\[
+ (\log U)'=\frac{1/K-1}{y(1-y)}
+\]
+where the derivative is in $y$. A contribution to $[y^k]\log U$ requires $2j\ge k+1$ and has valuation at least $2j+1-v(k)$. For odd $k$ this is at least $k+2$. For even $k$ it is at least $k+3-v(k)\ge 3k/4+2$, since $v(k)\le k/4+1$ (test powers of two). Exponentiation preserves the bound $3k/4+2$ for $k\ge1$, as a product of $l$ positive-degree terms gains $2l$ in addition to $3k/4$, and division by $l!$ costs less than $l$.
+
+
+In particular $U\in1+2y\mathbb Z_{(2)}[[y]]$. The parameter $s=y U/(1-y)$ has a compositional inverse with coefficients integral at two. Since $(1-2y)K^2\equiv1\bmod2$, (A1) now gives $c_n\in\mathbb Z_{(2)}$ for every $n$. Together with (A3) and the inert-prime argument this proves (2).
+
+\section*{Computations and sources}
+The accompanying Python program compares local formulas against 128 classical coefficients from $\wp''=6\wp^2-2$ and 480 magnetic fractional parts from the Ramanujan system. It checks the two exact tests on small examples, the denominator identity through $100000$ at offset 5, and 6414 choices of $(r,t)$ over 24 selected primes. The last test verifies only the finite congruences in the construction. Existence of arbitrarily large suitable primes and support of the limit require Sections 3 and 4.
+
+[1] D. Broadhurst and W. Zudilin, \href{https://doi.org/10.1017/S1446788718000186}{A magnetic double integral}, J. Aust. Math. Soc. \textbf{107} (2019), 9--25, pp.~17--18.
+
+[2] A. Hurwitz, G\"ottingen report (1897), \href{https://gdz.p.sub.uni-goettingen.de/iiif/image/gdz:PPN252457811_1897:00000288/full/1000,/0/default.jpg}{p.~274, (3)} and \href{https://gdz.p.sub.uni-goettingen.de/iiif/image/gdz:PPN252457811_1897:00000289/full/1000,/0/default.jpg}{p.~275}. See \href{https://oeis.org/A047817}{A047817} and S. A. Irvine's scalar decomposition in \href{https://oeis.org/A002770}{A002770}.
+
+[3] F. Clarke, \href{https://doi.org/10.1090/S0002-9947-1989-0986687-3}{The universal von Staudt theorems}, Trans. Amer. Math. Soc. \textbf{315} (1989), 591--603, pp.~596, 599--601.
+
+[4] S. Chowla, B. Dwork and R. Evans, \href{https://mathweb.ucsd.edu/~revans/ChowlaDwork.pdf}{J. Number Theory \textbf{24} (1986), 188--196}, p.~188 on Gauss's congruence.
+
+[5] N. McNew, P. Pollack and C. Pomerance, \href{https://math.dartmouth.edu/~carlp/erdoswagstaff16.pdf\#page=2}{Numbers divisible by a large shifted prime and large torsion subgroups of CM elliptic curves}, Theorem 1.2. See also P. Erd\H os and S. S. Wagstaff, Jr., \href{https://users.renyi.hu/~p_erdos/1980-45.pdf}{The fractional parts of the Bernoulli numbers}, on the classical distribution problem.
+
+[6] C. Pomerance and S. S. Wagstaff, Jr., \href{https://arxiv.org/pdf/2105.13252\#page=3}{The denominators of the Bernoulli numbers}, Proposition 2.
+
+[7] K. Ford, \href{https://ford126.web.illinois.edu/sieve2023.pdf\#page=35}{Sieve methods}, Theorems 3.4 and 3.6.
+
+[8] A. Weil, \href{https://doi.org/10.1073/pnas.34.5.204}{On some exponential sums}. See also \href{https://eccc.weizmann.ac.il/report/2020/023/revision/1/download/\#page=12}{the polynomial form of the bound, Theorem 3.1}.
+
+[9] J. Bourgain, A. A. Glibichuk and S. V. Konyagin, \href{https://doi.org/10.1112/S0024610706022721}{Estimates for the number of sums and products and for exponential sums in fields of prime order}, J. London Math. Soc. \textbf{73} (2006), 380--398. See also \href{https://perso.univ-st-etienne.fr/grekos/SB13.pdf\#page=10}{the subgroup formulation, Theorem 2.1}.
+\end{document}

@@ -1,0 +1,10 @@
+Trace bound 3 positive-column count 1
+Trace bound 4 positive-column count 4
+Trace bound 5 positive-column count 8
+Trace bound 16 positive-column count 193
+Trace bound 41 positive-column count 1738
+Trace bound 103 positive-column count 13859
+Trace bound 180 positive-column count 47916
+Tail counts 200 [60496, 51939, 40685, 32196, 23748, 12739]
+Tail counts 500 [446044, 393199, 323402, 270668, 217971, 148403]
+Tail counts 1000 [1994750, 1783598, 1504626, 1293527, 1082561, 803809]

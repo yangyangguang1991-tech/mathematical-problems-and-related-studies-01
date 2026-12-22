@@ -1,0 +1,114 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{ntc}{HTML}{195955}
+
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Terminal blocks of self-powers and fixed-height power towers},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-075}{PC-NTC-01-075}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Terminal blocks of self-powers and fixed-height power towers\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We give a period criterion for terminal blocks when the exponents are eventually periodic modulo one integer. For fixed-height towers the criterion yields the admissible bases, the least period and a finite test for its starting index. A finite-state argument also decides rationality of the associated concatenations.
+
+\paragraph{Definitions.}
+Fix integers $b\ge2$, $k\ge1$, and $Q=b^k$. Write $v_b(x)=\max\{z:b^z\mid x\}$ for positive integers $x$, even when $b$ is composite. Put
+\[
+ R(x)=(x/b^{v_b(x)})\bmod Q,\qquad F(n)=R(n^{e(n)}),\qquad
+ C=\sum_{n=1}^{\infty}F(n)Q^{-n}.
+\]
+All residues are least nonnegative. We take the last $k$ base-$b$ digits after removing trailing zeros, padding on the left if necessary. The exponent $e(n)$ is a positive integer. A period on a tail is a shift $T>0$ preserving every term from some index onward. Write $\lambda(Q)$ for the exponent of the group of units modulo $Q$.
+
+\paragraph{Theorem 1.}
+If $b$ has at least two prime divisors, $F$ is never eventually periodic. For $b=p^a$, let $L=\operatorname{lcm}(a,\lambda(Q))$. Suppose $e(n)\bmod L$ has eventual period $d=p^tD$, $p\nmid D$. Then
+\[
+ F\text{ is eventually periodic}\quad\Longleftrightarrow\quad
+ L\mid e(n)\text{ for every sufficiently large multiple }n\text{ of }p^t.
+ \tag{1}
+\]
+In either case of nonperiodicity, $F$ differs from each eventually periodic sequence on a set of positive lower natural density.
+
+\paragraph{Proof.}
+For a mixed base and a proposed period $T$, remove all prime factors of $b$ from $T$, leaving $T_0$. Choose $h$ so that $T\mid T_0b^h$, and choose one prime $p\mid b$. In the two progressions
+\[
+ n=T_0 b^h c(1+bj),\qquad c\in\{1,p\},\quad j\ge0,
+\]
+exactly $he(n)$ factors of $b$ are removed, since another prime of $b$ is absent from $T_0c(1+bj)$. Only the second progression gives blocks divisible by $p$. Both consist of multiples of $T$. An eventually $T$-periodic sequence must disagree on one whole progression apart from finitely many terms.
+
+For $b=p^a$, put $q=ak$. Write $n=p^v u$ with $p\nmid u$. Then
+\[
+ F(n)\equiv p^r u^{e(n)}\pmod Q,\qquad r=ve(n)\bmod a. \tag{2}
+\]
+Assume the right side of (1). The shift $\operatorname{lcm}(d,p^{q+t})$ preserves the block on the tail. Indeed for $v\ge t$ both values are 1. For $v<t$ the shift preserves $v$, the unit modulo $Q$ and the exponent modulo $L$.
+
+Conversely, failure gives a residue class $j\bmod D$ on which all sufficiently large multiples of $p^t$ have one fixed nonzero exponent residue $E\bmod L$. Fix any $T=p^wT_0$, $p\nmid T_0$. For every $v\ge\max(t,w)$ and every unit $U\bmod Q$, take
+\[
+ u\equiv U\bmod Q,\qquad p^v u\equiv j\bmod\operatorname{lcm}(D,T_0).
+\]
+These conditions yield a progression of $n$ by the Chinese remainder theorem. All such progressions have the same residue modulo $T$. If $\lambda(Q)\nmid E$, choose $v$ divisible by $a$ and compare $U=1$ with a unit satisfying $U^E\not\equiv1\bmod Q$. Otherwise $a\nmid E$. Take $U=1$ and choose $v$ congruent to 0 and to 1 modulo $a$ in turn. Equation (2) gives two different constant blocks on the resulting tails. Each progression has positive density, proving the claim. $\square$
+
+\paragraph{Theorem 2.}
+Write $b=\prod_i p_i^{a_i}$, $A=\operatorname{lcm}_i a_i$, $J=A\lambda(Q)$. Suppose $e(n)\to\infty$ and $e(n)\bmod J$ is eventually periodic. Then a finite automaton reading $n$ in base $b$ outputs $F(n)$. The number $C$ is rational in the periodic cases of Theorem 1 and transcendental otherwise.
+
+\paragraph{Proof.}
+Write $n=b^z w$ with $b\nmid w$. We have $R(n^e)=R(w^e)$. Reading from the left, store the current prefix modulo $b^{k+1}$ and its value at the last nonzero digit. At the end the latter is $w\bmod b^{k+1}$. A residue of $n$ modulo the eventual period, with a finite initial counter, suffices to recover $e(n)\bmod J$.
+
+Set $\mu=\min_i v_{p_i}(w)/a_i<1$ and $E=\lfloor e\mu\rfloor$. The minimum and all minimizing indices can be read modulo $b$. If $i$ is not a minimizer, then $v_{p_i}(w)-a_i\mu\ge1/A$. For $e\ge kA\max_i a_i$ the residual valuation is at least $ka_i$, so this component vanishes. At a minimizer with $v_i=v_{p_i}(w)<a_i$ the component is
+\[
+ p_i^{ev_i-a_iE}(w/p_i^{v_i})^e(b/p_i^{a_i})^{-E}\pmod {p_i^{ka_i}}.
+\]
+Both unit bases are known to this precision. Increasing $e$ by $J$ increases $E$ by $J\mu$, a multiple of $\lambda(Q)$, leaving the displayed residue unchanged. Thus the finite registers suffice by the Chinese remainder theorem. The finitely many small exponents can be treated separately.
+
+Replacing each base-$Q$ input digit by $k$ base-$b$ digits gives a base-$Q$ automaton. With $F(0)=0$ its output, starting at index 0, represents the fractional digits of $C/Q$. The two expansions at a terminating rational are both eventually periodic. Use the automatic-number theorem of \href{https://annals.math.princeton.edu/2007/165-2/p04}{Adamczewski and Bugeaud, Theorem 2} in the irrational case. $\square$
+
+\paragraph{Theorem 3.}
+Let $T_1(n)=n$ and $T_{h+1}(n)=n^{T_h(n)}$. Fix $h\ge2$ and take $e=T_{h-1}$. Then $C$ is rational precisely for
+\[
+                       b=2^{2^j},\qquad j\ge0.
+\]
+In those bases the least eventual period is $Q$, except that $Q=2$ gives period 1. For $h=2$ the period starts at 1. For $h\ge3$, writing $L=2^s$, its first possible starting index is
+\[
+ 1+\max\bigl(\{0\}\cup\{n: 1\le n<s,\ n\text{ even},\ F(n)\ne1\}\bigr).
+\]
+All other cases give transcendental $C$.
+
+\paragraph{Proof.}
+For each fixed $m$, $T_\ell(n)\bmod m$ is eventually periodic by induction on $\ell$. This holds for $\ell=1$. At a prime power $p^f\mid m$, the next tower vanishes for $p\mid n$ and $n\ge f$. At unit inputs we need only $n\bmod p^f$ and the preceding tower modulo $\lambda(p^f)$. Combining finitely many periods proves the assertion. Also $e(n)\ge n$.
+
+In a prime-power base write $L=p^sM$, $p\nmid M$. We may multiply the period $d$ of Theorem 1 by $L$. If $M>1$, arbitrarily large multiples of $p^t$ are 1 modulo $M$ and have $e(n)\equiv1\bmod M$. If $M=1$, then $t\ge s$ and $n\mid e(n)$ suffices. As $p-1\mid\lambda(Q)$ by reduction modulo $p$, the condition $M=1$ forces $p=2$ and $a=2^j$. These conditions also suffice.
+
+Write $Q=2^q$. Here $L\mid Q$. For $h=2$ and $v=v_2(n)\ge q$, (2) gives 1 at both $n$ and $n+Q$. For $v<q$ the odd unit changes from $u$ to $u'=u+2^{q-v}$. Each squaring increases by at least one the guaranteed 2-adic precision of congruent odd numbers. Thus $(u')^{2^v}\equiv u^{2^v}\bmod Q$. Raising to $u$ and using $(u')^Q\equiv1\bmod Q$ proves the period, since $a\mid Q$ preserves $r$.
+
+For $h\ge3$ and even $n$ we have $v_2(e(n))=v_2(n)T_{h-2}(n)\ge n$. Thus $F(n)=1$ for even $n\ge s$. At odd inputs the tower depends only on $n\bmod Q$, by induction using $\lambda(Q)\mid Q$. This describes a periodic tail of period $Q$.
+
+For $Q=2$ every block is 1. Otherwise let $H=Q/2$. At large $n\equiv1\bmod Q$ the value is 1, whereas at $n+H$ the odd exponent and $Q\mid H^2$ give $1+H$. Hence $H$ cannot be an eventual period. The shifts of the tail word preserving all its values form a subgroup of $\mathbb Z/Q\mathbb Z$. Every nontrivial subgroup contains $H$. Thus every eventual period is a multiple of $Q$. No such shift can start at or before the last exceptional even index, since iteration would transfer that value to the constant even tail. This proves the formula. $\square$
+
+\paragraph{Prior work.}
+The case $h=2$, $k=1$ is Conjecture 11 of \href{https://doi.org/10.4134/BKMS.2014.51.5.1325}{Grau and Oller-Marc\'en}. The full base classification for that case is already in \href{https://hexagonmath.org/pdf/2612.00695v1\#page=2}{Berg, Theorem 1.4}. We make no claim of priority. The proof above treats general block widths and fixed heights directly. The accompanying note discusses the decimal case. For polynomial exponents see \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-074}{PC-NTC-01-074}, supplied locally as \texttt{support-02.pdf}.
+\end{document}

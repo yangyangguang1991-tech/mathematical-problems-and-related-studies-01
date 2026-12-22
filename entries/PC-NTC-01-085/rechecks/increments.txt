@@ -1,0 +1,3 @@
+families 16 cutoffs per family 9
+prime states 48 period 2520
+pointwise comparisons 362880

@@ -1,0 +1,194 @@
+Restrictions on rational paths for the square weight
+====================================================
+
+Yang-Guang Yang
+ORCID https://orcid.org/0000-0001-9236-7544
+https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-070
+
+Use R0,...,R5 of Section 5 of the paper, with composition from right
+to left. The exceptional values are 1, -1, -11/5. A first hit from
+zero must contain R1 or R2. Indeed R3 and R5 enter the invariant
+region of Section 6, and a first R4 applied to zero enters it too.
+For R3 both its denominator and numerator minus twice the denominator
+are quadratics in the square of the input with negative discriminant
+and positive leading coefficient.
+
+1. A two-adic restriction
+
+After the last R1 or R2 only R0 and R4 can occur. Their inverses are
+
+    S0(y) = y/10,       S4(y) = (11y-150)/(50-5y).
+
+Both send J = [-16/5,1] into J. Starting at any exceptional value
+write each inverse iterate as p/q in lowest terms with q positive.
+The inverse maps send the pair to (p,10q) and (11p-150q,50q-5p).
+The numerator stays prime to 30. The two determinants have no prime
+factors other than 2 and 5, so no reduction occurs. The new numerator
+is congruent to 1, 11, 19 or 29 modulo 30. After S4 the denominator
+is odd with valuation one at five. Putting t = q/p in the two-adic
+integers gives S4(p/q) = (11-150t)/(50t-5), congruent to 1 modulo 8.
+
+Write a nonzero output as 2^v times an odd unit, recording v and the
+unit modulo 8. Here is the complete image table.
+
+    input                         R1                 R2
+    even two-adic integer         (-2,1)             (1,1)
+    valuation -h < 0              (-2h-2,5)          (1,5)
+    1 modulo 8                    (0,3)              (1,5)
+    3 modulo 8                    (-1,3 or 7)        (0,1 or 5)
+    5 modulo 8                    (0,7)              (1,1)
+    7 modulo 8                    (-1,3 or 7)        (-1,1 or 7)
+
+The (0,1) output of R2 requires input 3 modulo 16. The program
+square_orbit_followup.py checks the table on the charts x=2t,
+x=a+8t and 1/x=2t. For the last chart reverse coefficients in both
+polynomials. This represents R1(x)/x^2 and R2(x) respectively.
+The odd part of a square is one modulo eight. On each chart the
+program divides each polynomial by the common power of two in its
+coefficients, then checks oddness and the unit for all t modulo eight.
+This handles the entire two-adic chart.
+
+Suppose r consecutive S0 steps follow an S4 when going backwards.
+The target for the next inverse of a nonlinear map has valuation -r
+and unit 5^r modulo eight. The table leaves exactly r=0 with R2 or
+r=2 with R1. If there is no S4, the exceptional starting value -1
+changes the unit to -5^r. Even in that case r>=3 is impossible.
+For r=0,1,2 the 18 equations R_i(x)=b/10^r with b exceptional and
+i=1,2 have no rational root, by the rational root theorem applied to
+the cleared equations. The program checks all divisors and both signs.
+
+2. Exactly one R4
+
+Consider R0^k R4 R0^r R_i(x)=b. For the two pairs (r,i) above, test
+b/10^k in the projective image of R4 R0^r R_i at the twenty primes
+in square_orbit_followup.py. Each order of ten divides 2520. The
+two forms for R_i have no common projective zero at these primes
+and both linear maps are invertible. Enumerating the projective
+line therefore excludes whole residue classes of k. The only remaining
+case is b=1, r=2, i=1, k=-1 modulo 2520.
+
+Put m=k+1. Solving the linear part gives
+
+    R1(x) = (11 - 150*10^k) / (500*(10^m - 1)).
+
+The numerator is odd, prime to five and has gcd with 10^m-1 dividing
+four. For a prime l outside 2,3,5,19 at which 19 is a nonsquare, the
+denominator of any reduced R1(P/Q) must have even valuation at l.
+Indeed the homogeneous denominator is 4Q^2(5P^2-2PQ-15Q^2) and
+
+    5(5P^2-2PQ-15Q^2) = (5P-Q)^2 - 76Q^2.
+
+If l does not divide Q the denominator is a unit. If l divides Q the
+quadratic factor and the numerator are units, using the numerator's
+leading coefficient 25 and gcd(P,Q)=1.
+
+But N=10^(m/2)+1 is one modulo four and two modulo 19 since 18
+divides m/2. Quadratic reciprocity gives Jacobi symbol (19/N)=-1.
+As m/2 is even, N is prime to 2,3,5,19. Some prime l with 19 a
+nonsquare occurs to odd multiplicity, and the other odd factor
+10^(m/2)-1 is coprime to N. This contradicts the valuation condition.
+The main paper treats exactly two and exactly three R4 steps by a
+larger sieve. The single-step obstruction really needs more than a
+fixed list of congruences prime to ten. For any such list, choose k
+one less than a common multiple of the orders of ten. Then 1/10^k
+is congruent to 10, the value at infinity of R4 R0^2 R1 in the
+projective calculation at primes of good reduction.
+
+3. Prime restrictions with any number of R4 steps
+
+Suppose the last backward S4 acts on p/q as in Section 1. Write
+A=150q-11p and T=10q-p. Both are positive odd integers and A is prime
+to 30. As A=15T+4p and T is prime to p, they are coprime. After r
+more S0 steps the necessary value of R_i is -A/(5*10^r*T).
+
+For i=1 every prime l dividing A must be congruent to 1, 9, 31 or
+39 modulo 40. Indeed the numerator of R1 divided by 25 is
+
+    (P^2+4PQ-3Q^2)^2 - 20P^2 Q^2.
+
+Neither P nor Q vanishes modulo l. Thus 5 is a square with square
+root s. In the variable P/Q the form factors into two quadratics
+with linear coefficients 4+2s and 4-2s and constant term -3. Their
+discriminants are 8(s+1)^2 and 8(s-1)^2. Hence 2 is also a square.
+The restriction follows by reciprocity. The restriction on primes in
+T at which 19 is a nonsquare is as in Section 2.
+
+For i=2 and l>5 dividing A or T, the corresponding numerator or
+denominator must have a root modulo l. The value at infinity is ten,
+so it suffices to test finite inputs. The program gives the excluded
+prime lists through 97. These restrictions alone are insufficient.
+From -11/5 apply S4,S0,S4,S0,S0 successively. The target is
+-467081/15685500. Here A=467081 is prime and is one modulo forty.
+The other factor T=31371=3*10457 passes the test for the symbol of 19.
+There is no projective preimage under R1 modulo 29.
+
+4. Counting points in the inverse trees
+
+The images S0(J)=[-8/25,1/10] and S4(J)=[-139/45,-463/165] are
+disjoint subsets of J. None of the three starting values belongs to
+either image. Injectivity therefore gives distinct rational points
+for different words and starting values. With h letters S0 and j
+letters S4 the denominator q satisfies
+
+    q0*10^h*45^j <= q <= q0*10^h*66^j,
+
+where q0 is the starting denominator. In fact S4 multiplies it by
+50-5p/q. Let N(H) count all these points with denominator at most H.
+Define s(c)>0 by 10^(-s(c))+c^(-s(c))=1. For suitable positive
+constants C1,C2 and H>=1,
+
+    C1 H^s(66) <= N(H) <= C2 H^s(45).
+
+Use multiplicative letter costs 10 and c and branch probabilities
+equal to those costs to the power -s(c). For c=45 the product W of
+the costs is at most the denominator. In each band
+10^(-j-1)H < W <= 10^(-j)H, j>=0, no word extends another. The sum
+of their probabilities is at most one for each starting value. Sum
+the resulting geometric bound over bands. For c=66 start at 1 and
+on each infinite path take the first prefix with W>H/66. Then W<=H
+for H>=66. Their disjoint cylinders exhaust all paths and each has
+probability at most (H/66)^(-s(66)). Enlarge the constants for small H.
+
+5. A uniform bound for a fixed internal word
+
+For any fixed composition L of R0 and R4, any i in {1,2} and any
+exceptional b, there are at most 7^2376 pairs (x,k) with x rational,
+k a nonnegative integer and R0^k L R_i(x)=b. This bounds the number
+of solutions, not their largest exponent.
+
+Write L R_i=F/G using integral homogeneous forms of the original
+degree, without cancelling factors. The homogeneous resultants before
+applying L have absolute values 2^16*3^2*5^8 and 2^56*3^6*5^12.
+The determinant of L has only prime factors two and five. Hence for
+a primitive pair (P,Q), no prime above five divides both values.
+Since the reduced numerator of b/10^k has absolute value 1 or 11,
+F(P,Q) has prime support in {2,3,5,11}.
+
+There are at least three distinct linear factors over the complex
+numbers. Indeed c=L^(-1)(0) lies in [-16/5,0], invariant under both
+inverse letters. Write R_i=N_i/D_i. For i=1 the polynomial N_1-cD_1
+has alternating signs at -1000,-8,-3/2,1/2,2. Check the two endpoints
+of the c interval by linearity. For i=2 the value at infinity is ten
+and the numerator N_2'D_2-N_2D_2' of the derivative is squarefree,
+by its nonzero resultant with its derivative. Thus a root of N_2-cD_2
+has multiplicity at most two. The program checks all three resultants
+and the signs exactly.
+
+Apply J.-H. Evertse, Theorem 6 in Section 5,
+https://ir.cwi.nl/pub/2463/2463D.pdf#page=14 .
+For a degree d form with at least three distinct linear factors and
+t allowed primes, the stated primitive-solution bound is 7^(d^3(2t+3)).
+Here d<=6 and t<=4. For each x the exponent k is unique since b is
+nonzero. This gives the claimed bound. We do not need an irreducibility
+hypothesis on the form.
+
+Consequently for fixed j>=1 occurrences of R4, with each of the j-1
+internal zero runs of length at most M, only O_j((M+1)^(j-1)) choices
+of the whole linear tail can have a rational preimage. This follows by
+fixing the internal lengths, using the two possibilities just after
+R_i and applying the uniform bound to the final run. For j>=4 this
+does not exclude every tail.
+
+Run the two scripts listed in SUPPORT.md from the locations given
+there. For the two longer exclusions use rechecks/exclusion.py from
+the entry directory as described in REPRODUCE.md.

@@ -1,0 +1,235 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\hypersetup{pdfauthor={Yang-Guang Yang}}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={A sharp threshold in the discrete Bleichenbacher theorem},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-135}{PC-NTC-01-135}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright A sharp threshold in the discrete Bleichenbacher theorem\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For the discrete sum window of Matomäki and Shao, the exact supremum of the reciprocal sum under avoidance is $1/u$ for every fixed real $u\ge1$. No finite example attains it. At integer cutoff $D$, the deficit multiplied by $\sqrt D$ has lower limit $\sqrt2/u$. We classify equality in the finite run inequality and derive necessary conditions for asymptotic equality.\par\medskip
+
+\par\medskip{\color{pine}\large\bfseries 1. A sharp threshold for each real parameter}\par\nopagebreak
+
+\textbf{Theorem.} Let $N\ge u\ge1$ be real numbers and let $A\subseteq\{1,\ldots,\lfloor N/u\rfloor\}$. If
+
+\[
+H(A)=\sum_{a\in A}\frac1a\ \ge\ \frac1u,
+\]
+
+
+then for some integer $k\ge1$ and $a_1,\ldots,a_k\in A$, with repetitions allowed,
+
+\[
+N-k<a_1+\cdots+a_k\le N. \tag{1}
+\]
+
+
+For every fixed $u\ge1$, the supremum of $H(A)$ over all $N\ge u$ and all sets avoiding (1) is exactly $1/u$, and it is never attained.
+
+Matomäki and Shao (\emph{When the sieve works II}, Proposition 1.2, p. 3) obtain (1) assuming $H(A)>1/u+1/(\sqrt N-1)$ in the nontrivial range $N>1$. We keep their convention on both endpoints. The new sufficient condition includes equality. We prove existence of a representation. The stronger quantitative Hypothesis A in that paper also controls the number of representations and the range of $k$.
+
+\par\medskip{\color{pine}\large\bfseries 2. A finite inequality and its two equality classifications}\par\nopagebreak
+
+Write $D=\lfloor N\rfloor$. Since all summands and $k$ are integers, replacing $N$ by $D$ in (1) preserves the condition. For the rest of this section take a nonempty $A\subseteq\{1,\ldots,D\}$ avoiding (1). Let $B=\max A$. Express $A$ as its maximal runs of consecutive integers $[p_i,q_i]_{\mathbb Z}$ in increasing order, and put $\ell_i=q_i-p_i+1$. Let $r$ be the number of runs. Then
+
+\[
+(D+1)H(A)\le (D+1)\sum_{i=1}^{r}\frac{\ell_i}{p_i}
+ \le B+1-r\le B. \tag{2}
+\]
+
+
+The middle inequality is an equality exactly for the following integral parameters with $1\le r\le m$ and $d\ge1$.
+
+\[
+D=m(1+(m+1)d),\qquad
+ p_j=j(1+md),\qquad q_j=j(1+(m+1)d)-1
+ \quad(1\le j\le r). \tag{3}
+\]
+
+
+In particular $(D+1)H(A)=B+1-r$ exactly when $A=\{B\}$ and $D=B^2-1$ for some $B\ge2$.
+
+\par\medskip{\color{pine}\large\bfseries The interval construction}\par\nopagebreak
+
+The integers $D$ and $1$ are excluded by taking one and $D$ copies respectively. Thus $2\le\min A\le B\le D-1$ and no nonempty avoiding set exists for $D\le2$. With each $a\in A$ associate
+
+\[
+I_a=\left(\frac{a}{D+1},\frac{a+1}{D}\right).
+\]
+
+
+For a given tuple of length $k$ and integer sum $L$, the sum of the corresponding open intervals is exactly $(L/(D+1),(L+k)/D)$. It contains one precisely when $L<D+1$ and $L+k>D$, equivalently $D-k<L\le D$. Thus avoidance is equivalent to admissibility of $\bigcup_{a\in A} I_a$ in the finite endpoint inequality proved in the accompanying \texttt{support-01.md}. We use equation (1) and its finite equality case (2) there.
+
+Intervals for consecutive integers overlap. We first take their union, obtaining one interval $(p_i/(D+1),(q_i+1)/D)$ per run. Different runs are strictly separated because
+
+\[
+\frac{p_{i+1}}{D+1}-\frac{q_i+1}{D}
+ \ge\frac{D-q_i-1}{D(D+1)}>0.
+\]
+
+
+The last upper endpoint may equal one. Applying the accompanying endpoint bound \textbf{to these components} gives
+
+\[
+\sum_i\left(\frac{(D+1)(q_i+1)}{Dp_i}-1\right)
+ =\frac{D+1}{D}\sum_i\frac{\ell_i}{p_i}+\frac rD
+ \le\frac{B+1}{D}.
+\]
+
+
+This proves (2), because the largest reciprocal in a run is $1/p_i$. In particular for $B\le N/u$ we have $H(A)\le B/(D+1)\le N/(u(D+1))<1/u$. The empty set also satisfies this strict inequality.
+
+\par\medskip{\color{pine}\large\bfseries Equality}\par\nopagebreak
+
+By the finite equality case of that bound, equality in the run bound forces, for some integer $m\ge r$,
+
+\[
+p_j=j(D+1)/(m+1),\qquad q_j+1=jD/m.
+\]
+
+
+In particular $m$ divides $D$ and $m+1$ divides $D+1$. Writing $D=mt$ gives $t\equiv1\pmod{m+1}$. The first run has positive length $d=t-(D+1)/(m+1)=(t-1)/(m+1)$, giving (3). Conversely, (3) gives runs of length $jd$. The gap in integers between adjacent runs is $1+(m-j)d>0$, their last element is at most $D-1$, and the associated intervals form $E_{m,r}$. Admissibility and equality follow. The harmonic estimate in (2) loses nothing precisely when all runs have length one. In (3) this forces $d=r=1$ and gives the singleton classification.
+
+\par\medskip{\color{pine}\large\bfseries Sharpness for fixed $u$}\par\nopagebreak
+
+Let $m\to\infty$ through integers greater than $u$. In (3) use $d=1$, $r=\lfloor m/u\rfloor$ and $N=D=m(m+2)$. The largest element is $r(m+2)-1<N/u$. Run $j$ contains $j$ elements below $j(m+2)$, so
+
+\[
+\frac{r}{m+2}<H(A)<\frac1u.
+\]
+
+
+The left side tends to $1/u$. Combined with the strict finite inequality this proves the supremum and nonattainment assertions, including $u=1$.
+
+\par\medskip{\color{pine}\large\bfseries 3. Quantitative refinements}\par\nopagebreak
+
+The loss in passing to the harmonic sum can be kept exactly or estimated using consecutive differences. For each $a=p_i+s$ inside a run,
+
+\[
+\frac1{p_i}-\frac1{p_i+s}
+ =\sum_{\nu=0}^{s-1}\frac1{(p_i+\nu)(p_i+\nu+1)}
+ \ge\frac{s}{B(B-1)}.
+\]
+
+
+Consequently
+
+\[
+(D+1)\left(H(A)+\frac{\sum_i\ell_i(\ell_i-1)}{2B(B-1)}\right)
+ \le B+1-r.
+\]
+
+
+The numerator divided by two is at least $|A|-r$. Also every prefix of runs avoids (1). For any real $v_1\ge\cdots\ge v_r\ge v_{r+1}=0$, multiplying each prefix bound by $v_j-v_{j+1}$ and summing gives
+
+\[
+(D+1)\sum_{i=1}^r v_i\frac{\ell_i}{p_i}
+ \le\sum_{j=1}^r(v_j-v_{j+1})(q_j+1-j).
+\]
+
+
+The families (3) have equality for every such weight vector.
+
+\par\medskip{\color{pine}\large\bfseries 4. Integer widths depending on the summands}\par\nopagebreak
+
+Let every $a\in A$ have a positive integer width $c_a$. The target may be replaced by
+
+\[
+N-\sum_{j=1}^k c_{a_j}<\sum_{j=1}^k a_j\le N.
+\]
+
+
+Indeed, form $A'=\bigcup_{a\in A}[a,a+c_a-1]_{\mathbb Z}$. For any tuple with base sum $L$, the expanded sums fill all integers from $L$ to $L+\sum_j(c_{a_j}-1)$. This integer interval meets $(D-k,D]$ precisely under the displayed condition. Under avoidance, all expanded integers are below $D$ because a run reaching $D$ would already furnish a one-term solution. Thus (2) and its equality criteria apply to the \textbf{merged} runs of $A'$, counting overlapping runs only once.
+
+For every fixed positive integer width $c$ and fixed $u\ge1$, the same supremum $1/u$ holds for the harmonic sum on the original base set with $a\le N/u$. The upper bound follows since any width-one solution is allowed. For the lower bound take (3) with $d=c$, $r=\lfloor m/u\rfloor$, and shorten each run on the right by $c-1$ integers. The expanded union recovers (3), so the shortened set avoids the width-$c$ target. Its largest element is at most $D/u$. Its harmonic sum is at least
+
+\[
+\sum_{j=1}^r\frac{jc-c+1}{j(1+(m+1)c)}
+ =\frac{rc-(c-1)\sum_{j=1}^r1/j}{1+(m+1)c}\longrightarrow\frac1u.
+\]
+
+
+This is an immediate consequence of the width-one result.
+
+\par\medskip{\color{pine}\large\bfseries 5. A sharp second-order deficit}\par\nopagebreak
+For fixed $u\ge1$ and integer $D\ge u$, let $M_D(u)$ be the maximum of $H(A)$ over the sets in the theorem with $N=D$ that avoid (1), including the empty set. Write $h_D=\sum_{a=1}^D1/a$. Then
+\[
+           M_D(u)\le\frac{\lfloor D/u\rfloor+1+h_D/2}{D+\sqrt{2(D+1)}},
+ \qquad
+           \liminf_{D\to\infty}\sqrt D\left(\frac1u-M_D(u)\right)=\frac{\sqrt2}{u}.       \tag{4}
+\]
+This is a lower limit over integer cutoffs. It does not give a matching construction at every cutoff.
+
+\textbf{Proof.} Assume $A$ nonempty and write $s_i=\ell_i/p_i$, $S=\sum_i s_i$, $H=H(A)$, $E=\sum_{a\in A}a^{-2}$. Applying (2) to $A\cap[1,j]$ gives $H(A\cap[1,j])\le j/(D+1)$. Partial summation against $1/j$ yields $(D+1)E\le h_D$. On a run starting at $p$ of length $\ell$,
+\[
+ 2\sum_{a=p}^{p+\ell-1}(1/p-1/a)
+ \ge\frac{\ell(\ell-1)}{p(p+\ell)},\qquad
+ \sum_{a=p}^{p+\ell-1}\frac1{a^2}\ge\frac{\ell}{p(p+\ell)} .
+\]
+The first follows by bounding $a$ by $p+\ell$ in the denominator and the second by telescoping $1/(a(a+1))$. Hence
+\[
+             2(S-H)+E\ge\sum_i\frac{s_i^2}{1+s_i}\ge\frac{S^2}{r+S}
+\]
+by Cauchy--Schwarz. Using (2),
+\[
+ \begin{aligned}
+   (D+1)H
+      &\le B+1-r-\frac{(D+1)S^2}{2(r+S)}+\tfrac12 h_D\\
+      &\le B+1+S-\sqrt{2(D+1)}\,S+\tfrac12 h_D .
+ \end{aligned}
+\]
+Here the arithmetic-geometric mean inequality applies with the first term $r+S$. Since $S\ge H$, this proves the finite bound and the lower estimate for the lower limit.
+
+For the opposite inequality take $d=2$ in (3), so $D=m(2m+3)$ and $r=\lfloor m/u\rfloor$. Then $B=r(2m+3)-1\le D/u$. Choose $m\to\infty$ with $\{m/u\}\to0$, using multiples of the denominator for rational $1/u$ and density of the irrational rotation otherwise. The $j$th run starts at $p=j(2m+1)$ and has length $2j$. Expanding $1/(p+i)=1/p-i/p^2+O(i^2/p^3)$ and summing gives, uniformly for $1\le j\le r$,
+\[
+      H_j=\frac2{2m+1}-\frac{2-1/j}{(2m+1)^2}+O(m^{-3})
+          =\frac1m-\frac1{m^2}+O(1/(jm^2)+m^{-3}).
+\]
+Consequently $H(A)=r/m-r/m^2+O(\log(2m)/m^2)$, proving (4).
+
+\textbf{Necessary shape at the lower limit.} Suppose avoiding sets attain this asymptotic along a subsequence. Then
+\[
+     B=D/u+o(\sqrt D),\qquad r\sim\frac{\sqrt{D/2}}{u},\qquad
+     \sum_{i=1}^r |s_i-S/r|=o(1).
+\]
+Indeed $S\to1/u$ by $H\le S\le B/(D+1)$. Every nonnegative slack in the two displayed bounds for $(D+1)H$, including the replacement of $B$ by $D/u$, must be $o(\sqrt D)$ since the final bound is sharp to that order. Writing $x=r+S$ and $y=S\sqrt{(D+1)/2}$, the arithmetic-geometric mean slack is $(x-y)^2/x$, so $x/y\to1$. The Cauchy--Schwarz slack is $o(D^{-1/2})$ before multiplication by $(D+1)/2$. It equals
+\[
+        \left(\frac{r}{r+S}\right)^2
+                    \sum_i\frac{(s_i-S/r)^2}{1+s_i}.
+\]
+Another application of Cauchy--Schwarz gives the asserted total deviation. The accompanying \texttt{runs.py} independently enumerates small avoiding sets by keeping the maximum number of terms for each attainable sum.
+
+\section*{Sources and further reading}
+\par\href{https://arxiv.org/pdf/1509.02371\#page=3}{K. Matom\"aki and X. Shao, \emph{When the sieve works II}, arXiv:1509.02371, PDF p.~3.}
+\par\href{https://www.utupub.fi/server/api/core/bitstreams/08dde9d9-a6ec-4d9f-9877-af8a119047ac/content\#page=3}{K. Matom\"aki and X. Shao, \emph{When the sieve works II}, Turku repository copy, PDF p.~3.}
+\par\href{https://doi.org/10.1215/00127094-3120891}{A. Granville, D. Koukoulopoulos and K. Matom\"aki, \emph{When the sieve works}, Duke Math. J. 164 (2015), 1935--1969.}
+\par\href{https://math.dartmouth.edu/~carlp/PDF/complexity12.pdf\#page=29}{H. W. Lenstra, Jr. and C. Pomerance, \emph{Primality testing with Gaussian periods}, preliminary manuscript (20 July 2005), PDF p.~29.}
+\end{document}

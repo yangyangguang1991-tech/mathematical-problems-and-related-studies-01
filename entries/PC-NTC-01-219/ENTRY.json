@@ -1,0 +1,30 @@
+{
+  "id": "PC-NTC-01-219",
+  "title": "Two definitions in Problems 6.1 to 6.3 of Baruah and collaborators",
+  "type": "Counterexample and analysis",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Partitions and combinatorial identities"
+  ],
+  "status": "Correction proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "The three conjectures fail for partitions satisfying the verbal definition. For the product coefficients the conjectures hold, as in Wu's Corollary 2. We give an elementary seven-dissection and recover the six-term product formula.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "2609.37920v1",
+      "url": "https://arxiv.org/html/2609.37920v1#S6"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

@@ -1,0 +1,22 @@
+242 1543 42 48
+Checked extra pair: 1549 1592062201
+Checked extra pair: 1553 19846184569
+Exclusions with new obstructions outside 3, 5 and 7: 448
+Exclusion counts in successive rounds: [4400]
+Odd primes excluded through 100000: 4644
+Primes excluded from L: 1466
+Least odd prime not excluded: 1559
+Largest excluded odd prime: 99991
+First six extensions (ell, witness, old prime, multiplier): [(1567, 9403, 3, 2), (1571, 691241, 5, 2), (1579, 34739, 11, 2), (1583, 189961, 3, 2), (1597, 38329, 3, 2), (1601, 19213, 3, 2)]
+r 2 least positive even index 2 denominator 6
+r 4 least positive even index 4 denominator 30
+r 8 least positive even index 16 denominator 510
+r 16 least positive even index 256 denominator 131070
+r 32 least positive even index 65536 denominator 8589934590
+Upper density at most 26949267279 / 1000000000000
+s, exponent exclusions, index exclusions, least remaining prime, k bound, density numerator
+2 12122 3521 2797 11189 12934684295
+3 11973 5066 2803 22425 6440615016
+4 12458 6991 2803 44849 3175231098
+5 12575 9285 2971 95073 1578368341
+Total upper density at most 24128898749 / 1000000000000

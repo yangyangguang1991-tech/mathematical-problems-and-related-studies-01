@@ -1,0 +1,3 @@
+Direct integer comparisons 2752
+Two-period windows 38
+Height 3, base 256, width 1, first periodic index 3

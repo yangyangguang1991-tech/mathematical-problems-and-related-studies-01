@@ -1,0 +1,13 @@
+[
+  {
+    "engine": "python",
+    "args": [
+      "mass",
+      "even",
+      "3",
+      "1"
+    ],
+    "requires": "",
+    "path": "support/set-01/profile.py"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "engine": "node",
+    "args": [],
+    "requires": "",
+    "path": "support/set-01/verify.cjs"
+  },
+  {
+    "engine": "python",
+    "path": "support/case-01/verify_graph.py",
+    "requires": "",
+    "args": []
+  }
+]

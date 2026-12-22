@@ -1,0 +1,1033 @@
+[
+  {
+    "fixed": [],
+    "basis": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "traces": [
+      6,
+      4,
+      10,
+      3,
+      38,
+      8,
+      22,
+      16,
+      30,
+      5,
+      26,
+      12,
+      502,
+      82,
+      58
+    ],
+    "exceptional": [
+      2,
+      3,
+      5,
+      7
+    ]
+  },
+  {
+    "fixed": [
+      2
+    ],
+    "basis": [
+      33,
+      413985,
+      21385
+    ],
+    "traces": [
+      46,
+      15442,
+      50178,
+      21058,
+      26882,
+      57902,
+      36286
+    ],
+    "exceptional": [
+      3,
+      5,
+      7,
+      11,
+      13,
+      47,
+      193
+    ]
+  },
+  {
+    "fixed": [
+      2,
+      3
+    ],
+    "basis": [
+      2305,
+      478057
+    ],
+    "traces": [
+      9218,
+      16594,
+      20738
+    ],
+    "exceptional": [
+      5,
+      17,
+      61,
+      461
+    ]
+  },
+  {
+    "fixed": [
+      2,
+      3,
+      5
+    ],
+    "basis": [
+      13321
+    ],
+    "traces": [
+      2770
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      3,
+      17
+    ],
+    "basis": [
+      145
+    ],
+    "traces": [
+      578
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      3,
+      61
+    ],
+    "basis": [
+      4345
+    ],
+    "traces": [
+      1582
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      3,
+      461
+    ],
+    "basis": [
+      817
+    ],
+    "traces": [
+      686
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      5
+    ],
+    "basis": [
+      4641,
+      15249
+    ],
+    "traces": [
+      1090,
+      18770,
+      23550
+    ],
+    "exceptional": [
+      3,
+      7,
+      13,
+      17,
+      23
+    ]
+  },
+  {
+    "fixed": [
+      2,
+      5,
+      7
+    ],
+    "basis": [
+      17889
+    ],
+    "traces": [
+      1070
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      5,
+      13
+    ],
+    "basis": [
+      321
+    ],
+    "traces": [
+      430
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      5,
+      17
+    ],
+    "basis": [
+      689
+    ],
+    "traces": [
+      210
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      5,
+      23
+    ],
+    "basis": [
+      17889
+    ],
+    "traces": [
+      1070
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      7
+    ],
+    "basis": [
+      3585,
+      897
+    ],
+    "traces": [
+      958,
+      1198,
+      4782
+    ],
+    "exceptional": [
+      3,
+      5,
+      13,
+      23,
+      239
+    ]
+  },
+  {
+    "fixed": [
+      2,
+      3,
+      7
+    ],
+    "basis": [
+      505
+    ],
+    "traces": [
+      1618
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      7,
+      13
+    ],
+    "basis": [
+      5513
+    ],
+    "traces": [
+      594
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      7,
+      23
+    ],
+    "basis": [
+      473
+    ],
+    "traces": [
+      174
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      7,
+      239
+    ],
+    "basis": [
+      5513
+    ],
+    "traces": [
+      594
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      11
+    ],
+    "basis": [
+      17889,
+      6097
+    ],
+    "traces": [
+      1070,
+      1874,
+      2494
+    ],
+    "exceptional": [
+      3,
+      7,
+      13,
+      67,
+      89
+    ]
+  },
+  {
+    "fixed": [
+      2,
+      3,
+      11
+    ],
+    "basis": [
+      817
+    ],
+    "traces": [
+      686
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      7,
+      11
+    ],
+    "basis": [
+      905
+    ],
+    "traces": [
+      722
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      11,
+      13
+    ],
+    "basis": [
+      1785
+    ],
+    "traces": [
+      338
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      11,
+      67
+    ],
+    "basis": [
+      11289
+    ],
+    "traces": [
+      850
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      11,
+      89
+    ],
+    "basis": [
+      1785
+    ],
+    "traces": [
+      338
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      13
+    ],
+    "basis": [
+      17,
+      105
+    ],
+    "traces": [
+      66,
+      82,
+      338
+    ],
+    "exceptional": [
+      3,
+      5,
+      7,
+      17
+    ]
+  },
+  {
+    "fixed": [
+      2,
+      3,
+      13
+    ],
+    "basis": [
+      4345
+    ],
+    "traces": [
+      1582
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      13,
+      17
+    ],
+    "basis": [
+      321
+    ],
+    "traces": [
+      430
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      47
+    ],
+    "basis": [
+      65,
+      377
+    ],
+    "traces": [
+      258,
+      466,
+      578
+    ],
+    "exceptional": [
+      5,
+      13,
+      29
+    ]
+  },
+  {
+    "fixed": [
+      2,
+      5,
+      47
+    ],
+    "basis": [
+      11289
+    ],
+    "traces": [
+      850
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      13,
+      47
+    ],
+    "basis": [
+      17
+    ],
+    "traces": [
+      66
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      29,
+      47
+    ],
+    "basis": [
+      473
+    ],
+    "traces": [
+      174
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      193
+    ],
+    "basis": [
+      65,
+      1785
+    ],
+    "traces": [
+      258,
+      338,
+      1090
+    ],
+    "exceptional": [
+      3,
+      5,
+      7,
+      13,
+      17
+    ]
+  },
+  {
+    "fixed": [
+      2,
+      3,
+      193
+    ],
+    "basis": [
+      145
+    ],
+    "traces": [
+      578
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      5,
+      193
+    ],
+    "basis": [
+      689
+    ],
+    "traces": [
+      210
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      7,
+      193
+    ],
+    "basis": [
+      65
+    ],
+    "traces": [
+      258
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      13,
+      193
+    ],
+    "basis": [
+      1785
+    ],
+    "traces": [
+      338
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      2,
+      17,
+      193
+    ],
+    "basis": [
+      689
+    ],
+    "traces": [
+      210
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      3
+    ],
+    "basis": [
+      13,
+      7,
+      10
+    ],
+    "traces": [
+      11,
+      16,
+      3148,
+      38,
+      12998,
+      502,
+      362
+    ],
+    "exceptional": [
+      2,
+      5,
+      7,
+      13
+    ]
+  },
+  {
+    "fixed": [
+      3,
+      5
+    ],
+    "basis": [
+      34,
+      19
+    ],
+    "traces": [
+      70,
+      340,
+      610
+    ],
+    "exceptional": [
+      2,
+      17,
+      19
+    ]
+  },
+  {
+    "fixed": [
+      3,
+      5,
+      17
+    ],
+    "basis": [
+      229
+    ],
+    "traces": [
+      227
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      3,
+      5,
+      19
+    ],
+    "basis": [
+      1111
+    ],
+    "traces": [
+      200
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      3,
+      7
+    ],
+    "basis": [
+      85,
+      235
+    ],
+    "traces": [
+      83,
+      92,
+      848
+    ],
+    "exceptional": [
+      2,
+      5,
+      17,
+      47
+    ]
+  },
+  {
+    "fixed": [
+      3,
+      5,
+      7
+    ],
+    "basis": [
+      79
+    ],
+    "traces": [
+      160
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      3,
+      7,
+      17
+    ],
+    "basis": [
+      205
+    ],
+    "traces": [
+      43
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      3,
+      7,
+      47
+    ],
+    "basis": [
+      205
+    ],
+    "traces": [
+      43
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      3,
+      13
+    ],
+    "basis": [
+      10,
+      205
+    ],
+    "traces": [
+      38,
+      43,
+      326
+    ],
+    "exceptional": [
+      2,
+      5,
+      41
+    ]
+  },
+  {
+    "fixed": [
+      3,
+      5,
+      13
+    ],
+    "basis": [
+      469
+    ],
+    "traces": [
+      65
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      3,
+      13,
+      41
+    ],
+    "basis": [
+      10
+    ],
+    "traces": [
+      38
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      5
+    ],
+    "basis": [
+      14,
+      34,
+      19
+    ],
+    "traces": [
+      30,
+      70,
+      240,
+      340,
+      1370,
+      610,
+      1902
+    ],
+    "exceptional": [
+      2,
+      7,
+      17,
+      19
+    ]
+  },
+  {
+    "fixed": [
+      5,
+      7
+    ],
+    "basis": [
+      221,
+      39
+    ],
+    "traces": [
+      15,
+      50,
+      100
+    ],
+    "exceptional": [
+      2,
+      3,
+      13,
+      17
+    ]
+  },
+  {
+    "fixed": [
+      5,
+      7,
+      13
+    ],
+    "basis": [
+      29
+    ],
+    "traces": [
+      27
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      5,
+      7,
+      17
+    ],
+    "basis": [
+      7221
+    ],
+    "traces": [
+      85
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      5,
+      17
+    ],
+    "basis": [
+      69,
+      506
+    ],
+    "traces": [
+      25,
+      90,
+      130
+    ],
+    "exceptional": [
+      2,
+      3,
+      11,
+      23
+    ]
+  },
+  {
+    "fixed": [
+      5,
+      11,
+      17
+    ],
+    "basis": [
+      69
+    ],
+    "traces": [
+      25
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      5,
+      17,
+      23
+    ],
+    "basis": [
+      399
+    ],
+    "traces": [
+      40
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      5,
+      19
+    ],
+    "basis": [
+      6,
+      11
+    ],
+    "traces": [
+      10,
+      20,
+      130
+    ],
+    "exceptional": [
+      2,
+      3,
+      11
+    ]
+  },
+  {
+    "fixed": [
+      2,
+      5,
+      19
+    ],
+    "basis": [
+      689
+    ],
+    "traces": [
+      210
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      5,
+      11,
+      19
+    ],
+    "basis": [
+      7221
+    ],
+    "traces": [
+      85
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      7
+    ],
+    "basis": [
+      2,
+      15,
+      165
+    ],
+    "traces": [
+      6,
+      8,
+      22,
+      13,
+      218,
+      20,
+      394
+    ],
+    "exceptional": [
+      2,
+      3,
+      5,
+      11
+    ]
+  },
+  {
+    "fixed": [
+      7,
+      11
+    ],
+    "basis": [
+      15,
+      93
+    ],
+    "traces": [
+      8,
+      29,
+      498
+    ],
+    "exceptional": [
+      2,
+      3,
+      5,
+      31
+    ]
+  },
+  {
+    "fixed": [
+      3,
+      7,
+      11
+    ],
+    "basis": [
+      235
+    ],
+    "traces": [
+      92
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      5,
+      7,
+      11
+    ],
+    "basis": [
+      221
+    ],
+    "traces": [
+      15
+    ],
+    "exceptional": []
+  },
+  {
+    "fixed": [
+      7,
+      11,
+      31
+    ],
+    "basis": [
+      221
+    ],
+    "traces": [
+      15
+    ],
+    "exceptional": []
+  }
+]

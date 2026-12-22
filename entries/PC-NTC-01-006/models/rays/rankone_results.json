@@ -1,0 +1,3898 @@
+{
+  "root_table": "rankone_roots.json",
+  "uncompressed_table_sha256": "e698553614ae2073760d4c4ca819bfbba2869bdab5d3cf666da8584656dc028b",
+  "distinct_global_special_roots": 1452,
+  "distinct_sparse_polynomials_factored": 1502,
+  "distinct_projected_exponent_sets": 74,
+  "models": {
+    "216": [
+      {
+        "direction": [
+          0,
+          1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "generic_sum_diff": [
+          10,
+          13
+        ],
+        "product_quotient": [
+          7,
+          7
+        ],
+        "positive_root_equations": 2,
+        "distinct_special_roots": 2,
+        "max_gap_nonunit": -2,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          0,
+          1
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          -4
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          13,
+          14,
+          15,
+          17
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          33,
+          33
+        ],
+        "positive_root_equations": 448,
+        "distinct_special_roots": 359,
+        "max_gap_nonunit": -36,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          141
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          -3
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          6,
+          7,
+          10,
+          11,
+          12,
+          14
+        ],
+        "generic_sum_diff": [
+          45,
+          73
+        ],
+        "product_quotient": [
+          27,
+          27
+        ],
+        "positive_root_equations": 186,
+        "distinct_special_roots": 156,
+        "max_gap_nonunit": -21,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          5,
+          59,
+          82
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          -2
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11
+        ],
+        "generic_sum_diff": [
+          55,
+          91
+        ],
+        "product_quotient": [
+          21,
+          21
+        ],
+        "positive_root_equations": 268,
+        "distinct_special_roots": 124,
+        "max_gap_nonunit": -18,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          -1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generic_sum_diff": [
+          45,
+          73
+        ],
+        "product_quotient": [
+          17,
+          17
+        ],
+        "positive_root_equations": 160,
+        "distinct_special_roots": 64,
+        "max_gap_nonunit": -12,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          0
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "generic_sum_diff": [
+          21,
+          31
+        ],
+        "product_quotient": [
+          11,
+          11
+        ],
+        "positive_root_equations": 22,
+        "distinct_special_roots": 14,
+        "max_gap_nonunit": -4,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          4,
+          5
+        ],
+        "generic_sum_diff": [
+          15,
+          21
+        ],
+        "product_quotient": [
+          11,
+          11
+        ],
+        "positive_root_equations": 11,
+        "distinct_special_roots": 10,
+        "max_gap_nonunit": -3,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          5,
+          6,
+          10
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          2
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generic_sum_diff": [
+          45,
+          73
+        ],
+        "product_quotient": [
+          17,
+          17
+        ],
+        "positive_root_equations": 160,
+        "distinct_special_roots": 64,
+        "max_gap_nonunit": -12,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          3
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          23,
+          23
+        ],
+        "positive_root_equations": 415,
+        "distinct_special_roots": 172,
+        "max_gap_nonunit": -24,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          4
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          10,
+          11,
+          13,
+          14
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          29,
+          29
+        ],
+        "positive_root_equations": 437,
+        "distinct_special_roots": 282,
+        "max_gap_nonunit": -35,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          5
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          9,
+          12,
+          13,
+          14,
+          16,
+          17
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          35,
+          33
+        ],
+        "positive_root_equations": 448,
+        "distinct_special_roots": 348,
+        "max_gap_nonunit": -35,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          58
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          -3
+        ],
+        "exponents": [
+          0,
+          3,
+          4,
+          6,
+          8,
+          9,
+          11,
+          13,
+          15,
+          16,
+          19
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          33,
+          33
+        ],
+        "positive_root_equations": 448,
+        "distinct_special_roots": 360,
+        "max_gap_nonunit": -36,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          22,
+          68
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          -1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          9,
+          12,
+          13
+        ],
+        "generic_sum_diff": [
+          55,
+          91
+        ],
+        "product_quotient": [
+          26,
+          27
+        ],
+        "positive_root_equations": 287,
+        "distinct_special_roots": 202,
+        "max_gap_nonunit": -24,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "generic_sum_diff": [
+          55,
+          91
+        ],
+        "product_quotient": [
+          21,
+          21
+        ],
+        "positive_root_equations": 272,
+        "distinct_special_roots": 123,
+        "max_gap_nonunit": -19,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          3
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          27,
+          27
+        ],
+        "positive_root_equations": 433,
+        "distinct_special_roots": 256,
+        "max_gap_nonunit": -31,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          5
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          8,
+          13,
+          14,
+          16,
+          17,
+          19
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          37,
+          35
+        ],
+        "positive_root_equations": 453,
+        "distinct_special_roots": 374,
+        "max_gap_nonunit": -36,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          3,
+          -2
+        ],
+        "exponents": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          9,
+          11,
+          12,
+          14,
+          15,
+          19,
+          21
+        ],
+        "generic_sum_diff": [
+          78,
+          133
+        ],
+        "product_quotient": [
+          37,
+          37
+        ],
+        "positive_root_equations": 652,
+        "distinct_special_roots": 492,
+        "max_gap_nonunit": -42,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          147
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          3,
+          -1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          5,
+          6,
+          9,
+          10,
+          12,
+          13,
+          17,
+          18
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          35,
+          35
+        ],
+        "positive_root_equations": 448,
+        "distinct_special_roots": 358,
+        "max_gap_nonunit": -31,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          82
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          3,
+          1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          8,
+          10,
+          11,
+          13,
+          14,
+          15
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          31,
+          31
+        ],
+        "positive_root_equations": 444,
+        "distinct_special_roots": 332,
+        "max_gap_nonunit": -35,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          138
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          3,
+          2
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7,
+          10,
+          11,
+          13,
+          14,
+          15
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          31,
+          31
+        ],
+        "positive_root_equations": 443,
+        "distinct_special_roots": 321,
+        "max_gap_nonunit": -36,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          152,
+          356
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          3,
+          5
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          7,
+          12,
+          16,
+          17,
+          18,
+          19,
+          21
+        ],
+        "generic_sum_diff": [
+          78,
+          133
+        ],
+        "product_quotient": [
+          41,
+          39
+        ],
+        "positive_root_equations": 660,
+        "distinct_special_roots": 541,
+        "max_gap_nonunit": -49,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          14,
+          23,
+          137,
+          141,
+          175,
+          182,
+          251,
+          288,
+          296,
+          310,
+          336,
+          338,
+          404,
+          431,
+          439,
+          450,
+          452,
+          467,
+          475,
+          479,
+          486,
+          507,
+          558,
+          586,
+          608,
+          618,
+          632,
+          633,
+          673,
+          674,
+          680,
+          691,
+          700,
+          723,
+          743,
+          945,
+          963,
+          965,
+          989,
+          1092,
+          1101,
+          1105
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      }
+    ],
+    "2": [
+      {
+        "direction": [
+          0,
+          1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "generic_sum_diff": [
+          10,
+          13
+        ],
+        "product_quotient": [
+          7,
+          7
+        ],
+        "positive_root_equations": 2,
+        "distinct_special_roots": 2,
+        "max_gap_nonunit": -2,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          0,
+          1
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          -5
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          5,
+          8,
+          9,
+          10,
+          11,
+          15,
+          16,
+          17,
+          18,
+          20
+        ],
+        "generic_sum_diff": [
+          91,
+          157
+        ],
+        "product_quotient": [
+          39,
+          39
+        ],
+        "positive_root_equations": 914,
+        "distinct_special_roots": 657,
+        "max_gap_nonunit": -54,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          55,
+          138
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          -4
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          13,
+          14,
+          15,
+          17
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          33,
+          33
+        ],
+        "positive_root_equations": 448,
+        "distinct_special_roots": 359,
+        "max_gap_nonunit": -36,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          141
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          -3
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          6,
+          7,
+          8,
+          10,
+          11,
+          12,
+          14
+        ],
+        "generic_sum_diff": [
+          55,
+          91
+        ],
+        "product_quotient": [
+          27,
+          27
+        ],
+        "positive_root_equations": 288,
+        "distinct_special_roots": 212,
+        "max_gap_nonunit": -26,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          5,
+          59
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          -2
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11
+        ],
+        "generic_sum_diff": [
+          55,
+          91
+        ],
+        "product_quotient": [
+          21,
+          21
+        ],
+        "positive_root_equations": 268,
+        "distinct_special_roots": 124,
+        "max_gap_nonunit": -18,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          -1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generic_sum_diff": [
+          45,
+          73
+        ],
+        "product_quotient": [
+          17,
+          17
+        ],
+        "positive_root_equations": 160,
+        "distinct_special_roots": 64,
+        "max_gap_nonunit": -12,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          0
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "generic_sum_diff": [
+          21,
+          31
+        ],
+        "product_quotient": [
+          11,
+          11
+        ],
+        "positive_root_equations": 22,
+        "distinct_special_roots": 14,
+        "max_gap_nonunit": -4,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "generic_sum_diff": [
+          21,
+          31
+        ],
+        "product_quotient": [
+          13,
+          13
+        ],
+        "positive_root_equations": 26,
+        "distinct_special_roots": 22,
+        "max_gap_nonunit": -7,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          4,
+          5,
+          6,
+          10,
+          14,
+          19,
+          21,
+          27,
+          31
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          2
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generic_sum_diff": [
+          45,
+          73
+        ],
+        "product_quotient": [
+          17,
+          17
+        ],
+        "positive_root_equations": 160,
+        "distinct_special_roots": 64,
+        "max_gap_nonunit": -12,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          3
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          23,
+          23
+        ],
+        "positive_root_equations": 415,
+        "distinct_special_roots": 172,
+        "max_gap_nonunit": -24,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          4
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "generic_sum_diff": [
+          78,
+          133
+        ],
+        "product_quotient": [
+          29,
+          29
+        ],
+        "positive_root_equations": 629,
+        "distinct_special_roots": 333,
+        "max_gap_nonunit": -38,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          5
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          9,
+          12,
+          13,
+          14,
+          16,
+          17
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          35,
+          33
+        ],
+        "positive_root_equations": 448,
+        "distinct_special_roots": 348,
+        "max_gap_nonunit": -35,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          58
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          -3
+        ],
+        "exponents": [
+          0,
+          3,
+          4,
+          6,
+          8,
+          9,
+          11,
+          13,
+          15,
+          16,
+          19
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          33,
+          33
+        ],
+        "positive_root_equations": 448,
+        "distinct_special_roots": 360,
+        "max_gap_nonunit": -36,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          22,
+          68
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          -1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          9,
+          11,
+          12,
+          13
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          27,
+          27
+        ],
+        "positive_root_equations": 430,
+        "distinct_special_roots": 259,
+        "max_gap_nonunit": -30,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          23,
+          23
+        ],
+        "positive_root_equations": 414,
+        "distinct_special_roots": 172,
+        "max_gap_nonunit": -23,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          3
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "generic_sum_diff": [
+          78,
+          133
+        ],
+        "product_quotient": [
+          29,
+          29
+        ],
+        "positive_root_equations": 629,
+        "distinct_special_roots": 333,
+        "max_gap_nonunit": -38,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          5
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          8,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19
+        ],
+        "generic_sum_diff": [
+          78,
+          133
+        ],
+        "product_quotient": [
+          38,
+          37
+        ],
+        "positive_root_equations": 653,
+        "distinct_special_roots": 494,
+        "max_gap_nonunit": -43,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          3,
+          -2
+        ],
+        "exponents": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          9,
+          11,
+          12,
+          14,
+          15,
+          17,
+          19,
+          21
+        ],
+        "generic_sum_diff": [
+          91,
+          157
+        ],
+        "product_quotient": [
+          37,
+          37
+        ],
+        "positive_root_equations": 910,
+        "distinct_special_roots": 583,
+        "max_gap_nonunit": -49,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          147
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          3,
+          -1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          5,
+          6,
+          9,
+          10,
+          12,
+          13,
+          16,
+          17,
+          18
+        ],
+        "generic_sum_diff": [
+          78,
+          133
+        ],
+        "product_quotient": [
+          37,
+          37
+        ],
+        "positive_root_equations": 650,
+        "distinct_special_roots": 488,
+        "max_gap_nonunit": -41,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          82
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          3,
+          1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          8,
+          10,
+          11,
+          13,
+          14,
+          15,
+          16
+        ],
+        "generic_sum_diff": [
+          78,
+          133
+        ],
+        "product_quotient": [
+          33,
+          33
+        ],
+        "positive_root_equations": 643,
+        "distinct_special_roots": 435,
+        "max_gap_nonunit": -42,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          3,
+          2
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7,
+          10,
+          11,
+          13,
+          14,
+          15,
+          17
+        ],
+        "generic_sum_diff": [
+          78,
+          133
+        ],
+        "product_quotient": [
+          34,
+          35
+        ],
+        "positive_root_equations": 645,
+        "distinct_special_roots": 457,
+        "max_gap_nonunit": -45,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          3,
+          5
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          7,
+          12,
+          16,
+          17,
+          18,
+          19,
+          21,
+          22
+        ],
+        "generic_sum_diff": [
+          91,
+          157
+        ],
+        "product_quotient": [
+          44,
+          43
+        ],
+        "positive_root_equations": 926,
+        "distinct_special_roots": 724,
+        "max_gap_nonunit": -56,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          137
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      }
+    ],
+    "3": [
+      {
+        "direction": [
+          0,
+          1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "generic_sum_diff": [
+          10,
+          13
+        ],
+        "product_quotient": [
+          7,
+          7
+        ],
+        "positive_root_equations": 2,
+        "distinct_special_roots": 2,
+        "max_gap_nonunit": -2,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          0,
+          1
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          -5
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          5,
+          9,
+          10,
+          11,
+          12,
+          15,
+          17,
+          18,
+          20
+        ],
+        "generic_sum_diff": [
+          78,
+          133
+        ],
+        "product_quotient": [
+          39,
+          39
+        ],
+        "positive_root_equations": 653,
+        "distinct_special_roots": 507,
+        "max_gap_nonunit": -45,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          64
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          -4
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          4,
+          8,
+          9,
+          10,
+          13,
+          14,
+          15,
+          17
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          33,
+          33
+        ],
+        "positive_root_equations": 448,
+        "distinct_special_roots": 359,
+        "max_gap_nonunit": -36,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          139
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          -3
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          6,
+          7,
+          8,
+          11,
+          12,
+          14
+        ],
+        "generic_sum_diff": [
+          45,
+          73
+        ],
+        "product_quotient": [
+          27,
+          27
+        ],
+        "positive_root_equations": 186,
+        "distinct_special_roots": 164,
+        "max_gap_nonunit": -22,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          59,
+          62
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          -2
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11
+        ],
+        "generic_sum_diff": [
+          55,
+          91
+        ],
+        "product_quotient": [
+          21,
+          21
+        ],
+        "positive_root_equations": 268,
+        "distinct_special_roots": 124,
+        "max_gap_nonunit": -18,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          -1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "generic_sum_diff": [
+          45,
+          73
+        ],
+        "product_quotient": [
+          17,
+          17
+        ],
+        "positive_root_equations": 160,
+        "distinct_special_roots": 64,
+        "max_gap_nonunit": -12,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          0
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "generic_sum_diff": [
+          21,
+          31
+        ],
+        "product_quotient": [
+          11,
+          11
+        ],
+        "positive_root_equations": 22,
+        "distinct_special_roots": 14,
+        "max_gap_nonunit": -4,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "generic_sum_diff": [
+          21,
+          31
+        ],
+        "product_quotient": [
+          13,
+          13
+        ],
+        "positive_root_equations": 26,
+        "distinct_special_roots": 22,
+        "max_gap_nonunit": -7,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          4,
+          5,
+          6,
+          10,
+          14,
+          19,
+          21,
+          27,
+          31
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          2
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "generic_sum_diff": [
+          36,
+          57
+        ],
+        "product_quotient": [
+          15,
+          15
+        ],
+        "positive_root_equations": 92,
+        "distinct_special_roots": 40,
+        "max_gap_nonunit": -8,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          3
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "generic_sum_diff": [
+          55,
+          91
+        ],
+        "product_quotient": [
+          21,
+          21
+        ],
+        "positive_root_equations": 272,
+        "distinct_special_roots": 124,
+        "max_gap_nonunit": -20,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          4
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          10,
+          11,
+          12,
+          13
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          27,
+          27
+        ],
+        "positive_root_equations": 432,
+        "distinct_special_roots": 252,
+        "max_gap_nonunit": -31,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          5
+        ],
+        "exponents": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          8,
+          12,
+          13,
+          15,
+          16
+        ],
+        "generic_sum_diff": [
+          55,
+          91
+        ],
+        "product_quotient": [
+          32,
+          31
+        ],
+        "positive_root_equations": 297,
+        "distinct_special_roots": 242,
+        "max_gap_nonunit": -26,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          82
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          -3
+        ],
+        "exponents": [
+          0,
+          3,
+          4,
+          6,
+          8,
+          10,
+          11,
+          13,
+          15,
+          16,
+          19
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          33,
+          33
+        ],
+        "positive_root_equations": 448,
+        "distinct_special_roots": 360,
+        "max_gap_nonunit": -36,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          20,
+          64
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          -1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          4,
+          6,
+          7,
+          9,
+          11,
+          12,
+          13
+        ],
+        "generic_sum_diff": [
+          55,
+          91
+        ],
+        "product_quotient": [
+          27,
+          27
+        ],
+        "positive_root_equations": 290,
+        "distinct_special_roots": 226,
+        "max_gap_nonunit": -25,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          23,
+          23
+        ],
+        "positive_root_equations": 414,
+        "distinct_special_roots": 172,
+        "max_gap_nonunit": -23,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          3
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          10,
+          11,
+          12,
+          13
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          27,
+          27
+        ],
+        "positive_root_equations": 432,
+        "distinct_special_roots": 252,
+        "max_gap_nonunit": -31,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          5
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          11,
+          14,
+          15,
+          16,
+          17
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          34,
+          33
+        ],
+        "positive_root_equations": 449,
+        "distinct_special_roots": 344,
+        "max_gap_nonunit": -36,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          3,
+          -1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          5,
+          6,
+          8,
+          9,
+          12,
+          13,
+          16,
+          17,
+          18
+        ],
+        "generic_sum_diff": [
+          78,
+          133
+        ],
+        "product_quotient": [
+          37,
+          37
+        ],
+        "positive_root_equations": 650,
+        "distinct_special_roots": 488,
+        "max_gap_nonunit": -41,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          58
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          3,
+          1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          8,
+          11,
+          13,
+          14,
+          15,
+          16
+        ],
+        "generic_sum_diff": [
+          78,
+          133
+        ],
+        "product_quotient": [
+          33,
+          33
+        ],
+        "positive_root_equations": 643,
+        "distinct_special_roots": 435,
+        "max_gap_nonunit": -42,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          3,
+          2
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          4,
+          6,
+          7,
+          10,
+          13,
+          14,
+          15,
+          17
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          33,
+          33
+        ],
+        "positive_root_equations": 446,
+        "distinct_special_roots": 352,
+        "max_gap_nonunit": -35,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          3,
+          5
+        ],
+        "exponents": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6,
+          10,
+          15,
+          16,
+          17,
+          19,
+          20
+        ],
+        "generic_sum_diff": [
+          78,
+          133
+        ],
+        "product_quotient": [
+          40,
+          39
+        ],
+        "positive_root_equations": 657,
+        "distinct_special_roots": 523,
+        "max_gap_nonunit": -45,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          175
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      }
+    ],
+    "4": [
+      {
+        "direction": [
+          0,
+          1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "generic_sum_diff": [
+          10,
+          13
+        ],
+        "product_quotient": [
+          7,
+          7
+        ],
+        "positive_root_equations": 2,
+        "distinct_special_roots": 2,
+        "max_gap_nonunit": -2,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          0,
+          1
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          -5
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          5,
+          8,
+          9,
+          10,
+          11,
+          16,
+          17,
+          18,
+          19,
+          21
+        ],
+        "generic_sum_diff": [
+          91,
+          157
+        ],
+        "product_quotient": [
+          41,
+          41
+        ],
+        "positive_root_equations": 919,
+        "distinct_special_roots": 682,
+        "max_gap_nonunit": -54,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          55
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          -4
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          14,
+          15,
+          16,
+          18
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          35,
+          35
+        ],
+        "positive_root_equations": 451,
+        "distinct_special_roots": 378,
+        "max_gap_nonunit": -38,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          48
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          -3
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          6,
+          7,
+          8,
+          11,
+          12,
+          13,
+          15
+        ],
+        "generic_sum_diff": [
+          55,
+          91
+        ],
+        "product_quotient": [
+          29,
+          29
+        ],
+        "positive_root_equations": 295,
+        "distinct_special_roots": 239,
+        "max_gap_nonunit": -28,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          -2
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          23,
+          23
+        ],
+        "positive_root_equations": 408,
+        "distinct_special_roots": 168,
+        "max_gap_nonunit": -24,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          -1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "generic_sum_diff": [
+          55,
+          91
+        ],
+        "product_quotient": [
+          19,
+          19
+        ],
+        "positive_root_equations": 260,
+        "distinct_special_roots": 92,
+        "max_gap_nonunit": -16,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          0
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "generic_sum_diff": [
+          28,
+          43
+        ],
+        "product_quotient": [
+          13,
+          13
+        ],
+        "positive_root_equations": 48,
+        "distinct_special_roots": 24,
+        "max_gap_nonunit": -5,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "generic_sum_diff": [
+          28,
+          43
+        ],
+        "product_quotient": [
+          13,
+          13
+        ],
+        "positive_root_equations": 48,
+        "distinct_special_roots": 24,
+        "max_gap_nonunit": -5,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          2
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7
+        ],
+        "generic_sum_diff": [
+          28,
+          43
+        ],
+        "product_quotient": [
+          15,
+          15
+        ],
+        "positive_root_equations": 54,
+        "distinct_special_roots": 34,
+        "max_gap_nonunit": -8,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          3
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          4,
+          7,
+          8,
+          9,
+          10
+        ],
+        "generic_sum_diff": [
+          36,
+          57
+        ],
+        "product_quotient": [
+          21,
+          21
+        ],
+        "positive_root_equations": 107,
+        "distinct_special_roots": 85,
+        "max_gap_nonunit": -14,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          4
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "generic_sum_diff": [
+          78,
+          133
+        ],
+        "product_quotient": [
+          27,
+          27
+        ],
+        "positive_root_equations": 620,
+        "distinct_special_roots": 281,
+        "max_gap_nonunit": -35,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          5
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          8,
+          9,
+          11,
+          12,
+          13,
+          15,
+          16
+        ],
+        "generic_sum_diff": [
+          78,
+          133
+        ],
+        "product_quotient": [
+          33,
+          33
+        ],
+        "positive_root_equations": 643,
+        "distinct_special_roots": 424,
+        "max_gap_nonunit": -43,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          6
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          10,
+          13,
+          14,
+          15,
+          16,
+          18,
+          19
+        ],
+        "generic_sum_diff": [
+          78,
+          133
+        ],
+        "product_quotient": [
+          39,
+          37
+        ],
+        "positive_root_equations": 654,
+        "distinct_special_roots": 498,
+        "max_gap_nonunit": -43,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          -3
+        ],
+        "exponents": [
+          0,
+          3,
+          4,
+          6,
+          8,
+          9,
+          11,
+          13,
+          15,
+          17,
+          18,
+          21
+        ],
+        "generic_sum_diff": [
+          78,
+          133
+        ],
+        "product_quotient": [
+          37,
+          37
+        ],
+        "positive_root_equations": 653,
+        "distinct_special_roots": 503,
+        "max_gap_nonunit": -45,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          68
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          -1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          4,
+          6,
+          7,
+          9,
+          11,
+          14,
+          15
+        ],
+        "generic_sum_diff": [
+          55,
+          91
+        ],
+        "product_quotient": [
+          30,
+          31
+        ],
+        "positive_root_equations": 297,
+        "distinct_special_roots": 249,
+        "max_gap_nonunit": -27,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          5,
+          41
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          25,
+          25
+        ],
+        "positive_root_equations": 421,
+        "distinct_special_roots": 210,
+        "max_gap_nonunit": -26,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          3
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "generic_sum_diff": [
+          66,
+          111
+        ],
+        "product_quotient": [
+          27,
+          27
+        ],
+        "positive_root_equations": 433,
+        "distinct_special_roots": 256,
+        "max_gap_nonunit": -31,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          3,
+          -1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          5,
+          6,
+          9,
+          10,
+          12,
+          13,
+          15,
+          16,
+          20,
+          21
+        ],
+        "generic_sum_diff": [
+          91,
+          157
+        ],
+        "product_quotient": [
+          41,
+          41
+        ],
+        "positive_root_equations": 919,
+        "distinct_special_roots": 680,
+        "max_gap_nonunit": -53,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          82
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          3,
+          1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          8,
+          10,
+          11,
+          13,
+          16,
+          17,
+          18
+        ],
+        "generic_sum_diff": [
+          78,
+          133
+        ],
+        "product_quotient": [
+          37,
+          37
+        ],
+        "positive_root_equations": 652,
+        "distinct_special_roots": 503,
+        "max_gap_nonunit": -42,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          147
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          3,
+          2
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          4,
+          7,
+          10,
+          11,
+          13,
+          14,
+          16,
+          17,
+          18
+        ],
+        "generic_sum_diff": [
+          78,
+          133
+        ],
+        "product_quotient": [
+          36,
+          37
+        ],
+        "positive_root_equations": 650,
+        "distinct_special_roots": 496,
+        "max_gap_nonunit": -43,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          25
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          3,
+          4
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          8,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19
+        ],
+        "generic_sum_diff": [
+          78,
+          133
+        ],
+        "product_quotient": [
+          38,
+          37
+        ],
+        "positive_root_equations": 653,
+        "distinct_special_roots": 494,
+        "max_gap_nonunit": -43,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      }
+    ],
+    "5": [
+      {
+        "direction": [
+          0,
+          1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "generic_sum_diff": [
+          15,
+          21
+        ],
+        "product_quotient": [
+          9,
+          9
+        ],
+        "positive_root_equations": 8,
+        "distinct_special_roots": 6,
+        "max_gap_nonunit": -3,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          -3
+        ],
+        "exponents": [
+          0,
+          3,
+          4,
+          6,
+          8,
+          11,
+          13,
+          14,
+          17
+        ],
+        "generic_sum_diff": [
+          45,
+          73
+        ],
+        "product_quotient": [
+          29,
+          29
+        ],
+        "positive_root_equations": 190,
+        "distinct_special_roots": 172,
+        "max_gap_nonunit": -22,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          20,
+          156,
+          326,
+          430
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          -2
+        ],
+        "exponents": [
+          0,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          13
+        ],
+        "generic_sum_diff": [
+          45,
+          73
+        ],
+        "product_quotient": [
+          23,
+          23
+        ],
+        "positive_root_equations": 178,
+        "distinct_special_roots": 126,
+        "max_gap_nonunit": -19,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5,
+          6
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          -1
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "generic_sum_diff": [
+          36,
+          57
+        ],
+        "product_quotient": [
+          17,
+          17
+        ],
+        "positive_root_equations": 98,
+        "distinct_special_roots": 56,
+        "max_gap_nonunit": -11,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          0
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "generic_sum_diff": [
+          21,
+          31
+        ],
+        "product_quotient": [
+          11,
+          11
+        ],
+        "positive_root_equations": 22,
+        "distinct_special_roots": 14,
+        "max_gap_nonunit": -4,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          1
+        ],
+        "exponents": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "generic_sum_diff": [
+          21,
+          31
+        ],
+        "product_quotient": [
+          11,
+          11
+        ],
+        "positive_root_equations": 22,
+        "distinct_special_roots": 14,
+        "max_gap_nonunit": -4,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          2
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "generic_sum_diff": [
+          36,
+          57
+        ],
+        "product_quotient": [
+          17,
+          17
+        ],
+        "positive_root_equations": 98,
+        "distinct_special_roots": 56,
+        "max_gap_nonunit": -11,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          3
+        ],
+        "exponents": [
+          0,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          13
+        ],
+        "generic_sum_diff": [
+          45,
+          73
+        ],
+        "product_quotient": [
+          23,
+          23
+        ],
+        "positive_root_equations": 178,
+        "distinct_special_roots": 126,
+        "max_gap_nonunit": -19,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3,
+          5,
+          6
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          1,
+          4
+        ],
+        "exponents": [
+          0,
+          3,
+          4,
+          6,
+          8,
+          11,
+          13,
+          14,
+          17
+        ],
+        "generic_sum_diff": [
+          45,
+          73
+        ],
+        "product_quotient": [
+          29,
+          29
+        ],
+        "positive_root_equations": 190,
+        "distinct_special_roots": 172,
+        "max_gap_nonunit": -22,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          20,
+          156,
+          326,
+          430
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          -3
+        ],
+        "exponents": [
+          0,
+          5,
+          6,
+          9,
+          10,
+          13,
+          16,
+          17,
+          22
+        ],
+        "generic_sum_diff": [
+          45,
+          73
+        ],
+        "product_quotient": [
+          32,
+          31
+        ],
+        "positive_root_equations": 193,
+        "distinct_special_roots": 183,
+        "max_gap_nonunit": -21,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          82
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          -1
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          6,
+          7,
+          8,
+          11,
+          12,
+          14
+        ],
+        "generic_sum_diff": [
+          45,
+          73
+        ],
+        "product_quotient": [
+          27,
+          27
+        ],
+        "positive_root_equations": 186,
+        "distinct_special_roots": 164,
+        "max_gap_nonunit": -22,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          59,
+          62
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          1
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          4,
+          7,
+          8,
+          10
+        ],
+        "generic_sum_diff": [
+          28,
+          43
+        ],
+        "product_quotient": [
+          19,
+          19
+        ],
+        "positive_root_equations": 60,
+        "distinct_special_roots": 55,
+        "max_gap_nonunit": -11,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          3
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          3
+        ],
+        "exponents": [
+          0,
+          2,
+          3,
+          6,
+          7,
+          8,
+          11,
+          12,
+          14
+        ],
+        "generic_sum_diff": [
+          45,
+          73
+        ],
+        "product_quotient": [
+          27,
+          27
+        ],
+        "positive_root_equations": 186,
+        "distinct_special_roots": 164,
+        "max_gap_nonunit": -22,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          59,
+          62
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          2,
+          5
+        ],
+        "exponents": [
+          0,
+          5,
+          6,
+          9,
+          10,
+          13,
+          16,
+          17,
+          22
+        ],
+        "generic_sum_diff": [
+          45,
+          73
+        ],
+        "product_quotient": [
+          32,
+          31
+        ],
+        "positive_root_equations": 193,
+        "distinct_special_roots": 183,
+        "max_gap_nonunit": -21,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          82
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          3,
+          -1
+        ],
+        "exponents": [
+          0,
+          2,
+          4,
+          8,
+          9,
+          10,
+          15,
+          17,
+          19
+        ],
+        "generic_sum_diff": [
+          45,
+          73
+        ],
+        "product_quotient": [
+          30,
+          29
+        ],
+        "positive_root_equations": 191,
+        "distinct_special_roots": 172,
+        "max_gap_nonunit": -22,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          462,
+          515,
+          571,
+          825
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          3,
+          1
+        ],
+        "exponents": [
+          0,
+          2,
+          4,
+          5,
+          6,
+          10,
+          11,
+          13,
+          15
+        ],
+        "generic_sum_diff": [
+          45,
+          73
+        ],
+        "product_quotient": [
+          27,
+          27
+        ],
+        "positive_root_equations": 187,
+        "distinct_special_roots": 163,
+        "max_gap_nonunit": -21,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          139
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          3,
+          2
+        ],
+        "exponents": [
+          0,
+          2,
+          4,
+          5,
+          6,
+          10,
+          11,
+          13,
+          15
+        ],
+        "generic_sum_diff": [
+          45,
+          73
+        ],
+        "product_quotient": [
+          27,
+          27
+        ],
+        "positive_root_equations": 187,
+        "distinct_special_roots": 163,
+        "max_gap_nonunit": -21,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          139
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          3,
+          4
+        ],
+        "exponents": [
+          0,
+          2,
+          4,
+          8,
+          9,
+          10,
+          15,
+          17,
+          19
+        ],
+        "generic_sum_diff": [
+          45,
+          73
+        ],
+        "product_quotient": [
+          30,
+          29
+        ],
+        "positive_root_equations": 191,
+        "distinct_special_roots": 172,
+        "max_gap_nonunit": -22,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          462,
+          515,
+          571,
+          825
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          4,
+          -1
+        ],
+        "exponents": [
+          0,
+          2,
+          5,
+          10,
+          11,
+          12,
+          13,
+          19,
+          22,
+          24
+        ],
+        "generic_sum_diff": [
+          55,
+          91
+        ],
+        "product_quotient": [
+          38,
+          37
+        ],
+        "positive_root_equations": 306,
+        "distinct_special_roots": 292,
+        "max_gap_nonunit": -30,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          1391
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      },
+      {
+        "direction": [
+          4,
+          5
+        ],
+        "exponents": [
+          0,
+          2,
+          5,
+          10,
+          11,
+          12,
+          13,
+          19,
+          22,
+          24
+        ],
+        "generic_sum_diff": [
+          55,
+          91
+        ],
+        "product_quotient": [
+          38,
+          37
+        ],
+        "positive_root_equations": 306,
+        "distinct_special_roots": 292,
+        "max_gap_nonunit": -30,
+        "max_gap_all": 0,
+        "generic_attains_max": false,
+        "maximizing_root_ids": [
+          1391
+        ],
+        "positive_root_ids": [],
+        "simultaneous_root_ids": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+Distance 1 mean 6
+Distance 2 mean 52/9
+Distance 3 mean 158/27
+Distance 4 mean 476/81
+Distance 5 mean 512/81
+Noninterval examples 97
+Canonical offsets 3000
+Intervals, bounded-region transitions, repeatable words 889 487853 476

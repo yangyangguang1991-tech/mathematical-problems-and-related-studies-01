@@ -1,0 +1,8 @@
+Fibonacci indices divisible by 10000 in one period [7500, 15000]
+46 47 53 62 55 46
+47 62 47 61 55 46
+53 53 62 55 46 61
+55 62 47 53 46 61
+61 53 62 47 61 55
+62 47 53 46 61 55
+The table is closed. Direct elimination agrees for state indices 0 through 100.

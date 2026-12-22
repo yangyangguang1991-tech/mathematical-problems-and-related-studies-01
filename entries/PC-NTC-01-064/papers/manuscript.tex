@@ -1,0 +1,322 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Carries in ordinary powers and repeated blocks of automorphic numbers},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-064}{PC-NTC-01-064}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Carries in ordinary powers and repeated blocks of automorphic numbers\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We prove a uniform bound for exceptional exponents in an arithmetic progression. Outside this set, infinitely many positions have carry sequences that are not eventually periodic. At a given width, at least $9/50$ of the unit exponents up to an absolute counting error have this property. We characterize normality by the carry frequencies and derive bounds for early repetitions, including an application to approximation by integers with restricted prime factors.\par\medskip
+
+
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\section*{1 \quad The digits and their stable range}
+Fix an integer $a\ge2$ with $h=\gcd(a,10)\in\{2,5\}$ and put $p=10/h$. We compare $X_m=a^{10^m}$ and $X_{m+1}$, also allowing the base $a$ to be replaced by $a^t$ for any positive integer $t$. Positions are numbered from the units digit, starting at one. Once the common suffix is skipped, we subtract the old digit from the new digit modulo ten. For example, for $a=5$ the first three differences eventually belong to $\{5\},\{7,8\},\{3,4\}$ respectively.
+
+Call $t$ good if at infinitely many fixed distances $j\ge2$ beyond the common suffix the sequence of differences in $m$ is not eventually periodic. Each of these positions then takes both of its possible values infinitely often.
+
+\textbf{Theorem A.} In any arithmetic progression of $H$ positive integers with nonzero common difference, the number of exponents that are not good is $O(H^\alpha)$, where $\alpha=\log_{10}9$. The constant is absolute. Section 5 treats polynomial values. For each $k\ge1$, among the $\varphi(p^k)$ integers $t$ in $[1,p^k)$ prime to $p$, at least $9\varphi(p^k)/50-44$ have a difference sequence at distance $k+1$ that is not eventually periodic.
+
+Use $\Z_{10}=\Z_p\times\Z_h$, $E=(1,0)$ and the least nonnegative representative $[W]_{10^n}$ of a residue. Write $v_p$ for the normalized valuation. Put
+\[
+ c=\begin{cases}v_5(a^4-1)&p=5,\\ v_2(a^2-1)-1&p=2,\end{cases}
+ \qquad s_m=m+c,\qquad R_m=s_m-v_p(2).
+\]
+Assume $m\ge2$ and $10^m v_h(a)\ge 2s_m$. These conditions persist at all greater heights. Lifting the exponent gives $v_p(X_m-1)=s_m$, while $v_h(X_m)=10^m v_h(a)$. Thus $X_m$ converges to $E$, and the common suffix of consecutive terms has exactly $s_m$ digits.
+
+Write $C_m=(X_m-E)/10^{s_m}$. Its $p$-component is a unit and its $h$-component is divisible by $h^{s_m}$. In the $p$-component expansion of $X_m^{10}$, writing $s=s_m$, we obtain
+\[
+ C_{m+1}-C_m=\tfrac92\,10^s C_m^2+
+ \sum_{r=3}^{10}\binom{10}{r}10^{(r-1)s-1} C_m^r.
+\]
+The first term has valuation $R_m$ and all remaining terms have valuation at least $2s-1>R_m$. Since $R_m$ increases by one at each step, there is a limit $C=C(a)$ with $C_h=0$, $C_p$ a unit and $v_p(C_m-C)=R_m$. Consequently
+\[
+ C_m\equiv C,\qquad
+ D_m:=\frac{X_{m+1}-X_m}{10^{s_m}}
+ =10C_{m+1}-C_m\equiv9C\pmod {10^{R_m}}.
+\]
+Both congruences fail at the next digit, as is seen in the $p$-component.
+
+\subsection*{Changing the exponent}
+Let $t=p^v u$, $p\nmid u$. Then $c(a^t)=c+v$. In the $p$-component divide the expansion of $(1+10^{s_m}C_m)^t-1$ by $10^{s_m+v}$. Terms of degree at least two have valuation at least $s_m-v$. In the other component the quotient defining the new limit tends to zero. Hence
+\[
+ C(a^t)=(u h^{-v}C_p,0),\qquad 10^v C(a^t)=tC(a).
+\]
+
+\section*{2 \quad The carry interval}
+First take $t=1$. Write $\Delta_{m,k}$ for the modular difference at position $s_m+k+1$. On the circle $\T$ use $Tx=10x\bmod1$ and put
+\[
+ z_n(W)=[W]_{10^n}/10^n,\quad z_n=z_n(E),\quad
+ \beta_k=z_k(-C),\quad\beta_0=0.
+\]
+Then $Tz_{n+1}=z_n$ and $T\beta_k=\beta_{k-1}$. Since $C_h=0$ and $C_p$ is a unit, the reduced denominator of $\beta_k$ is exactly $p^k$. Define
+\[
+ d_k=\left\lfloor\frac{[9C]_{10^{k+1}}}{10^k}\right\rfloor,\qquad
+ \rho_k=[9C]_{10^k}/10^k .
+\]
+For $k=0$ the difference is fixed at $d_0$. For $1\le k<R_m$,
+\[
+ \Delta_{m,k}\equiv d_k+\chi_k(z_{s_m+k})\pmod {10},\qquad
+ \chi_k(x)=\ind_{[\beta_{k-1},\beta_k)}(x).
+\]
+Use the forward half-open arc, of length $\rho_k\in(0,1)$, allowing a passage through zero. Indeed with $B=10^k$ the old block of $k$ digits just beyond the common suffix is $[\lfloor B z_{s_m+k}\rfloor+[C]_B]_B$. Adding $D_m$ produces a carry precisely when the block is at least $B-[9C]_B$. All thresholds are on the $1/B$ grid, so after division we may use $z_{s_m+k}$ in place of its lower truncation. The arc runs from $[-10C]_B/B$ to $[-C]_B/B$. At the next position one adds $d_k$. In particular with $f_b(x)=\ind_{\{x<b\}}-b$ on $[0,1)$,
+\[
+ \chi_k(x)-\rho_k=f_{\beta_k}(x)-f_{\beta_{k-1}}(x). \tag{1}
+\]
+For $a^t$ write $\chi_{k,t},\rho_{k,t},\beta_k(t)$ for the corresponding quantities. Section 1 gives
+\[
+ \beta_k(t)=z_{k+v}(-tC)=t z_{k+v}(-C)\pmod1 .
+\]
+
+\subsection*{Two interpretations of a count of distances}
+If one counts distances $j\ge2$ for which all differences from the current height onward lie in a fixed adjacent pair modulo ten, at least $R_m-1$ consecutive distances qualify. For $a=15$, $c=4$ and $R_m=m+3$. Thus this count can exceed $m$. More generally, any count $L_m$ determined by the current and later powers alone satisfies $L_m(a^{10})=L_{m+1}(a)$. The assertion that every base has count exactly $m$ eventually would give $m=m+1$. Neither argument addresses counts using a base-dependent origin or the entire past.
+
+\section*{3 \quad Two limit points in common residue classes}
+Let $K,S$ be the sets of subsequential limits of $z_n(E),z_n(-C)$ on the circle. Both are nonempty compact sets mapped onto themselves by $T$, by shifting a convergent subsequence in either direction and taking further subsequences. The limit set of $\beta_k(t)$ is $tS$.
+
+Both sets are infinite. Indeed if $z_n(W)$ has a finite limit set, $T$ permutes it. Choose a nearest limit point $w_n$. Eventually $Tw_{n+1}=w_n$ by separation, so $w_n$ is eventually periodic. The signed circular error $e_n\to0$ satisfies $10e_{n+1}-e_n\in\Z$, which is eventually zero. If the period contains zero it consists of zero alone, and the sign of the error eventually stays fixed, including the case of zero error. Choosing a consistent real lift near zero, or ordinary representatives if zero is avoided, shows that the digits $10z_{n+1}(W)-z_n(W)$ are eventually periodic. Their geometric series gives a single rational number in both components. Neither $E$ nor $-C$ has that property.
+
+\textbf{Lemma.} There are distinct $x,y\in K$ with $Tx=Ty$ such that for every positive integer $q$ both are limits along a common residue class of indices modulo $q$.
+
+For fixed $q$ take the limit sets of $z_n$ in the $q$ residue classes, retaining the class as a label. Their disjoint union is infinite and compact, and the map taking a point to its image under $T$ and decrementing the label is onto. If it were one-to-one, its inverse would be uniformly continuous. For two points in the same class sufficiently close, the inverse images would be at distance below $1/20$, hence exactly one tenth as far apart. Iterated inverse images of a finite cover by sufficiently small sets within single classes would cover the union by a fixed number of sets of arbitrarily small diameter. This forces finiteness. Thus two distinct points in a single class have equal images. Their circular distance is at least $1/10$. Use $q=j!$ and pass to a convergent subsequence of pairs. For each fixed modulus the common-class condition describes a finite union of closed products and persists in the limit. Separation persists as well.
+
+If a carry arc has the two points in opposite open regions, its sequence cannot be eventually periodic. Indeed a proposed period $q$ would make the indicator eventually constant along the common class, even after the fixed index shift. Let $I$ be the forward open arc from $x$ to $y$, of length $l=j/10$ for $1\le j\le9$. If $tS$ meets both complementary open arcs, the sequence $\beta_k(t)$ visits both infinitely often. Each endpoint occurs at most once by the reduced denominators. Infinitely often consecutive thresholds lie on opposite arcs. The resulting carry arc separates $x$ and $y$, proving that $t$ is good. Thus every exception sends $S$ into one of two fixed closed arcs of length at most $9/10$.
+
+\subsection*{A fixed width}
+As $t$ runs through the units modulo $N=p^k$, $\beta_k(t)$ runs through $r/N$ for $p\nmid r$ and $\beta_{k-1}(t)=T\beta_k(t)$. It suffices that $r/N$ belong to the symmetric difference of $I$ and $T^{-1}I$, excluding all boundary points. The length of $I\cap T^{-1}I$ is $l^2$ since $I$ covers exactly $j$ periods of the indicator of $T^{-1}I$. Thus the difference has length $2l(1-l)\ge9/50$. Removing all boundaries leaves at most 22 open pieces. In each, the count of units differs from $\varphi(N)$ times length by at most two, by subtracting the multiples of $p$ from the whole grid. This proves the fixed-width bound in Theorem A.
+
+\section*{4 \quad Exceptional exponents in a progression}
+For any infinite forward invariant $F\subseteq\T$ and integer $H\ge12$, some $w\in F$ satisfies
+\[
+ \|qw\|>1/H\quad(1\le q\le H/12)
+\]
+where the norm denotes distance to the nearest integer. Otherwise along every forward orbit we can choose rational approximations $r_i/q_i$ modulo one with $q_i\le H/12$ and signed errors $|e_i|\le1/(q_i H)$. Since $10q_{i+1}+q_i<H$, the circular distance from $10r_i/q_i$ to $r_{i+1}/q_{i+1}$ is strictly below $1/(q_iq_{i+1})$, hence zero. Then $|10e_i-e_{i+1}|\le11/H<1$ gives $e_{i+1}=10e_i$. Boundedness forces all errors to vanish, making $F$ finite.
+
+Enlarge either closed arc of Section 3 to a closed arc $J$ of length $9/10$. Put $B_0=\T$ and $B_r=\bigcap_{0\le i<r}T^{-i}J$. Divide $J$ into nine closed arcs of length $1/10$, each mapping once around the circle. Cutting the preceding set at the branch endpoint can create at most one extra component per branch. Counting isolated points as components gives
+\[
+ |B_r|=(9/10)^r,\qquad N_r\le9(N_{r-1}+1)=O(9^r).
+\]
+For $t=t_0+dn$, $0\le n<H$, choose $z\in S$ so $w=dz$ satisfies the lemma for $F=dS$, still infinite. Split the indices into at most twelve consecutive groups of diameter at most $\lfloor H/12\rfloor$. Within each group the points $tz$ are separated by more than $1/H$. If $tS\subseteq J$ then $tz\in B_r$ for every $r$. At most $H(9/10)^r+N_r$ such indices occur in each group. Take $r=\lfloor\log_{10}H\rfloor$ and sum over the groups and both arcs to prove Theorem A. The bounded values $H<12$ are immediate.
+
+The exponent cannot be improved from forward invariance and avoidance alone. For $S=\{0\}\cup\{-10^{-r}:r\ge1\}$ every positive integer below $10^m$ with digits from zero through eight sends $S$ outside $(0,1/10)$. There are $9^m-1$ such integers. This example is abstract and gives no lower bound on actual exceptions.
+
+\section*{5 \quad Uniformity for polynomial values}
+Let $P\in\Z[X]$ have degree $d\ge2$ and leading coefficient $b\ne0$. In any $H$ consecutive integers, the number of indices with $P(n)>0$ and $P(n)$ not good is
+\[
+ O_{d,\epsilon}\big(H^{1-(1-\alpha)\delta_d+\epsilon}\big),\qquad
+ \delta_d=\max\{2^{1-d},1/(d(d-1))\},\qquad\epsilon>0 .
+\]
+The bound is uniform in the coefficients and starting point. Translate to $1\le n\le H$. With $e(x)=\exp(2\pi i x)$ we choose $z\in S$ such that $U_m=\sum_{n\le H}e(mP(n)z)$ satisfies
+\[
+ \sum_{1\le m<H}|U_m|/m\ll_{d,\epsilon}H^{1-\delta_d+\epsilon}. \tag{2}
+\]
+
+\textbf{Quadratics.} Apply Section 4 to $2bS$ and take $w=2bz$ with the separation property. In any interval of $H$ consecutive integers $q$, splitting into at most twelve groups and sorting by distance to zero in layers of width $1/H$ gives $\sum_q\min(H,1/\|qw\|)\ll H\log(2H)$, with value $H$ at zero. Expanding the square by the lag $r$ and summing geometric series gives
+\[
+ |U_m|^2\le H+2\sum_{1\le r<H}\min(H,1/\|mrw\|).
+\]
+For $L\le m<2L$ with $L\le H$, each $q=mr<2LH$ occurs at most $\tau(q)\ll_\eta q^\eta$ times. Summation over blocks of length $H$ gives $\sum_m|U_m|^2\ll_\eta LH^{1+2\eta}\log(2H)$ on this range. Cauchy--Schwarz on dyadic ranges proves (2) for $0<\eta<\epsilon$.
+
+\textbf{Higher degrees.} Apply Section 4 to $bS$ with parameter $M=H^{d-1}$ and take $w=bz$. For $1\le m<H$, Dirichlet approximation gives a reduced fraction $A/q$ with $q\le M$ and $|mw-A/q|\le1/(qM)$. Necessarily $mq>M/12$, so $q^{-1}+H^{-1}+qH^{-d}\le14/H$. Use the stronger of the two Weyl sum bounds in \href{https://arxiv.org/pdf/1601.08173\#page=4}{Bourgain, Theorems 4 and 5}, and sum over $m$ to get (2).
+
+By the Erdős--Turán inequality the count of $P(n)z$ in any closed arc $I$ is at most $H|I|+O_{d,\epsilon}(H^{1-\delta_d+\epsilon})$, approximating closed endpoints from outside. Take $r=\lfloor\delta_d\log_{10}H\rfloor$ and sum over the components of $B_r$ for each of the two arcs. This gives the claimed bound.
+
+\section*{6 \quad A criterion for normality}
+\textbf{Theorem B.} Fix any admissible $a$. The decimal expansion of $E$ read from low digits to high digits is normal if and only if for all $k\ge1$ and $1\le t<p^k$ with $p\nmid t$,
+\[
+ \lim_{N\to\infty}\frac1N\sum_{m=m_0}^{m_0+N-1}
+ \chi_{k,t}(z_{m+c+k})=\rho_{k,t}.
+\]
+Use any fixed initial height in the stable range. Here normality means that each word of length $r$ has frequency $10^{-r}$. This is equivalent to uniform distribution of $z_n$ because the first $r$ digits after the decimal point are the corresponding block in reverse order. The two nontrivial idempotents sum to one. Their units digits sum to eleven, and the digits in each subsequent column sum to nine. Normality is therefore equivalent for the two expansions.
+
+For the empirical distribution $\nu$ of any common sample of the $z_n$ put
+\[
+ D^*=\sup_{0\le b\le1}|\nu[0,b)-b|,\qquad
+ e_K=\max_{k\le K,\,t}\left|\int\chi_{k,t}\,d\nu-\rho_{k,t}\right|.
+\]
+Then $e_K\le 2D^*$ by (1), and $D^*\le p^{-K}+K e_K$. Indeed $\beta_k(t)$ runs through all points of reduced denominator $p^k$. Equation (1) bounds the error at each by $e_K$ plus the error at its image under $T$, of strictly smaller denominator. Descend to zero and then use monotonicity between grid points. For fixed $K$ the finitely many shifts of the starting index have no effect on the limits. Let $N$ tend to infinity and then increase $K$.
+
+\subsection*{Existence of limiting frequencies}
+The existence of all these carry frequencies, without prescribed values, is equivalent to the existence of frequencies for all finite decimal words. Indeed (1) gives convergence of the cumulative proportions at the entire union of the $p$-power grids by induction. The union is dense. Sandwiching at common continuity points of any two subsequential weak limits on $[0,1]$ proves uniqueness of the limit. Its projection to the circle is invariant under $T$ by the reverse orbit relation. No nonzero terminating decimal has positive mass, since it eventually reaches the fixed point zero and invariance leaves no mass for its other preimages. Thus the cumulative proportions at interior decimal grid points converge. Conversely every $p$-power grid point is a terminating decimal.
+
+\section*{7 \quad Exact counts across exponents}
+Fix a height with $k<R_m$, the same condition for all unit exponents. Put $N=p^k$, $u=z_{s_m+k}$ and $\xi_i=\lfloor p^i u\rfloor\bmod p$. Then
+\[
+ \sum_{\substack{1\le t<N\\p\nmid t}}\chi_{k,t}(u)=
+ \begin{cases}
+ p-1-\xi_1,&k=1,\\
+ \varphi(N)/2+\xi_{k-1}-\xi_k,&k\ge2 .
+ \end{cases} \tag{3}
+\]
+For $k=1$ count nonzero grid points above $u$. For $k\ge2$, $\beta_{k-1}(t)$ visits every point of the preceding level $p$ times, and $\rho_{k,t}$ runs through the same level as $\beta_k(t)$ since $p\nmid9$. Each level has mean $1/2$. The number of points at level $i$ above $u$ is $\varphi(p^i)-\lfloor p^iu\rfloor+\lfloor p^{i-1}u\rfloor$. Summing (1) gives (3).
+
+For $t=1$ the table counts occurrences of the second value in $L$ successive comparisons starting at $m=2$. The column $\rho$ gives the arc length.
+\begin{center}
+\begin{tabular}{ccccrrr}
+\toprule
+ $a$  & Distance $j$  & Two values &  $\rho$  &  $L=100$  &  $10\,000$  &  $50\,000$ \\ \midrule
+5 & 2 &  $7,8$  &  $1/2$  & 52 & 4\,915 & 24\,964\\
+5 & 3 & $3,4$ & $3/4$ & 82 & 7\,530 & 37\,472\\
+2 & 2 & $6,7$ & $2/5$ & 39 & 4\,051 & 19\,938\\
+2 & 3 & $8,9$ & $16/25$ & 66 & 6\,317 & 32\,077\\
+\bottomrule
+\end{tabular}
+\end{center}
+By the Chinese remainder theorem $[E]_{10^n}=h^n[h^{-n}]_{p^n}$. The program \texttt{test\_digits.py} uses this formula and checks the first hundred comparisons of each row against actual modular powers. No limiting frequency follows from these counts. In Chapter 12 of [R] a fourfold ratio illustrates how a mean could be computed. Under normality the predicted ratio of $+4$ to $+3$ for $a=5,j=3$ would be three to one.
+
+\section*{8 \quad Repeated blocks of an idempotent}
+Let $b$ have at least two distinct prime factors. Choose $E_v\in\{0,1\}$ for every prime $v\mid b$, using both values, and let $A_j\in[0,b^j)$ be the integer congruent to $E_v$ modulo $v^{jv_v(b)}$ for each $v\mid b$. Read the digits from low to high and number starting positions by the number of skipped digits.
+
+\textbf{Theorem C.} For the infinite word so obtained the longest block starting at $j$ that also occurs at a smaller index has length $o(j)$. In particular the number $P(n)$ of distinct blocks of length $n$ satisfies $P(n)/n\to\infty$.
+
+For $1\le h\le J$ and $n\ge0$, consider integers $Y$ satisfying
+\[
+ |Y|\le C_0b^J,\qquad
+ Y\equiv(1-b^h)E_v\pmod {v^{(J+n)v_v(b)}}\quad(v\mid b). \tag{4}
+\]
+For fixed $C_0$ and $\epsilon>0$ we claim $|Y|b^{-J-n}\ge b^{-\epsilon J}$ for all sufficiently large $J$, uniformly in $h,n$. Neither $Y=0$ nor $Y=1-b^h$ is possible since both types of primes occur.
+
+Suppose otherwise. If $h$ tends to infinity on a subsequence, use the vector $(b^h,1,Y)$ with the coordinate forms at infinity and
+\[
+ X_1,\quad X_2,\quad X_3-E_v(X_2-X_1)
+\]
+at every prime dividing $b$. The determinants are one and the product of the absolute values is at most $b^h|Y|b^{-h} b^{-J-n}$, smaller than a fixed negative power of the maximum norm. By \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa31/aa3148.pdf}{Schlickewei, Theorem 4.1}, a fixed nonzero rational relation $\alpha b^h+\beta+\gamma Y=0$ holds on an infinite subsequence. Taking limits at primes of the two types gives $\beta=0$ and $\beta+\gamma=0$, forcing all coefficients to vanish.
+
+Otherwise pass to constant $h$. Use $(1,Y)$ with the coordinate forms at infinity and $X_1,X_2-(1-b^h)E_vX_1$ at the finite places. The same product bound leaves only finitely many possible $Y$ by the subspace theorem. A fixed $Y$ cannot be both zero and $1-b^h$ on passing to the two local limits. This proves the claim, which implies $n=o(J)$.
+
+A repeated block of length $n$ at $i<j$ gives $J=j$, $h=j-i$ and $Y=A_j-b^h A_i=A_{j+n}-b^h A_{i+n}$, with $C_0=1$. Bounded $j$ cannot give unbounded matches by the same local limits. If $P(n)\le Mn$ then two of the first $\lfloor Mn\rfloor+1$ starts agree for $n$ letters. This proves Theorem C.
+
+\section*{9 \quad Joint carry words}
+For each $k$ with $N=p^k>22$, take the vector of $\chi_{k,t}(z_{m+c+k})$ over all units $1\le t<N$ as a single letter. Choose $m_*\ge2$ satisfying Section 1 and begin at $m=m_*+k$. The conclusions of Theorem C hold for this word, of complexity $P_k(n)$.
+
+If $0\le u<u'<1$ give the same vector, reindex by $r=N\beta_k(t)$. Equality of the two jumps in (1) gives the following equality of sets of units.
+\[
+ \{r:r/N\in(u,u']\}=\{r:[10r]_N/N\in(u,u']\}.
+\]
+The right side is invariant under addition of $N/p$. The left side is a consecutive segment in cyclic order on the units. Unless empty or full its circular indicator has a single upward jump and cannot consist of $p$ identical repetitions. The maximum circular gap in the unit grid is $2/N$. Thus $\|u-u'\|\le 2/N$.
+
+For a match of $n$ letters at $i<j$ set $I=i+m_*+2k+c$, $J=j+m_*+2k+c$, $h=j-i$. Choose integers $q_r$ such that
+$\delta_r=z_{I+r}-z_{J+r}-q_r$ satisfies $|\delta_r|\le 2/N$ for $0\le r<n$. Then $10\delta_{r+1}-\delta_r$ is an integer of absolute value at most $22/N<1$, hence vanishes. Thus
+\[
+ Y=-10^J\delta_0=-10^{J+n-1}\delta_{n-1}
+ =A_{J+n-1}-10^h A_{I+n-1}+q_{n-1}10^{J+n-1}.
+\]
+This gives (4) with length $n-1$ and $|Y|\le2\cdot10^J/p^k$. The assertion follows. In particular every such width has at least one unit exponent with a carry sequence that is not eventually periodic. Theorem A gives a quantitative count for larger widths.
+
+\section*{10 \quad A bound on the set of low-complexity lengths}
+\textbf{Theorem D.} For the digit word in Theorem C, for the expansion of any real algebraic irrational in a fixed integer base, and for $P(n)=\min_{k:\ p^k>22}P_k(n)$ in Section 9, one has
+\[
+ \sum_{\substack{n\ge1\\P(n)\le Mn}}\frac1n\ll M^2\log^2(2M)\qquad(M\ge1). \tag{5}
+\]
+In fact one can sum over all lengths with a repetition among the first $\lfloor Mn\rfloor+1$ starts. Constants may depend on the fixed object. Our quantitative input is \href{https://arxiv.org/pdf/2611.16536v1\#page=4}{R. Stephan, Theorem 2.1}, extending the \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n2-p04-p.pdf}{Evertse--Ferretti interval theorem}. Theorems A--C are independent of this input.
+
+\subsection*{The form of the interval theorem used here}
+Fix a number field, a dimension $d\ge2$ and a finite set of places $\mathcal V$ including the infinite places. Take $d$ independent linear forms at each place, the coordinate forms elsewhere, with absolute values normalized by the product formula. Assume the determinant absolute values have product one. In a family of weight tuples $c_{iv}$ assume the weights at each place sum to zero, vanish outside $\mathcal V$ and have a common upper envelope $\gamma_v\ge0$ with $\sum_v\gamma_v\le1$.
+
+For a subspace $U$ define $w(U)$ by taking at each place the minimum weight sum over the forms restricting to a basis of the dual of $U$, then adding over places. If $w(U)<0$ for every proper subspace containing $x\ne0$, the exceptional subspace does not contain $x$. Indeed it maximizes $w(U)/(d-\dim U)$ over proper subspaces, with zero available as a competitor. Suppose for some tuple in the family and $0<\delta\le1$,
+\[
+ H_{L,c,Q}(x)=\prod_v\max_i\bigl(|L_{iv}(x)|_v Q^{-c_{iv}}\bigr)\le Q^{-\delta}.
+\]
+Under the exclusion just proved, the possible $\log Q\ge0$ lie in an initial segment of length $O(1/\delta)$ and a common family of $O(\delta^{-2}\log(2/\delta))$ intervals with endpoint ratios $O(1/\delta)$. Here we take the form count parameter $R$ in the cited theorem large enough for both the forms and the support. This controls the number of intervals without locating them.
+
+\section*{11 \quad Congruences at different primes}
+Apply (4) with $C_0=1$, $J\le Mn$ and $n\ge1$. Take a finite prime set $S$ containing the prime factors of $b$, put $D=8(1+|S|)$, $W=J+n$, $Q=b^{DW}$. Use the three-dimensional system of Section 8 over $\Q$. At extra primes use coordinates. With $\lambda_v=v_v(b)\log v/\log b$, assign raw weights
+\[
+ a_\infty=(h,0,J)/W,\qquad a_v=\lambda_v(-h,0,-W)/W \quad(v\in S).
+\]
+Subtract the local mean $\bar a_v$ and divide by $D$ to get $c_{iv}$. An envelope is $1/D$ on these places and zero elsewhere. Each absolute value is at most $b^{Wa_{iv}}$. The raw weights sum to $-n/W$, hence
+\[
+ H_{L,c,Q}(x)\le Q^{-n/(3DW)}\le Q^{-1/(3D(M+1))}.
+\]
+No form vanishes at $(b^h,1,Y)$ by the two congruence types. On its line the sum of local minima is strictly negative. For a plane containing the vector, write a normal in the local basis of forms. Its support has at least two elements. Removing any support element leaves two independent restrictions. Thus the plane weight is minus the sum of the largest centered weights in these supports. The largest raw weight in any support is at least the median of the three local weights. The medians sum to $h/W-\sum_{v\in S}\lambda_v h/W=0$. Subtracting the local means therefore makes the sum strictly positive. This proves the exclusion for every proper subspace containing the vector.
+
+By Section 10, $\log Q$ lies in an initial segment of length $O_S(M)$ and $O_S(M^2\log(2M))$ intervals with endpoint ratios $O_S(M)$. As $n\le W\le (M+1)n$, this covers $n\log b$ by the same number of intervals with ratios $O_S(M^2)$ and a similar initial segment. At fixed $b$ each contributes $O_S(\log(2M))$ to the reciprocal sum. Even if $b$ varies over integers supported on $S$, there are only finitely many choices of the forms for this $S$, so the coverage of $n\log b$ remains uniform. One must keep $\log b$ when taking that union.
+
+\section*{12 \quad Approximation by almost smooth integers}
+\textbf{Theorem E.} Fix nonzero real algebraic numbers $\alpha_1,\ldots,\alpha_s$, a finite prime set $S$ and $0\le\theta<1$. For $M\ge1$, consider the real scales $L\ge1$ for which positive integers $u_i$ satisfy
+\[
+ \max_i\log u_i\le ML,\quad
+ \sum_i\log f_i\le\theta L,\qquad
+ 0<\left\|\sum_{i=1}^s\alpha_i u_i\right\|\le e^{-L},
+ \qquad f_i=\prod_{p\notin S}p^{v_p(u_i)}.
+\]
+These scales lie in $O(M^2\log(2M))$ intervals with endpoint ratios $O(M^2)$. Thus the reciprocal sum over admissible integer scales is $O(M^2\log^2(2M))$. Constants depend on the fixed data. We allow equal ratios, vanishing partial sums and zero as the nearest integer.
+
+Take a finite Galois field $K$ over $\Q$ containing all coefficients, let $Y$ be the nearest integer and put $x=(u_1,\ldots,u_s,Y)$, $d=s+1$. Take all places above $S$ and infinity as $\mathcal V$. Use the local exponent $\eta_w=[K_w:\Q_v]/[K:\Q]$, summing to one above each $v$. At finite places use coordinates. At every infinite place choose a representative embedding $\sigma_w$ of $K$ in $\mathbb C$ and use the first $s$ coordinates and
+\[
+ \psi_w=\sum_i \sigma_w^{-1}(\alpha_i)X_i-X_d .
+\]
+The embedding evaluates this at the same real error at every infinite place. Each determinant has absolute value one. Put $\ell_i=\log u_i$, $W=L+\max_i\ell_i$, $D=8|\mathcal V|$, $Q=\exp(DW)$. The raw weights are
+\[
+ \begin{aligned}
+ a_w&=\eta_w(\ell_1,\ldots,\ell_s,-L)/W &&(w\mid\infty),\\
+ a_w&=-\eta_w(v_p(u_1),\ldots,v_p(u_s),0)\log p/W &&(w\mid p,\ p\in S).
+ \end{aligned}
+\]
+Their sum is $A=(-L+\sum_i\log f_i)/W\le-(1-\theta)/(M+1)$. Center locally and divide by $D$. An envelope is $2/D$ on the support. Each form has absolute value at most $e^{Wa_{iw}}$, so the twisted height is at most $Q^{A/(dD)}$. Only the finite places require a separate bound on $Y$, namely $|Y|_w\le1$.
+
+\subsection*{Restricted bases}
+For any proper subspace $U$ containing $x$, let $r=\dim U$. Each infinite form $\psi_w$ is nonzero on $x$. Complete its restriction by $r-1$ coordinates indexed by $I_w\subseteq\{1,\ldots,s\}$. Of these sets choose $I$ maximizing $\sum_{i\in I}\ell_i$. The combined raw weight at infinity is at most $(-L+\sum_{i\in I}\ell_i)/W$. The coordinates in $I$ remain independent on $U$ at all finite places. Complete them by one coordinate of nonpositive weight at each. Their combined contribution is at most $\sum_{i\in I}(-\ell_i+\log f_i)/W$. Thus the minimum total raw weight is at most $A$, and
+\[
+ w(U)\le(1-r/d)A/D<0 .
+\]
+Apply Section 10 with $\delta=(1-\theta)/(dD(M+1))$ and use $L\le W\le(M+1)L$ as in Section 11. This proves Theorem E.
+
+\section*{13 \quad Completing the complexity bounds}
+If a real algebraic irrational $\xi$ has a repeated length-$n$ block starting at $i<j\le Mn$ in base $b$, then $0<\|\xi(b^j-b^i)\|\le b^{-n}$. Take coefficients $\xi,-\xi$, inputs $b^j,b^i$, the prime divisors of $b$, $L=n\log b$ and $\theta=0$ in Theorem E. The bounded initial segment with $L<1$ is harmless.
+
+For joint carry words, when $j\le Mn$ and $k\le Mn$ we have $J\le3Mn+m_*+c$. For $n\ge2$ use Section 11 with length $n-1$ and parameter $O_a(M)$. The same intervals work for all these widths. If $k>Mn$ then $J\le3k+m_*+c$ and $|Y|\le2\cdot10^J/p^k$. This contradicts the stronger conclusion of Section 8 for sufficiently large $k$ by taking $0<\epsilon<(\log_{10}p)/3$. The remaining $n<k$ are uniformly bounded. This completes Theorem D.
+
+For every fixed $\eta>0$, outside a set of logarithmic density zero,
+\[
+ P(n)> n\sqrt{\log n}/(\log\log n)^{1+\eta}.
+\]
+Indeed take $M=\sqrt{\log N}/(\log\log N)^{1+\eta}$ in (5). The factor on the right of the desired inequality after dividing by $n$ is eventually increasing, so the reciprocal sum of violating lengths through $N$ is $o(\log N)$.
+
+\section*{14 \quad Sharpness of the external factor threshold}
+At $\theta=1$ the universal finiteness assertion for the reciprocal sum fails. Take any $S$, any $s\ge1$, $\alpha_1=\sqrt2$ and all other coefficients and inputs equal to one. Set $M=1$ and
+\[
+ p_j+q_j\sqrt2=(1+\sqrt2)^j,\qquad u_1=q_j .
+\]
+The conjugate gives $|q_j\sqrt2-p_j|=1/(p_j+\sqrt2 q_j)$ and $(p_j+\sqrt2 q_j)/q_j\to 2\sqrt2>e$. Thus every sufficiently late interval $[\log q_j,\log q_j+1]$ is admissible. Indeed $f_1\le q_j\le e^L$ and the error lies strictly between zero and $e^{-L}$. Taking every second interval gives disjoint intervals since $2\log(1+\sqrt2)>1$. Each contains an integer of order $j$, giving divergence both of the reciprocal sum and of logarithmic measure.
+
+\subsection*{Qualitative boundedness without the quantitative input}
+For fixed $M,\theta<1$ the classical subspace theorem alone excludes unbounded scales. For a sequence with $L\to\infty$ use the first $s$ coordinates and the error form at infinity and coordinates at $S$ on $(u_1,\ldots,u_s,Y)$. Their product is at most $\exp(-(1-\theta)L)$ and the maximum norm is $O_\alpha(e^{ML})$. Bounded vectors cannot have a positive error tending to zero. Hence on an infinite subsequence there is a nonzero rational relation.
+
+If the relation omits $Y$, eliminate one $u_i$ and combine coefficients. If it contains $Y$, eliminate $Y$, obtaining $0<|\sum\beta_i u_i|\le e^{-L}$. In this homogeneous case discard zero coefficients and replace an archimedean coordinate with nonzero coefficient by the error form. The product gains a further factor $1/u_i$, and another rational relation permits elimination. Each elimination preserves the error and does not increase the product of the external factors. The process terminates since a single nonzero homogeneous term is bounded away from zero, and the zero form violates strict positivity.
+
+\section*{15 \quad Literature and remaining questions}
+[R] M. Ripà, \href{https://www.researchgate.net/publication/365153641_La_strana_coda_della_serie_nnn}{2011 monograph, Chapter 12}, discusses pairs of offsets and a proposed count after the base-five table. We distinguish confinement to a pair from recurrence of both values. Theorem A does not settle the stronger property for every specified $t$.
+
+The normality and word-occurrence questions are posed by \href{https://mathoverflow.net/questions/156301}{Gro-Tsen}. See \href{https://oeis.org/A018247}{A018247}, \href{https://oeis.org/A018248}{A018248} and \href{https://oeis.org/A018248/a018248.pdf}{Bala's formula}. Theorem C does not show that every word occurs. If the expansion is normal, the residue frequency conjectures of E. M. Schmidt in \href{https://oeis.org/A007185}{A007185} and \href{https://oeis.org/A016090}{A016090} follow for every modulus $m$ coprime to ten. Indeed for $m>1$ let $k$ be the order of ten modulo $m$. The automaton on $\Z/m\Z\times\Z/k\Z$ sends $(r,s)$ to $(r+d10^s,s+1)$ on digit $d$. All letters act by permutations. A full cycle starting at phase zero can increment the first coordinate by one, so the automaton is strongly connected. Its stationary distribution is uniform. Apply \href{https://arxiv.org/pdf/1904.09133\#page=6}{Carton and Orduna, Lemma 5}. The marginal frequency is $1/m$ as required. Normality itself remains unsettled by these arguments.
+
+For dilation of invariant sets see \href{https://doi.org/10.1112/jlms/s2-47.1.1}{Berend and Peres} and \href{https://arxiv.org/abs/2611.05607}{Kra and Schmieding}. The denominator tracking in Section 4 is related to the method of Berend and Boshernitzan. For the subspace method applied to repeated blocks see \href{https://adamczewski.perso.math.cnrs.fr/ComplexityI.pdf}{Adamczewski and Bugeaud}. Section 10 identifies the precise input for the interval counts. See also \href{https://github.com/rwst/Subspace-Theorems/commit/e345643c2531c6902c38d316c3490f5b55b182cc}{Stephan's formalization} and \href{https://hexagonmath.org/pdf/2612.01123v1}{Goel's effective complexity result}, whose hypotheses and quantifiers differ from (5). The effective subspace theorem is not used. No Lean verification was run for this paper.
+\end{document}

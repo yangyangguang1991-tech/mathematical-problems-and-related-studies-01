@@ -1,0 +1,2 @@
+Triples, positive endpoints and common fixed points 18058 671 43
+Restricted partitions through 30, words through length 12 682 8191

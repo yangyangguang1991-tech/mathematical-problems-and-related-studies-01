@@ -1,0 +1,22 @@
+Lost length at least 41/932
+Concentration coefficient below 697/200
+Weighted integrals below 13/10 69/200
+Concentration at the cutoff 1603131/500000
+Knot 1 3264/4045
+Knot 2 782/885
+Knot 3 4554/4775
+Knot 4 594/575
+Knot 5 31806/17425
+Rectangles 7720
+Area 98028108151/640000000000
+Integral coefficient 246149335381247/446080000000000
+Deviation bound 69/125
+Upper bound at five 489139/1000000
+Upper bound on the final interval 24923/50000
+Gain in the integral comparison 9801/20000
+Deviation bound for the example 140399/300400
+Loss integral upper bound 14177745071/138240000000
+Strict deviation bound for oscillating controls 479/960
+One-sided condition, cells 3240
+Primitive at 53/10 1099261/1000000
+Minimum margin, cell 89149533384712740428004415024812316753253177/11581491273098523905575998104762966481360000000 100 39

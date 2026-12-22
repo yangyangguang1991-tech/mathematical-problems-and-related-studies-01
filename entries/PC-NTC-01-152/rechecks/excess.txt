@@ -1,0 +1,18 @@
+Excess 0 multipliers 7018 initial 14036 reachable 14132 productive 90 max loops 0
+Multipliers with at least three odd steps 0
+All (length, loops, multiplicity) lists {}
+Excess 1 multipliers 13093 initial 26186 reachable 26468 productive 115 max loops 0
+Multipliers with at least three odd steps 4 7 9 17 21
+All (length, loops, multiplicity) lists {7: [(3, 0, 1)], 9: [(4, 0, 1)], 17: [(4, 0, 1)], 21: [(3, 0, 1)]}
+Excess 2 multipliers 25016 initial 50150 reachable 50566 productive 24 max loops 0
+Multipliers with at least three odd steps 4 7 9 15 21
+All (length, loops, multiplicity) lists {7: [(3, 0, 2), (4, 0, 2)], 9: [(3, 0, 1), (5, 0, 1)], 15: [(3, 0, 1)], 21: [(4, 0, 1)]}
+Excess 3 multipliers 42817 initial 85768 reachable 86444 productive 48 max loops 0
+Multipliers with at least three odd steps 8 5 7 9 15 17 21 31 35
+All (length, loops, multiplicity) lists {5: [(4, 0, 1)], 7: [(3, 0, 1), (4, 0, 4), (5, 0, 3)], 9: [(4, 0, 1), (5, 0, 2), (6, 0, 1)], 15: [(3, 0, 1)], 17: [(4, 0, 1)], 21: [(3, 0, 1)], 31: [(3, 0, 1)], 35: [(3, 0, 1)]}
+Excess 4 multipliers 96285 initial 192796 reachable 193784 productive 105 max loops 1
+Multipliers with at least three odd steps 9 5 7 9 15 17 21 31 45 63
+All (length, loops, multiplicity) lists {5: [(4, 0, 1), (5, 0, 5), (6, 0, 2), (6, 1, 1)], 7: [(3, 0, 1), (4, 0, 4), (5, 0, 8), (6, 0, 5)], 9: [(4, 0, 3), (5, 0, 3), (6, 0, 2), (7, 0, 1)], 15: [(3, 0, 1), (4, 0, 1)], 17: [(4, 0, 1), (5, 0, 1)], 21: [(4, 0, 2)], 31: [(3, 0, 1)], 45: [(3, 0, 1)], 63: [(3, 0, 1)]}
+Excess 5 multipliers 178368 initial 356988 reachable 358544 productive 178 max loops 1
+Multipliers with at least three odd steps 11 5 7 9 15 17 21 31 33 51 63 127
+All (length, loops, multiplicity) lists {5: [(5, 0, 3), (6, 0, 11), (7, 0, 3), (7, 1, 2), (8, 0, 2)], 7: [(4, 0, 3), (5, 0, 9), (6, 0, 16), (7, 0, 8)], 9: [(4, 0, 1), (5, 0, 5), (6, 0, 5), (7, 0, 2), (8, 0, 1)], 15: [(3, 0, 1), (4, 0, 2)], 17: [(4, 0, 1), (5, 0, 3)], 21: [(4, 0, 2), (5, 0, 2)], 31: [(3, 0, 1)], 33: [(4, 0, 1)], 51: [(3, 0, 1)], 63: [(3, 0, 1)], 127: [(3, 0, 1)]}

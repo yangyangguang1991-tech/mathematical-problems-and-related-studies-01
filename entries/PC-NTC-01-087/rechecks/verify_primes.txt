@@ -1,0 +1,471 @@
+{
+  "witnesses": 77,
+  "elliptic_steps": 1142,
+  "pratt_nodes": 362,
+  "largest_bit_length": 1665,
+  "largest_start": 8105,
+  "rows": [
+    {
+      "exponent": 2,
+      "length": 2,
+      "start": 1,
+      "bits": 3
+    },
+    {
+      "exponent": 2,
+      "length": 3,
+      "start": 2,
+      "bits": 5
+    },
+    {
+      "exponent": 2,
+      "length": 6,
+      "start": 2,
+      "bits": 8
+    },
+    {
+      "exponent": 4,
+      "length": 2,
+      "start": 1,
+      "bits": 5
+    },
+    {
+      "exponent": 4,
+      "length": 3,
+      "start": 2,
+      "bits": 9
+    },
+    {
+      "exponent": 4,
+      "length": 5,
+      "start": 7,
+      "bits": 16
+    },
+    {
+      "exponent": 4,
+      "length": 6,
+      "start": 5,
+      "bits": 15
+    },
+    {
+      "exponent": 4,
+      "length": 10,
+      "start": 16,
+      "bits": 21
+    },
+    {
+      "exponent": 4,
+      "length": 15,
+      "start": 6,
+      "bits": 20
+    },
+    {
+      "exponent": 4,
+      "length": 30,
+      "start": 3,
+      "bits": 23
+    },
+    {
+      "exponent": 8,
+      "length": 2,
+      "start": 1,
+      "bits": 9
+    },
+    {
+      "exponent": 8,
+      "length": 3,
+      "start": 2,
+      "bits": 17
+    },
+    {
+      "exponent": 8,
+      "length": 5,
+      "start": 25,
+      "bits": 41
+    },
+    {
+      "exponent": 8,
+      "length": 6,
+      "start": 5,
+      "bits": 28
+    },
+    {
+      "exponent": 8,
+      "length": 10,
+      "start": 5,
+      "bits": 32
+    },
+    {
+      "exponent": 8,
+      "length": 15,
+      "start": 68,
+      "bits": 54
+    },
+    {
+      "exponent": 8,
+      "length": 30,
+      "start": 14,
+      "bits": 46
+    },
+    {
+      "exponent": 16,
+      "length": 2,
+      "start": 1,
+      "bits": 17
+    },
+    {
+      "exponent": 16,
+      "length": 3,
+      "start": 38,
+      "bits": 87
+    },
+    {
+      "exponent": 16,
+      "length": 5,
+      "start": 85,
+      "bits": 106
+    },
+    {
+      "exponent": 16,
+      "length": 6,
+      "start": 125,
+      "bits": 115
+    },
+    {
+      "exponent": 16,
+      "length": 10,
+      "start": 20,
+      "bits": 79
+    },
+    {
+      "exponent": 16,
+      "length": 15,
+      "start": 2,
+      "bits": 65
+    },
+    {
+      "exponent": 16,
+      "length": 17,
+      "start": 9,
+      "bits": 76
+    },
+    {
+      "exponent": 16,
+      "length": 30,
+      "start": 5,
+      "bits": 83
+    },
+    {
+      "exponent": 16,
+      "length": 34,
+      "start": 41,
+      "bits": 102
+    },
+    {
+      "exponent": 16,
+      "length": 51,
+      "start": 48,
+      "bits": 109
+    },
+    {
+      "exponent": 16,
+      "length": 85,
+      "start": 45,
+      "bits": 116
+    },
+    {
+      "exponent": 16,
+      "length": 102,
+      "start": 97,
+      "bits": 126
+    },
+    {
+      "exponent": 16,
+      "length": 170,
+      "start": 3,
+      "bits": 123
+    },
+    {
+      "exponent": 16,
+      "length": 255,
+      "start": 76,
+      "bits": 139
+    },
+    {
+      "exponent": 16,
+      "length": 510,
+      "start": 24,
+      "bits": 150
+    },
+    {
+      "exponent": 32,
+      "length": 2,
+      "start": 8,
+      "bits": 102
+    },
+    {
+      "exponent": 32,
+      "length": 3,
+      "start": 230,
+      "bits": 253
+    },
+    {
+      "exponent": 32,
+      "length": 5,
+      "start": 85,
+      "bits": 209
+    },
+    {
+      "exponent": 32,
+      "length": 6,
+      "start": 445,
+      "bits": 285
+    },
+    {
+      "exponent": 32,
+      "length": 10,
+      "start": 62,
+      "bits": 199
+    },
+    {
+      "exponent": 32,
+      "length": 15,
+      "start": 220,
+      "bits": 255
+    },
+    {
+      "exponent": 32,
+      "length": 17,
+      "start": 5,
+      "bits": 141
+    },
+    {
+      "exponent": 32,
+      "length": 30,
+      "start": 21,
+      "bits": 182
+    },
+    {
+      "exponent": 32,
+      "length": 34,
+      "start": 14,
+      "bits": 179
+    },
+    {
+      "exponent": 32,
+      "length": 51,
+      "start": 38,
+      "bits": 209
+    },
+    {
+      "exponent": 32,
+      "length": 85,
+      "start": 2277,
+      "bits": 365
+    },
+    {
+      "exponent": 32,
+      "length": 102,
+      "start": 6,
+      "bits": 218
+    },
+    {
+      "exponent": 32,
+      "length": 170,
+      "start": 11,
+      "bits": 243
+    },
+    {
+      "exponent": 32,
+      "length": 255,
+      "start": 2,
+      "bits": 260
+    },
+    {
+      "exponent": 32,
+      "length": 510,
+      "start": 6,
+      "bits": 293
+    },
+    {
+      "exponent": 64,
+      "length": 2,
+      "start": 95,
+      "bits": 423
+    },
+    {
+      "exponent": 64,
+      "length": 3,
+      "start": 240,
+      "bits": 509
+    },
+    {
+      "exponent": 64,
+      "length": 5,
+      "start": 1081,
+      "bits": 648
+    },
+    {
+      "exponent": 64,
+      "length": 6,
+      "start": 500,
+      "bits": 577
+    },
+    {
+      "exponent": 64,
+      "length": 10,
+      "start": 16,
+      "bits": 298
+    },
+    {
+      "exponent": 64,
+      "length": 15,
+      "start": 370,
+      "bits": 553
+    },
+    {
+      "exponent": 64,
+      "length": 17,
+      "start": 219,
+      "bits": 507
+    },
+    {
+      "exponent": 64,
+      "length": 30,
+      "start": 22,
+      "bits": 364
+    },
+    {
+      "exponent": 64,
+      "length": 34,
+      "start": 161,
+      "bits": 489
+    },
+    {
+      "exponent": 64,
+      "length": 51,
+      "start": 428,
+      "bits": 573
+    },
+    {
+      "exponent": 64,
+      "length": 85,
+      "start": 339,
+      "bits": 562
+    },
+    {
+      "exponent": 64,
+      "length": 102,
+      "start": 5,
+      "bits": 432
+    },
+    {
+      "exponent": 64,
+      "length": 170,
+      "start": 231,
+      "bits": 556
+    },
+    {
+      "exponent": 64,
+      "length": 255,
+      "start": 28,
+      "bits": 524
+    },
+    {
+      "exponent": 64,
+      "length": 510,
+      "start": 415,
+      "bits": 635
+    },
+    {
+      "exponent": 128,
+      "length": 2,
+      "start": 31,
+      "bits": 641
+    },
+    {
+      "exponent": 128,
+      "length": 3,
+      "start": 1610,
+      "bits": 1366
+    },
+    {
+      "exponent": 128,
+      "length": 5,
+      "start": 85,
+      "bits": 830
+    },
+    {
+      "exponent": 128,
+      "length": 6,
+      "start": 8105,
+      "bits": 1665
+    },
+    {
+      "exponent": 128,
+      "length": 10,
+      "start": 482,
+      "bits": 1147
+    },
+    {
+      "exponent": 128,
+      "length": 15,
+      "start": 338,
+      "bits": 1085
+    },
+    {
+      "exponent": 128,
+      "length": 17,
+      "start": 579,
+      "bits": 1183
+    },
+    {
+      "exponent": 128,
+      "length": 30,
+      "start": 61,
+      "bits": 832
+    },
+    {
+      "exponent": 128,
+      "length": 34,
+      "start": 206,
+      "bits": 1013
+    },
+    {
+      "exponent": 128,
+      "length": 51,
+      "start": 32,
+      "bits": 815
+    },
+    {
+      "exponent": 128,
+      "length": 85,
+      "start": 687,
+      "bits": 1231
+    },
+    {
+      "exponent": 128,
+      "length": 102,
+      "start": 374,
+      "bits": 1141
+    },
+    {
+      "exponent": 128,
+      "length": 170,
+      "start": 161,
+      "bits": 1073
+    },
+    {
+      "exponent": 128,
+      "length": 255,
+      "start": 1508,
+      "bits": 1385
+    },
+    {
+      "exponent": 128,
+      "length": 510,
+      "start": 312,
+      "bits": 1242
+    }
+  ]
+}

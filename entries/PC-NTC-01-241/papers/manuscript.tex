@@ -1,0 +1,138 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\def\shorttitle{Sharp bounds for permutations with distinct cycle lengths}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,hyperref,fancyhdr}
+\definecolor{inkblue}{HTML}{12625F}
+
+\renewcommand{\headrulewidth}{0.25pt}
+
+\newcommand{\topic}[1]{{\LARGE\bfseries #1}\par}
+\newcommand{\secname}[1]{\par\smallskip{\large\bfseries #1}\par}
+\newcommand{\src}[2]{\href{#1}{#2}\quad}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\M}{\mathcal M}\newcommand{\F}{\mathcal F}\newcommand{\T}{\mathbb T}
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\den}{\operatorname{den}}
+\newcommand{\PP}{\mathbb P}\newcommand{\E}{\mathbb E}
+
+\raggedbottom
+\newcommand{\norm}[1]{\left\|#1\right\|_1}
+\newcommand{\ind}{\mathbf 1}
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{ntc}{HTML}{195955}
+
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Sharp bounds for successive drops in the distinct-cycle-length probability},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-241}{PC-NTC-01-241}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Sharp bounds for successive drops in the distinct-cycle-length probability\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} Let $q_n$ denote the probability that a uniform permutation of $n$ elements has distinct cycle lengths. We study the successive drops after normalization by the square of a shifted index. Among indices at least 31 the minimum occurs uniquely at 36. The maximum occurs at 31 or 35, with an explicit transition in the shift.\par\medskip
+
+Let $q_n$ be the probability that the cycles of a uniform permutation of $n$ objects have pairwise distinct lengths, with $q_0=1$. Write
+\[
+ \Delta_n=q_{n-1}-q_n,\qquad F_n(s)=(n-s)^2\Delta_n,\qquad 0\le s\le1.
+\]
+The natural scale for a drop is the reciprocal square of the size. Either endpoint of a step, or any point in between, can be used for that size. The largest normalized drop changes location when the convention changes.
+
+\secname{1 \quad The extremal result}
+\textbf{Theorem.} For every integer $n\ge31$ and every real $0\le s\le1$,
+\[
+ \boxed{\quad 0<F_{36}(s)\le F_n(s)\le\max\{F_{31}(s),F_{35}(s)\}.\quad}
+\]
+The minimum is attained only at $n=36$. Define
+\[
+ \sigma=\frac{31\sqrt{\Delta_{31}}-35\sqrt{\Delta_{35}}}
+              {\sqrt{\Delta_{31}}-\sqrt{\Delta_{35}}}
+       =0.233743282942168879\ldots.
+\]
+The maximum is attained only at 31 for $s<\sigma$, only at 35 for $s>\sigma$, and exactly at both indices for $s=\sigma$. The following rational values specify all constants exactly.
+\[
+\begin{array}{c|r}
+ n& n^2\Delta_n\\ \hline
+ 31& 175029166878439/223592598028800\\
+ 35& 5106980147431729/6535292222384640\\
+ 36& 2732059864497553/74127157152048000
+\end{array}
+\]
+
+\secname{Relation to prior results}
+\href{https://theoremdb.org/statements/P2540/}{TheoremDB P2540} asks for strict decrease starting at $q_{30}$. Zixuan He reports this result in Theorem 1 of \href{https://zenodo.org/records/24808620}{\emph{The distinct-cycle-length probability decreases strictly from \(n=30\)}}. The original Zenodo record is unavailable. Our proof is self-contained. The starting index is sharp since $q_{30}>q_{29}$. We give a different tail estimate and verify the extremal inequalities at both endpoints. The normalization is important here. A lower bound for $\Delta_n$ alone does not identify either optimizer. No priority claim is made for the refinement.
+
+\topic{2 \quad An explicit two-sided tail estimate}
+By counting cycles of each permitted length, or by the usual cycle index,
+\[
+ Q(z)=\sum_{n\ge0}q_nz^n=\prod_{j\ge1}(1+z^j/j),\qquad
+ (1-z)Q(z)=(1+z)R(z),\quad R=e^D,
+\]
+\[
+ D=-z+\sum_{j,r\ge2}\frac{(-1)^{r-1}z^{jr}}{rj^r}.
+\]
+Thus $-\Delta_n=R_n+R_{n-1}$ where subscripts denote coefficients. Write $\norm V=\sum |V_j|$, $M_n(V)=\sum_{j\le n}j|V_j|$, $U=\log n+2$. Then
+\[
+ \norm D\le1+\sum_{j\ge2}\frac1{2j(j-1)}=\tfrac32,\qquad
+ M_n(D)\le1+\sum_{2\le j\le n/2}(j-1)^{-1}\le U.
+\]
+Exponentiating gives $\norm R<5$, $M_n(R)\le5U$ by convolution. The product at 1 telescopes after extraction of the harmonic sum, giving $2R(1)=e^{-\gamma}=c$.
+
+The $r=2$ term controls the parity. For $n\ge256$,
+\[
+ |n^2D_n+2\ind_{2\mid n}|\le(9+322/n)/n<11/n.                     \tag{1}
+\]
+Indeed $r=3$ costs at most $9/n$, and $r\ge4$ costs at most $n^{-2}\sum_{r\ge4}r^3\,2^{4-r}=322/n^2$, since $j=n/r\ge2$.
+
+\textbf{Induction.} We have $|R_n|\le14/n^2$ from $n=256$. Section 3 supplies the finite base through 511. For $n\ge512$, differentiate to obtain
+\[
+ n^2R_n=\sum_{j<n}n(n-j)D_{n-j}R_j.
+\]
+For $j\le n/2$ the multiplier differs from $-2\ind_{j\equiv n\bmod 2}$ by at most $(4j+44)/n$ by (1). This part costs at most $10+(20U+220)/n$ in absolute value. For $j>n/2$ induction gives a bound $56M_n(D)/n$. The sum is $<14$ at 512 and the bound decreases thereafter. After this induction holds at every index, completing the main sum costs at most $56/n$ by $\sum_{j>n/2}j^{-2}\le2/n$ (midpoint convexity). Thus
+\[
+ \left|n^2 R_n+2\sum_{j\equiv n\bmod 2}R_j\right|
+      \le (76U+276)/n.                                            \tag{2}
+\]
+Here the sum runs over all nonnegative indices of the indicated parity.
+
+\topic{3 \quad Completion and certificate}
+Apply (2) at $n$ and $n-1$. The two parity sums combine to $2R(1)$. For $n\ge5000$ use $(n/(n-1))^3<1.01$ and $n((n/(n-1))^2-1)<3$. Rescaling the second main term costs at most $30/n$ since $\norm R<5$. Hence
+\[
+ |n^2\Delta_n-c|\le\frac{2.01(76U+276)+30}{n}.
+\]
+For $n\ge15000$ this decreasing bound is $<0.165$, using $U(15000)<12$. With $0.56<c<0.562$, this gives $0.04<F_n(s)<0.73$ throughout the full tail and interval of $s$. We record how the remaining strict comparisons are certified.
+
+\secname{Integer verification in \texttt{distinct.py}}
+For (2)'s base majorize $R$ by $\exp(\sum_{k\ge1}|D_k|z^k)$. Round each summand of $k|D_k|$ in absolute value upward to units of $10^{-24}$. Starting with $v_0=1$, round $v_n=n^{-1}\sum_{k=1}^n k|D_k|v_{n-k}$ upward in those units. This gives $n^2|R_n|\le n^2v_n<5$ on $256\le n\le511$ (only $<14$ is needed). For $c$, take $m=1024$. Truncating the $j$ sum for $D(1)$ at $m$ gives $2R(1)$ between $(1-1/(2m))(m+1)e^{-H_m}$ and $(m+1)e^{-H_m}$, where $H_m=\sum_{j\le m}1/j$. This uses $0\le u-\log(1+u)\le u^2/2$. Bound $e^{H_m}$ by its sum through degree 40 and twice the first omitted term for the tail.
+
+Compute $q_k$ to $N=15000$ by multiplying the factors of $Q$ in increasing $j$, rounding increments down to units of $10^{-34}$ in descending degree. Each step multiplies the maximum error by at most $1+1/j$ then adds at most one unit. Hence $N(N+1)$ units cover the one-sided error and suffice in either direction for a difference. Through degree 36 one may also use the common denominator $36!$ exactly, since every subset product divides it. At $s=0,1$ these bounds certify $0<F_{36}(s)<0.04$, $F_{31}(s)>0.73$, and
+\[
+ F_k(s)>F_{36}(s)\ (k\ne36),\qquad F_k(s)<F_{31}(s)\ (k\ne31,35)
+\]
+for $31\le k\le N$. For any two indices the ratio is monotone in $s$. The strict comparisons therefore hold throughout. The displayed fractions give $F_{31}(0)>F_{35}(0)$ and $F_{31}(1)<F_{35}(1)$, proving the unique switch and all equality statements.
+
+{\footnotesize\color{inkblue}Background.\enspace \href{https://oeis.org/A007838}{OEIS A007838} counts $n!q_n$. See \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa21/aa21123.pdf}{Lehmer (1972)} for the limit, \href{https://pouyanne.perso.math.cnrs.fr/hybridEjc.pdf}{Flajolet et al. (2006), Prop. 1} for the expansion, and \href{https://theoremdb.org/records/R200/}{R200} for earlier finite computations.}
+\end{document}

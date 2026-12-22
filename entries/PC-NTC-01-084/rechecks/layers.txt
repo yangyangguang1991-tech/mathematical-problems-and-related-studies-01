@@ -1,0 +1,13 @@
+{
+  "moduli": 150,
+  "classes": 11325,
+  "positive_criterion": 6467,
+  "witnesses_up_to_million": 50658,
+  "extra_witness_classes": 11,
+  "zero_criterion_or_even": 4858,
+  "five_layer_lower": "1207356655667519/19814400000000000000",
+  "half_index_lower_bounds": [
+    "777/3359375",
+    "220409/5375000000"
+  ]
+}

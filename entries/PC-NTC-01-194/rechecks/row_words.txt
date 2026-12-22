@@ -1,0 +1,813 @@
+{
+  "independent_LR_words_all_traces_through": 300,
+  "total_words": 293922,
+  "row_differences_compared": 44849,
+  "all_jump_multiplicities_match_direct_word_differences": true,
+  "largest_raw_wait_observed_with_its_trace": {
+    "even": [
+      276,
+      124
+    ],
+    "odd": [
+      269,
+      69
+    ]
+  },
+  "explicit_n_equals_6t_plus_2_through_t": 49,
+  "CRT_progressions": [
+    {
+      "case": "even",
+      "excluded_moduli_up_to": 5,
+      "residue": "36",
+      "progression_modulus": "60",
+      "test_trace": "96",
+      "small_admissible_moduli": [
+        1,
+        2
+      ],
+      "prime_residues": [
+        [
+          3,
+          0
+        ],
+        [
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "case": "odd",
+      "excluded_moduli_up_to": 5,
+      "residue": "41",
+      "progression_modulus": "90",
+      "test_trace": "131",
+      "small_admissible_moduli": [
+        1,
+        3
+      ],
+      "prime_residues": [
+        [
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "case": "odd_small",
+      "excluded_moduli_up_to": 5,
+      "residue": "21",
+      "progression_modulus": "30",
+      "test_trace": "51",
+      "small_admissible_moduli": [
+        1
+      ],
+      "prime_residues": [
+        [
+          3,
+          0
+        ],
+        [
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "case": "even",
+      "excluded_moduli_up_to": 11,
+      "residue": "3696",
+      "progression_modulus": "4620",
+      "test_trace": "3696",
+      "small_admissible_moduli": [
+        1,
+        2
+      ],
+      "prime_residues": [
+        [
+          3,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          11,
+          0
+        ]
+      ]
+    },
+    {
+      "case": "odd",
+      "excluded_moduli_up_to": 11,
+      "residue": "5621",
+      "progression_modulus": "6930",
+      "test_trace": "5621",
+      "small_admissible_moduli": [
+        1,
+        3
+      ],
+      "prime_residues": [
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          11,
+          0
+        ]
+      ]
+    },
+    {
+      "case": "odd_small",
+      "excluded_moduli_up_to": 11,
+      "residue": "231",
+      "progression_modulus": "2310",
+      "test_trace": "231",
+      "small_admissible_moduli": [
+        1
+      ],
+      "prime_residues": [
+        [
+          3,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          11,
+          0
+        ]
+      ]
+    },
+    {
+      "case": "even",
+      "excluded_moduli_up_to": 23,
+      "residue": "53300016",
+      "progression_modulus": "446185740",
+      "test_trace": "53300016",
+      "small_admissible_moduli": [
+        1,
+        2
+      ],
+      "prime_residues": [
+        [
+          3,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          23,
+          0
+        ]
+      ]
+    },
+    {
+      "case": "odd",
+      "excluded_moduli_up_to": 23,
+      "residue": "16117871",
+      "progression_modulus": "669278610",
+      "test_trace": "16117871",
+      "small_admissible_moduli": [
+        1,
+        3
+      ],
+      "prime_residues": [
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          23,
+          0
+        ]
+      ]
+    },
+    {
+      "case": "odd_small",
+      "excluded_moduli_up_to": 23,
+      "residue": "164846451",
+      "progression_modulus": "223092870",
+      "test_trace": "164846451",
+      "small_admissible_moduli": [
+        1
+      ],
+      "prime_residues": [
+        [
+          3,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          23,
+          0
+        ]
+      ]
+    },
+    {
+      "case": "even",
+      "excluded_moduli_up_to": 47,
+      "residue": "1035463386081250896",
+      "progression_modulus": "1229779565176982820",
+      "test_trace": "1035463386081250896",
+      "small_admissible_moduli": [
+        1,
+        2
+      ],
+      "prime_residues": [
+        [
+          3,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          23,
+          0
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          31,
+          0
+        ],
+        [
+          37,
+          3
+        ],
+        [
+          41,
+          1
+        ],
+        [
+          43,
+          0
+        ],
+        [
+          47,
+          0
+        ]
+      ]
+    },
+    {
+      "case": "odd",
+      "excluded_moduli_up_to": 47,
+      "residue": "1137945016512666131",
+      "progression_modulus": "1844669347765474230",
+      "test_trace": "1137945016512666131",
+      "small_admissible_moduli": [
+        1,
+        3
+      ],
+      "prime_residues": [
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          23,
+          0
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          31,
+          0
+        ],
+        [
+          37,
+          3
+        ],
+        [
+          41,
+          1
+        ],
+        [
+          43,
+          0
+        ],
+        [
+          47,
+          0
+        ]
+      ]
+    },
+    {
+      "case": "odd_small",
+      "excluded_moduli_up_to": 47,
+      "residue": "113128712198513781",
+      "progression_modulus": "614889782588491410",
+      "test_trace": "113128712198513781",
+      "small_admissible_moduli": [
+        1
+      ],
+      "prime_residues": [
+        [
+          3,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          23,
+          0
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          31,
+          0
+        ],
+        [
+          37,
+          3
+        ],
+        [
+          41,
+          1
+        ],
+        [
+          43,
+          0
+        ],
+        [
+          47,
+          0
+        ]
+      ]
+    },
+    {
+      "case": "even",
+      "excluded_moduli_up_to": 97,
+      "residue": "3236791729704686178382170392883911376",
+      "progression_modulus": "4611135927891036849506204294663512140",
+      "test_trace": "3236791729704686178382170392883911376",
+      "small_admissible_moduli": [
+        1,
+        2
+      ],
+      "prime_residues": [
+        [
+          3,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          23,
+          0
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          31,
+          0
+        ],
+        [
+          37,
+          3
+        ],
+        [
+          41,
+          1
+        ],
+        [
+          43,
+          0
+        ],
+        [
+          47,
+          0
+        ],
+        [
+          53,
+          1
+        ],
+        [
+          59,
+          0
+        ],
+        [
+          61,
+          5
+        ],
+        [
+          67,
+          0
+        ],
+        [
+          71,
+          0
+        ],
+        [
+          73,
+          3
+        ],
+        [
+          79,
+          0
+        ],
+        [
+          83,
+          0
+        ],
+        [
+          89,
+          1
+        ],
+        [
+          97,
+          3
+        ]
+      ]
+    },
+    {
+      "case": "odd",
+      "excluded_moduli_up_to": 97,
+      "residue": "546962438434914682836884554330195961",
+      "progression_modulus": "6916703891836555274259306441995268210",
+      "test_trace": "546962438434914682836884554330195961",
+      "small_admissible_moduli": [
+        1,
+        3
+      ],
+      "prime_residues": [
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          23,
+          0
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          31,
+          0
+        ],
+        [
+          37,
+          3
+        ],
+        [
+          41,
+          1
+        ],
+        [
+          43,
+          0
+        ],
+        [
+          47,
+          0
+        ],
+        [
+          53,
+          1
+        ],
+        [
+          59,
+          0
+        ],
+        [
+          61,
+          5
+        ],
+        [
+          67,
+          0
+        ],
+        [
+          71,
+          0
+        ],
+        [
+          73,
+          3
+        ],
+        [
+          79,
+          0
+        ],
+        [
+          83,
+          0
+        ],
+        [
+          89,
+          1
+        ],
+        [
+          97,
+          3
+        ]
+      ]
+    },
+    {
+      "case": "odd_small",
+      "excluded_moduli_up_to": 97,
+      "residue": "2084007747731926966005619319218033341",
+      "progression_modulus": "2305567963945518424753102147331756070",
+      "test_trace": "2084007747731926966005619319218033341",
+      "small_admissible_moduli": [
+        1
+      ],
+      "prime_residues": [
+        [
+          3,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          23,
+          0
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          31,
+          0
+        ],
+        [
+          37,
+          3
+        ],
+        [
+          41,
+          1
+        ],
+        [
+          43,
+          0
+        ],
+        [
+          47,
+          0
+        ],
+        [
+          53,
+          1
+        ],
+        [
+          59,
+          0
+        ],
+        [
+          61,
+          5
+        ],
+        [
+          67,
+          0
+        ],
+        [
+          71,
+          0
+        ],
+        [
+          73,
+          3
+        ],
+        [
+          79,
+          0
+        ],
+        [
+          83,
+          0
+        ],
+        [
+          89,
+          1
+        ],
+        [
+          97,
+          3
+        ]
+      ]
+    }
+  ]
+}

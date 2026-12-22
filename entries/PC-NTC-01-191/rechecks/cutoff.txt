@@ -1,0 +1,3 @@
+Nontrivial factors 77
+Bit length of floor of envelope 1173
+Necessary upper bound for equality c < 2^587

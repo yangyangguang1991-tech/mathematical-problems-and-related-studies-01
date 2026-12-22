@@ -1,0 +1,328 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{173B49}\definecolor{accent}{HTML}{156C6B}
+
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\New}{\operatorname{Newt}}
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{ntc}{HTML}{195955}
+
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Real zeros of exponential sums with at most four terms},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-102}{PC-NTC-01-102}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Real zeros of exponential sums with at most four terms\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For distinct real parts, algebraic exponents and nonzero algebraic coefficients, we derive a sharp bound of $k-1$ on total real multiplicity for $k\le4$. We state exactly where the general argument uses the complex Schanuel inequality. For exponents on a rectangular algebraic grid we give a separate proof using Gelfond--Schneider. For fixed integer frequency patterns we bound total multiplicity by counting column choices in a Sylvester matrix and controlling coefficient signs. Four distinct frequencies in arithmetic progression give a bound of 21 for arbitrary complex coefficients. A transcendental common frequency already permits four simple real zeros with four terms and algebraic coefficients. With complex exponents of distinct real parts we also construct four terms with algebraic coefficients and exactly seven simple real zeros. Their complete zero set is certified by integer arithmetic and analytic estimates.
+
+\section{Results and scope}
+Consider
+\[
+ f(t)=\sum_{j=1}^k c_j\exp((a_j+i b_j)t),\qquad t\in\R,\quad
+ c_j\in\C^\times,\quad a_j,b_j\in\R,\quad 1\le k\le4 ,
+\]
+where the $a_j$ are pairwise distinct. Count zeros on the whole real axis with multiplicity. Multiplying by a common nonvanishing exponential changes neither the roots nor their orders.
+
+\textbf{Theorem A.}
+Suppose $a_j,b_j,c_j$ are algebraic. Using the Schanuel inequality for tuples of length at most six, the total multiplicity is at most $k-1$. If the $b_j$ are not all equal, then the zero set consists of the origin when $\sum c_j=0$, together with all $t\ne0$ satisfying
+\[
+ \sum_{j:b_j=b}c_j e^{a_jt}=0
+ \quad\text{for every frequency } b. \tag{1}
+\]
+There is at most one such nonzero $t$. If it exists, $k=4$ and all real zeros are simple. When all $a_j$ are integers and all $b_j$ are integer multiples of one real algebraic number, the proof of these assertions needs no Schanuel input. Rescaling time includes Gaussian rational exponents in this case.
+
+\textbf{Theorem B.}
+Suppose $b_j=\omega d_j$, where $d_j\in\Z$ and $\omega\in\R$. Here $a_j$ and $c_j$ are unrestricted apart from the standing assumptions. Write $B=\max d_j-\min d_j$. If $B=0$ the bound is $k-1$. Otherwise the total real multiplicity is at most
+\[
+ \binom{2B+k-1}{k-1}-1. \tag{2}
+\]
+The same bound applies to the number of distinct real $t$ such that $\sum c_j e^{a_jt}z^{d_j}=0$ for some $|z|=1$. If $a_j\in\Z$ we also have the bound $2AB$ for $B>0$, with $A=\max a_j-\min a_j$. The integers $d_j-\min d_j$ may be divided by their gcd, after multiplying $\omega$ by it. Section~3 refines (2) using the frequency pattern.
+
+These statements concern \href{https://journals.msp.org/mscand/article/download/348/347/379#page=18}{Fr\"oberg and Shapiro, Problem 7}. A bound on the sharp arithmetic subclass and a bound for fixed $d_j$ leave separate questions about the best bound with unrestricted complex parameters. Section~\ref{five} exhibits the transition at five terms for both classes.
+
+\section{A reflection lemma for four monomials}
+For a Laurent polynomial define $P^\#(U,Z)=\overline{P(\overline U,1/\overline Z)}$, so the coefficients are conjugated and the $Z$ exponents negated. On $U>0, |Z|=1$ this operation conjugates the value.
+
+\textbf{Lemma.}
+Let $P=\sum c_j U^{p_j}Z^{d_j}$ have at most four terms with distinct integer $p_j$. If $P,P^\#$ have a common nonunit factor in $\C(U)[Z^{\pm1}]$, then there are four terms. Their support is a parallelogram and, up to a Laurent monomial, $P$ is a product of two binomials. The exponent difference of each binomial has nonzero first coordinate.
+
+\textbf{Proof.}
+By Gauss's lemma take a common irreducible Laurent factor $R$ involving $Z$ up to a monomial. Then $R^\#$ divides $P$ as well. Newton polygons add under products. The leftmost and rightmost faces of every factor are points, since this is true for $P$. In particular a vertical segment cannot occur.
+
+We first record a fact about four vertices forming a convex quadrilateral. Work in the rank-two lattice $L$ generated by the differences of the four vertices. Shift one vertex to zero and denote the resulting polynomial by $F\in\C[L]$. On the torus with character lattice $L$, at most one singularity of $F=0$ is possible. Indeed the four term values $w_i$ there satisfy $\sum w_i=0$ and $\sum v_i w_i=0$, with the shifted exponents $v_i$. These equations have a one-dimensional kernel. The ratios of the term values determine the torus point since the exponents generate $L$.
+
+In logarithmic coordinates use a nonsingular linear change putting the support at $0,(1,0),(0,1),(p,q)$. A kernel vector is $(p+q-1,-p,-q,1)$. The Hessian determinant at the singularity is a nonzero scalar multiple of $pq(1-p-q)$, which is nonzero because no three vertices are collinear. Thus any singularity is an ordinary node and there is no repeated factor.
+
+If $F=GH$ with both Newton polygons two-dimensional, their common torus zeros are contained in this node, and at a common zero the two curves meet transversely. For every nonzero weight the initial form of $F$ is a monomial or a binomial with simple torus zeros. A common zero of the two initial forms of $G,H$ would be a singular point of their product. Thus \href{https://doi.org/10.1007/BF01075595}{Bernstein's theorem} identifies the intersection count with the mixed area normalized on $L$. It is a positive integer at most one. By \href{https://arxiv.org/pdf/1211.6763#page=3}{Esterov and Gusev, Theorem 2}, the two polygons must be translates of one unimodular triangle. Indeed a pair of full-dimensional plane polygons is essential, and a full-dimensional lattice subpolytope of a unimodular triangle is the whole triangle. The sum is triangular, a contradiction. Hence $F$ has at most one full-dimensional irreducible factor in $\C[L]$.
+
+Passing from $L$ to $\Z^2$ induces a finite covering of tori. Above each irreducible curve the components are permuted transitively by the character group of $\Z^2/L$. Each component maps onto the curve under the finite map, so one can take a fiber avoiding all pairwise intersections and use transitivity on that fiber. The action multiplies coefficients by roots of unity. In particular all components above a single factor have polygons equal up to translation. Segment factors lift only to segment factors.
+
+Suppose $R$ has a two-dimensional polygon. When $\New P$ is a quadrilateral, the preceding argument implies that the polygons of $R,R^\#$ are translates. If $\New P$ is triangular, each full-dimensional summand must have exactly the same three outer normals, so all are positively homothetic. Since reflection preserves area the two polygons are again translates. Thus the polygon of $R$ is symmetric across a horizontal line. Its two extreme vertices in the horizontal direction must be on that line. It must have a vertex off the line and its reflection. There are at most four edge normals, all inherited by $\New P$, so the polygon has precisely the form
+\[
+ (\ell,0),\quad(s,h),\quad(r,0),\quad(s,-h),\qquad
+ \ell<s<r,\quad h>0
+\]
+after translation. The polygon of $P$ must also be a quadrilateral. If there is no segment summand, all full-dimensional summands are translates of this polygon. Their sum has two vertices of equal abscissa, which is impossible. A segment summand would require an opposite pair of edge normals in the displayed polygon. Comparing slopes gives $2s=\ell+r$, and both polygons are parallelograms. In the difference lattice of a parallelogram the polynomial is
+\[
+ c_{00}+c_{10}V+c_{01}W+c_{11}VW.
+\]
+It is irreducible unless $c_{00}c_{11}=c_{10}c_{01}$, in which case it is a product of binomials. In neither case can both a segment and a full-dimensional factor occur, even after lifting. This rules out a two-dimensional $R$.
+
+An irreducible segment factor over $\C$ is a primitive binomial, say $U^pZ^q-d$. Here $q\ne0$ because the factor involves $Z$, and $p\ne0$ since vertical segments are impossible. Its reflection is nonparallel. Their Minkowski sum already requires four outer normals. Thus $\New P$ is a parallelogram. An irreducible bilinear polynomial in the difference lattice would lift only to full-dimensional components. The binomial factor forces the reducible case above, proving the lemma. \hfill$\square$
+
+For the broader factorization problem see \href{https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/21/0/98155/reducibility-of-quadrinomials}{Fried and Schinzel, \emph{Reducibility of quadrinomials}}, together with the \href{https://www.impan.pl/shop/publication/transaction/download/product/82760}{correction}. We use the explicit argument above.
+
+\section{Fixed frequency patterns}
+After translation let $0\le d_j\le B$ and assume $B>0$. Put
+\[
+ F_X(Z)=\sum c_j X_j Z^{d_j},\qquad
+ F_X^*(Z)=\sum \overline c_j X_j Z^{B-d_j},\qquad
+ D(X)=\operatorname{Res}_Z(F_X,F_X^*).
+\]
+The determinant is zero or homogeneous of degree $2B$. On $X_j=e^{a_jt}$ it has at most $\binom{2B+k-1}{k-1}$ distinct real exponential terms. A nontrivial sum of $s$ exponentials with distinct real exponents has at most $s-1$ real zeros counted with multiplicity. For complex coefficients first take a nonzero real part after a constant phase rotation. This cannot lower the order of any zero. For real coefficients divide by the least exponential and use differentiation, Rolle's theorem and induction.
+
+If the specialized determinant is nonzero as a function, the resultant identity expresses it as a polynomial combination of the two factors. At $Z=e^{i\omega t}$ the second factor equals $Z^B$ times the conjugate of the first. Hence every zero contributes at least its full order to the determinant. Any admissible unit phase likewise forces the determinant to vanish. For integral $a_j$, translating their minimum to zero gives an ordinary polynomial in $U=e^t$ of degree at most $2AB$, proving the second bound.
+
+Suppose now the specialized determinant vanishes identically. Group its monomials by equality of $\nu\cdot a$ for their exponent vectors $\nu$. The coefficient sum in each group vanishes. In the rational subspace specified by these equalities approximate $a$ by a rational vector $a'$ so closely that no nonzero difference $a_i-a_j$ or $a_i+a_j-a_s-a_t$ becomes zero. Such vectors exist by rational elimination, also when $D$ is the zero polynomial. The determinant still vanishes. Clear the denominators of $a'$ to obtain integer first coordinates. The leading and constant coefficients in $Z$ are nonzero Laurent polynomials in $U$ since the first coordinates are distinct. The reflection lemma applies. The parallelogram equality holds for the original $a$ by the choice of approximation, and the coefficient condition has not changed. Thus we obtain the same binomial product on the original path. Each binomial fixes at most one real time by absolute values, and each of its zeros is simple since the real exponent difference is nonzero. Both bounds are at least two in this four-term case. Removing a common phase handles $B=0$. For a common positive divisor $g$ of all frequency differences, the map $z\mapsto z^g$ is onto the unit circle. After extracting the common phase, division of the differences by $g$ therefore preserves the set of real times admitting a unit phase. The phases themselves correspond by taking $g$th powers. Replacing $\omega$ by $g\omega$ preserves the exponential sum up to a nonvanishing factor and hence preserves every zero order. This proves Theorem B.
+
+\textbf{Two frequencies.}
+For $p(t)+zq(t)$ with $p,q$ real-exponent sums and $z=e^{i\omega t}$, the identity
+\[
+ |p|^2-|q|^2=(p+zq)\overline p-zq\,\overline{(p+zq)}
+\]
+shows that the left side vanishes to at least the same order. It is nontrivial because its least exponent has a unique contribution. Splittings $3+1$ and $2+2$ give at most seven and six terms respectively, hence upper bounds six and five.
+
+
+\subsection*{A bound from the column choices}
+For $B>0$ the pattern of the $d_j$ gives a smaller finite set to count in (2).
+Number the columns of the Sylvester matrix from $0$ to $2B-1$ and use increasing powers of $Z$.
+For the classical shifted rows see \href{https://arxiv.org/pdf/1712.01054\#page=2}{Frenkel and Z\'abr\'adi, equation (3)}.
+In each of the two blocks there are $B$ rows numbered $0\le i<B$.
+Choose one label $j$ per row, using column $i+d_j$ in the first block and $i+B-d_j$ in the second.
+Keep just the choices using every column once.
+Let $\mathcal S$ consist of the resulting count vectors $\nu$, where $\nu_j$ counts all uses of label $j$.
+Even when several labels give the same column, keep them distinct.
+Put $\mathcal T=\{\sum_j a_j\nu_j:\nu\in\mathcal S\}$.
+
+\textbf{Refinement.} Both counts in Theorem B are bounded by
+\[
+                 |\mathcal T|-1\ \le\ |\mathcal S|-1.
+\]
+Indeed, expansion of the determinant gives only the monomials $X^\nu$ allowed by these column choices. Combining equal exponents can only decrease their number, so the argument above applies whenever the determinant on the path is nonzero.
+If $B=1$, the two-frequency argument already proves nonvanishing.
+For $B\ge2$, fix labels $p,q$ at frequencies $0,B$ respectively.
+Pair the rows of the two blocks with the same index and use either $p$ in both rows or $q$ in both.
+Each pair fills columns $i,i+B$. This gives all $B+1$ values $2ra_p+2(B-r)a_q$ for $0\le r\le B$. They are distinct. Hence $|\mathcal T|-1\ge2$, enough for the exceptional binomial product as well.
+
+Write $\alpha,\beta$ for the counts in the first and second blocks.
+Summing the column numbers gives $\sum_j d_j\alpha_j=\sum_j d_j\beta_j$.
+In particular $\sum_j d_j\nu_j$ is even. The labels with $h\le d_j\le B-h$ can occupy only the $2B-2h$ columns from $h$ through $2B-1-h$ for any integer $0\le h\le B/2$. For instance, at $B=2$ the middle frequency is used zero or two times. With two middle labels and one at each end the number of vectors is at most $3+3\cdot3=12$. With two labels at one end and one at each other frequency it is at most $(5+3+1)+(3+2+1)=15$. In the zero-middle case the endpoint totals must be even by the block equality.
+
+Here are all reduced four-term patterns through $B=3$, up to permutation and reversal $d_j\mapsto B-d_j$. Reversal exchanges the two blocks. A word records its four frequency indices in order.
+\[
+\begin{array}{c|rr|rr|rrrr}
+\text{word} &0001&0011&0012&0112&0013&0113&0123&0133\\ \hline
+|\mathcal S|&7&6&15&12&29&22&24&30\\
+\text{upper bound}&6&5&14&11&28&21&23&29
+\end{array}
+\]
+For each word the row rule checks at most $4^6$ choices. Equivalently start with the pair consisting of the empty column set and the zero count vector. For each successive row adjoin each permissible unused column and add one to the corresponding label count, merging equal pairs. The number of final count vectors gives the middle row of the table. The accompanying program \texttt{rechecks/columns.py} also expands by permutations with signs. The table gives upper bounds only. It makes no assertion that the zeros can realize these counts.
+
+\subsection*{Using the coefficient signs}
+For four terms the next table sharpens several of the preceding bounds. The last row bounds both counts in Theorem B.
+\[
+\begin{array}{c|rr|rr|rrrr}
+\text{word}&0001&0011&0012&0112&0013&0113&0123&0133\\ \hline
+\text{lines}&11&10&41&28&104&75&85&103\\
+\text{regions}&42&36&480&228&3010&1554&1948&2920\\
+\text{sign changes}&6&5&13&11&27&20&21&27
+\end{array}
+\]
+We give the finite proof, including the treatment of cancellations and ties. The four labels are indexed by $1,2,3,4$.
+For a nonzero real exponential sum, order the terms by increasing exponent and discard zero coefficients. Its total real multiplicity is at most the number of sign changes. To see this, divide by the least exponential and differentiate. The derivative has the sign list with the first entry removed. If the first two signs differ, Rolle's theorem loses at most one zero. If they agree and the quotient has a first zero, it initially moves away from zero near $-\infty$. Thus its derivative has an extra zero before that first zero. Counting the remaining zeros with multiplicities proves the assertion by induction, starting with a constant.
+
+\textbf{Signs.}
+Write $c_j=\rho_j e^{i\theta_j}$ with $\rho_j>0$. For each label selection using all columns, let its sign be that of the column permutation in row order, with the first block before the second. Sum those signs for each pair $\nu=\alpha+\beta$, $w=\alpha-\beta$, obtaining integers $m_{\nu,w}$.
+Swapping blocks, reversing the rows inside each block and reversing the columns sends $w$ to $-w$. The two row reversals cancel in sign and the other two operations each have sign $(-1)^B$, so $m_{\nu,-w}=m_{\nu,w}$. The coefficient of $X^\nu$ divided by $\prod_j\rho_j^{\nu_j}$ is
+\[
+ m_{\nu,0}+2\sum_{w\in W_\nu}m_{\nu,w}\cos(w\cdot\theta),
+\]
+where $W_\nu$ takes one member of each nonzero pair with nonzero coefficient, using the same lexicographic convention throughout.
+If $|m_{\nu,0}|>2\sum_{w\in W_\nu}|m_{\nu,w}|$, use the sign of the constant.
+With zero constant and a single pair, use the sign of $m_{\nu,w}$ times a common binary choice for that cosine, shared across all occurrences of $w$.
+Allow either sign independently in every other case. These lists include the actual signs at nonzero entries. Deleting zero entries cannot increase variation.
+
+\textbf{Orders.}
+Translate and scale the real parts to $(0,x,y,1)$, reversing the order if necessary. Reversal preserves variation. The forms to order are
+$L_\nu=\nu_2x+\nu_3y+\nu_4$. Their pairwise equalities give the lines in the table after removing duplicates and empty equalities. Two different vectors cannot give identical forms since the coordinate sum is fixed.
+On each line, sort the distinct intersection points with the other lines. Sample every intervening open interval and each unbounded end. For a line with no cuts take any one point. Order the forms on either side of a sample by sorting first by value there and then by derivative in one of the two normal directions. This gives the two strict orders for sufficiently small displacements. Every open region borders such an interval, and every strict order describes a convex region. Independently, inserting a line meeting the earlier lines in $r$ distinct points adds $r+1$ regions. This checks the number of orders.
+
+At a tie, a sufficiently small generic perturbation only orders each tied block internally. Replacing a block by the sum of its coefficients cannot increase sign variation, since a nonzero sum has the sign of at least one summand. A zero sum deletes the block. Thus it suffices to maximize over the strict orders and the permitted sign lists. The program \texttt{rechecks/columns.py} uses rational arithmetic for all samples and compares the number of orders with the line insertion count. It computes the last row by counting adjacent unequal signs in every combination. If the specialized determinant vanishes identically, the earlier two-zero bound suffices. In particular, the bound 21 for the word $0123$ holds without any arithmetic assumptions on the real parts or coefficients.
+
+\section{Algebraic parameters}
+\subsection{The grid case without the Schanuel inequality}
+Let $a_j\in\Z$ and $b_j=\omega d_j$ with $d_j\in\Z$ and $\omega$ real algebraic. The one-frequency case follows from Rolle's theorem as above. Assume at least two frequencies and put $P(U,Z)=\sum c_j U^{a_j}Z^{d_j}$. At a nonzero real root put $u=e^t$ and $z=e^{i\omega t}$. If the reflected resultant is nonzero, it gives a nonzero Laurent polynomial over $\overline{\Q}$ vanishing at $u$. If it is identically zero, the lemma gives a binomial product. At a zero we then have $u^p z^q=d$ for some $p\ne0$ and algebraic $d\ne0$, obtained from ratios of the coefficients. Absolute values give $u^p=|d|$. Thus in either case $u$ is algebraic.
+
+Since $u>0$ and $u\ne1$, the Gelfond--Schneider theorem makes $z=u^{i\omega}$ transcendental. Hence $P(u,Z)$ must be identically zero, which is precisely (1). Conversely (1) implies $f(t)=0$. This proves the nonzero-root criterion in the grid case. Dividing all exponents by a common positive scale corresponds to rescaling $t$.
+
+\subsection{Removing the grid restriction}
+We specify the external input. For $n\le6$ and $\Q$-linearly independent $w_1,\ldots,w_n\in\C$, use
+\[
+ \operatorname{trdeg}_{\Q}\Q(w_1,\ldots,w_n,e^{w_1},\ldots,e^{w_n})\ge n. \tag{3}
+\]
+The \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel.lean}{formal declaration} covers all finite $n$. See \href{https://math.mit.edu/~drew/schanuel/}{Sutherland's verification report} for the scope of the checks. The argument here uses (3) as an external theorem. Its application to the present problem is a separate mathematical step. For the coprimality argument see also \href{https://doi.org/10.4230/LIPIcs.ICALP.2016.100}{Chonev, Ouaknine and Worrell, Proposition 5 and Theorem 7}, and their \href{https://doi.org/10.1145/3603543}{journal article}.
+
+Subtract $a_1+i b_1$ from all exponents. Choose $\Z$-bases $A=(A_1,\ldots,A_r)$ and $B=(B_1,\ldots,B_s)$ for the additive groups generated by the resulting real and imaginary parts, respectively. These groups are finitely generated and torsion-free. Write $a_j-a_1=A\cdot u_j$ and $b_j-b_1=B\cdot v_j$. We have $n=r+s\le2(k-1)\le6$. Set
+\[
+ X_h=e^{A_ht},\qquad Y_l=e^{iB_lt},\qquad
+ P(X,Y)=\sum_j c_j X^{u_j}Y^{v_j}.
+\]
+All $u_j$ are distinct. Suppose $t\ne0$ is a real root. The $n$ logarithms $A_h t,i B_l t$ are $\Q$-linearly independent by separation of real and imaginary parts. They lie in $\overline{\Q}(t)$, so (3) gives transcendence degree at least $n-1$ for $(X,Y)$ over $\overline{\Q}$. Evaluation at this point therefore has a prime kernel of height at most one in the Laurent polynomial ring over $\overline{\Q}$. Since it contains the nonzero polynomial $P$, it has height one and is generated by an irreducible factor $H$. Coefficient conjugation with inversion of the $Y$ variables preserves this kernel. Hence $H^\#$ is associated to $H$.
+
+We claim that, up to a monomial, $H$ depends only on $X$. Suppose it involves two different $Y$ exponents. Choose integral linear forms $\alpha$ and $\beta$ on the two exponent lattices and specialize by
+\[
+ X^uY^v\longmapsto U^{\alpha(u)} Z^{\beta(v)}.
+\]
+Require $\alpha$ to distinguish the $u_j$, and to preserve every nonzero difference $u_i+u_j-u_l-u_m$ as nonzero. Require $\beta$ to preserve the analogous differences of the $v_j$. Require both maps to distinguish distinct projections in the support of $H$. Only finitely many proper rational hyperplanes are excluded, so such integral maps exist. The specialized $H$ still involves $Z$ up to a monomial and divides both the specialized $P$ and its reflection. The lemma gives a parallelogram and a coefficient identity. Our choices ensure the same vector equalities hold before specialization. The identity of coefficients is unchanged, so $P$ itself is a monomial times a product of two binomials.
+
+Every irreducible Laurent factor of a binomial over $\overline{\Q}$ is a primitive binomial. Write the direction of $H$ as $(u,v)$. Then $u\ne0$ because the two edges have nonzero horizontal projections, and $v\ne0$ by assumption. But $(u,v)$ is not parallel to $(u,-v)$, contradicting association with $H^\#$. This proves the claim. Since a factor in the $X$ variables divides each coefficient of $P$ regarded as a Laurent polynomial in $Y$, evaluating $H=0$ now gives (1).
+
+\subsection{Multiplicity}
+If (1) holds, every frequency group has at least two terms. With at least two groups and $k\le4$, there must be two groups of two. Write $f=e^{ibt}p(t)+e^{idt}q(t)$, where $b\ne d$ and each of $p,q$ has two distinct real exponents. Each has at most one real root, which is simple. If they share a nonzero root $t_0$, then $e^{\Delta t_0}$ is algebraic for the nonzero real exponent difference $\Delta$ of the first pair. The phase $e^{i(b-d)t_0}$ is transcendental by Gelfond--Schneider.
+
+For the general case one must also check the derivative ratio. Write $\Delta'$ for the second difference. The quotient $\Delta'/\Delta$ is rational, since otherwise the algebraic value $e^{\Delta't_0}$ would contradict Gelfond--Schneider. Furthermore, if the derivative of $f$ vanished at $t_0$, substitution of the two binomial cancellations would give
+\[
+ e^{(\gamma+i(b-d))t_0}=d_0
+\]
+for a real algebraic difference $\gamma$ of exponents from the two groups and a nonzero algebraic constant $d_0$. The exponent $(\gamma+i(b-d))/\Delta$ is algebraic and nonreal, so the last equation is impossible by the same theorem. Thus $t_0$ is simple.
+
+If the origin is a root as well, $p(0)=-q(0)\ne0$. Within each pair the coefficient ratio is negative real. Divide by $p(0)$ so all four coefficients are real and $p(0)=1$. The imaginary part of $f'(0)$ is $b-d\ne0$. If the only real root is the origin, its order is at most $k-1$ by invertibility of the Vandermonde matrix of the distinct exponents. The single-frequency case was proved separately. This proves Theorem A.
+
+\section{Sharpness and the limits of the hypotheses}\label{five}
+The polynomial $(e^t-2)(e^t-3)(e^t-4)$ has three simple real zeros. With two frequencies, $(e^t-2)(e^{(2+i)t}-1)$ has two. Four distinct frequencies can give a triple zero at the origin. Take
+\[
+ (\lambda_j)=(-8-8i,-2+4i,4-2i,0),\qquad(c_j)=(1,4,4,-9).
+\]
+The sums $\sum c_j\lambda_j^r$ vanish for $r=0,1,2$ and equal $1440-1440i$ for $r=3$. Criterion (1) excludes every other real zero.
+
+\textbf{A four-term exception at a transcendental frequency.}
+Let $b>1$ satisfy $b^3=b^2+b+1$. Put $\omega=\pi/\log b$,
+$S=1+b^2+b^4$, $T=b^2+b^4+b^6$, $R=b^6$, and consider
+\[
+ F(t)=e^{(3+i\omega)t}-S e^{2t}+T e^t-R.
+\]
+The coefficients are algebraic and the real exponents are consecutive integers. The frequency is transcendental since $b^{i\omega}=-1$ would contradict Gelfond--Schneider for algebraic $\omega$. The imaginary part forces $t=n\log b$, $n\in\Z$, and has nonzero derivative there. At even $n$, writing $u=b^n$, the real equation is
+$(u-1)(u-b^2)(u-b^4)=0$. At odd $n$ it is $H(u)=u^3+S u^2-Tu+R=0$. Reduction by $b^3-b^2-b-1=0$ gives $H(b)=0$. Also $H(1)=2$, $H(b^2)=2b^6$ and $H''(u)>0$ for $u>0$. The secant slopes on $[1,b]$ and $[b,b^2]$ have opposite signs. Strict convexity implies positivity outside $[1,b^2]$. Only $n=1$ is odd in the remaining range. Hence the four real zeros are simple and exactly $0,\log b,2\log b,4\log b$. This disproves the bound $k-1$ for unrestricted frequencies even with algebraic coefficients. It does not determine the best larger constant.
+
+\textbf{Five terms on a fixed interval.}
+For an arbitrary positive integer $N$, put $u=e^t$, $z=e^{100Ni t}$. The five terms
+\[
+ u^2z^2+4u^{-2}z^2+2uz^3+4u^{-1}z^3-4
+\]
+equal $(X+Y-2)(XY+X+Y+2)$ with $X=uz$, $Y=2z/u$. The first factor never vanishes since $u+2/u\ge2\sqrt2$. The second divided by $z$ is $4\cos(100Nt)+u+2/u$. On $[0,\pi/100]$ the offset is at most 3 and its derivative has absolute value at most 1. Each of the $N$ half-periods has endpoint values of opposite signs. A root can occur only where $|\cos(100Nt)|\le3/4$, a connected subinterval of each half-period on which the derivative of the cosine term dominates that of the offset. There is exactly one simple root per half-period. Thus both subclasses admit unbounded counts already at five terms.
+\section{Four terms with exactly seven simple real zeros}
+We now allow general complex exponents, still with distinct real parts. The following example needs no transcendence theorem.
+
+\textbf{Theorem C.} There is a sum of four pure exponentials with algebraic coefficients whose entire real zero set is
+\[
+                       \{0,\ \pm1,\ \pm4,\ \pm13\}.
+\]
+Every listed zero is simple. At integral arguments this gives a recurrence of order four with algebraic characteristic roots of distinct absolute values. In particular, seven is a lower bound for the optimal uniform constant in the unrestricted four-term problem.
+
+\subsection{Algebraic construction}
+Put
+\[
+ P(s)=3s^8-15s^6+24s^4-14s^2+3,\qquad
+ u+v=s,\qquad uv=s^2-2 .
+\]
+Choose the root of $P$ and the ordering of $u,v$ specified below. Choose $\alpha,\beta$ with $2\cosh\alpha=u$, $2\cosh\beta=v$ and put
+\[
+ H(t)=\sinh(\alpha t)\sinh\beta-\sinh(\beta t)\sinh\alpha .
+\]
+Both $e^\alpha$ and $e^\beta$ satisfy monic quadratic equations over the algebraic numbers. Consequently the four coefficients are algebraic. The root enclosures below ensure that neither hyperbolic sine in a coefficient vanishes and that
+$0<\Re\alpha<\Re\beta$. Thus the exponents have distinct real parts, and the sampled sequence has minimal order four by Vandermonde independence.
+
+Let $D_0(w)=0$, $D_1(w)=1$ and $D_{j+1}(w)=wD_j(w)-D_{j-1}(w)$. Then
+$D_j(2\cosh z)\sinh z=\sinh(jz)$. Reduce $D_j(w)$ modulo $w^2-sw+s^2-2$, writing the remainder as $h_j w+k_j$. The recurrence gives
+\[
+ h_{j+1}=s h_j+k_j-h_{j-1},\qquad
+ k_{j+1}=(2-s^2)h_j-k_{j-1}.
+\]
+In particular $h_1=h_4=0$ and $h_{13}=sP(s)$. This explains the choice of the polynomial. Hence $H$ vanishes at $1,4,13$, and oddness gives the other four zeros.
+
+\subsection{Isolating the parameters}
+The following pairs are real and imaginary numerators over $10^{16}$. The indicated radii are for disks in the complex plane.
+\[
+\begin{array}{c@{\quad}rrc}
+ &\Re&\Im&\text{radius}\\ \hline
+ s_0&-6878092669074537&1516663511952960&10^{-12}\\
+ u_0&-16346853125352782&152201352565936&10^{-10}\\
+ v_0&9468760456278244&1364462159387024&10^{-10}\\
+ a&132057395066882&25274562344579303&10^{-9}\\
+ b&773099065628603&10792080187140510&10^{-9}
+\end{array}
+\]
+The centers have $|P(s_0)|<2\cdot10^{-14}$ and $|P'(s_0)|>1$. On $|z|\le1$ we have $|P''(z)|<2000$. On the first circle the linear part $P'(s_0)(z-s_0)$ therefore dominates the constant and the Taylor remainder together. Rouch\'e's theorem gives exactly one root $s$ inside.
+
+For $w_0=u_0,v_0$, direct substitution gives
+$|w_0^2-s_0w_0+s_0^2-2|<2\cdot10^{-14}$ and $|2w_0-s_0|>1.9$.
+Changing $s_0$ to $s$ changes the value by at most $4\cdot10^{-12}$, since $|w_0|<2$ and $|s_0|,|s|<1$. The same linear comparison gives one root in each indicated disk. For $(c,w_0)=(a,u_0),(b,v_0)$ one has
+\[
+ |2\cosh c-w_0|<2\cdot10^{-14},\qquad
+                    0.55<|\sinh c|<0.96 .
+\]
+On the last two disks $|2\cosh z|<3$. Thus even with the uncertainty $10^{-10}$ in the target the linear term dominates on both circles, proving existence and uniqueness of the indicated $\alpha,\beta$. These inclusions give
+\[
+\begin{gathered}
+ 0.013<\Re\alpha<0.014,\qquad 0.077<\Re\beta<0.078,\qquad
+ |\alpha|<2.6,\quad |\beta|<1.2,\\
+ 0.54<|\sinh\alpha|<1,\qquad |\sinh\beta|<1.
+\end{gathered}
+\]
+For $t\ge30$ the modulus of the first product in $H$ is at most $e^{0.014t}$. That of the second is at least
+$0.54\,(e^{0.077t}-e^{-0.077t})/2>0.26e^{0.077t}>e^{0.014t}$.
+Thus no zero occurs in either tail.
+
+\subsection{A finite certificate on the compact interval}
+Here are the details for reproducing the remaining inequalities with the accompanying \texttt{rechecks/seven.py}. Write $H_0$ for the expression using $a,b$. For $0\le t\le30$, along the straight parameter segments the hyperbolic functions at the two scaled arguments have modulus at most $2$ and $11$, respectively, by $|\cosh z|,|\sinh z|\le e^{|\Re z|}$. At the unscaled arguments the sines have modulus less than one and the cosines less than two. Differentiation therefore gives
+\[
+ |H'(t)|<20,\quad |H''(t)|<30,\quad
+ |H(t)-H_0(t)|<10^{-6},\quad |H'(t)-H_0'(t)|<10^{-5}.
+\]
+For example the sum of the parameter derivative bounds for $H$ is at most $30(2+11)+2(2+11)$. For $H'$ it is at most $(1+30\cdot2.6)(2+11)+2\cdot2.6(2+11)$.
+
+At each of $0,1,4,13$ a component of $H_0'$ has absolute value exceeding $0.34$ in the calculation. The corresponding component of $H'$ retains its sign within $1/256$ of that point since $30/256+10^{-5}<0.34$. The known zero is simple and unique in this neighborhood. Starting with the thirty closed unit intervals in $[0,30]$, accept any interval wholly in such a neighborhood. Otherwise at its midpoint $m$, with half-length $r$, test whether the computed real or imaginary part of $H_0(m)$ has absolute value exceeding $20r+10^{-5}$. Success excludes a zero by the derivative bound. Bisect all undecided intervals. This gives 1028 intervals excluded by the midpoint test and seven covered by monotonicity. The largest endpoint denominator is 8192. The intervals cover the whole half-interval including their endpoints.
+
+\textbf{Rounding bounds.}
+The program uses integers in units of $10^{-100}$ and rounds each component down after division. All centers and midpoint arguments are exact on this grid. For $|z|<85$ the degree-400 Taylor polynomial for $e^z$ has error below $2\cdot85^{401}/401!<2\cdot10^{-60}$. Its nested evaluation by $p\gets1+zp/j$ for $j=400,\ldots,1$ starts with $p=1$. Each local rounding has modulus below $2\cdot10^{-100}$, giving total rounding below $2e^{85}10^{-100}<10^{-55}$. The polynomial checks at $s_0$ have fewer than twenty rounded operations with $|s_0|<1$. In the remaining hyperbolic products each factor has modulus below 12, and fewer than twenty further operations suffice for any tested value. Even allowing an error factor of 30 per operation gives absolute error below $10^{-22}$. The program uses the larger coordinate magnitude as a lower bound and the sum of magnitudes as an upper bound, with the slack shown above. This completes the certificate.
+
+The construction is outside the real-characteristic-root setting of \href{https://mathreports.ca/article/zeros-of-a-real-linear-recurrence-of-degree-ngeq-4/}{Hagedorn} and \href{https://arxiv.org/pdf/2612.23443\#page=10}{Rajaei, Theorems 9--10}. Distinct moduli alone do not give the corresponding $2k-3$ bound. The example establishes no maximality claim.
+
+\end{document}

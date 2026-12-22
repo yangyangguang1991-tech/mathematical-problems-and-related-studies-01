@@ -1,0 +1,4 @@
+parity checkpoints 40 (1625, 909, 1815)
+parity checkpoints 41 (1710, 958, 1912)
+last label count 4095 2287
+round trips through 34 [3192, 7952]

@@ -1,0 +1,1 @@
+417 auxiliary intervals, strict cover of [48,480], cubic exponent 45/22

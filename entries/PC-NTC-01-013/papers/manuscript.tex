@@ -1,0 +1,260 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Maximal fibers of four arithmetic functions},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-013}{PC-NTC-01-013}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Maximal fibers of four arithmetic functions\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For two functions defined by least common multiples and two defined by ordinary products we give upper bounds for the largest fiber. A weighted sieve is applied after fixing the large part of each neighboring integer. The difference between requiring a prime to occur and prescribing its total exponent gives two different secondary terms.\par\medskip
+
+\section*{Statement}
+Let $f$ be Carmichael's function $\lambda$, $F(n)=\operatorname{lcm}_{p\mid n}(p-1)$, Euler's totient $\varphi$, or the sum of positive divisors $\sigma$. Each takes value one at 1. Set
+\[
+ M_f(X)=\max_{h\ge1}\#\{n\le X:f(n)=h\}.
+\]
+All logarithms are natural. Throughout $X$ tends to infinity. Write
+\[
+ L=\log X,\quad \ell=\log L,\quad a=\log\ell,\quad b=\log a,\quad
+ P=L/\ell^2,\quad I(v)=\int_0^v\frac{e^u-1}{u}\,du,\quad I(s_0)=\ell .
+\]
+The solution $s_0>0$ is unique by monotonicity. Put $\mu=I'(s_0)$ and let $\gamma$ be Euler's constant. Two integrations by parts on $[1,v]$ give
+\[
+ I(v)=\frac{e^v}{v}(1+1/v+O(v^{-2})),\quad
+ s_0=a+b+(b-1)/a+O(b^2/a^2),\quad
+ \ell/\mu=1+1/s_0+O(s_0^{-2}).
+\]
+For the middle estimate substitute the indicated expression into $s_0-\log s_0+1/s_0+O(s_0^{-2})=a$. The derivative of the explicit left side tends to one.
+
+Define
+\[
+ J_f(x)=\begin{cases}
+ \log\max(1,e^x-1)&f=\lambda,F,\\
+ \log\max_{j\ge0}(x^j/j!)&f=\varphi,\sigma ,
+ \end{cases}\quad
+ C_f=\int_0^\infty\frac{J_f(x)-x\mathbf1_{x\ge1}}{x^2}\,dx .
+\]
+\textbf{Theorem.} With $D_0=16/5$, for all four functions,
+\[
+ \boxed{\displaystyle
+ \log M_f(X)\le L-\frac L\ell s_0+
+ P\left(-a^2+b^2+a+C_f s_0+3+\gamma+\log D_0+o(1)\right).}
+ \tag{1}
+\]
+For $\varphi$ and $\sigma$ the same bound holds for $\max_{h\le X}\#\{n\ge1:f(n)=h\}$. The constants are
+\[
+ C_\lambda=C_F=-1-\log\log2+\int_{\log2}^\infty\frac{dx}{x(e^x-1)},
+ \qquad C_\varphi=C_\sigma=\gamma-2 .
+\]
+Indeed both $J_f$ vanish near zero and differ from $x$ by $O(\log(2+x))$ at infinity, using Stirling's formula for the maximizing index $\lfloor x\rfloor$ in the second case. Integrate by parts up to $R$ to get $C_f=\lim_{R\to\infty}(-1+\int_0^R J_f'(x)\,dx/x-\log R)$. For the first case the derivative above $\log 2$ is $1+1/(e^x-1)$. For the second it is $\lfloor x\rfloor/x$ off the integers. Summing on unit intervals gives the stated values.
+
+\textbf{Context.} The starting estimates include \href{https://math.dartmouth.edu/~carlp/PDF/paper25.pdf\#page=10}{Pomerance, Selfridge and Wagstaff, Lemma 2} for $F$ and \href{https://math.dartmouth.edu/~carlp/PDF/paper32.pdf\#page=5}{Pomerance, (15) and (16)} for $\lambda$ and $\varphi$. For $\varphi,\sigma$ see \href{https://arxiv.org/pdf/2401.04073\#page=1}{Akande, Theorem A and the discussion of earlier work}. \href{https://www.pollack-math.net/smalllambda.pdf}{Pollack, Theorem 1.1} counts the full range $\lambda(n)\le y$ with $n\le x$. The method below retains the implicit saddle $s_0$ and estimates a single fiber by accounting for the occurrences of each large prime. It gives no matching lower estimate.
+
+\section*{A weighted estimate for the smooth factor}
+Let $w=\log y=\ell+O(a)$, $\alpha=1-v/w$ with $v=s_0+O(a^2/\ell)$, and define
+\[
+ B_y(\alpha)=\prod_{q\le y}(1-q^{-\alpha})^{-1},\qquad
+ \mathcal B=\prod_{q\le y}\sum_{j=0}^{e_q}q^{-j\alpha},
+ \qquad e_q\in\{0,1,\ldots,\infty\}.
+\]
+Letters $p,q$ denote primes. A permitted $m$ has all prime factors at most $y$ and valuations bounded by $e_q$. Uniformly for $v'=s_0+O(1)$,
+\[
+ \log B_y(1-v'/w)=\log w+\gamma+I(v')+o(1). \tag{S1}
+\]
+Indeed at $v'=0$ use Mertens' product. Higher prime powers change the logarithm by $O(v'/w)$ by comparison with $\sum_q(\log q)q^{-3/2}$. For first powers integrate $(e^{v'u/w}-1)$ against $\sum_{q\le e^u}1/q=\log u+C+O(u^{-2})$ from $\log2$ to $w$, using the prime number theorem with remainder. The main integral is $I(v')+O(v'/w)$. The error is
+$O(v'/w+e^{v'}/w^2+(v'/w)\int_{\log2}^w e^{v'u/w}u^{-2}du)=o(1)$
+by splitting at $w/2$ and using $e^{v'}\ll a\ell$.
+
+\textbf{Smooth factor lemma.} Suppose $\log(B_y(\alpha)/\mathcal B)=O(a^2)$.
+Let $d\ge1$ have no prime divisor at most $y$ and $\log d\le\ell^{7/4}$. For either sign,
+\[
+ \sum_{\substack{m\ {\rm permitted}\\dm\pm1\ {\rm prime}}} m^{-\alpha}
+ \le (16/5+o(1))\mathcal B/\ell^2 . \tag{S2}
+\]
+The errors are uniform for fixed constants in the hypotheses. The same conclusion holds with $(dm\pm1)^{-\alpha}$ on the left and $d^{-\alpha}\mathcal B$ on the right. We give the sieve details since a bound for the unweighted sum of progression errors must suffice.
+
+\textit{Concentration.} Write $\xi=\ell^{-1/8}$. Even without the caps the mass outside
+\[
+ |\log m-w\mu|\le \xi\ell^2 \tag{S3}
+\]
+is at most $B_y(\alpha)\exp(-c\ell^{3/4})$ for an absolute $c>0$. Apply exponential Markov bounds to the two tails with shifts $\pm c_0\xi/w$ in the exponent. By (S1) the log moment after centering is $O(c_0\xi a^2+c_0^2\xi^2\ell)+o(1)$ since $I'(v)=\mu+O(a^2)$ and $I''(v+O(\xi))\ll\ell$. The negative term is $-(1+o(1))c_0\xi^2\ell$, which dominates for sufficiently small fixed $c_0$. Within (S3), $\log m\sim\ell^2$ uniformly. Thus only even $m$ can contribute there. If $e_2=0$ the lemma follows already. The change in the weight for the second assertion is asymptotically exact on (S3) and costs a factor at most two off it.
+
+\textit{Local restrictions.} Normalize all $y$-smooth integers by the weights $m^{-\alpha}/B_y(\alpha)$. Prime exponents are independent geometric variables. Among even integers the violated cap at $q$ is divisibility by $c_q=q^{e_q+1}$ for finite $e_q$. Its conditional probability is $c_q^{-\alpha}$ at odd primes and $2^\alpha c_2^{-\alpha}$ at 2. Their sum is $O(a^2)$ since $\sum c_q^{-\alpha}\le\log(B_y/\mathcal B)$. Drop the conditions with $c_q>y^2$ at probability cost $O(y^{1-2\alpha})$. For the others replace their joint avoidance indicator by
+\[
+ V(m)=\sum_{\substack{J\ {\rm subset\ of\ retained\ primes}\\ |J|\le h}}
+ (-1)^{|J|}\mathbf1_{\operatorname{lcm}_{q\in J} c_q\mid m},
+ \qquad h=2\lceil a^4\rceil .
+\]
+This weight is nonnegative and majorizes the indicator by the even Bonferroni inequality. For $j$ violations its excess is at most $\binom j{h+1}$, with expectation at most $(O(a^2))^{h+1}/(h+1)!$. Thus the mean absolute discrepancy from the original indicator is $o(e^{-A a^2})$ for every fixed $A$. In the expansion on even $m$ the divisibility requirements are $m=un$ with $u=\operatorname{lcm}(2,\{c_q:q\in J\})$. We have $\log u=O(a^4\ell)$ and $\sum_J u^{-\alpha}\le\exp(O(a^2))$ by independence.
+
+\textit{Progression errors.} Fix small $\epsilon>0$, put $\theta=5/8$, $D=\exp((\theta-2\epsilon)\ell^2)$ and $Z=\sqrt D$. For odd squarefree $f\le D$ define $S_f$ as the sum of $m^{-\alpha}V(m)$ over even $y$-smooth $m$ in (S3) with $f\mid dm\pm1$. Then
+\[
+ S_f=\frac1{\varphi(f)}
+ \sum_{\substack{m\ {\rm even},\ P^+(m)\le y,\ (dm,f)=1\\ m\ {\rm in}\ \text{(S3)}}}
+ m^{-\alpha}V(m)+E_f,\qquad
+ \sum_f |E_f|\ll_\epsilon B_y(\alpha)\exp(-c_\epsilon\ell/a^2).
+ \tag{S4}
+\]
+Here $P^+(1)=1$. In a term $m=un$ with $(du,f)>1$ both contributions vanish. Otherwise use the class $\mp(du)^{-1}\bmod f$ for $n$. At every endpoint $x$ in (S3), $\log(x/u)\sim\ell^2$, $\log(du)=o(\ell^2)$, $D\le(x/u)^{\theta-\epsilon}$ and $(\log(x/u))^C\le y\le(x/u)^{1/C}$ for any fixed large $C$. Thus \href{https://arxiv.org/pdf/2505.00653v2\#page=38}{Pascadi, Theorem 6.4} applies with numerator $\mp1$, denominator $du$ and parameter $A=0$. Its error summed over moduli is $\ll\Psi(x/u,y)\exp(-c_\epsilon\ell/a^2)$ since $\log(x/u)/\log y\sim\ell$. Here $\Psi$ counts smooth integers. In partial summation use
+\[
+ x^{-\alpha}\Psi(x/u,y)\le u^{-\alpha}B_y(\alpha),\qquad
+ \alpha\int_0^\infty x^{-1-\alpha}\Psi(x/u,y)\,dx=u^{-\alpha} B_y(\alpha).
+\]
+The sum over $J$ is absorbed by reducing $c_\epsilon$. One may use half-open intervals throughout, with left limits at a closed lower endpoint.
+
+\textit{Selberg weights with restricted support.} Let $\mathcal D$ be the odd squarefree $j\le Z$ with $\omega(j)\le\lceil a^2\rceil$. For real coefficients $\lambda_1=1$, $|\lambda_j|\le1$ supported there, majorize the prime indicator on (S3) by
+$(\sum_{j\mid dm\pm1}\lambda_j)^2$, since $dm\pm1>Z$. In the expansion each $f=[j,k]$ occurs at most $3^{\omega(f)}\le3^{2\lceil a^2\rceil}$ times. This factor is absorbed in (S4). In its main term undo the Bonferroni truncation and extend (S3) to all even permitted $m$. The absolute error is $o(\mathcal B/\ell^2)$ by the preceding estimates and $\sum_{f\le D}1/\varphi(f)\ll\log(2D)$, using $f/\varphi(f)=\sum_{j\mid f}\mu_{\rm M}(j)^2/\varphi(j)$ with $\mu_{\rm M}$ the M\"obius function.
+
+The even mass $M$ is at most $2^{-\alpha}\mathcal B$ by the truncated geometric law. Conditional on this mass, write $r_q'$ for the probability of $q\mid m$ at each odd prime. Then $0\le r_q'\le q^{-\alpha}$ and it vanishes for $q>y$. Independence gives the main quadratic form
+\[
+ M\sum_{j,k\in\mathcal D}\lambda_j\lambda_k g([j,k]),\qquad
+ g(q)=\mathbf1_{q\nmid d}(1-r_q')/(q-1),
+\]
+with multiplicative extension to squarefree integers. Delete from $\mathcal D$ all multiples of primes with $g(q)=0$, assigning zero coefficients there. This leaves a divisor-closed set $\mathcal D'$. Put $h(q)=g(q)/(1-g(q))$, extended multiplicatively, and $G=\sum_{j\in\mathcal D'}h(j)$. To see the optimal value directly, divide out $M$. The form becomes
+\[
+ \sum_{r\in\mathcal D'} h(r)^{-1}
+ \left(\sum_{j\in\mathcal D',\,r\mid j}\lambda_j g(j)\right)^2
+\]
+by expanding $1/g((j,k))$. Prescribe the inner sums to be $\mu_{\rm M}(r)h(r)/G$. M\"obius inversion gives $\lambda_1=1$ and absolute coefficient
+\[
+ \frac{\prod_{q\mid j}(1+h(q))}{G}
+ \sum_{\substack{jv\in\mathcal D'\\(j,v)=1}}h(v)\le1
+\]
+because every product of $v$ with a divisor of $j$ belongs to $\mathcal D'$, without repetitions. The form has value $1/G$.
+
+Finally $G\ge(1/2+o(1))\log Z$. For the reference weights $1/\varphi(j)$ the sum on odd squarefree $j\le Z$ is asymptotic to $\tfrac12\log Z$. Indeed their Dirichlet series divided by $\zeta(1+s)$ has an absolutely convergent product near $s=0$ with value $1/2$, by cancellation of the first-order prime terms, and convolution with $1/n$ gives the claim. The omitted tail $\omega(j)>\lceil a^2\rceil$ costs $O(2^{-a^2}(\log Z)^2)$ by the Euler product with weights $2^{\omega(j)}$. Assign $h(q)=0$ at deleted primes. Replacing the reference factors by $h(q)$ loses at most
+\[
+ O(\log Z)\sum_{q\le Z,\ q>2}
+ \left(\frac1{q-1}-h(q)\right)_+
+ \ll(\log Z)\left(\sum_{q\mid d}\frac1q+
+ \sum_{q\le y}\frac{q^{1-\alpha}-1}{q(q-1)}\right)=o(\log Z).
+\]
+For this estimate decrease factors only, telescope the product and sum the remaining reference weights. The map $x/(1-x)$ has bounded derivative on $[0,1/2]$. The first sum is $O(\ell^{7/4}/y)$ and the second tends to zero by dominated convergence. Hence $M/G\le(1+o(1))\mathcal B/\log Z$. Let $\epsilon$ tend to zero after $X\to\infty$. This gives (S2) with $2/\theta=16/5$.
+\section*{Proof of the fiber bound}
+We use the preceding smooth factor lemma. To apply it define
+\[
+ \begin{gathered}
+ N_0=P\ell/\mu,\quad Z_*=N_0 e^{s_0},\quad t=\log Z_*,
+ \quad y=Z_*/\ell^2,\quad w=\log y,\\
+ c=1+\gamma+\log D_0,\quad s=s_0-(a+c)/\ell,\quad
+ \alpha=1-s/t .
+ \end{gathered}
+\]
+Then $t=\ell-2a+s_0+\log(\ell/\mu)$, $w=\ell+O(a)$ and $v=w(1-\alpha)=s_0+O(a^2/\ell)$ as required in (S1)--(S3). Moreover
+\[
+ \log B_{Z_*}(\alpha)=\ell+\gamma+1-c+o(1),\qquad
+ D_0 B_{Z_*}(\alpha)/\ell^2=(1+o(1))P .
+ \tag{2}
+\]
+This uses $I(s)=\ell-a+1-c+o(1)$ by Taylor expansion. We have $Z_*/t=(s_0+o(1))P$ since $\mu=(e^{s_0}-1)/s_0$. Keeping $\ell/\mu$ in $N_0$ matters for the constant term.
+
+\paragraph{Uniform size bounds.}
+It suffices to consider $n\le Y$ and $h\le Y$ with $Y=C X(1+L)$ for an absolute $C$. Indeed $\lambda,F,\varphi\le n$, $\sigma(n)\le n(1+\log n)$, and $n/\varphi(n)\le\omega(n)+1\ll1+\log n$ by bounding the $j$th prime below by $j+1$. The latter inequality implies $n\ll X(1+L)$ when $\varphi(n)\le X$, and $\sigma(n)\ge n$. For fixed $h$ in this range write $\mathcal Q=\{q>y:q\mid h\}$. Put $\eta=\ell^{-3/2}$, $r_q=q^{-\alpha}$. Uniformly,
+\[
+ \sum_{q\in\mathcal Q}q^{-\alpha+1/\ell}=O(a^2).
+ \tag{3}
+\]
+Indeed $\omega(h)\le(1+o(1))L/\ell$ by the prime number theorem applied to the smallest possible product. Thus the sum is bounded by that over $y<q\le4L$. On this interval $q^{1-\alpha+1/\ell}\ll a\ell$, and the reciprocal prime sum is $O(a/\ell)$ by partial summation. In (3) and below the positive shift is important for estimating a tail.
+
+\paragraph{Separating the prime powers.}
+For $p\parallel n$ let $\delta=1$ when $f=\sigma$ and $\delta=-1$ otherwise. Then $p+\delta\mid h$. Factor $p+\delta=dm$ into its part supported on $\mathcal Q$ and its $y$-smooth part. Call this prime factor regular if
+\[
+ \log d\le\ell^{7/4},\qquad |\log m-w\mu|\le \xi\ell^2,\qquad \xi=\ell^{-1/8}.
+\]
+Write $n=b_0g$ with $g$ the product of the $N$ regular primes and $b_0$ the product of all other prime powers, including every $p^j\parallel n$ with $j\ge2$. Put
+$A(b_0)=\#\{q>y:q\mid f(b_0)\}$.
+Over all possible exceptional parts for this $h$ we claim
+\[
+ \sum_{b_0} b_0^{-\alpha+\eta}\,2^{A(b_0)}\le\exp(o(P)).
+ \tag{4}
+\]
+For prime powers of exponent at least two the corresponding local sums together are $O(1)$, since the extra weight is at most
+$(p^j(1+\log(p^j)))^{\log 2/w}$ and $\alpha-\eta\to1$. For exceptional single primes the weight is $2^{\omega(d)}$. Dropping primality, their sum is bounded by twice the corresponding sum of
+$2^{\omega(d)}(dm)^{-\alpha+\eta}$.
+The unrestricted $d$-sum, even at exponent $-\alpha+1/\ell$, is $\exp(O(a^2))$ by (3). The part with $\log d>\ell^{7/4}$ thus gains a factor $\exp(-\tfrac12\ell^{3/4})$.
+By (S1) we have
+$B_y(\alpha-\eta)\le L\exp(O(a^2+\sqrt\ell))$
+since $\eta w=O(\ell^{-1/2})$. The proof of (S3) at this slightly shifted exponent still gives a relative loss $\exp(-c_1\ell^{3/4})$ outside the displayed interval, for some $c_1>0$. In the log moment bound the added term $O(\xi\sqrt\ell)$ is smaller than $\xi^2\ell$. The total single-prime sum is therefore $o(P)$. The Euler product upper bound proves (4) by subadditivity of $A$.
+
+\paragraph{Number of regular primes.}
+We have $\log p=w\mu+O(\xi\ell^2)$ for a regular prime. As $w\mu N_0=L(1+O(a/\ell))$, the upper bound $n\le Y$ implies $N\le N_0(1+O(\xi))$. We may also restrict to $N\ge N_0(1-C_1\xi)$ for a sufficiently large absolute $C_1$. Otherwise $\log g\le L-\xi L$. In counting by Rankin's inequality,
+\[
+ 1\le (Y/n)^\alpha(n/Y)^\eta
+ \le Y^\alpha n^{-\alpha} b_0^\eta \exp(-\eta\xi L).
+\]
+For fixed $N$ the unrestricted $\alpha$-weight of the regular products is at most $(2B_y(\alpha)\exp(O(a^2)))^N/N!$ by (3). Its logarithm is $O((1+a^2)P)$ uniformly for $N\le2P$ by Stirling's bound. Since $\eta\xi L=P\ell^{3/8}$, (4) makes this contribution negligible even after summing over $N$.
+
+\paragraph{Exact exponents versus presence.}
+Fix $b_0,N$ in the remaining range. Count ordered lists of regular primes and divide by $N!$. For prescribed $d$ the weight sum over each prime is at most
+$(D_0+o(1))B_y(\alpha)d^{-\alpha}/\ell^2$
+by (S2) without caps. Dropping distinctness after forming the ordered count can only increase the bound. For $q\in\mathcal Q$ let $j$ be its total exponent among the $N$ large parts. Its weight over allocations equals $\binom{N+j-1}j r_q^j$.
+For $f=\varphi,\sigma$ this $j$ is prescribed by $h/f(b_0)$, so use its maximum over $j\ge0$. For $f=\lambda,F$, every $q$ not covered by $f(b_0)$ must occur at least once. Its weight sum is $(1-r_q)^{-N}-1$. If already covered, the unrestricted sum is at most twice the maximum of one and this expression. Hence the weight of $g$ is at most
+\[
+ \frac{2^{A(b_0)}}{N!}
+ \left(\frac{(D_0+o(1)) B_y(\alpha)}{\ell^2}\right)^N
+ \prod_{q>y} W_f(N,r_q),\quad
+ W_f(N,r)=
+ \begin{cases}
+ \max(1,(1-r)^{-N}-1)&f=\lambda,F,\\
+ \max_{j\ge0}\binom{N+j-1}j r^j&f=\varphi,\sigma .
+ \end{cases}
+ \tag{5}
+\]
+Extending the product beyond the support of $h$ is valid because these factors are at least one.
+
+\paragraph{Local sum.}
+Uniformly for $N=N_0(1+O(\xi))$ we have
+\[
+ \sum_{q>y}\log W_f(N,r_q)=
+ N\log\!\frac{B_{Z_*}(\alpha)}{B_y(\alpha)}
+ + C_f Z_*/t+o(P). \tag{6}
+\]
+For $q>2Z_*$, $Nr_q\le 1/2+o(1)$ and the local factor is one. On $y<q\le2Z_*$ put $x=Nr_q=(Z_*/q)(1+O(\xi))$, since $\log(q/Z_*)=O(a)$ and $(1-\alpha)t=s$. In particular $x=O(\ell^2)$. In the first case $\log W_f=J_f(x)+O(x^2/N)$ by replacing $-N\log(1-r_q)$ by $x$ and using the bounded slope of $J_f$. In the second, the ratio of consecutive weights places a maximum at $\lfloor(N-1)r_q/(1-r_q)\rfloor$. Both maximizing indices, for this weight and for $x^j/j!$, are $O(1+x)$. The ratio of the two weights at such an index is $\prod_{i<j}(1+i/N)$, with log $O((1+x)^2/N)$. These errors sum to $o(P)$, also when replacing the Euler logarithms by $x$. Both $J_f$ are Lipschitz, so replacing $x$ by $Z_*/q$ costs $O(\xi a^2P)=o(P)$ by (3) applied to the whole interval.
+
+It remains to sum $J_f(Z_*/q)-(Z_*/q)\mathbf1_{q\le Z_*}$. On $[y,2Z_*]$ this function of $q$ has total variation $O(\ell^2)$, so the prime number theorem with an arbitrary fixed inverse log saving replaces the sum by its integral against $dq/\log q$ with error $o(P)$. Substitute $x=Z_*/q$. Replacing the denominator by $t$ costs $O((a/\ell) Z_*/t)=o(P)$ by absolute integrability. Extending the integral from $x\le\ell^2$ to infinity costs $O((Z_*/t)a/\ell^2)=o(P)$. This proves (6).
+
+\paragraph{Optimization.}
+Use $1\le Y^\alpha n^{-\alpha}$ for the remaining products. Combining (4)--(6), including the $O(P)$ choices of $N$, gives
+\[
+ \log M_f(X)\le \alpha L+
+ N\left(1+\log\frac{D_0 B_{Z_*}(\alpha)}{\ell^2 N}\right)
+ +C_f s_0P+o(P)
+\]
+with the maximum over the indicated $N$. The middle term is $P+o(P)$ by (2). Finally
+\[
+ (1-\alpha)L=\frac{Ls_0}{\ell}+
+ P\left((2a-s_0-\log(\ell/\mu))s_0-a-c+o(1)\right).
+\]
+Use $(2a-s_0)s_0=a^2-(s_0-a)^2=a^2-b^2+o(1)$ and
+$s_0\log(\ell/\mu)=1+o(1)$ to obtain (1).
+
+\paragraph{Checks.}
+The supplied code checks the local maxima, the distinction between required and optional occurrences and finite instances of the divisor restrictions. It also verifies the quadratic sieve identity with exact rational weights. The estimates in the theorem are asymptotic.
+\end{document}

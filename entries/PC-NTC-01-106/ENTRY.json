@@ -1,0 +1,47 @@
+{
+  "id": "PC-NTC-01-106",
+  "title": "Counting exact four- and five-point zero sets in a window",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Exponential sums and recurrence zeros"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "The paper counts distinct exact four-point and five-point sets in a finite window, separating the multiplicity patterns and orientations.",
+  "sources": [
+    {
+      "name": "mathreports.ca",
+      "identifier": "zeros-of-a-real-linear-recurrence-of-degree-ngeq-4",
+      "url": "https://mathreports.ca/article/zeros-of-a-real-linear-recurrence-of-degree-ngeq-4/"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2612.20482",
+      "url": "https://arxiv.org/abs/2612.20482"
+    },
+    {
+      "name": "pub.math.leidenuniv.nl",
+      "identifier": "art.pdf",
+      "url": "https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1999a/art.pdf#page=4"
+    },
+    {
+      "name": "DOI",
+      "identifier": "10.1112/blms/3.2.169",
+      "url": "https://doi.org/10.1112/blms/3.2.169"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

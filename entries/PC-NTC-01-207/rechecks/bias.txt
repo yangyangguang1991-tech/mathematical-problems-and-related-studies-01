@@ -1,0 +1,5 @@
+Parity through 32768 and representations through t = 511
+Prime times square tests 8796
+Bias in 77246232513 77246232517 divided by 100000000000
+Shifted local factors checked
+Progression reductions 34892

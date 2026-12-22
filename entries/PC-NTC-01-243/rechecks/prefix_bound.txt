@@ -1,0 +1,4 @@
+scale 1000000000000000000000000000000000000 c floor 561459483566885169824143214790880786
+{"D": [2162722, 8771276], "J": [2070691, 3917105], "max_majorant_millionths": 9513515}
+{"exceptions": [0, 1, 2, 3, 4, 14, 20, 21], "floor_array_sha256": "a7a5b8fcefdb06e445885de83bc3ffde14fb70f16ac85e10a24f982f27bf28e2", "index": 8192, "last": 8194, "min_gap_floor_scaled": 14866460232178723104094330160}
+absolute deviation identity verified

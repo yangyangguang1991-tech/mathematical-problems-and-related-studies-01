@@ -1,0 +1,323 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,fancyhdr,hyperref,booktabs}
+\definecolor{ink}{HTML}{162C46}\definecolor{teal}{HTML}{006963}\definecolor{blue}{HTML}{154E81}
+\definecolor{light}{HTML}{ECF5F4}
+
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}\newcommand{\B}{\mathcal B}\newcommand{\G}{\Gamma}
+\newcommand{\trd}{\operatorname{trdeg}}\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sec}[1]{\section{#1}}
+\newcommand{\thm}[1]{\noindent{\bfseries\color{teal}#1}\quad}
+\newcommand{\refline}[2]{\par\noindent\href{#1}{#2}\quad}
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{ntc}{HTML}{195955}
+
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\setcounter{secnumdepth}{0}
+\definecolor{volink}{HTML}{195955}
+\hypersetup{colorlinks=true,linkcolor=volink,citecolor=volink,urlcolor=volink,pdfauthor={Yang-Guang Yang}}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Uniform bounds for common zeros of exponential polynomials and the threshold at order five},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-096}{PC-NTC-01-096} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-130}{PC-NTC-01-130} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-131}{PC-NTC-01-131} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-132}{PC-NTC-01-132}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Uniform bounds for common zeros of exponential polynomials and the threshold at order five\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For a coprime family with linear phases we give a bound for the number of common complex zeros in terms of total order. For constant coefficients and polynomial phases we bound the number of exceptions to a union of integer preimages. The bounds use the complex Schanuel theorem in its finite-tuple form. A norm argument allows arbitrary polynomial coefficients when the phases are multiples of one polynomial. For real zeros with distinct real parts of the exponents we obtain the explicit bound $3(13+32^{19457})$ through order four, using tuples of length at most 60. At every higher order a direct construction gives unboundedly many real zeros.
+
+\Sec{1. Statements and hypotheses}
+Consider a family of $a\ge2$ nonzero functions
+\[
+ f_i(t)=\sum_{j=1}^{n_i}p_{ij}(t)e^{q_{ij}(t)},\qquad
+ N=\sum_i n_i,\qquad W=\sum_{i,j}(1+\deg p_{ij}).
+\]
+Here $p_{ij}\in\C[T]$ are nonzero and the $q_{ij}\in\C[T]$ have degree at most $D\ge1$, with $q_{ij}(0)=0$. Constant terms of phases have been absorbed into coefficients. Phases in one sum are distinct. Write $\Lambda=\sum_{i,j}\Z q_{ij}$ and
+\[
+                    F_i=\sum_j p_{ij}(T)X^{q_{ij}}\in\C[T][\Lambda].
+\]
+The group $\Lambda$ is finitely generated and torsion-free, so the ring is a polynomial ring in $T$ with additional Laurent variables. Units are $cX^\gamma$, $c\ne0$. Throughout the common-zero results assume the family is coprime, meaning there is no nonunit dividing every $F_i$. All common zeros in these results are counted without multiplicity.
+
+For $m\ge1$ let $\mathrm{SC}_m$ denote the assertion that, for $n\le m$ and any $\Q$-linearly independent complex numbers $z_1,\ldots,z_n$,
+\[
+           \trd_{\Q}\Q(z_1,\ldots,z_n,e^{z_1},\ldots,e^{z_n})\ge n .
+\]
+We write SC for the theorem at every finite length and invoke the external result stated precisely in Section 8. The last section specifies the external source and the scope of its verification. All applications below explicitly account for this input.
+
+\thm{Theorem A.} For linear phases ($D=1$), there are at most $\exp(\exp(71W))$ common zeros. For constant coefficients this can be replaced by $\exp(O(N^6\log N))$.
+
+\thm{Theorem B.} For constant coefficients and arbitrary $D$, there is a representation of the common zero set as a finite union of sets $Q^{-1}(\Z)$ with $1\le\deg Q\le\lfloor D/2\rfloor$, together with at most
+\[
+ D^2\operatorname{Bell}(N) A(N,R_*),\qquad R_*=(N-2)^2\max\{0,N-5+D(N-2)\}
+\]
+exceptional points. Here $\operatorname{Bell}(N)$ counts set partitions, $A(1,R)=1$, and $A(h,R)=(8h)^{4h^4(h+R+1)}$ for $h\ge2$. The number of preimage sets cannot be bounded in terms of $D,N$ alone, even for $D=2,N=4$.
+
+\thm{Theorem C.} Let $f(t)=\sum_{j=1}^{s}p_j(t)e^{\lambda_jt}$, with nonzero complex polynomials and pairwise distinct real parts of the complex $\lambda_j$. Put $k=\sum_j(1+\deg p_j)$. The total real multiplicity is bounded by $3(13+32^{19457})$ for $k\le4$. For every $k\ge5$ the number of distinct real zeros is unbounded even with exactly $k$ pure exponentials, nonzero integer coefficients and fixed distinct integer real parts. The upper bound uses only the specialization $\mathrm{SC}_{60}$ of the cited theorem. The construction is independent of SC.
+
+For each individual sum in Theorem C the extreme terms dominate at the two ends of the real axis, so the number of real zeros is finite. We address uniformity. The small-order estimate is deliberately coarse.
+
+\Sec{2. Rank at a fixed partition}
+Exclude all zeros of individual coefficient polynomials, at most $W-N$ points. A one-term expression now leaves no solutions. At any remaining common zero partition each sum into inclusion-minimal vanishing subsums by successively removing such a subsum. Each block has size at least two. Fix one partition $\B$ realized by a nonempty solution set $S$, and put $b=|\B|$.
+
+Choose a reference term in each block. Remove its exponential, retaining the polynomial coefficients. Let $b_1,\ldots,b_d$ be a $\Z$-basis of the lattice generated by all within-block phase differences. Then $1\le d\le N-b$. Each block has the form
+\[
+ F_B(T,X)=\sum_{j\in B}p_{Bj}(T)X^{u_{Bj}},\quad
+ u_{B0}=0,\quad \sum_{B,j}\Z u_{Bj}=\Z^d,\qquad
+ x(t)=(e^{b_j(t)})_{j=1}^d.
+\]
+Here 0 labels a reference term. The blocks have no common nonunit in the new Laurent ring. Any such divisor remains a nonunit upon inclusion in the original ring, since distinct monomials stay distinct and positive degree in $T$ is preserved. Multiplying each block by its removed monomial and adding recovers the original family.
+
+\subsection{The loss of one transcendence degree at every positive increment}
+Let $K$ contain the coefficients of the blocks and the basis polynomials, with $\kappa=\trd_{\Q}K<\infty$. We may take $\kappa\le W+Dd$. Process a finite list of solutions. For the points $t_i$ retained so far put
+\[
+ V=\operatorname{span}_{\Q}\{b_j(t_i):i,j\},\qquad E=K((t_i)_i,(x(t_i))_i).
+\]
+For a new point $t$, let $r$ be the increase in dimension after adjoining all $b_j(t)$ to $V$. Skip $r=0$. For every $r>0$ retain $t$. We claim
+\[
+                         \trd_E E(t,x(t))\le r-1.                 \tag{1}
+\]
+If $r=d$, the evaluation kernel over $E$ is a prime ideal containing all the blocks. It is nonzero. Height one would give a common irreducible divisor, since this Laurent polynomial ring is a unique factorization domain. It would remain a nonunit over $\C$, contradicting coprimality. Height at least two in $d+1$ variables proves (1) by the dimension formula.
+
+For $0<r<d$ the saturated lattice $L=\{v\in\Z^d:v\cdot b(t)\in V\}$ has rank $d-r$. Here $b(t)$ denotes the vector of basis values. For $0\ne v\in L$, $v\cdot b(T)$ is nonconstant by independence and the zero constant terms. Its value at $t$ belongs to $V\subset E$, making $t$ algebraic over $E$. Extend a basis of $L$ to a basis of $\Z^d$ and use its monomials as new coordinates. The first $d-r$ values are algebraic over $E$, since a positive power of each is a Laurent monomial in earlier values.
+
+At least one block has two or more distinct images of its support modulo $L$, because the union of the supports generates $\Z^d$ and each contains zero. In this block group terms by projection. After substituting $t$ and the first $d-r$ coordinates, no group coefficient can vanish. Otherwise a nonempty proper subsum would vanish at the given solution. Thus the remaining $r$ coordinates satisfy a nonzero Laurent polynomial relation over an algebraic extension of $E$. This proves (1).
+
+After $\ell$ positive increments, choose a rational basis from the retained values. Its elements and their exponentials lie in the resulting field. SC and (1) give
+\[
+                 \sum_i r_i\le \kappa+\sum_i(r_i-1),\qquad \ell\le\kappa.
+\]
+A contradiction would already occur at the first $\kappa+1$ retained points, so $\mathrm{SC}_{d(\kappa+1)}$ suffices. The scalar span over all of $S$ has dimension at most $d\kappa$, by applying this bound to all finite subsets.
+
+\subsection{Centering, including nonlinear phases}
+Fix $t_0\in S$. Put $t=t_0+cz$, choosing $c\ne0$ so the leading coefficient of $b_1(t_0+cz)-b_1(t_0)$ is 1. Use
+\[
+       \widetilde b_j(z)=b_j(t_0+cz)-b_j(t_0),\qquad
+       \widetilde x_j(z)=x_j(t)/x_j(t_0).
+\]
+Independence is preserved since the original phases have zero constant term. The affine substitution and multiplication of the Laurent coordinates by the nonzero constants $x_j(t_0)$ are ring isomorphisms. Divide each transformed block by its reference coefficient at zero, which is nonzero by the initial exclusion. Its reference constant term is now 1 and its constant terms sum to zero. The field generated by the transformed block coefficients and the new basis coefficients has transcendence degree
+\[
+                         \kappa\le W-2b+Dd-1.                       \tag{2}
+\]
+In particular the argument above bounds the scalar span of the centered phase values by $d\kappa$. For $D=1$ the first transformed phase is $z$, so the span of the differences $t-t_0$ also has dimension at most $d\kappa$. Constant factors of the original characters at $t_0$ will always be absorbed in the coefficients.
+
+\Sec{3. The unit equation and constant coefficients}
+We use \href{https://iris.unito.it/retrieve/handle/2318/1944876/1212223/Duke5.pdf\#page=27}{Amoroso and Viada, Theorem 6.2}. In any subgroup of $(\C^\times)^h$ of rank at most $R$, an equation $\sum_{j=1}^h c_j y_j=1$ with $c_j\ne0$ has at most $A(h,R)$ solutions with no vanishing nonempty subsum on the left. For $h=1$ this is immediate. Rank means the dimension after tensoring the group with $\Q$.
+
+Suppose the coefficients are constant. If $d=1$, at a solution all the blocks would have the common factor $X_1-x_1(t)$, impossible. Hence $d\ge2$. In the linear case (2) gives rank at most $R=(N-2)(2N-5)$ for the additive group generated by solution differences. The tuples of relative exponentials within each block, after removal of their values at $t_0$, belong to its homomorphic image. Divide each equation by the reference term and move it to the right. Minimality gives the required nondegeneracy. Every block contributes at most $A(|B|-1,R)$ choices. The product of these bounds is at most $A(N,R)$ since $\sum_B(|B|-1)^4\le N^4$. The relative exponentials determine $x(t)$ because their exponent vectors generate the whole lattice. A repeated vector at two different times would force all slopes to be integer multiples of the same complex number, contradicting $d\ge2$. Summing over partitions gives $\operatorname{Bell}(N) A(N,R)$, proving the smaller bound of Theorem A.
+
+For general $D$ use (2) with $W=N$, $b\ge2$ and $d\le N-2$. The centered vectors $b(t)-b(t_0)$ lie in a direct product of $d$ copies of a rational space of dimension at most $d\kappa$, so the multiplicative group generated by the coordinatewise quotients $x(t)/x(t_0)$ has rank at most $d^2\kappa\le R_*$. The same block argument bounds the number of vectors over all partitions by $\operatorname{Bell}(N) A(N,R_*)$. We examine the fibers in Section 5.
+
+\Sec{4. Linear phases with polynomial coefficients}
+Write $q_{ij}(t)=\lambda_{ij}t$ and identify phases with slopes. Let $L_0=\max\deg p_{ij}$. The single-term case is covered by the excluded coefficient zeros. Thus $W\ge N\ge4$. Fix a realized partition and $t_0$ as in (2). Its solution differences have rank at most $2W^2$.
+
+\subsection{Eliminating the coefficient variable}
+We first construct $0\ne H\in\C[\Lambda]$ vanishing at the exponential coordinates of all common zeros. Use any $F_i$ independent of $T$ if available. Otherwise view the $F_i$ as polynomials over the fraction field of $\C[\Lambda]$. They have no common root in its algebraic closure by Gauss's lemma. For each of the finitely many roots of $F_1$, the choices $c\in\C^a$ making $\sum_i c_iF_i$ vanish there form a proper linear subspace. Avoid their union as well as leading-coefficient cancellation. Use
+\[
+             H=\operatorname{Res}_T\bigl(F_1,\sum_i c_iF_i\bigr).
+\]
+This nonzero resultant belongs to the ideal of the two polynomials by the Sylvester matrix identity. Specialization therefore preserves the required vanishing even when a leading coefficient vanishes.
+
+Each determinant monomial is a product of a fixed number of entries, at most $2L_0$, involving at most $N$ slopes. Counting multisets bounds the number of terms in $H$ by
+\[
+              M=\max\left\{N,\binom{N+2L_0-1}{2L_0}\right\}.
+\]
+A monomial has no zeros. Otherwise fix one term and at each solution take a minimal vanishing subsum containing that term. Minimality among those containing it excludes any proper vanishing subsum by taking complements. There are at most $2^{M-1}$ choices. Normalize by the fixed term and absorb the exponential constants at $t_0$ into the coefficients. The relative characters of $t-t_0$ take values in a group of rank at most $2W^2$. Section 3 bounds the possible tuples. Each one fixes an equation $e^{\beta t}=\xi$ with $\beta\ne0$. Hence the solutions lie on at most $2^{M-1}A(M-1,2W^2)$ complex arithmetic progressions $t_*+\delta\Z$, $\delta\ne0$.
+
+\subsection{No progression consists entirely of common zeros}
+Suppose the contrary. In each expression group the terms with equal $e^{\lambda\delta}$. On putting $t=t_*+\delta n$ we have a sum of sequences $P(n)\alpha^n$ with distinct nonzero bases. They are linearly independent in the sense that a zero sum forces every polynomial to vanish. Indeed, on the space with one fixed base $\alpha$ and bounded degree, the forward shift minus $\alpha$ is nilpotent and the forward shift minus any other base is invertible. Annihilate all but one base in turn. Thus each group satisfies the polynomial identity
+\[
+                      \sum_{j\text{ in group}}p_{ij}(T)e^{\lambda_{ij}t_*}=0 .
+\]
+No group is a singleton. The subgroup $\Lambda\cap(2\pi\ii/\delta)\Z$ is therefore nonzero, say $\gamma\Z$. Within a group write $\lambda_{ij}=\lambda_0+m_j\gamma$. The Laurent polynomial $\sum_j p_{ij}(T)Y^{m_j}$ vanishes at $Y=e^{\gamma t_*}$. Restoring the removed monomials gives the common factor $X^\gamma-e^{\gamma t_*}$, a contradiction.
+
+\subsection{Counting intersections with the progressions}
+On a candidate progression the $i$th sequence is annihilated by
+$\prod_j(E-e^{\lambda_{ij}\delta})^{1+\deg p_{ij}}$, where $E$ is the shift. Its order is at most $w_i=\sum_j(1+\deg p_{ij})$. By \href{https://www.impan.pl/shop/publication/transaction/download/product/83761\#page=2}{Amoroso and Viada, Theorem 1.1}, its zero set, unless it vanishes identically, is a union of at most $C(w_i)=\exp(\exp(70w_i))$ arithmetic progressions, including singletons. Infinite one-sided progressions, if used, extend in both directions because each subsequence has an invertible recurrence.
+
+Ignore identically zero sequences. If a common zero belonged to a nontrivial progression for every remaining sequence, a common multiple of the steps would give a progression of common zeros through it. This was excluded above. Each common zero is thus a singleton in at least one list. There are at most $\sum_i C(w_i)\le C(W)$, since $C(x+y)\ge C(x)+C(y)$ for $x,y\ge1$. Including coefficient zeros gives the bound
+\[
+               W-N+\operatorname{Bell}(N)\,2^{M-1} A(M-1,2W^2) C(W).
+\]
+Here $M\le e^{2W}$ by the binomial bound and $L_0\le W-N$. For $W\ge4$, $\log A(M-1,2W^2)\le36W e^{10W}\le e^{12W}$ and $\log\operatorname{Bell}(N)\le W\log W\le e^W$. Bounding the logarithm of the display by $\log(1+W)+ e^W+e^{2W}+e^{12W}+e^{70W}$ proves Theorem A.
+
+\subsection{A common nonlinear polynomial in the phases}
+\thm{Theorem A$'$.} Suppose $q_{ij}=\lambda_{ij}h$ for a fixed polynomial $h$ of degree $m\ge1$, with $h(0)=0$. The coefficients may be arbitrary polynomials of degree at most $L$. With the same coprimality convention the total number of distinct common zeros is at most
+\[
+    m\exp\bigl(\exp(142(L+1)B)\bigr),\qquad B=\binom{N+m-1}{m}.
+\]
+In particular this conclusion does not require the coefficients to be polynomials in $h$.
+
+\textbf{Proof.} Identify the character lattice with the group of slopes by removing $h$ from each phase. Set $R=\C[Y][\Lambda]$ and $S=\C[T][\Lambda]$, with $Y=h(T)$. The extension is free of rank $m$ with basis $1,T,\ldots,T^{m-1}$ by division by $h(T)-Y$. Use the norm
+\[
+       H_{\mathbf a}=\operatorname{Norm}_{S/R}\Big(\sum_i a_i F_i\Big),
+                 \qquad \mathbf a\in\C^a ,
+\]
+the determinant of multiplication. Equivalently it is the product over the $m$ roots of $h(T)=Y$, counted with multiplicity, of the indicated linear combination. This identity follows by splitting the generic polynomial and then specializing, so it holds also at branch values. A nonzero combination has nonzero norm. Every norm vanishes at $(Y,X)=(h(t),(e^{\lambda h(t)})_\lambda)$ for every common zero $t$.
+
+The support of each norm is contained in the same set of at most $B$ sums of $m$ slopes. Each coefficient has $Y$-degree at most $L$. Indeed the resultant of $h(T)-Y$ and the combination is of degree at most $L$ in the coefficients of the first polynomial, and it differs from the norm only by a nonzero constant factor. The product description gives the support bound even if slopes coincide.
+
+No irreducible $\pi\in R$ divides all the norms. Otherwise reduce modulo $\pi$ and pass to an algebraic closure of the fraction field of $R/(\pi)$. At each of the finitely many roots $\tau$ of $h(T)=Y$ there, the condition $\sum_i a_iF_i(\tau)=0$ defines a linear subspace of $\C^a$. By the product formula their union is the whole space. One must be the whole space, so every $F_i$ vanishes at the same $\tau$. The kernel of the resulting map from $S$ is a prime over $(\pi)$, of height one by incomparability for integral extensions and injectivity of $R\to S$. As $S$ is factorial, this contradicts coprimality.
+
+Choose one nonzero norm. If it is a unit there are no common zeros. Otherwise take a linear combination of finitely many norms avoiding each of its irreducible factors, again excluding a finite union of proper linear subspaces. The two coprime polynomials so obtained have total order at most $2(L+1)B$ when evaluated as exponential polynomials of $Y$ with linear phases. They are nonzero as functions by independence of distinct exponentials over the polynomial ring, proved by the differential-operator argument of Section 6. If their supports generate a smaller lattice, a common nonunit there would remain a nonunit in $R$. Theorem A bounds the possible $Y$ and each has at most $m$ preimages. This proves the assertion.
+
+\Sec{5. Integer fibers for polynomial phases}
+Fix one vector $\xi$ from Section 3 and choose $\alpha_j$ with $e^{2\pi\ii\alpha_j}=\xi_j$. Because the coefficients are constant, every point in the fiber is a common zero. The fiber is defined by
+\[
+               P_j(t)=b_j(t)/(2\pi\ii)-\alpha_j\in\Z\quad(1\le j\le d).
+\]
+These polynomials are $\Q$-linearly independent modulo constants and $d\ge2$. We give details of the parametrization to keep track of the number of exceptional points. Compare \href{https://arxiv.org/pdf/2612.14963}{Yao, Proposition 3.5}.
+
+By L\"uroth's theorem $\C(P_1,\ldots,P_d)=\C(h)$ and $P_j=R_j\circ h$ with rational functions $R_j$. Move $h(\infty)$ to infinity by a fractional linear transformation. Every pole of any $R_j$ has all its preimages under $h$ at infinity, since $P_j$ is a nonconstant polynomial. Surjectivity on the projective line now implies that all $R_j$ and $h$ are polynomials. Set $m=\deg h$, $e=\max_j\deg R_j$. Then $me\le D$ and $\C(R_1(s),\ldots,R_d(s))=\C(s)$.
+
+We use the following plane intersection bound. A finite family of polynomials of degrees at most $b$ with no common nonconstant divisor has at most $b^2$ common points. A nonzero constant gives the empty set. Otherwise take one nonzero member and a linear combination of the family avoiding each of its finitely many irreducible factors. Such a choice avoids a finite union of proper subspaces. Apply B\'ezout's theorem to these two curves.
+
+If some $\sigma\in\operatorname{Aut}(\C/\Q)$ makes the family $R_j(s)-R_j^\sigma(v)$ have no common nonconstant divisor, each integral value of the vector at $s$ gives a common point $(s,\sigma(s))$. Thus we have at most $me^2\le D^2$ original points, all counted as exceptions.
+
+\subsection{Descent to rational coefficients}
+Otherwise, for every $\sigma$ choose a common irreducible curve. On it, both coordinates are nonconstant, since fixing one allows only finitely many choices of the other. In its function field,
+\[
+                 \C(s)=\C(R(s))=\C(R^\sigma(v))=\C(v).
+\]
+Thus $v$ is fractional linear in $s$ by multiplicativity of degrees under composition. It has no finite pole because $R^\sigma(v)=R(s)$. Write $v=a_\sigma s+b_\sigma$.
+
+First center a fixed component of degree $e$ by setting its coefficient of degree $e-1$ to zero through a translation of the common parameter. This transformation preserves the preceding relations with conjugate translations on the second coordinate. Comparing the coefficients of degree $e-1$ in this component forces $b_\sigma=0$ for every $\sigma$. The positive powers occurring across the components have greatest common divisor 1, since a common divisor $g>1$ would put $\C(R(s))$ inside $\C(s^g)$. Choose a nonzero coefficient $c_k$ for each such power and integers $n_k$ with $\sum kn_k=1$. For $c=\prod c_k^{n_k}$ the coefficient comparisons give $\sigma(c_k)=c_k/a_\sigma^k$ and $\sigma(c)=c/a_\sigma$. Replace $h$ by $ch$ and each $R_j(s)$ by $R_j(s/c)$. Every coefficient is now fixed by every $\sigma$, hence rational. Indeed an algebraic nonrational number has a different conjugate and a transcendental element can be moved using a transcendence basis. Both embeddings extend to automorphisms of $\C$ over $\Q$.
+
+Consequently $d\le e$ by independence modulo constants in the rational polynomial space, and $m\le D/d\le D/2$. The polynomials
+\[
+                         \frac{R_j(s)-R_j(v)}{s-v}
+\]
+have no common irreducible factor. Off the diagonal any common curve would give $s=v$ by rational recovery from the vector $R$, and the diagonal cannot be a common component because some derivative is nonzero. The same intersection bound gives at most $(e-1)^2$ parameters having another preimage. An integral vector with a unique preimage has rational parameter, as every automorphism fixes it.
+
+Clear the denominators of one nonconstant $R_j$, and let $L$ be the absolute value of its resulting leading coefficient. By the rational root theorem, any rational $s$ giving an integral vector lies in $L^{-1}\Z$. The condition $R(n/L)\in\Z^d$ depends only on $n$ modulo a common denominator $M$ of the coefficients of $R(X/L)$. Each admissible residue $a$ gives precisely the condition $(Lh(t)-a)/M\in\Z$. There are at most $m(e-1)^2\le D^2$ further points. This proves Theorem B after summing over vectors.
+
+\subsection{The number of branches}
+Take an odd squarefree $M>1$ and the functions
+\[
+                        e^{2\pi\ii t}-1,\qquad e^{2\pi\ii(t^2-1)/M}-1.
+\]
+After absorbing the constant in the second phase, the nonzero phases are independent and generate the lattice. The binomials involve different Laurent variables and are coprime. Their common zeros are the integers $n$ with $n^2\equiv1\bmod M$. There are exactly $2^{\omega(M)}$ such residue classes, with $\omega(M)$ the number of prime factors. Here $D=2$ forces every permitted preimage to be an arithmetic progression. Any progression contained in the set has integer step divisible by each $p\mid M$, since otherwise it would attain zero modulo $p$. It therefore covers only one class. Finitely many exceptions cannot cover any missing class. The exact minimum number of progressions is $2^{\omega(M)}$.
+
+\Sec{6. The real axis through order four}
+Each zero has multiplicity at most $k-1$ by uniqueness of the initial value problem for the order-$k$ differential operator $\prod_j(\partial_t-\lambda_j)^{1+\deg p_j}$. Group the terms by imaginary part as $f=\sum_\nu e^{\ii\nu t}g_\nu(t)$.
+
+A nonzero sum with real exponents and polynomial coefficients of total order $w$ has at most $w-1$ real zeros with multiplicity. To see this, rotate and take a nonzero real part, which preserves at least the original multiplicities. For real coefficients, remove one exponential and differentiate one more time than the degree of its coefficient. The term disappears, and the other polynomial degrees are preserved. Rolle's theorem with multiplicities and induction prove the bound, starting with one term.
+
+This settles one row. For two rows each real zero is a zero with at least the same multiplicity of $|g_1|^2-|g_2|^2$. Indeed for the corresponding modulated rows $A,B$ this difference is $\Re((A+B)\overline{(A-B)})$. The square at the smallest real exponent is unique, so the difference is nonzero. Its order is at most $k^2$ since $1+d_i+d_j\le(1+d_i)(1+d_j)$ for degrees $d_i,d_j$.
+
+Suppose at least three rows occur. In the conjugation-stable lattice generated by the slopes and their conjugates, form
+\[
+           P=\sum_j p_j(T)X^{\lambda_j},\qquad
+           P^\#=\sum_j\overline{p_j}(T)X^{\bar\lambda_j},
+\]
+where the bar on polynomials conjugates their coefficients. Every real zero is common to these two equations. If they are coprime, we can do better than inserting $W=2k$ into Theorem A. The following refinement counts real times by a single unit equation, even with one linear coefficient.
+
+\subsection{Reducing the rank for real times}
+First assume all coefficients constant. A zero with a vanishing proper subsum has a cancelling pair since $s\le4$. Each pair fixes at most one time by equality of moduli, so there are at most six such zeros. For the other zeros take the partition with one whole block in each of $P,P^\#$. If any exist, center at one of them. In (2) we have $d\le6$, $\kappa\le9$ and $d(\kappa+1)\le60$.
+
+Let $U$ be the rational span of the centered real times in the original variable. The scalar span estimated in Section 2 contains both $\rho U$ for some nonzero real $\rho$ and $\ii\sigma U$ for some nonzero real $\sigma$. Indeed it contains each slope difference times $U$ and its conjugate difference times $U$. Take a sum and a difference, using the distinct real parts and the presence of more than one row. The two spaces intersect trivially. Thus $2\dim_{\Q}U\le d\kappa$, giving rank at most 27. The tuples of relative characters in $P$ alone are in a homomorphic image of this additive group after centering. By distinct real parts their moduli recover the time. Section 3 now gives at most $6+A(3,27)$ distinct real zeros.
+
+Otherwise there are three terms on three rows, with one linear coefficient. Divide by its leading coefficient times the associated exponential. We obtain
+\[
+                   t+c+a e^{\lambda t}+b e^{\mu t},
+\]
+where $0,\Re\lambda,\Re\mu$ are distinct, as are $0,\Im\lambda,\Im\mu$. At most one real time has $t+c=0$. At every other zero both three-term blocks are minimal. The preceding argument gives $d\le4$, $\kappa\le7$, $d(\kappa+1)\le32$ and $\dim_{\Q}U\le14$. Taking the difference with the conjugate equation removes $t$ outside the exponentials and leaves
+\[
+ c-\bar c+a e^{\lambda t}-\bar a e^{\bar\lambda t}
+             +b e^{\mu t}-\bar b e^{\bar\mu t}=0.
+\]
+Omit a zero constant. Partition the remaining terms into minimal vanishing subsums. If a block contains two different real parts, its normalized tuple again determines the time. There are at most $2^5$ choices of such a block and at most $A(4,14)$ nondegenerate tuples per choice.
+
+In the remaining case the constant vanishes and each conjugate pair cancels separately. Both $a e^{\lambda t}$ and $b e^{\mu t}$ are real. At each possible pair of signs the original equation reduces to
+\[
+                  t+c\ \pm |a| e^{(\Re\lambda)t}
+                           \ \pm |b| e^{(\Re\mu)t}=0,
+\]
+with at most three zeros by the real-exponent estimate. There are at most twelve such times. Since $A(3,27)=24^{10044}<32^{19456}=A(4,14)$, allowing multiplicity at most three gives the stated bound in all coprime cases.
+
+\subsection{Reflection and the four vertices}
+Suppose there is a nonunit greatest common divisor $G$. At least one row of $P$ consists of a single term with constant coefficient, since $k\le4$. If all exponents of $G$ were on one row, it would divide every row of $P$ separately up to a monomial. The singleton row rules this out.
+
+The involution sends $G$ to an associate, so its exponent hull is horizontal-reflection symmetric up to translation. Indeed the support is finite and the translating vector has real part zero by comparing minimum real parts. The exponent hull of a product is the Minkowski sum of the hulls, since initial forms for every real linear functional multiply in a domain. The left and right extremal faces of $P$ are single points. Thus those of each factor are single points. The hull of $G$ has positive horizontal width, since otherwise it would be a vertical segment or a point. Its left and right vertices are on the symmetry axis. There are also vertices on both sides of the axis, so it has at least four edges. Every edge normal of $G$ persists in the sum. Hence $P$ has exactly four vertices with the same edge normals, and all its coefficients are constant.
+
+Translate the left vertex of $P$ to zero and normalize its coefficient. If necessary interchange $P$ and $P^\#$. Reflection of the edge directions at the two ends gives
+\[
+ P=1+aX^{ph+\ii h}+bX^{pj-\ii j}+cX^{W_0+\ii Y},\qquad
+ p>0,\quad h>j>0,\qquad
+ W_0=(p+q)h-qY=(p+q)j+qY
+\]
+for $q>0$. The strict inequality $h>j$ is possible because the real parts differ. We have $Y>0$ by subtraction, and $Y<h$ since $W_0>ph$.
+
+\subsection{The upper left edge}
+For the weight $x-py$ on $x+\ii y$, the initial form of $G$ is not a monomial and divides $1+aX^{ph+\ii h}$ and $1+\bar bX^{pj+\ii j}$. Write $ph+\ii h=m\eta$ with $\eta$ primitive in the lattice and $m>0$. Extend $\eta$ to a lattice basis. The first binomial splits into distinct linear factors in $X^\eta$, so the initial form of $G$ has a factor $X^\eta-\rho$.
+
+Use the multiplicative substitution $X^{x+\ii y}\mapsto u^{x-py}e^{yw}$, $u>0$. Divide the image of $G$ by its lowest power of $u$. As $u\downarrow0$ this converges uniformly on compact sets of $w$ to its initial form under substitution, with the weight removed. The latter is nonzero and nonconstant up to a monomial, since distinct exponents on a weight line have distinct imaginary parts. At a point $w_0$ with $e^{(\Im\eta)w_0}=\rho$ it has a simple zero, as it divides $1+ae^{hw}$. Rouch\'e's theorem supplies common zeros $w_u\to w_0$ of the substituted equations
+\begin{align*}
+ 0&=1+ae^{hw_u}+b u^{2pj}e^{-jw_u}+c u^{W_0-pY}e^{Yw_u},\\
+ 0&=1+\bar b e^{jw_u}+\bar a u^{2ph}e^{-hw_u}+\bar c u^{W_0+pY}e^{-Yw_u}.
+\end{align*}
+The leading binomial in the second line has a simple zero at $w_0$, so $w_u-w_0=O(u^{\min(2ph,W_0+pY)})$. This exponent exceeds $\min(2pj,W_0-pY)>0$. Dividing the first line by the latter power shows that its last two terms must cancel to leading order. Hence
+\[
+                  W_0-pY=2pj,\qquad be^{-jw_0}+ce^{Yw_0}=0.
+\]
+Substitution gives $(q-p)(j+Y)=0$, whence $q=p$, $Y=h-j$, $W_0=p(h+j)$. Since $1+ae^{hw_0}=0$ we have $c=ab$. Thus $P$ factors as the product of the binomials with nonconstant terms $aX^{ph+\ii h}$ and $bX^{pj-\ii j}$. Each has at most one real zero, simple, by taking absolute values and differentiating. The noncoprime case therefore contributes total multiplicity at most two.
+
+\Sec{7. Unboundedness from order five}
+For $n\ge1$ put $u=e^t$, $z=e^{100\ii nt}$, $S=u+2/u$. Direct multiplication gives
+\begin{align*}
+  (Sz-2)z(4\cos(100nt)+S)&=(Sz-2)(2z^2+Sz+2)\\
+     &=u^2z^2+4u^{-2}z^2+2uz^3+4u^{-1}z^3-4.
+\end{align*}
+The five real parts are $2,-2,1,-1,0$. On $[0,\pi/100]$, $2\sqrt2\le S\le3$, since $1\le u\le2$. The factor $Sz-2$ cannot vanish. The real factor changes sign on every consecutive pair of sample points $j\pi/(100n)$, $0\le j\le n$. At its roots $|\cos(100nt)|\le3/4$ gives $400n|\sin(100nt)|>|S'(t)|$. This yields at least $n$ simple real zeros.
+
+For $k\ge6$ take $d=k-4\ge2$, $y=e^t$, $v=y^2/4$, $z=-e^{\ii mt}$ with $m$ a positive integer. Use
+\[
+     4^d\left(\sum_{j=0}^{d-1}(vz)^j\right)
+        \left[(1-vz)(1-v^{-1}z)+(y/2)z\right].
+\]
+The first part expands as $4^d(1-v^dz^d)(1-v^{-1}z)$ with real parts $-2,0,2d-2,2d$. The other terms have real parts $1,3,\ldots,2d-1$. All coefficients after expansion are nonzero integers independent of $m$. The second bracket divided by $z$ is
+\[
+                -2\cos(mt)+g(y),\qquad g(y)=y/2-y^2/4-4/y^2.
+\]
+Since $g(2)=-1$, fix a closed interval of positive length strictly to the left of $\log2$ with $|g(e^t)|<3/2$. Here $v<1$ so the geometric sum is nonzero. Samples with cosine alternately $1,-1$ yield unboundedly many distinct zeros as $m$ increases. At these zeros the sine is bounded away from zero, so the derivative test gives simplicity for all sufficiently large $m$. This completes Theorem C.
+
+\Sec{8. Prior work and external input}
+\refline{https://journals.msp.org/mscand/article/download/348/347/379\#page=18}{Fr\"oberg and Shapiro, Problem 7.}
+The question asks for a bound depending only on the number of exponential terms when the real parts are distinct. The five-term construction disproves such a general bound. It also contradicts the unrestricted boundedness assertion in \href{https://staff.math.su.se/shapiro/Articles/RealZerosExpSums.pdf\#page=2}{Novikov and Shapiro, draft Theorem 2}. In \href{https://staff.math.su.se/shapiro/Articles/RealRoots.pdf\#page=2}{Shapiro's Problem 3 and Conjecture 4}, $M_k$ counts distinct real zeros in the supremum over nontrivial solutions of order $k$ with pairwise distinct real parts of distinct characteristic roots. Theorem C gives $M_k<\infty$ for $k\le4$ and $M_k=\infty$ for $k\ge5$. Indeed, a root of multiplicity $m$ contributes a polynomial of degree at most $m-1$, so that the effective order in Theorem C is at most the equation order. Conversely the constructed $k$-term sum solves the equation with those $k$ simple characteristic roots. The additional independence hypotheses in Shapiro's Theorem 7 are outside this unrestricted assertion.
+
+\refline{https://doi.org/10.4171/CMH/328}{D'Aquino, Macintyre and Terzo}
+treat qualitative finiteness for exponential sums under SC.
+\href{https://arxiv.org/pdf/2611.11404v2\#page=22}{D'Aquino and Eterovi\'c, Theorem 6.7} covers linear phases with polynomial coefficients under its field hypotheses.
+\href{https://arxiv.org/pdf/2612.14963\#page=3}{Q.-Y. Yao, Corollary 1.4 and Theorem 1.6}
+gives the integer-preimage structure, a polylogarithmic count of remaining points in disks and their finiteness under SC. Theorem B bounds the total number of exceptions in the constant-coefficient case. Theorem A$'$ also handles arbitrary polynomial coefficients for phases proportional to one polynomial. A uniform exceptional count for arbitrary nonlinear phases with general polynomial coefficients remains outside these results.
+
+For further real-root constructions see \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-124}{PC-NTC-01-124}. Section 7 proves unboundedness without prescribing the entire set of roots. No claim of priority or sharpness of the upper bounds is made.
+
+\refline{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel.lean}{OpenAI, complex Schanuel declaration.}
+We use the theorem \texttt{schanuel} at the linked commit. For any natural $n$, it takes a rationally linearly independent map from $\{0,\ldots,n-1\}$ into $\C$. It bounds below by $n$ the transcendence degree of the intermediate field generated over $\Q$ by the range and its image under complex exponentiation. This field is exactly the field in Section 1. The cardinal inequality on a finite tuple is the usual integer inequality. See also the \href{https://math.mit.edu/~drew/schanuel/logs/Schanuel.lean}{challenge statement}, which specifies the target separately from the proof.
+\href{https://math.mit.edu/~drew/schanuel/}{A. Sutherland's independent report} records successful challenge checks including a full replay with lean4lean. A separate whole-closure replay with the Lean kernel exhausted memory. We have not repeated the kernel checks. The reductions and bounds in this paper are separate mathematical arguments and have not been formally verified.
+\end{document}

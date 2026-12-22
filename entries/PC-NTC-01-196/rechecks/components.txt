@@ -1,0 +1,100 @@
+{
+  "case_scope": "all units and all full prime-power components at q=2..150 plus stated extensions",
+  "extra_moduli": [
+    96,
+    108,
+    120,
+    125,
+    128,
+    162,
+    225,
+    256,
+    288,
+    343,
+    420,
+    512,
+    625,
+    729,
+    1152,
+    1225,
+    1728,
+    2401
+  ],
+  "extra_units_when_coprime": [
+    1,
+    5,
+    7,
+    17,
+    19
+  ],
+  "modulus_and_unit_pairs": 6937,
+  "tested_components": 11727,
+  "nonsaturated_whole_modulus_fibers_checked": 225425,
+  "largest_observed_saturated_local_trace_count": 4,
+  "sample_outputs_at_product_one": {
+    "120": [
+      {
+        "prime_power": 8,
+        "checked_fibers": 0,
+        "saturated_local_traces": 2,
+        "nonsaturated_single_fibers": 0,
+        "actual_D_over_B": "1/6",
+        "gap_prediction_saturated_assigned_zero": "0"
+      },
+      {
+        "prime_power": 3,
+        "checked_fibers": 0,
+        "saturated_local_traces": 2,
+        "nonsaturated_single_fibers": 0,
+        "actual_D_over_B": "1/6",
+        "gap_prediction_saturated_assigned_zero": "0"
+      },
+      {
+        "prime_power": 5,
+        "checked_fibers": 4,
+        "saturated_local_traces": 2,
+        "nonsaturated_single_fibers": 2,
+        "actual_D_over_B": "1/6",
+        "gap_prediction_saturated_assigned_zero": "1/6"
+      }
+    ],
+    "512": [
+      {
+        "prime_power": 512,
+        "checked_fibers": 10,
+        "saturated_local_traces": 4,
+        "nonsaturated_single_fibers": 0,
+        "actual_D_over_B": "0",
+        "gap_prediction_saturated_assigned_zero": "9/112"
+      }
+    ],
+    "1225": [
+      {
+        "prime_power": 25,
+        "checked_fibers": 80,
+        "saturated_local_traces": 2,
+        "nonsaturated_single_fibers": 42,
+        "actual_D_over_B": "3/7",
+        "gap_prediction_saturated_assigned_zero": "4105/9604"
+      },
+      {
+        "prime_power": 49,
+        "checked_fibers": 98,
+        "saturated_local_traces": 2,
+        "nonsaturated_single_fibers": 46,
+        "actual_D_over_B": "3/7",
+        "gap_prediction_saturated_assigned_zero": "367/1000"
+      }
+    ],
+    "2401": [
+      {
+        "prime_power": 2401,
+        "checked_fibers": 728,
+        "saturated_local_traces": 2,
+        "nonsaturated_single_fibers": 694,
+        "actual_D_over_B": "347/365",
+        "gap_prediction_saturated_assigned_zero": "346/365"
+      }
+    ]
+  }
+}

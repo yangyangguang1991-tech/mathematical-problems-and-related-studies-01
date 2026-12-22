@@ -1,0 +1,194 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\hypersetup{pdfauthor={Yang-Guang Yang}}
+\allowdisplaybreaks
+
+\raggedbottom
+\usepackage{amsthm}
+\newtheorem*{theorem}{Theorem}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Terminal blocks of powers with polynomial exponents},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-074}{PC-NTC-01-074}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Terminal blocks of powers with polynomial exponents\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For integer polynomials positive on the positive integers, the argument classifies periodicity and automaticity of terminal blocks of n raised to P(n), and rationality of their concatenations.\par\medskip
+\paragraph{Definition.}
+For integers $b\ge2,\ k\ge1$ put $Q=b^k$. For $x\ge1$ write
+$v_b(x)=\max\{j:b^j\mid x\}$ and $R(x)=(x/b^{v_b(x)})\bmod Q$,
+taking the least nonnegative residue. Let $P\in\mathbb Z[X]$ have degree $d$
+and be positive at all positive integers. Define
+\[
+ F(n)=R(n^{P(n)}),\qquad C=\sum_{n\ge1} F(n)Q^{-n}.
+\]
+Thus $F(n)$ gives the final $k$ digits after stripping all terminal zeros,
+with initial padding by zeros when necessary.
+
+\begin{theorem}
+The sequence $F$ is $b$-automatic. Its eventual periodicity requires a
+prime power $b=p^a$. In that case write
+\[
+ q=ak,\quad L=\operatorname{lcm}(a,\lambda(Q))=p^s M,\quad
+ p\nmid M,\qquad D=\gcd(P(0),P(1),\ldots,P(d)),
+\]
+where $\lambda(Q)$ is the exponent of the unit group modulo $Q$. The exact criterion is
+\[
+                     p^s\mid P(0)\quad\hbox{and}\quad M\mid D. \tag{1}
+\]
+If (1) holds, $Q$ is a period from the first index. Otherwise the set of
+disagreements with each eventually periodic sequence has positive lower
+density. This last conclusion holds also for every mixed base. The number
+$C$ is rational in the periodic cases and transcendental in all others.
+\end{theorem}
+
+\paragraph{Mixed bases.}
+Suppose $b$ has two or more distinct prime divisors. We can replace $P(n)$
+by any positive integer $e(n)$ in the density assertion. Given a candidate
+eventual period $T$, remove from $T$ all prime factors dividing $b$ to obtain
+$D_0$. Choose $h$ with $T\mid D_0b^h$, and choose a prime $p\mid b$.
+Consider the two progressions
+\[
+ n=D_0 b^h c(1+bj),\qquad j\ge0,\quad c=1,\ p .
+\]
+In each progression a prime of $b$ other than $p$ is absent from the
+factor $D_0c(1+bj)$. Exactly $h e(n)$ factors of $b$ are removed.
+The remaining number, even after reduction modulo $Q$, is divisible
+by $p$ exactly when $c=p$. An eventually $T$-periodic sequence has one
+eventual value on multiples of $T$. It must disagree on a whole progression
+apart from finitely many terms. This proves the lower density claim,
+where lower density means the lower limit of proportions in $[1,X]$.
+
+\paragraph{Prime powers.}
+For $n=p^v u$ with $p\nmid u$ one has
+\[
+ F(n)\equiv p^{r}u^{P(n)}\pmod Q,\qquad
+ r=vP(n)\bmod a,\quad 0\le r<a. \tag{2}
+\]
+The Newton expansion
+$P(n)=\sum_{j=0}^d\binom nj\Delta^jP(0)$, with $\Delta P(n)=P(n+1)-P(n)$,
+shows that $M\mid D$ is equivalent to $M\mid P(n)$ for all $n\ge0$.
+Also $s<q$ since $v_p(a)<a\le q$ and $\lambda(Q)$ divides $(p-1)p^{q-1}$.
+
+Assume (1). For $v\ge s$ we have $L\mid P(n)$ and $F(n)=1$. The same holds
+at $n+Q$. For $v<s$ the valuation remains $v$ and the unit changes by
+$p^{q-v}$. The two exponents agree modulo $L$ by (1) and the polynomial
+congruence modulo $p^s$. Moreover $p^v\mid P(n)$. Raising congruent units
+modulo $p^j$, $j\ge1$, to the $p$th power increases the guaranteed precision
+by one power of $p$, by the binomial formula. Applying this $v$ times to the
+unit parts proves equality modulo $Q$ in (2). This proves the asserted period.
+
+Conversely fix $T=p^tT_0$, $p\nmid T_0$, and set $B=\operatorname{lcm}(T_0,M)$.
+For each residue $j\bmod B$, let $E_j$ be specified modulo $L$ by
+\[
+ E_j\equiv P(0)\pmod{p^s},\qquad E_j\equiv P(j)\pmod M.
+\]
+If (1) fails choose $j$ for which $E_j\ne0\bmod L$. For each $v\ge\max(s,t)$
+and unit $U\bmod Q$, impose $u\equiv U\bmod Q$ and $u\equiv jp^{-v}\bmod B$,
+omitting the latter when $B=1$. The Chinese remainder theorem gives a full
+progression of positive $u$. All the resulting $n=p^vu$ have the same residue
+modulo $T$, independent of the choices of $v,U$, and $P(n)\equiv E_j\bmod L$.
+
+If $\lambda(Q)\nmid E_j$, choose $v$ divisible by $a$ and compare $U=1$
+with a unit satisfying $U^{E_j}\ne1\bmod Q$. Such a unit exists by the definition
+of the exponent. Otherwise $a\nmid E_j$. Take $U=1$ and two large $v$ congruent
+to $0$ and $1$ modulo $a$, respectively. In either case (2) gives two different
+constant values on progressions in the same residue class modulo $T$.
+This proves the density assertion as before.
+
+\paragraph{A finite-state proof for all bases.}
+Write $b=\prod_i p_i^{a_i}$ and $n=b^z w$, with $b\nmid w$.
+Then $R(n^e)=R(w^e)$. In a left-to-right scan of the digits of $n$ one can
+store both the residue of the current prefix modulo any fixed modulus and
+the residue of its prefix ending at the last nonzero digit. Thus $w$ is
+available modulo any fixed modulus. For constant $e$, $v_b(w^e)<e$,
+so $w\bmod b^{k+e}$ suffices.
+
+Suppose $P$ is nonconstant. Write
+\[
+ A=\operatorname{lcm}_i a_i,\quad J=A\lambda(Q),\quad H=kA\max_i a_i,
+ \qquad \mu=\min_i v_{p_i}(w)/a_i<1.
+\]
+We show that for $e=P(n)\ge H$, the pair $(w\bmod b^{k+1},e\bmod J)$ suffices.
+Precisely $\lfloor e\mu\rfloor$ factors are stripped. The minimum and the indices
+where it is achieved can be read modulo $b$, since all valuations at a minimum
+are less than the corresponding $a_i$. For every other index,
+$v_{p_i}(w)-a_i\mu\ge1/A$. The remaining $p_i$-valuation is then at least
+$e/A\ge k a_i$, so the component modulo $p_i^{k a_i}$ vanishes.
+
+At a minimizing index put $v_i=v_{p_i}(w)$ and $E=\lfloor e\mu\rfloor$.
+Modulo $p_i^{ka_i}$ the component is
+\[
+ p_i^{ev_i-a_i E}(w/p_i^{v_i})^e(b/p_i^{a_i})^{-E}.
+\]
+The two bases raised to $e$ and $-E$ are units, known to the required
+precision. Increasing $e$ by $J$ increases $E$ by $J\mu$, a multiple of
+$\lambda(Q)$, and leaves $ev_i-a_iE$ unchanged. This proves the claim.
+Store $n\bmod J$ to compute $P(n)\bmod J$. Since $P(n)\to+\infty$, finitely
+many exceptions with $P(n)<H$ can be recognized separately. These finite
+registers yield a deterministic finite automaton with output.
+
+\paragraph{The concatenation.}
+Expanding each base-$Q$ input digit into $k$ base-$b$ digits gives a finite
+automaton in base $Q$ as well. A leading zero in the fractional expansion
+$0.0F(1)F(2)\cdots$ corresponds to the arbitrary choice $F(0)=0$.
+This represents $C/Q$. Rationality is equivalent to eventual periodicity,
+including the two possible expansions at terminating rationals.
+By \href{https://annals.math.princeton.edu/2007/165-2/p04}{Adamczewski and Bugeaud, Theorem 2},
+an irrational number with an automatic digit expansion is transcendental.
+Multiplication by $Q$ gives the conclusion for $C$.
+
+\paragraph{Extension to integer-valued polynomials.}
+Allow $P\in\mathbb Q[X]$ to take integer values on all integers, still positive on positive inputs. The same criterion (1), density conclusion and rationality dichotomy hold. In a periodic prime-power case one may replace the asserted period $Q$ by
+\[
+                              p^{q+\delta},\qquad
+            \delta=\lfloor\log_p\max(1,d)\rfloor.
+\]
+Here is a direct justification. All coefficients of the Newton expansion in the binomial basis are integers, so the finite test for $M\mid D$ still works. If $x,y\ge0$ and $p^\ell\mid x-y$, then
+\[
+       P(x)\equiv P(y)\pmod{p^{\max(0,\ell-\delta)}}.
+\]
+Indeed, assume $x\ge y$ and use Vandermonde's expansion of $\binom{x}{j}$ about $y$. Each term of the difference contains $\binom{x-y}{i}$ with $1\le i\le j\le d$, whose valuation for $x>y$ is at least $\ell-v_p(i)$ by the identity $i\binom{x-y}{i}=(x-y)\binom{x-y-1}{i-1}$. In particular $P(n)$ is periodic modulo any fixed modulus by the Chinese remainder theorem. This supplies the finite register for the exponent modulo $J$ in the automaticity proof.
+
+For necessity choose $v\ge s+\delta$ as well as $v\ge t$, and in the progression construction replace the modulus $M$ used for the input by a period of $P$ modulo $M$ coprime to $p$. Such a period exists by applying the preceding bound at the primes of $M$. This keeps $P(0)\bmod p^s$ and $P(j)\bmod M$ fixed. For sufficiency, $v\ge s+\delta$ gives $F(n)=1$. Otherwise a shift by $p^{q+\delta}$ preserves $v$ and the exponent modulo $L$. The unit parts agree modulo $p^{q+\delta-v}$ and $p^{\max(0,v-\delta)}\mid P(n)$. The same powering argument reaches precision $p^q$. This proves the extension. The distinction between integer coefficients and integer values matters for least periods, as shown in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-077}{PC-NTC-01-077}.
+
+\paragraph{Special cases and attribution.}
+For $P(X)=X$, (1) requires $M=1$. This forces $p=2$ because $p-1$ divides
+$\lambda(Q)$, and then $a$ must be a power of two. For $P(X)=hX+1$, $h\ge0$,
+one must have $L=1$, which gives only $(b,k)=(2,1)$.
+The self-power question for $k=1$ is Conjecture 11 of
+\href{https://doi.org/10.4134/BKMS.2014.51.5.1325}{Grau and Oller-Marc\'en}.
+\href{https://hexagonmath.org/2612.00695v1}{C. L. Berg} gives the classification for that question.
+Compare \href{https://doi.org/10.1007/s11139-023-00710-8}{Sobolewski, Theorems 2.7 and 2.8}
+for fixed local functions. In a prime-power base, let $T$ be a positive period of $P$ modulo $L$.
+On $n=Tx+j$ one may replace $P(n)$ by a fixed positive representative of $P(j)\bmod L$ in (2).
+For $P\in\mathbb Z[X]$ one may take $T=L$.
+This relates the problem to those earlier results. The finite-state argument above
+works directly with the variable exponent. A full comparison with
+\href{https://www.researchgate.net/profile/Sagar-Mandal-2}{S. Mandal's listed preprint}
+on exponents $hn+1$ remains open. No priority is asserted.
+See the companion \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-077}{PC-NTC-01-077} for least periods.
+\end{document}

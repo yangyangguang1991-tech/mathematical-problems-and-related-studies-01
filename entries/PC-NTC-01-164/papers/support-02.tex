@@ -1,0 +1,166 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,hyperref,fancyhdr}
+\definecolor{inkblue}{HTML}{12625F}
+
+\renewcommand{\headrulewidth}{0.25pt}
+
+\newcommand{\topic}[1]{{\LARGE\bfseries #1}\par}
+\newcommand{\secname}[1]{\par\smallskip{\large\bfseries #1}\par}
+\newcommand{\src}[2]{\href{#1}{#2}\quad}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\M}{\mathcal M}\newcommand{\F}{\mathcal F}\newcommand{\T}{\mathbb T}
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\den}{\operatorname{den}}
+\newcommand{\PP}{\mathbb P}\newcommand{\E}{\mathbb E}
+
+\raggedbottom
+
+\newcommand{\startchapter}[2]{\textcolor{inkblue}{\sffamily #1}\par\medskip\topic{#2}\medskip}
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{ntc}{HTML}{195955}
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\hypersetup{pdftitle={Directional bias of a singleton at late merger},pdfauthor={Yang-Guang Yang},colorlinks=true,urlcolor=ntc,linkcolor=ntc}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Directional bias of a singleton at late merger},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-164}{PC-NTC-01-164}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Directional bias of a singleton at late merger\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We determine the orientation of the final two groups of shifted trajectories conditional on late merger in a canonical remainder model. A group consisting of one trajectory is more likely to have the smaller branch count. If each group has at least two members, the two orientations are equally likely.\par\medskip
+
+Take coprime integers $L,m\ge2$ with canonical representatives $0\le r_j<L$, $r_j\equiv-mj\bmod L$. Use the map $F(x)=(m^{[j\ne0]}x+r_j)/L$ for $j=x\bmod L$. For one Haar input $X$ on $\Z_L$ consider the shifts $c_1<\cdots<c_r$ with $r\ge3$. Let
+\[
+           g_i=c_{i+1}-c_i,\qquad D=c_r-c_1,\qquad mD<L .
+\]
+Condition on failure of the entire family to merge by time $n$, where merger requires agreement of both endpoints and counts of nonzero branches. All probabilities concerning the two remaining groups below are limits as $n\to\infty$ under that conditioning. The local main paper gives the limiting cut and its order by count. The canonical pair calculation is in the first supplement.
+
+\secname{Theorem}
+The only possible limiting cuts isolate a singleton or separate an initial segment from its complement. A singleton is strictly more likely to have the lower count, conditionally on its cut. A cut with both parts of size at least two has equally likely orders. For any interior singleton its probability $p_*$ of leading given that cut satisfies
+\[
+ \frac{L-1}{2L(L-m)}\le p_*\le\frac1{L-m},\qquad
+ p_*=\frac1{L-m}+O(L^{-2})
+\]
+uniformly as $L$ grows under the stated hypotheses. Thus if $m/L\to\theta$, including $\theta=1/2$,
+$Lp_*\to1/(1-\theta)$. For fixed multiplier and shifts, the probability of a trailing singleton tends to one and its index becomes asymptotically uniform.
+
+For two labels both directions are equally likely. The result quantifies why this symmetry need not survive conditioning on an entire cut. In the standard binary setting \href{https://doi.org/10.5281/zenodo.23268753}{Leen} studies absolute separations. The assumption $mD<L$ excludes that map. No inference about strict bias for a particular binary triple follows from this supplement.
+
+\topic{1. The distribution of cuts}
+Write $u$ for the expected number of departures from equal counts for adjacent inputs. Put
+\[
+  d=L-m,\qquad u=\frac{2L}{L(d-1)+1},\qquad
+  a=\frac{mu}L,\qquad b=\frac{du}{2L}.
+\]
+The first supplement proves this formula for $u$. There is one constant $\Delta$ depending on $L,m$. A cut has total weight equal to the sum in both orders. Its signed weight is the weight for the displayed side leading minus the weight for that side trailing.
+\[
+\begin{array}{l|c|c}
+ \text{Displayed side}&\text{Total}&\text{Signed}\\\hline
+ \{i\},\ 1<i<r & b &\Delta\\
+ \{1,\ldots,i\},\ 1\le i<r
+ & a g_i+b([i=1]+[i=r-1]) &\Delta([i=1]-[i=r-1])
+\end{array}
+\]
+The two ordered probabilities are the total plus or minus the signed weight divided by $2W$, where $W=rb+aD$. For a right endpoint the singleton has signed weight $\Delta$ upon reversing the displayed side.
+
+The hypotheses in the main paper hold. For each pair (3) of the first supplement puts the normalized offset strictly between $-2$ and $2$ after one step. Every later unmerged tie has distance one. The number of visits to that state has finite mean by the geometric trial in Section 2 of that supplement. The first-step analysis there gives the pair weight for distance $1\le h\le D$ as
+\[
+                      U_h=u+(h-1)mu/L=2b+ah.                              \tag{1}
+\]
+
+\topic{2. Restrictions to subfamilies}
+If the first-step input interval contains no multiple of $L$, the outputs are ordered and take at most two values, with equal counts, since the ceiling function changes by at most one. If the interval contains $Lz$, all labels to its left have output $mz$ with count one and all to its right have $mz+1$ with count one. A label at $Lz$, if present, has output $z$ with count zero. Labels already merged never split again. This proves the list of possible cuts.
+
+Under restriction to a subfamily the weights add according to the induced orders, discarding cuts that no longer separate the subfamily. Indeed multiply probabilities by $\sqrt n$ and apply Sections 11--12 of the main paper. Exceptional histories have vanishing scaled mass and the common coefficient $\gamma$ is independent of family size. For three labels let $\Delta_i$ be the signed weight of singleton $i$. Pair symmetry gives $\Delta_i-\Delta_j=0$. The middle singleton has weight
+\[
+                  (U_{c_2-c_1}+U_{c_3-c_2}-U_{c_3-c_1})/2=b .
+\]
+Its isolation requires the first middle input to be $Lz$. Conditionally, $z$ is Haar and the three endpoint-count pairs are
+\[
+                         (mz,1),\quad(z,0),\quad(mz+1,1).                 \tag{2}
+\]
+This event has probability $1/L$, independently of the shifts. Thus the common signed weight $\Delta$ depends only on $L,m$.
+
+For a general family restrict to an interior label and its two neighbors. Only that singleton cut isolates it in this triple. It has weights $b,\Delta$. Subtracting the interior singleton weights separating $i,i+1$ from (1) gives the stated prefix total. If its signed weight is $h_i$, pair fairness gives
+$h_i+\Delta[i>1]-\Delta[i+1<r]=0$. This proves the table.
+
+\topic{3. Strict bias}
+Work conditionally on (2), with counts $K_l,K_o,K_r$ and $R$ the first time at most two classes remain. The main paper gives $\Pr(R>n)=o(n^{-1/2})$ also after conditioning on this fixed positive-probability prefix. For each stopped count difference the second moment at $R\wedge n$ is $O(1)+o(\sqrt n)$ by bounded martingale increments. Cauchy--Schwarz makes the remaining absolute first moment on $R>n$ tend to zero. Thus
+\[
+            \E\left[K_o(R)-\frac{K_l(R)+K_r(R)}2\right]=-1.
+\]
+When the middle is isolated its contribution is $L\Delta$, since later departures contribute equally in the two directions. Otherwise the absolute value is $|K_l(R)-K_r(R)|/2$. The two outer labels start at a uniform $mz$ and its neighbor with equal counts, since $m$ is a unit. The absolute gap drift counts departures. Hence
+\[
+                      |1+L\Delta|\le u/2.                                 \tag{3}
+\]
+Here $d\ge m+1\ge3$ and $u<2/(d-1)\le1$, proving strict negativity. Since $p_*=(1+\Delta/b)/2$, (3) yields $p_*\le1/d$. For fixed multiplier and shifts the ratio $a/b=2m/d$ tends to zero and $\Delta/b\to-1$. The table proves the stated uniform choice of the trailing label in the limit.
+
+\topic{4. Median drift and an enclosure}
+Set
+\[
+       S=K_l+K_o+K_r-3\operatorname{med}(K_l,K_o,K_r).
+\]
+At $R$ it gives the count of the singleton minus the common count of the other two, or zero under full merger. Write $G$ for the expected contribution of the two outer singleton events. Section 3 gives $L\Delta-G/2=-1$, hence $\E S_R=3L\Delta+2$.
+
+Let $\epsilon_j$ equal one at $j<R$ for a tie of the top two counts, minus one for a tie of the bottom two counts, and zero otherwise. Three distinct classes cannot all have equal counts after (2), since distinct endpoints at equal counts are only one apart. Under strict ordering the median has the usual single-label drift. At a tie, the two tied endpoints differ by one. Their zero-digit events are disjoint, each of probability $1/L$. At a top tie the median increment is the smaller tied increment, and at a bottom tie it is the larger. Thus the drift of $S$ before $R$ is $3\epsilon_j/L$.
+
+At every tie the tied pair merges immediately with probability $(L-m-1)/L$. Therefore the conditional expected number of remaining ties before $R$ is at most $L/(d-1)$ from any surviving history. This follows by conditioning successively at tie times, including the possibility of no next tie. As $S$ is bounded in absolute value by the sum of the three absolute count differences, the stopping justification of Section 3 applies. With $S_1=-1$ it yields
+\[
+ \left|L\Delta+1-\frac1L\sum_{j=1}^{n-1}\E\epsilon_j\right|
+                        \le\frac{\Pr(R>n)}{d-1}.                           \tag{4}
+\]
+At (2), exactly $m-1$ digits make both outer labels use the nonzero branch with distinct outputs. If $z\equiv0\bmod L$ all three counts become distinct. If $mz+1\equiv0\bmod L$ the right label merges with the middle. Thus $\Pr(R>2)=m/L$. Taking $n=2$ gives
+\[
+             |L^2\Delta+L-1|\le m/(d-1)\le1 .
+\]
+In particular $\Delta\ge-1/L$, giving the stated lower bound for $p_*$.
+
+\topic{5. A multiplier growing with the modulus}
+Starting at (2), count the initial run of top ties of the same two outer labels. Continue the run precisely when both take the nonzero branch and remain distinct. They keep their lead over the middle, whatever the middle digit. At each such tie the conditional continuation probability is $(m-1)/L$. Thus the expected run length including the starting tie is $L/(d+1)$. Failure to continue either merges the pair or uses one of two departure digits. The chance of the latter exit from the run is $2/(d+1)$. By the bound on future ties,
+\[
+ T=\sum_{j\ge1}\E\epsilon_j,\qquad
+           \left|T-\frac L{d+1}\right|\le\frac{2L}{(d+1)(d-1)} .
+\]
+This counts the tie at the time of a possible departure in the initial run. Later ties begin only after that transition. Taking the limit in (4) and substituting $b$ gives the identity
+\[
+           2d p_*=1-\frac1L+\frac{d-1+1/L}{L}T .
+\]
+Since $d>L/2$, we have $T=L/d+O(1/L)$ uniformly. Consequently
+$2d p_*=2+O(1/L)$.
+
+\topic{6. Numerical enclosures}
+The accompanying program \texttt{directions.py} enumerates unmerged triples up to time $n$ conditionally on (2). It subtracts the minimum count and translates the endpoints by multiples of a common free tail. It aggregates equal states with their integer multiplicities and checks the initial distributions using direct integer trajectories. Applying (4) and rounding outwards gives
+\[
+\begin{array}{ccr|cc}
+ L&m&n&\text{Lower bound on }p_*&\text{Upper bound on }p_*\\\hline
+ 5&2&14&0.201406245150&0.240544241979\\
+ 7&3&11&0.168241135712&0.191562354793\\
+ 11&2&12&0.091928182410&0.098139809545\\
+ 101&2&11&0.009903235693&0.009996760150
+\end{array}
+\]
+These enclosures concern probabilities under the limiting conditional law. The depth is a truncation parameter in the computation of the signed weight.
+\end{document}

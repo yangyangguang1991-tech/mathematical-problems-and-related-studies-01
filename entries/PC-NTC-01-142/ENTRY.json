@@ -1,0 +1,52 @@
+{
+  "id": "PC-NTC-01-142",
+  "title": "The log(9/4) plateau under a three-summand constraint",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Extremal problems for logarithmic measure"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "The proposed optimal ratio is the constant log(9/4) throughout the closed interval from 2/7 to 1/3. Repetition of summands is allowed.",
+  "sources": [
+    {
+      "name": "pure.mpg.de",
+      "identifier": "content",
+      "url": "https://pure.mpg.de/rest/items/item_3185527/component/file_3451085/content#page=26"
+    },
+    {
+      "name": "westcoastnumbertheory.org",
+      "identifier": "wcnt-problems-2002.pdf",
+      "url": "https://westcoastnumbertheory.org/wp-content/uploads/2018/02/wcnt-problems-2002.pdf#page=4"
+    },
+    {
+      "name": "math.dartmouth.edu",
+      "identifier": "complexity072805.pdf",
+      "url": "https://math.dartmouth.edu/~carlp/PDF/complexity072805.pdf#page=29"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2611.41617",
+      "url": "https://arxiv.org/abs/2611.41617"
+    },
+    {
+      "name": "zenodo.org",
+      "identifier": "Three-sum-free-outer-edge-intervals.pdf",
+      "url": "https://zenodo.org/records/24773540/files/Three-sum-free-outer-edge-intervals.pdf"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

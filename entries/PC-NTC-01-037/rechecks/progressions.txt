@@ -1,0 +1,4 @@
+squarefree layers through 699 verified
+tests, feasible, prefixes by residue 16025 14462 102617
+pairs, successful parameters 19 [(107, 251, 886281, 6625, 325)]
+parameter rows verified

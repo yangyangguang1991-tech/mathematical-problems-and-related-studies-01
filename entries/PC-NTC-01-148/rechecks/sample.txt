@@ -1,0 +1,8 @@
+Uniform bounds verified by rational arithmetic.
+(3, 2, 3) complete samples 15 of 50 positive differences replayed 58 of 144
+(7, 8, 4) complete samples 47 of 50 positive differences replayed 203 of 216
+(16, 17, 12) complete samples 30 of 30 positive differences replayed 369 of 369
+(35, 36, 40) complete samples 20 of 20 positive differences replayed 798 of 798
+(71, 17, 256) complete samples 4 of 4 positive differences replayed 1027 of 1027
+(101, 102, 1024) complete samples 2 of 2 positive differences replayed 2073 of 2073
+A missing word in this bounded same-branch search is inconclusive.

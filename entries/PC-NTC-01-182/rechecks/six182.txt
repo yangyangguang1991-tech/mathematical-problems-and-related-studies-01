@@ -1,0 +1,12 @@
+coefficient vectors 10000
+root supports 50 67
+period, quotient rank 4 2
+period, quotient rank 12 4
+period, quotient rank 20 4
+period, quotient rank 36 6
+period, quotient rank 60 8
+period, quotient rank 84 8
+period, quotient rank 140 8
+period, quotient rank 180 12
+period, quotient rank 252 12
+period, quotient rank 420 16

@@ -1,0 +1,352 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Balanced coalescence at Mersenne multipliers to every fixed order},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-151}{PC-NTC-01-151}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Balanced coalescence at Mersenne multipliers to every fixed order\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We give finite asymptotic expansions with polynomial coefficients at $q=2^j-1$ for every fixed nonzero integer offset. We compute three coefficients for all these offsets and four for adjacent inputs. A coding of first hits bounds the possible degrees. A decomposition by the gaps between odd positions makes the coefficients effective. The adjacent fourth-order calculation uses an exhaustive finite enumeration.
+
+Put $T=2^j$, $q=T-1$ and iterate $f_q(x)=x/2$ for even $x$, $(qx+1)/2$ for odd $x$. From $X$ and $X+c$, $c\in\mathbb Z\setminus\{0\}$, let $\tau$ be the first time when both current values and cumulative odd-step counts agree. Set $\tau=\infty$ if there is no such time. Choose the binary digits of $X$ independently and uniformly, so $P(n)=\Pr(\tau\le n)$ is a count modulo $2^n$ divided by $2^n$. Write $L_{q,c}=\Pr(\tau<\infty)$.
+
+\textbf{Theorem 1.} There are unique $p_{r,c}\in\mathbb Q[j]$ of degree at most $r-1$ such that for each fixed $R\ge1$, as $j\to\infty$,
+\[
+ L_{T-1,c}=\sum_{r=1}^R\frac{p_{r,c}(j)}{T^r}
+                      +O_R(j^R/T^{R+1}).                       \tag{1}
+\]
+The threshold for $j$ can depend on $c$ and $R$. Each coefficient is effectively computable. This does not establish convergence of the infinite series.
+
+\textbf{Theorem 2.} For $j\ge16$ and $c=1$, put
+\[
+ F_j=\frac1{2T}+\frac3{2T^2}+\frac{15}{4T^3}+\frac{4j+71}{8T^4}.
+\]
+Then $P(5j-4)=F_j-16/T^5$, and
+\[
+               0\le L_{T-1,1}-F_j+16/T^5\le65536j^4/T^5 .     \tag{2}
+\]
+The correction to the finite window does not determine the fifth coefficient.
+
+\textbf{Theorem 3.} Write $|c|=2^a m$ with $m$ odd. Then
+\[
+  2^a(p_{1,c},p_{2,c},p_{3,c})=
+ \begin{cases}
+ (1/2,3/2,15/4+a/2),&m=1,\\
+ (0,0,1/(2(m+1))),&m>1,\ m+1\text{ a power of two},\\
+ (0,0,0),&\text{otherwise}.
+ \end{cases}
+\]
+In the last case (1) gives $L_{T-1,c}=O(j^3/T^4)$, with the stated convention on thresholds.
+
+\href{https://zenodo.org/records/25061681/files/said-duran-2026-qxr-balanced-merging.pdf\#page=8}{Omar Javier Said Duran, Question 7.4} asks for the leading asymptotic at offset one. The one-odd-step class is given in that paper. Section 4 of the \href{https://rstation.ai/r/collatz/posts/206}{rStation post by \texttt{cassian\_mahler}} also gives the adjacent two-term expansion. Here we develop the finite-window argument independently of those asymptotic estimates.
+
+\section*{1. Odd positions and intercepts}
+For now let $q\ge13$ be any odd integer. If the first $n$ steps use the odd branch at $t_1<\cdots<t_k$ numbered from zero, then
+\[
+ 2^n f_q^n(X)=q^k\Big(X+\sum_{i=1}^k 2^{t_i}q^{-i}\Big),\qquad
+ X\equiv-\sum_{i=1}^k 2^{t_i}q^{-i}\pmod {2^n}.               \tag{3}
+\]
+Each word defines exactly one class. Adding $2^t$ leaves the first $t$ branches unchanged and adds an odd power product $q^{k_t}$ to the value at time $t$, with $k_t$ the number of odd branches so far. Thus each next parity fixes the next digit bijectively.
+
+For words with equal odd counts put $X_i=2^{x_i}$, $Y_i=2^{y_i}$ for the respective odd positions. Define
+\[
+                  S_0=c,\qquad S_i=qS_{i-1}+Y_i-X_i .          \tag{4}
+\]
+Then $S_k=0$ is precisely the equality of values. Conversely that identity forces the classes from (3) to differ by $c$ modulo $2^n$, so a pair of words satisfying it is realized. The last branches of a first hit must differ since both branches are injective separately. Once balanced, paths remain synchronized. Thus one first-hit class of mass $2^{-n}$ is specified exactly by
+\[
+             S_k=0,\quad x_k\ne y_k,\quad n=1+\max(x_k,y_k).   \tag{5}
+\]
+Here $k\ge1$. No earlier $S_i$ can vanish. Otherwise the remaining sum has to cancel at its smallest binary valuation, forcing $x_{i+1}=y_{i+1}$. At that position both paths have used $i$ odd steps and already agree by (3) and (4).
+
+For temporary labels $x,y$ let $h$ be the odd count of $y$ minus that of $x$. Write $y=q^h x+D$, where the free input digits cancel from $D$. In particular $D$ is integral when $h\ge0$. If the next parities are $i,l$ respectively, then
+\[
+                g=h+l-i,\qquad 2D'=q^lD+l-iq^g .              \tag{6}
+\]
+Whenever $h>0$, $q\nmid D$. Indeed for $g>0,l=1$ the numerator is one modulo $q$, and for $g>0,l=0$ the assertion propagates from $h>0$. This induction works for either fixed labeling. Thus the intercept is nonzero before absorption.
+
+\section*{2. Coding by exceptions}
+Before each step choose the order with $D>0$. Set $Z=D/q^h$, $w=qZ$, $H_*=\max(1,w)$. In arbitrary order $Z=\max(D/q^h,-D)$ is invariant under exchange. If $0<Z<1$ then $h\ge1$ in the positive order, since otherwise $Z$ is integral. Equation (6) gives
+\[
+                        2Z'\ge q^iZ-i+l/q^g.                  \tag{7}
+\]
+Predict $i=1$ exactly when $4/5\le w\le3/2$. A disagreement with this prediction is an exception. For $e$ exceptions through the first hit at $n$,
+\[
+                     2^{n-1}\ge q|c|(q/3)^e .                 \tag{8}
+\]
+In fact $2H_*'\ge H_*$ always. On an even choice use (7), and on an odd choice use $H_*'\ge1$ for $w\le2$ and $2w'\ge q(w-1)$ otherwise. An odd choice for $w>3/2$ gives the extra factor $q/3$. For an odd choice at $w<4/5$ we have $h\ge2$ by integrality, so
+\[
+  2H_*'\ge-2qD'=q(q^g(1-w)-l)>q(q/5-1)\ge(q/3)^2H_* .
+\]
+An even choice in the predicted odd region keeps the orientation and gives $0<w'\le(3/2+1/q)/2<4/5$. Further even choices stay below $4/5$ without hitting. Pair this exception with the next odd choice, using its two factors. The pairs are disjoint.
+
+The last step must start from $h=1,D=1$ in count order. Indeed the smaller count must take the odd branch and (6) forces this intercept. Thus $w=1$ and the last step is correctly predicted. Multiply the inequalities for the preceding $n-1$ steps from $H_*=q|c|$ to $H_*=1$ to get (8).
+
+Each string of exception bits determines one input class up to the first hit, by the digit property of (3). The strings ending at first hits are prefix-free. For $q=T-1$, $T>6^R$ and $n\le Rj$, (8) gives $e\le R-1$ since $q>T/2$. Padding with zeros to length $Rj$ bounds the number of classes by $\sum_{b=0}^{R-1}\binom{Rj}{b}$.
+
+\section*{3. Short stretches without exceptions}
+We next bound $k$ effectively in terms of $R,c$ alone, for $j\ge6$ and $T>6^R$. The prediction controls only the selected path, which can change.
+
+On a stretch of at most $j-3$ steps without exceptions, an even choice preserves the order with positive intercept. An odd choice has $Z\le3/(2q)<1$, hence $h\ge1$ and $g\ge0$. If $D'<0$ then $D'$ is a negative integer and $Z'\ge1$. From $Z\ge1$ the remaining choices are even, because $Z$ can at most halve on each even step and $q/2^{j-3}>3/2$. Thus there is at most one reversal. Split immediately after it, so each piece has the same selected path before every step.
+
+Let $h,D$ denote the starting data for a piece. If $h<0$, then $Z\ge1$ and all choices are even. If $h\ge0$, there can be at most $h$ odd choices. Otherwise suppose the next step at relative time $t$ is the $(h+1)$st odd choice. Let $a_i$ and $b_i$ list the preceding odd positions on the two paths, relative to the piece. Their counts are $h$ and $l$ respectively. The current count difference is $l$, so (3) gives
+\[
+ D-\sum_{i=1}^{h}2^{a_i}q^{h-i}
+     =2^tZ_t-\sum_{i=1}^{l}2^{b_i}q^{-i}.                      \tag{9}
+\]
+The left side is integral. Both terms on the right are nonnegative and less than one by $Z_t\le3/(2q)$ and $\sum_i2^{b_i}<2^t$. They must agree. For $l=0$ this contradicts $Z_t>0$. For $l>0$ multiply the equality by $q^l$. The first term becomes $2^tD_t$ with integral $D_t$, and the other has valuation exactly $b_1<t$.
+
+Separate the $e$ exception steps and subdivide the intervening strings at length $j-3$. This gives at most $2R+e+1$ nonempty stretches since $j/(j-3)\le2$. After splitting at reversals and including single exception steps we have at most $8R+2$ pieces.
+
+\section*{4. Bounding both odd counts}
+Suppose one path has used at most $m$ odd steps by a time $n\le Rj$. To bound the other count use
+\[
+ q^{-i}\equiv(-1)^i\sum_{d=0}^{R-1}\binom{i+d-1}{d}2^{dj}
+                       \pmod{2^{Rj}},\qquad
+ W(m)=\sum_{i=1}^{m}\sum_{d=0}^{R-1}\binom{i+d-1}{d}.
+\]
+The congruence is the truncated binomial series at $T=0$. By (3) the other input modulo $2^n$ is a sum of at most $|c|+W(m)$ signed powers of two, counting repetitions.
+
+Divide the other path into blocks of $j$ steps with a possible shorter last block. Suppose at most $u$ odd steps precede a block ending at time $b$. Work modulo $2^b$. Earlier blocks contribute at most $W(u)$ signed powers in (3). For a position $t$ of the present block, $t+j\ge b$, so only the constant term of the binomial expansion survives. Its $v$ odd positions give distinct increasing powers with alternating signs. Choose the overall sign to make the smallest negative.
+
+The least nonnegative residue of this last sum has exactly $\lceil v/2\rceil$ maximal runs of binary ones. Each pair $2^a-2^d$, $a>d$, fills the interval $[d,a-1]$, with at least one zero before the next interval. A final unpaired $-2^t$ fills $[t,b-1]$. Adding or subtracting a power of two modulo $2^b$ increases the number of runs by at most one. For addition, a carry clears a run or a suffix of it and sets at most one new bit. For subtraction, a borrow fills a block of zeros and clears the next one, or wraps at the top. A single bit flip has the same bound. Consequently
+\[
+                      v\le2(|c|+W(m)+W(u)).
+\]
+Iterate $u\gets u+2(|c|+W(m)+W(u))$ from zero $R$ times and call the result $G(m)$.
+
+If both counts are bounded by $M$ at the start of a piece from Section 3, one count is at most $2M+1$ by its end, including a single exception. The preceding bound then applies to the whole prefix. Iterating $M\gets\max(2M+1,G(2M+1))$ from zero $8R+2$ times gives an effective bound $K$ for both counts. Its size plays no role in the finite computation for Theorem 2.
+
+\section*{5. The gap decomposition}
+Fix $1\le k\le K$. For each position $x_i,y_i$ in the window $n\le Rj$ fix its quotient $a\in[0,R-1]$ on division by $j$ and write it as $aj+r$. Fix the weak order of all remainders including $0,j$. Test strict increase on each path and the final inequality of positions. The lengths between distinct successive markers are the gaps. Choose a positive integer $B$ with $2^B>(|c|+2)2^K$. Specify each length below $B$ exactly and write each other length as $B+u$, $u\ge0$. Only the sum of the lengths is constrained to be $j$. These finite data apart from the $u$'s define a type.
+
+After expanding (4) in powers of two, every exponent is of the form $a'j+r$ and the sum of absolute coefficients is at most
+\[
+                 |c|2^k+2\sum_{i=1}^k2^{k-i}<2^B .
+\]
+Repeat the same markers on each successive interval of length $j$. Cut at every gap of length at least $B$. At a cut from $d$ to $f$ the absolute value of the entire sum at exponents at most $d$ is less than $2^{d+B}\le2^f$. All higher terms are multiples of $2^f$. Hence the sign is determined by the highest block with nonzero sum, and the sum vanishes exactly when every block cancels. Within a block all relative positions are fixed, including across a multiple of $j$. Consequently (5) is constant on each type.
+
+The same argument works for comparisons with a marked power if its coefficient is included in the budget. For divisibility by $2^{d+1}$ at a marker $d$, discard exponents above $d$. The sum below the block containing $d$ must vanish since its magnitude is smaller than the power at the start of this block. The rest is a divisibility test on fixed relative exponents. Distances below $B$ and comparisons with any fixed smaller distance are preserved.
+
+There are at most $2K+1$ gaps, so types without long gaps disappear for $j>(2K+1)(B-1)$. Test each other type with all $u=0$. This uses (4) and the order conditions only. The shortened parameter need not satisfy the hypotheses used to obtain $K$.
+
+\section*{6. Exact masses and degree bounds}
+For an accepted type let $m\ge1$ be the number of long gaps and $C$ the total length at $u=0$. Number the long gaps in increasing order. The last odd position is
+\[
+                     aj+b+\sum_{i=1}^s u_i,\qquad 0\le s\le m ,
+\]
+where $0\le a<R$ and $b$ is its remainder at zero increments. Different allocations with $\sum u_i=t=j-C$ give distinct word pairs, since every internal boundary comes from a position. The resulting first-hit classes are disjoint by (3) and (5). Their total probability is
+\[
+                2^{-aj-b-1}[z^t](1-z/2)^{-s}(1-z)^{s-m},       \tag{10}
+\]
+by multiplying the geometric series of the individual increments. Partial fractions give $T^{-a}$ times a polynomial of degree at most $m-s-1$ from the pole at one, and $T^{-a-1}$ times a polynomial of degree at most $s-1$ from the pole at two, since $2^{-t}=2^C/T$. Absent poles contribute nothing.
+
+For $m>s$ set the first $s$ increments to zero. At time $aj+b+1$ we get $\binom{t+m-s-1}{m-s-1}$ classes. For large $j$ inequality (8) excludes $a=0$ and $e\ge a$. The number of strings at this time is $O(j^{a-1})$, hence $m-s-1\le a-1$. For $s>0$ set the last $m-s$ increments to zero. At time $(a+1)j+b-C+1$ there are $\binom{t+s-1}{s-1}$ classes. Now (8) excludes $e\ge a+1$, so $s-1\le a$.
+
+Thus, eventually, $P(Rj)$ is exactly a sum of $T^{-r}$ times rational polynomials in $j$ of degree at most $r-1$, for $1\le r\le R$. There is no periodic dependence on $j$. Every relevant type occurs once $j>(2K+1)B$ and the hypotheses of Sections 2 and 3 hold. The resulting general algorithm is finite but can be impractically large.
+
+\section*{7. Tail bound and stabilization}
+Set $\sigma=2^{s-1}(1+v(3/q)^s)$ with $s,v>0$. For a first hit of length $n$ with $e$ exceptions, (8) implies
+\[
+  2^{-n}\sigma^{-n}v^e\le(2q|c|)^{-s}
+             \frac{(v(3/q)^s)^e}{(1+v(3/q)^s)^n}.
+\]
+The fractions on the right are prefix probabilities for independent bits with odds $v(3/q)^s$ in favor of one. Their sum over first hits is at most one. Choose $s=1-1/j$ and $v=(q/3)^s(2^{1/j}-1)$ to get $\sigma=1$. For $j\ge16$, $q^{1/j}<2$ and $2^{1/j}-1>1/(2j)$ give $v>q/(12j)>1$. Hence
+\[
+              \Pr(\tau<\infty,\ e\ge A)\le
+                       \frac2q(12j/q)^A .                     \tag{11}
+\]
+A hit after $N$ steps with fewer than $A$ exceptions has at most $A-1$ in its first $N$ steps. Each such prefix has mass $2^{-N}$. Thus
+\[
+ 0\le L_{q,c}-P(N)\le 2^{-N}\sum_{b=0}^{A-1}\binom Nb+
+                              \frac2q(12j/q)^A .              \tag{12}
+\]
+
+Take $N=(R+1)j$, $A=R+1$. The tail is $O_R(j^R/T^{R+1})$. By Section 6 the last term of this window is $O_{R,c}(j^R/T^{R+1})$. Removing it gives (1) initially with a constant depending on $c$. Polynomials at earlier orders must agree across windows, since at the first disagreement multiplication by the corresponding power of $T$ would force a nonzero polynomial to tend to zero. This proves uniqueness as well. One extra order in the window is essential because a hit at $Rj+1$ already contributes to order $R$.
+
+For $|c|\ge6^R$, (8) excludes $e\ge R$ throughout the $(R+1)j$ window. The layer count at the right endpoint in Section 6 is then $O_R(j^{R-1})$. Thus the last polynomial has degree at most $R-1$ and is eventually bounded in magnitude by $j^R$ for each such $c$. Take the largest constant over the finitely many other offsets. This proves Theorem 1 with the claimed dependence.
+
+\section*{8. Enumerating the adjacent fourth-order window}
+Take $c=1$, $j\ge16$, $N=5j-4$, $U=2^N$, $H=U/T$. We now work directly with first hits through time $N$.
+
+Reducing $S_k=0$ modulo $q$ shows $q\mid X_k-Y_k$. The order of two modulo $2^j-1$ is $j$, by the strict inequality $2^i-1<q$ for $0<i<j$. The last odd positions therefore differ by a positive multiple of $j$ in absolute value. On the earlier-finishing path every position power is below $H$. For $1\le i\le k$,
+\[
+ S_i=\sum_{\ell=i+1}^{k}\frac{X_\ell-Y_\ell}{q^{\ell-i}},
+ \quad |S_i|\le\frac{U}{2(q-1)}<H,\qquad
+                  2\min(X_i,Y_i)\mid S_i.                     \tag{13}
+\]
+The divisibility follows from strict increase and odd denominators. If $i<k$ and $X_i\ge H$, then $S_i>0$, since all subsequent $X_\ell>Y_\ell$. Similarly $Y_i\ge H$ forces $S_i<0$.
+
+Start at $S_0=1$ with previous powers zero. Enumerate at most five pairs, increasing strictly in both columns, both powers below $U$ and their minimum below $H$. Stop at $S_i=0$ and retain the row if (5) holds. At depth five test the extra sign condition for unfinished prefixes. The search uses only necessary conditions on unfinished prefixes.
+
+For an old value $S\ne0$ put $V=2^{\nu_2(S)}$. If the new powers are equal to $A$ then $S'=qS$, so $A<V$ by (13). Test all such choices with $|S'|<H$. Otherwise the smaller power is exactly $V$, by the last condition of (13). With larger power $A$ in the first column require $V>Y_{i-1}$ and enumerate the powers satisfying
+\[
+       \max(V,X_{i-1},qS+V-H)<A<\min(U,qS+V+H).
+\]
+Here $S'=qS+V-A$. For the other orientation exchange the columns and negate $S$, then restore the labels. This enumerates the precise bounds in (13) using integers. If no unfinished prefix survives at depth five, there is no solution with $k>5$.
+
+\section*{9. A finite representative for all larger parameters}
+For at most five pairs the coefficient budget for $S_i$ including one comparison with $H$ is
+\[
+                    2^5+2(2^5-1)+1=95<2^7 .
+\]
+One first position is zero because the inputs are adjacent. Sort the distinct remainders of the positions together with $0,j-4,j$. There are at most eleven gaps. The final gaps from $j-4$ to $j$ have total length four. Shortening each of the at most ten other gaps to its minimum with seven gives a total of at most $74$.
+
+For $j\ge74$ there is a gap of length at least seven, since otherwise the total would be at most $64$. Restore the shortened total to $74$ by lengthening such gaps. Keep the quotients and use the new remainders. The marker $j-4$ moves to $70$. Section 5 preserves order, the bounds involving $U,H$, divisibility, signs and zeros in (13). In particular, an unfinished prefix at depth five satisfying all necessary tests would give one at $74$. The prefix conditions hold for all earlier pairs as well. For $16\le j<74$ we test each parameter separately.
+
+\textbf{Computation.} The accompanying \texttt{prefix.py} counts visits at depths zero through five. For $j=74$ they are
+\[
+              1,\quad 583,\quad79061,\quad6337442,\quad2052700,\quad1.
+\]
+The only unfinished row at depth five has positions
+\[
+               (0,1,3,296,298),\qquad(3,74,75,76,78).
+\]
+These are $(0,1,3,4j,4j+2)$ and $(3,j,j+1,j+2,j+4)$. Equation (4) gives $S_4=4T^3-17T^2+16T$ and $S_5=-21T^3+33T^2<0$. This fails the sign test since $X_5\ge H$. The counts of successful rows for $k=1,2,3,4$ are $1,2,5,150$. The file \texttt{rechecks/windows.py} repeats all 59 runs and enumerates the representative again by a separate implementation. It also verifies the 19 identities in Section 10 by formal coefficient comparison.
+
+\textbf{Restoration.} In the fixed rows below every position has the form $aj+b$ with $|b|\le3$, so its signed offset from a multiple of $j$ is preserved. In the two variable families, the moving remainders are $d$ or $d,d+1$. Equalities and differences of one persist. The endpoint conditions use distances of at most five from $0$ or $j$, also preserved. Hence membership of each row is invariant under compression and restoration. Every large-parameter solution must belong to a listed row. Conversely the listed rows satisfy (5) by direct substitution. Injectivity of the compression map is unnecessary.
+
+\section*{10. List of first-hit classes}
+The columns give odd positions for the two starting values, numbered from zero. The first seven rows have first times $n$ as shown.
+\[
+\begin{array}{c|l|l}
+ n & X& X+1\\ \hline
+ j+1&j&0\\
+ 2j&j-1,2j-1&0,j-1\\
+ 2j+1&0,2j&1,j\\
+ 3j-1&j-1,2j-2,3j-2&0,j-1,2j-2\\
+ 3j&0,2j-1,3j-1&1,j,2j-1\\
+ 3j+1&0,j,3j&1,j+1,2j\\
+ 3j+2&0,1,3j+1&j,j+2,2j+1
+\end{array}
+\]
+There are ten more fixed rows, with $h=n-4j$.
+\[
+\begin{array}{r|l|l}
+ h & X&X+1\\ \hline
+ -2& j-1,2j-2,3j-3,4j-3&0,j-1,2j-2,3j-3\\
+ -1& 0,2j-1,3j-2,4j-2&1,j,2j-1,3j-2\\
+  0& 0,j,3j-1,4j-1&1,j+1,2j,3j-1\\
+  1& 2j,2j+1,3j&0,j,4j\\
+  1& 0,j,2j,4j&1,j+1,2j+1,3j\\
+  1& 0,1,3j,4j&j,j+2,2j+1,3j\\
+  2& 0,j,j+1,4j+1&1,2j,2j+2,3j+1\\
+  2& 0,1,j+1,4j+1&j,j+1,2j+2,3j+1\\
+  2& 0,1,2j+1,4j+1&j,j+2,2j+2,3j+1\\
+  3& 0,1,j+2,4j+2&j,2j+1,2j+3,3j+2
+\end{array}
+\]
+For $2\le d\le j-1$ we have $n=4j+1$ with columns
+\[
+                    (0,d,j,4j),\qquad(1,d,2j+1,3j).
+\]
+The common position $d$ cancels in (4). For $1\le d\le j-5$ we have $n=4j+d+1$ with columns
+\[
+             (j+d,2j,2j+d+1,3j+d),\qquad(0,j,j+d,4j+d).
+\]
+The two families and the fixed rows are disjoint. The formal checks use $T$ and $2^d$ as independent variables.
+
+\section*{11. Summation}
+The first seven rows give $1/(2T)+3/(2T^2)+15/(4T^3)$. The other classes are distributed as follows.
+\[
+\begin{array}{c|rrrrrrc}
+ h&-2&-1&0&1&2&3&4,\ldots,j-4\\ \hline
+ \text{Number per layer}&1&1&1&j+1&4&2&1
+\end{array}
+\]
+There are $2j+10$ first-hit classes in the whole window. The last groups contribute, after multiplication by $T^4$,
+\[
+     4+2+1+\frac{j+1}{2}+\frac44+\frac28+
+                   \sum_{h=4}^{j-4}2^{-h}=\frac{4j+71}{8}-\frac{16}{T}.
+\]
+This proves the formula for $P(5j-4)$. Take $N=5j-4$ and $A=4$ in (12). Since $T/q<16/15$ and
+\[
+ 16(1+5+25/2+125/6)+2\cdot12^4(16/15)^5<65536 ,
+\]
+we get (2) and Theorem 2. In particular the fourth coefficient cannot be replaced by a constant with an error $o(T^{-4})$.
+
+\section*{12. Removing the common prefix for arbitrary offsets}
+We now prove Theorem 3. Translation invariance and exchange allow $c>0$. Write $c=2^a m$ as there. During the first $a$ steps the two paths use the same branches. If $t$ of these are odd, the new offset is $m q^t$. No hit occurs during that prefix. The affine slope in the unread digits is the odd integer $q^t$, so the first input is again uniform. Thus
+\[
+         L_{q,c}=2^{-a}\sum_{t=0}^a\binom at L_{q,mq^t}.       \tag{14}
+\]
+We classify the early hits for the odd offsets in (14).
+
+\textbf{Reduction to monomials.} There is an integer $D_c$ such that every first hit before $4j-D_c$ for the original pair can be extended to a family of identities with unbounded $j$. Indeed apply Sections 3--5 with $R=4$, marking also the fixed position $a$ and all smaller nonnegative positions. This only adds finitely many markers. For large $j$ some gap is long. If the largest position has quotient three, the interval from its remainder to $j$ has length greater than $D_c$ and contains a long gap for sufficiently large $D_c$, since the number of markers is bounded. Lengthen a gap there. Otherwise lengthen any long gap. Adding $z\ge0$ to its length replaces $j$ by $j+z$ and each position by the old one plus an integer multiple of $z$ between zero and three. The order of the positions and the prefix through time $a$ persist. The comparison of blocks preserves (5).
+
+Remove the common prefix and measure positions from its end. Along this family each remaining position power has the form $A T^u$ with $0\le u\le3$ and $A$ a power of two with an integer exponent. A constant position power is an integer. We use $T=2^{j+z}$ along the family and the original parameter at $z=0$. Equation (4) with $S_0=m(T-1)^t$ and $S_k=0$ holds as a polynomial identity since it holds at infinitely many $T$. Each path has nondecreasing degrees with strictly increasing coefficients within a degree. At most one path can reach degree three by the last-position separation of Section 8. Since the offset is odd, exactly one of $X_1,Y_1$ is one.
+
+\textbf{Rules for the polynomial calculation.}
+Write $[P]_d$ for the coefficient of $T^d$ in $P$.
+\begin{enumerate}
+\item By the suffix formula in (13), $S_i=O(T^2)$ for all $i$ including zero. Thus $t\le2$. For $i<k$ the polynomial $S_i$ is nonzero. If $S_i$ has degree two with leading coefficient $C>0$, then $X_{i+1}=CT^3$ is forced by (4), and $Y_{i+1}$ has degree at most two. A negative $C$ reverses the roles. In particular $|C|$ must be a power of two.
+\item Once $X_i$ has degree three, either $S_i=0$ at the last pair or $[S_i]_2\ge2[X_i]_3$, because $X_{i+1}$ has to be at least twice $X_i$. For $Y_i$ of degree three the reversed bound holds with negative sign.
+\item If the next two powers both have degree at least $d$, then $T^d$ divides $S_i$ as a polynomial by the suffix formula and coprimality of $T$ and $T-1$. If their degrees differ and $d$ is the smaller degree, then $[S_i]_d$ is nonzero and the smaller power is exactly $2^{\nu_2([S_i]_d)}T^d$. Indeed at each sufficiently large $T$ the smaller power is $2^{\nu_2(S_i(T))}$ by (4) and the divisibility in (13) at $i+1$. Comparing valuations for arbitrarily large $T$ proves both statements. We use the usual valuation on nonzero rationals. In particular the smaller coefficient is at most $|[S_i]_d|$, since the coefficients have power-of-two denominators.
+\end{enumerate}
+
+\section*{13. Cases with an odd step in the common prefix}
+If $t=2$, the first rule forces $X_1=mT^3$, $Y_1=1$. But $[S_1]_2=-3m$, violating the second rule.
+
+Let $t=1$, so $S_1=m(T-1)^2+Y_1-X_1$. Neither first power has degree three. If $Y_1$ has degree two, then $X_2$ has degree three, which would require $T^2\mid S_1$ although $[S_1]_1=-2m$. If $X_1=AT^2$, then
+\[
+                  S_1=(m-A)T^2-2mT+m+1.
+\]
+Here $Y_2$ must be constant by the third rule, since $X_2$ has degree at least two. So $m-A<0$ is impossible. For $m-A>0$ we get $X_2=(m-A)T^3$ and $[S_2]_2=-2m-(m-A)<0$, also impossible. For $m=A$, $X_2$ has degree two and $[S_2]_2=-2m-[X_2]_2<0$. The forced $Y_3$ would then require $T^2\mid S_2$, whereas $[S_2]_1=3m+1$.
+
+It remains that both first powers have degree at most one. Then $[S_1]_2=m$ requires $m=1$ and $X_2=T^3$. If $Y_2$ has degree two, $T^2\mid S_1$ forces $X_1=1$ and $Y_1=2T$. Thus $S_1=T^2$, so $Y_2=T^2$ and $S_2=0$. If $Y_2$ has lower degree, $[S_2]_2=-3+[Y_1]_1-[X_1]_1$ must be nonnegative. This requires $Y_1=bT$ with $b\ge3$, $X_1=1$. Then $S_1=T^2+(b-2)T$, forcing $Y_2$ to have coefficient at most $b-2$ at degree one, contrary to $Y_2>Y_1$. The single hit just found has time $3j+1$ after the prefix.
+
+\section*{14. Odd offsets greater than one}
+We now have $t=0$, $m>1$ odd. Neither first power has degree three. If one has degree two, $S_1$ has opposite leading sign to the large power's contribution in $X_1-Y_1$. The next power on the other path must have degree three. This would require $T^2\mid S_1$, impossible since $[S_1]_1=m$. Hence write
+\[
+ S_1=\alpha T+\beta,\qquad
+ S_2=(\alpha+[Y_2]_2-[X_2]_2)T^2+
+        (\beta-\alpha)T-\beta+(Y_2-X_2)_{\le1},
+\]
+where the subscript keeps degrees zero and one. Here $\alpha\ne0$, since $m$ is odd and greater than one. In particular a second pair is necessary. It has degrees at most two. Put $C=[S_2]_2$.
+
+\textbf{Case $X_1=bT$, $Y_1=1$.} Then $\alpha=m-b$, $\beta=1-m$. The third rule forces $Y_2=u=2^{\nu_2(m-1)}$. Thus $[S_2]_0=m-1+u>0$. A negative $C$ would require $Y_3$ of degree three and $T\mid S_2$, impossible. If $C>0$, then $\alpha>0$, $X_3=CT^3$ and $Y_3$ is constant. This gives $[S_3]_2=1-m-\alpha-[X_2]_1-C<0$. If $C=0$, write $S_2=ET+F$ with $E=1-m-\alpha<0$ and $F=m-1+u>0$, since $X_2=\alpha T^2$. Now $Y_3$ is constant, $X_3$ has degree two and $[S_3]_2=E-[X_3]_2<0$. Thus $Y_4$ has degree three and $T^2\mid S_3$, contradicted by $[S_3]_1=F-E>0$.
+
+\textbf{Case $Y_1=bT$, $X_1=1$.} Here $X_2=u=2^{\nu_2(m+1)}$, $C=m+b+[Y_2]_2>0$. Since $X_3=CT^3$ and $Y_3$ has positive degree we must have $[S_2]_0=m+1-u=0$. Thus $m+1=u$ is a power of two. If $Y_2$ has degree two, we need $T^2\mid S_2$ although $[S_2]_1=-u-m-b$. So $Y_2=vT$ with $v>b$. Write $S_2=CT^2+ET$ with $C=m+b$ and $E=v-u-C$. If $E\ne0$, then $Y_3$ has degree one and $[S_3]_2=E-C\ge0$. But $0<E<v$ implies $Y_3\le ET<vT$. Hence $E=0$ and $Y_3=CT^2$ by the third rule since $C$ is a power of two. The equality $v-b=2u-1$ between a difference of powers of two and an odd integer gives $b=1$ by valuation, then $C=u$, $v=2u$. The resulting row is
+\[
+           (X_1,X_2,X_3)=(1,u,uT^3),\qquad
+           (Y_1,Y_2,Y_3)=(T,2uT,uT^2).
+\]
+It gives $S_3=0$ and time $3j+1+\log_2 u$ for large $j$.
+
+\textbf{Case of two constant first powers.} Now $\alpha=m$. If $\beta\ne0$, at most one second power has positive degree. Some second power must have degree two since otherwise $C=m$ is impossible. For $Y_2$ of degree two the forced $X_3$ requires $T^2\mid S_2$, hence $\beta=m$ and $-\beta-X_2=0$, impossible. If $X_2=bT^2$ then $Y_2$ is constant and $C=m-b\ne0$. For $C<0$ we would need $T^2\mid S_2$, hence $\beta=m=Y_2$, impossible. For $C>0$, $X_3=CT^3$ and $Y_3$ has degree below two since $T^2\nmid S_2$ for the same reason. Then $[S_3]_2=\beta-m-C\ge0$ forces $\beta>m$. But $Y_2\le|\beta|$ by the third rule, whereas $Y_1=\beta+m+X_1>\beta$.
+
+Finally let $\beta=0$, so $S_1=mT$. Equal second powers or powers both of degree at most one would give $C=m$. Otherwise, one has degree two and the other is $T$ by the third rule. Then $[S_2]_1=-m\pm1\ne0$. A degree-two $Y_2$ would force $X_3$ of degree three and $T^2\mid S_2$. For a degree-two $X_2$ we have $C\ne0$. A negative $C$ fails the same divisibility test and a positive $C$ forces $X_3$ of degree three, $Y_3$ of degree one and $[S_3]_2=-m+1-C<0$. This completes the classification.
+
+\section*{15. Extracting the three coefficients}
+All the exhibited rows satisfy (4) and (5). For $t=0,m=1$, the seven rows of Section 10 exhaust the required range after increasing $D_c$ if necessary. For $t\ge1$ only the row at $t=1,m=1$ in Section 13 survives. For $t=0,m>1$ only the row in Section 14 is possible, and only when $m+1$ is a power of two. The argument extending the gap applies to every earlier hit, so the same restrictions hold before the gap is lengthened. Conversely each listed row lies within the chosen window for sufficiently large $j$.
+
+Multiply each mass by the prefix weight in (14). Applying (12) at $N=4j-D_c-1$ with $A=3$ to the original fixed offset gives a remaining mass $O_c(j^3/T^4)$. Uniqueness in Theorem 1 now gives Theorem 3. The separate script \texttt{rechecks/offsets.py} tests the predicted times and multiplicities for $1\le c\le64$ and $j=16,20,24,32$ through time $3j+8$. It replays the individual classes from integer representatives. This test is independent of the extension argument.
+
+The results concern balanced equality under uniform binary sampling. They do not settle the existence problem for every odd multiplier in Said Duran's Question 7.3.
+\end{document}

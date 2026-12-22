@@ -1,0 +1,18 @@
+Lower bound for (7,1) 27811 262144 27811/262144
+Local inequalities verified 5 175017
+q 5 states 175017 return ceiling 694475 other-offset bound 1521275/16082741 largest label 251
+Local inequalities verified 7 192480
+q 7 states 192480 return ceiling 292230 other-offset bound 687478/8242493 largest label 33
+Upper bound for (7,1) 1006744/8242493
+Local inequalities verified 9 4449
+q 9 states 4449 return ceiling 685386 other-offset bound 687478/8045915 largest label 33
+Local inequalities verified 11 5348
+q 11 states 5348 return ceiling 411420 other-offset bound 343739/4091449 largest label 33
+Local inequalities verified 13 6040
+q 13 states 6040 return ceiling 526604 other-offset bound 343739/4062653 largest label 33
+Local inequalities verified 15 3732
+q 15 states 3732 return ceiling 220214 other-offset bound 62498/752591 largest label 33
+Local inequalities verified 17 6838
+q 17 states 6838 return ceiling 392442 other-offset bound 687478/8192387 largest label 33
+All odd q >= 19 197437457899/2199023255552
+Separated maximum verified

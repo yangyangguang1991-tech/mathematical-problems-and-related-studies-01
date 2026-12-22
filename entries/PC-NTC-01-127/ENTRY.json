@@ -1,0 +1,40 @@
+{
+  "id": "PC-NTC-01-127",
+  "title": "Seven zeros in the bilateral difference table of A240847",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Exponential sums and recurrence zeros"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "The bilateral extension of A240847 yields a two-variable difference table. The asserted count is seven zeros over the full integer domain.",
+  "sources": [
+    {
+      "name": "OEIS",
+      "identifier": "A240847",
+      "url": "https://oeis.org/A240847"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A000045",
+      "url": "https://oeis.org/A000045"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A000032",
+      "url": "https://oeis.org/A000032"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

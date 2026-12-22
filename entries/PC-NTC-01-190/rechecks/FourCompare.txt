@@ -1,0 +1,3 @@
+Equality 1260 48 24
+Terminals 2656 positions 3858105 trials 18988707
+Distinct 6994301 maximum 1202125851648

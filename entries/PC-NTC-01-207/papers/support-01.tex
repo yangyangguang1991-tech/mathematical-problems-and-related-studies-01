@@ -1,0 +1,189 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={The full range of distinct partition numbers on prime progressions},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-207}{PC-NTC-01-207}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright The full range of distinct partition numbers on prime progressions\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We give a finite test for the minimum 2-adic valuation, determine the image modulo every power of two and count coefficients of valuations one and two. At valuation two a local condition distinguishes prime-times-square growth from square-root growth and from an empty set.\par\medskip
+
+
+\section*{Optimal exponents}
+Let \(Q(N)\) count partitions into distinct parts, with \(Q(0)=1\), and write \(v=v_2\). For a prime \(p\ge5\), put \(c_p=(p^2-1)/24\), \(u=p+24n\). Thus \(24(pn+c_p)+1=pu\). Throughout the prime progression problem require \(n>0\) and \(p\nmid n\), so \(p\parallel pu\). Let \(E(p)\) be the minimum of \(v(Q(pn+c_p))\) over these parameters.
+
+\textbf{Theorem.} Impose \(n\equiv r\bmod p^s\), with \(s\ge1\), \(p\nmid r\). The minimum \(e\) is \(E(p)\) if \(p\not\equiv1\bmod24\). For \(p\equiv1\bmod24\) it is 1 if \((24r/p)=1\) and 2 otherwise. In particular \(E(p)=1,2,3\) in the respective classes \(1,5,7\bmod24\). In all other classes \(E(p)\ge5\). For every \(J\ge1\) the image is
+\[
+                    (2^e\mathbb Z+2^J\mathbb Z)/2^J\mathbb Z
+\]
+where this denotes the image of \(2^e\mathbb Z\) in the residue ring. Every permitted residue occurs infinitely often. Zero has relative density one. The exact valuations attained are all integers at least \(e\).
+
+\href{https://www.anstuocmath.ro/mathematics/anale2022v3/10_Merca_Mircea.pdf#page=14}{Merca, p.~198}, conjectured 21 uniform lower bounds, proved by
+\href{https://doi.org/10.1017/S0004972723000229}{Du and Tang}. We recheck these and give the following values by the criterion proved below.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ p&5&7&11&13&17&19&23&29&31&37\\
+ E(p)&2&3&5&6&8&9&11&2&3&6\\\midrule
+ p&41&43&47&53&59&61&67&71&73&79\\
+ E(p)&8&9&11&2&6&6&10&13&1&3\\\midrule
+ p&83&89&97&101&103&107&109&113&127&131\\
+ E(p)&5&9&1&2&3&6&6&9&3&7
+\end{array}
+\]
+On the original 21 rows a single choice of \(u\) in each class suffices to realize the tabulated lower bound.
+\[
+\begin{array}{c|r|l}
+p\bmod24&u&p\\\midrule
+7&127&31,79,103\\
+11&227&11,59,83,107\\
+13&157&13,37,61,109\\
+17&137&17,41,89,113\\
+19&163&19,43,67\\
+23&167&23,47,71
+\end{array}
+\]
+For instance \(Q(494)\equiv57344\bmod65536\) at \(p=71,u=167\). The two final rows of Merca's list yield \(Q(713)\equiv23232\) and \(Q(645)\equiv57856\bmod65536\).
+
+\section*{Hecke substitutions}
+Fix \(J\ge1\), \(B=\max(3,J)\), \(w=2^{B-2}\). By
+\href{https://uva.theopenscholar.com/files/ken-ono/files/052.pdf#page=6}{Ono and Penniston, Theorem 7},
+\[
+ F_B=\frac{\eta(48z)}{\eta(24z)}
+ \left(\frac{\eta(24z)^2}{\eta(48z)}\right)^{2^{B-1}}
+ =\sum A(m)q^m\equiv\sum_{N\ge0}Q(N)q^{24N+1}\pmod{2^B}
+\]
+lies in \(S_w(\Gamma_0(1152),\chi_2)\), \(\chi_2=(2/\cdot)\), with support \(1\bmod24\). Put \(D_\ell=\chi_2(\ell)\ell^{w-1}\) for \(\ell>3\) prime. With \(G=T_pF_B=\sum g(m)q^m\),
+\[
+ g(m)=A(pm)+\mathbf1_{p\mid m}D_p A(m/p).
+\]
+Its support is \(p\bmod24\). Modulo \(2^J\), \(p^{w-1}\) may be replaced by \(p^{-1}\).
+
+Here is the substitution principle, as in the proof of Ono and Penniston's Theorem 3 and
+\href{https://doi.org/10.5169/seals-48187}{Serre, Section 6.4}. For this fixed \(J\) there is a finite Galois extension \(K/\mathbb Q\), containing \(\zeta_{24}\) and unramified outside 2 and 3, such that on \(F_B\) any good prime Hecke operator can be replaced modulo \(2^J\) by another with the same Frobenius class, even inside products of good operators. Indeed expand in normalized newforms and their dilates \(c_{f,d}f(dz)\) with \(d\mid1152\). Choose a coefficient field, a prime \(\lambda\) above 2 and an integer \(D\ge0\) with \(v_\lambda(c_{f,d})\ge-D\). Take all the finite quotients of Deligne's representations on stable lattices modulo \(\lambda^{Jv_\lambda(2)+D}\) and adjoin \(\zeta_{24}\). The good Hecke eigenvalues \(a_f(\ell)\) and the determinants \(D_\ell\) are then fixed to that precision by Frobenius at every \(\ell>3\). Products remain integral before multiplication by the \(c_{f,d}\), so the extra precision covers denominators. For \(\ell\nmid m\) the coefficient at \(m\) after \(T_{\ell^a}\) is the old coefficient at \(m\ell^a\). The recurrence \(T_{\ell^{a+1}}=T_\ell T_{\ell^a}-D_\ell T_{\ell^{a-1}}\), \(T_1=1\), handles powers. At a completely split prime \(L\), trace and determinant are 2 and 1, so
+\[
+                 A(mL^a)\equiv(a+1)A(m)\pmod{2^J}\qquad(L\nmid m).
+\]
+This also holds for \(g\). One may require \(L\equiv1\bmod M\) for any fixed \(M\) by adjoining \(\zeta_M\). For \((h,6)=1\) any prescribed Frobenius class in \(K\) can be combined with any unit residue modulo \(h\). The intersection with \(\mathbb Q(\zeta_h)\) is unramified at all finite primes, hence trivial by Minkowski's bound. Chebotarev gives a positive density of primes in each such combination.
+
+\section*{A terminating test}
+We have
+\[
+ E(p)\ge J \quad\Longleftrightarrow\quad G\equiv0\bmod2^J
+ \quad\Longleftrightarrow\quad
+ g(m)\equiv0\bmod2^J\quad(1\le m\le192w).
+\]
+For the first equivalence, the forward implication needs care at multiples of \(p\). If a coefficient at \(m=p^a z\), \(p\nmid z\), is nonzero modulo \(2^J\), replace \(T_{p^a}\) acting on \(G\) by \(T_{P^a}\) at a fresh prime \(P\) with the same Frobenius. At \(z\) this yields the same residue at \(P^az\), now prime to \(p\). If needed multiply the index by a fresh split prime squared, multiplying the residue by 3. Its new index exceeds \(p\) and is \(p\bmod24\), thus giving an allowed \(n\). The reverse implication follows directly from the coefficient formula. For the second equivalence, the group index is 2304. If \(a<J\) is the least valuation of the coefficients, apply Sturm's theorem modulo two to \((G/2^a)^2\), an integral form of weight \(2w\) with trivial character. Its initial degree modulo two is twice that of \(G/2^a\), giving the bound stated. Testing successive \(J\) terminates since \(Q(p+c_p)>0\).
+
+For each \(J\) the threshold condition is a union of Frobenius classes. Its prime density is positive and rational, since complex conjugation has trace zero in each odd two-dimensional representation and acts by inversion on \(\zeta_{24}\). In particular \(E(p)\) is unbounded even for \(p\equiv23\bmod24\). Every nonempty equality set \(E(p)=k\) likewise has positive rational prime density by taking the compositum for the two thresholds. Intersecting with any unit class modulo \(h\) prime to 6 divides these absolute prime densities by \(\varphi(h)\).
+
+\section*{Squarefree witnesses and prescribed residues}
+Suppose first \(p\not\equiv1\bmod24\) and put \(e=E(p)\). Work at \(J=e+1\). All coefficients of \(G\) vanish modulo \(2^e\) by the same substitution argument. For a nonzero \(g(m)\bmod2^{e+1}\) write \(m=\prod_i q_i^{a_i}\). It cannot be a square. The first coefficient of \(\prod_i T_{q_i^{a_i}}G\) equals \(g(m)\). Expand each factor as
+\[
+ T_{q^a}=\sum_{i=0}^{\lfloor a/2\rfloor}(-D_q)^i
+             \binom{a-i}{i}T_q^{a-2i}.
+\]
+Some monomial has a nonzero first coefficient modulo \(2^{e+1}\), and a prime operator remains in it since at least one exponent is odd. Replace every occurrence by an operator at a distinct fresh prime different from \(p\), preserving Frobenius. The first coefficient is \(g(u)\) for their squarefree product \(u\), and has valuation \(e\). For \((h,6)=1\) and \((p+24r,h)=1\), prescribe all new primes as 1 modulo \(h\) except one as \(p+24r\). This gives arbitrarily large \(u\equiv p\bmod24\) with \(n=(u-p)/24\equiv r\bmod h\). This extraction uses the same polynomial idea as
+\href{https://msp.org/ant/2015/9-8/ant-v9-n8-p03-p.pdf}{Bella\"iche and Soundararajan, Proposition 18}, which treats odd residue characteristic. Compare also
+\href{https://arxiv.org/abs/1704.07440}{Bella\"iche, Green and Soundararajan, Lemma 5}.
+
+Now use precision \(J>e\) and a fixed such witness \(u\), with \(Q((pu-1)/24)=2^e z\), \(z\) odd. For nonzero \(a\bmod2^J\) with \(v(a)=e+d\), take a fresh split prime \(L\equiv1\bmod24h\) and \(b\ge0\) such that
+\((b+1)z\equiv a/2^{e+d}\bmod 2^{J-e-d}\).
+Multiply \(u\) by \(L^b\) and by \(d\) distinct further split primes congruent to 1 modulo \(24h\), avoiding all fixed factors. The output becomes \(a\). Vary one prime of the original witness within its Frobenius and residue class at this higher precision. This gives a lower bound of
+\[
+              \gg_{p,h,r,J,a} X(\log\log X)^d/\log X
+\]
+admissible \(n\le X\) for that residue. Indeed for \(d>0\) choose the further primes up to \(X^{1/(3d)}\) with product \(V\), and vary the original prime in \([cX/(2V),cX/V]\) with \(c>0\) fixed sufficiently small. For \(d=0\) take \(V=1\). The Chebotarev prime number theorem gives \(\gg X/(V\log X)\) choices uniformly since \(X/V\ge X^{2/3}\). This last prime is largest, so multiplicity is at most \(d!\). The reciprocal sums give the claimed power of \(\log\log X\), with repeated factors negligible by convergence of \(\sum q^{-2}\).
+
+
+\section*{The low valuations}
+By \href{https://uva.theopenscholar.com/files/ken-ono/files/052.pdf#page=4}{Ono and Penniston, Corollary 5}, the valuation is one precisely when \(p\equiv1\bmod24\) and \(u=t^2\). For \(p\equiv1,5\bmod24\) every prime \(u=\ell\equiv p\bmod24\) different from \(p\) gives valuation two. Such primes can be prescribed in the required unit class modulo \(p^s\) by Dirichlet's theorem. This also starts the preceding lower bound with \(e\) replaced by 2 for all outputs of valuation at least two in these classes.
+
+The congruence \(t^2\equiv p+24r\bmod p^s\) has two roots exactly in the positive-symbol case by Hensel's lemma, and otherwise none. For \(p\equiv1\bmod24\) and two roots, counting \(t\) prime to 6 in these classes, omitting \(t^2\le p\), gives
+\[
+ \#\{n\le X:v(Q(pn+c_p))=1\}
+   =\frac{2}{3p^s}\sqrt{24X+p}+O_p(1)
+\]
+under the progression restrictions. Each \(a\equiv2\bmod4\) modulo \(2^J\), \(J\ge2\), has limiting share \(2^{2-J}\) by Theorem 1 of the accompanying paper on odd residues. Thus every permitted output occurs infinitely often. Zero has density one by
+\href{https://uva.theopenscholar.com/files/ken-ono/files/018_8.pdf}{Gordon and Ono}, since the indices sampled have positive density. Taking \(a=2^k\), \(J=k+1\), proves the assertion on valuations.
+
+For the other classes we use
+\href{https://scholar.rose-hulman.edu/math_mstr/88/}{Mihelich, Theorem 13 and (44)}. Two distinct primes \(p,\ell\equiv7\bmod24\) give valuation three at \(24N+1=p\ell\), and an odd exponent at a prime in the classes \(11,13,17,19,23\bmod24\) excludes all valuations at most four. The lower bound \(((p\bmod24)-1)/2\) in the odd-exponent case is attributed to R{\o}dseth in Section 4.5 of that report. It covers 15 of the 21 lower bounds, with the stricter rows \(59,67,71,89,107,113\). We use the report as the source for this historical comparison.
+
+\section*{Valuation two on arbitrary progressions}
+We now allow any \(h\ge1\) and \(n\equiv r\bmod h\), still with \(p\nmid n\). Assume \(p\equiv1,5\bmod24\), since otherwise the count is zero. Put
+\[
+ M=24h,\quad b=p+24r,\quad g=(b,M),\quad m=M/g .
+\]
+If \(p\mid g\) there are no admissible inputs. Otherwise write
+\[
+ \mathcal T=\{t\ge1:(t,6p)=1,\ (t^2,M)=g\}.
+\]
+This set is periodic. For fixed \(J\ge3\) and \(a\equiv4\bmod8\), let \(N_a(X)\) count the specified \(n\le X\) with \(Q(pn+c_p)\equiv a\bmod2^J\).
+
+\textbf{Proposition.} If \(\mathcal T\ne\varnothing\), every such \(a\) has
+\[
+ N_a(X)\sim C_a X/\log X,\qquad
+ C_a=24\sum_{t\in\mathcal T}\delta_t(a)/t^2>0,\qquad
+ \sum_a C_a=\frac{24}{\varphi(m)}\sum_{t\in\mathcal T}t^{-2}.
+\]
+If \(\mathcal T=\varnothing\), either all counts vanish identically or all satisfy \(N_a(X)\sim D_a\sqrt X\) with \(D_a>0\). The following proof gives the tests and defines the constants.
+
+Indeed Corollary 5 above characterizes valuation two exactly by
+\[
+ u=\ell t^2,\quad \ell\equiv p\bmod24\ \text{prime},\quad
+ \ell\ne p,\quad(t,6p)=1,\quad v_\ell(t)\ \text{even}.
+\]
+The representation is unique. For \(\ell\nmid M\) it requires \(t\in\mathcal T\) and
+\[
+                  \ell\equiv(b/g)(t^2/g)^{-1}\pmod m .
+\]
+The right side is a unit and the congruence implies \(\ell\equiv p\bmod24\), since \(g\) is coprime to 6. For fixed \(t\) discard the finitely many primes dividing \(ptM\). Define \(\delta_t(a)\) as the fraction of elements of \({\rm Gal}(K(\zeta_M)/\mathbb Q)\) giving this congruence and \(A(pt^2\ell)\equiv a\bmod 2^J\). This is a class condition by the good Hecke formula at \(pt^2\), and the sum of the fractions is \(1/\varphi(m)\). Chebotarev counts these primes up to \((24X+p)/t^2\). After summing over fixed \(t\le T\), the range \(T<t\le X^{1/4}\) costs \(O_p(X/(T\log X))\) by the prime upper bound and larger \(t\) cost \(O_p(X^{3/4})\) by counting all integers. The finitely many primes dividing \(M\) cost \(O_M(\sqrt X)\). This proves the formula, with tail at most \(24/T\) in each series. For positivity take any \(t\in\mathcal T\) and a suitable prime \(\ell_0\nmid ptM\). Replace \(t\) by \(tL^d\) with a fresh split \(L\equiv1\bmod M\). The output is multiplied by \(2d+1\), so some \(d\ge0\) gives \(a\), and the class of \(\ell_0\) has positive mass for that new parameter.
+
+In particular if \((h,6)=(b,h)=1\), then \(\mathcal T=\{t:(t,6hp)=1\}\). Independence of the \(h\)-component shows that the individual constants are independent of \(r\). Their sum is
+\[
+       \frac{3\zeta(2)}{\varphi(h)}
+          \prod_{q\mid6hp,\ q\ {\rm prime}}(1-q^{-2}).
+\]
+For \(h=p^s\) this is \(\pi^2(1-p^{-2})/(3\varphi(p^s))\).
+
+It remains to analyze \(\mathcal T=\varnothing\). Only primes \(\ell\mid M\) in the representation can occur. For each such \(\ell\equiv p\bmod24\), \(\ell\ne p\), test \(t\bmod Mp\) for \((t,6p)=1\) and \(\ell t^2\equiv b\bmod M\). Write \(k=v_\ell(M)\). If \(v_\ell(b)\ge k\), the existence of such \(t\) would imply \(\mathcal T\ne\varnothing\) by multiplying \(t\) by \(\ell\). Hence \(v_\ell(b)<k\), and necessarily \(v_\ell(b)=1+2e\) with \(e=v_\ell(t)\) even. Discard the other cases. These are finite tests. For each remaining \(\ell\) put \(t=\ell^e z\), \(F=p\ell^{2e+1}\). The conditions on \(z\) are a union of classes \(c\bmod Mp\) with \((z,6p\ell)=1\). At index \(Fz^2\) the coefficient argument of the accompanying paper applies verbatim with \(a_f(F)\) fixed. Thus in each class the output has a limiting law \(\mu_c\) modulo \(2^J\), with the stated logarithmic saving. Since \(z\le\sqrt{(24X+p)/\ell^{2e+1}}\), we obtain
+\[
+            D_a=\frac{\sqrt{24}}{Mp}
+               \sum_{\ell}\ell^{-e-1/2}\sum_{c}\mu_c(a).
+\]
+If no class remains the counts vanish. Otherwise every \(\mu_c(a)\) is positive. Take a split prime \(L\equiv1\bmod Mp\), and restrict first to \(L\nmid z\), a positive proportion. For each such \(z\) choose \(0\le d<2^{J-2}\) so that \(zL^d\) gives \(a\) by the multiplier \(2d+1\). This map is injective by recovery of \(d\) from the \(L\)-adic valuation, and it increases \(z\) by a bounded factor. This proves the alternative.
+
+\section*{General indices and computation}
+On any progression \(N\equiv B_0\bmod H\), \(0\le B_0<H\), let \(e_0\) be the least valuation. Then the image modulo \(2^J\) is the image of \(2^{e_0}\mathbb Z\). Start at a minimizing index \(24N+1\) and multiply by \(L^b\) with \(L\equiv1\bmod24H\) completely split and fresh. The multiplier \(b+1\) can be chosen in any class and arbitrarily large. Correcting first for a factor 3 and then varying a further split prime squared gives \(\gg\sqrt X/\log X\) witnesses up to \(X\). Gordon and Ono, Corollary 3, bounds the first witness of nondivisibility at each precision, giving a finite test up to \(v(Q(B_0))+1\). When \((24B_0+1,H)=1\), \(e_0=0\) if \(24B_0+1\) is square modulo \(24H\), and otherwise \(e_0=1\) by taking a prime in that class.
+
+The arithmetic check divides \(E(x^2)\) by \(E(x)=\prod_{i\ge1}(1-x^i)\) in blocks modulo \(65536\). Its 64-bit lanes accommodate the biased partial sums and every product coefficient, bounded after masking by \(2048(65535)^2\). A second calculation subtracts the staircase from partitions into exactly \(d\) distinct parts and sums
+\(x^{d(d+1)/2}\prod_{i=1}^d(1-x^i)^{-1}\).
+It agrees through index 209326. For Merca's 21 rows there are 32688 possible nonzero Sturm tests, reaching index 1163261. Among the 1202 unit classes modulo the respective primes, the largest first index for positive \(n\) is 209326 at \(p=103,r=71,n=2028\), with residue 60424. Allowing negative \(n\) when \(pn+c_p\ge0\) changes 32 first witnesses. The two conventions are recorded separately in the accompanying table.
+\end{document}

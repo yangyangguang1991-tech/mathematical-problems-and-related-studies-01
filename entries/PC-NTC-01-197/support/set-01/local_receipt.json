@@ -1,0 +1,209 @@
+{
+  "prime_templates": {
+    "3": {
+      "3": {
+        "1": {
+          "missing": [
+            1
+          ],
+          "singular_only": [
+            0
+          ]
+        },
+        "2": {
+          "missing": [
+            2
+          ],
+          "singular_only": [
+            0
+          ]
+        }
+      },
+      "4": {
+        "1": {
+          "missing": [],
+          "singular_only": [
+            1,
+            2
+          ]
+        },
+        "2": {
+          "missing": [
+            0
+          ],
+          "singular_only": []
+        }
+      },
+      "5": {
+        "1": {
+          "missing": [],
+          "singular_only": [
+            2
+          ]
+        },
+        "2": {
+          "missing": [],
+          "singular_only": [
+            1
+          ]
+        }
+      },
+      "6": {
+        "1": {
+          "missing": [],
+          "singular_only": [
+            0
+          ]
+        },
+        "2": {
+          "missing": [],
+          "singular_only": []
+        }
+      },
+      "7": {
+        "1": {
+          "missing": [],
+          "singular_only": []
+        },
+        "2": {
+          "missing": [],
+          "singular_only": []
+        }
+      }
+    },
+    "5": {
+      "3": {
+        "1": {
+          "missing": [
+            2
+          ],
+          "singular_only": []
+        },
+        "2": {
+          "missing": [
+            1
+          ],
+          "singular_only": []
+        },
+        "3": {
+          "missing": [
+            4
+          ],
+          "singular_only": []
+        },
+        "4": {
+          "missing": [
+            3
+          ],
+          "singular_only": []
+        }
+      },
+      "4": {
+        "1": {
+          "missing": [],
+          "singular_only": []
+        },
+        "2": {
+          "missing": [],
+          "singular_only": []
+        },
+        "3": {
+          "missing": [
+            0
+          ],
+          "singular_only": []
+        },
+        "4": {
+          "missing": [],
+          "singular_only": []
+        }
+      },
+      "5": {
+        "1": {
+          "missing": [],
+          "singular_only": []
+        },
+        "2": {
+          "missing": [],
+          "singular_only": []
+        },
+        "3": {
+          "missing": [],
+          "singular_only": []
+        },
+        "4": {
+          "missing": [],
+          "singular_only": []
+        }
+      }
+    },
+    "7": {
+      "3": {
+        "1": {
+          "missing": [],
+          "singular_only": []
+        },
+        "2": {
+          "missing": [],
+          "singular_only": []
+        },
+        "3": {
+          "missing": [
+            0
+          ],
+          "singular_only": []
+        },
+        "4": {
+          "missing": [
+            0
+          ],
+          "singular_only": []
+        },
+        "5": {
+          "missing": [],
+          "singular_only": []
+        },
+        "6": {
+          "missing": [],
+          "singular_only": []
+        }
+      },
+      "4": {
+        "1": {
+          "missing": [],
+          "singular_only": []
+        },
+        "2": {
+          "missing": [],
+          "singular_only": []
+        },
+        "3": {
+          "missing": [],
+          "singular_only": []
+        },
+        "4": {
+          "missing": [],
+          "singular_only": []
+        },
+        "5": {
+          "missing": [],
+          "singular_only": []
+        },
+        "6": {
+          "missing": [],
+          "singular_only": []
+        }
+      }
+    }
+  },
+  "dyadic_four_tree_comparisons": 2111,
+  "signed_sum_comparisons_all_moduli_1_to_150_dimensions_3_to_8": 267462,
+  "reduced": {
+    "first_equality_with_prime_3_mod_4": 192,
+    "negative_four_eligible_moduli_through_600": 75,
+    "192_reduced_sizes": [
+      8,
+      8
+    ]
+  }
+}

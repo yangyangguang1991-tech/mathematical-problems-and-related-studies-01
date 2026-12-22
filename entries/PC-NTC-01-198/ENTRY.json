@@ -1,0 +1,40 @@
+{
+  "id": "PC-NTC-01-198",
+  "title": "Three arithmetic observations on Laurent coefficients of magnetic integrals",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Modular geometry and special integrals"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "A Laurent coefficient formula yields the exact denominator after factorial scaling, positivity with an oscillating secondary term and the 2-adic valuation of every pairwise difference. It gives the least period modulo each power of two.",
+  "sources": [
+    {
+      "name": "cambridge.org",
+      "identifier": "magnetic_double_integral.pdf",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/DB99DBC86C9D7F4CA35734B0D02E7E40/S1446788718000186a.pdf/magnetic_double_integral.pdf#page=8"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "1708.02381",
+      "url": "https://arxiv.org/abs/1708.02381"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "1808.04157",
+      "url": "https://arxiv.org/abs/1808.04157"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

@@ -1,0 +1,151 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Frequencies and complexity for the sum of three powers},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-069}{PC-NTC-01-069}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Frequencies and complexity for the sum of three powers\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We distinguish a block extracted from a single power sum from a word formed at consecutive indices. We determine the frequencies and simultaneous logarithmic errors for fixed-width extractions, and the complexity and all equal-frequency lengths for words of single digits.\par\medskip
+
+\section*{A finite circular word}
+Write $S(n)=n^n+(n+1)^n+(n+2)^n$, $D(x)$ for the last nonzero decimal digit and $d_n=D(S(n))$. Put $L_k(x)=(x/10^{v_{10}(x)})\bmod Q$ for $Q=10^k$, where $v_{10}$ counts trailing zeros and residues are least nonnegative. We begin with the identity underlying both counting problems.
+
+For $n$ even, $S(n)$ is odd. For odd $n\ge3$, set $t=n+1$ and expand
+\[
+ S(n)=2tW,\qquad
+ W=n+\sum_{\substack{3\le j\le n\\ j\ {\rm odd}}}\binom nj t^{j-1}
+       +t^{n-1}/2 .
+\]
+Here $W$ is odd. If $5\mid t$ then $W\equiv-1\bmod5$. Otherwise $S(n)$ is $3t$ or $3t(t^2+2)$ modulo five according as $n$ is 1 or 3 modulo four, by Fermat's theorem. Neither vanishes because 3 is a nonsquare modulo five. Thus for odd $n$ the number of trailing zeros is $v_{10}(2t)$, also at $n=1$ by inspection.
+
+For $n\ge2k$ the residue $S(n)\bmod Q^2$ depends only on $n\bmod Q^2$. Nonunits raised to the $n$th power vanish modulo the corresponding prime power $2^{2k}$ or $5^{2k}$, and the unit periods divide $Q^2$. If $5Q\nmid t$, at most $k$ zeros are removed, so the residue determines the block. If $n=Qj-1$, we have $W\equiv-1\bmod Q$, since $Q\mid t$ and $t^{n-1}/2$ is divisible by $Q$. Thus
+\[
+ L_k(S(Qj-1))=Q-L_k(2j),\qquad
+ L_k(S(5Qj-1))=Q-L_k(j).
+\]
+
+\textbf{Theorem 1.}
+Fix $h,t\ge1$, $P=50\cdot10^h$, $H=10^t-1$. For every $1\le l\le P$ the circular word $d_1\cdots d_{HP}$ gives exactly the natural frequencies of all length-$l$ factors of the infinite sequence.
+
+\paragraph{Proof.}
+For $k=1$ the sole early digit $d_1=6$ agrees with its stable value. Outside $n\equiv-1\bmod50$ the digits have period 100, as proved above. At $n=50s-1$ they are $10-D(s)$. Unless $10^h\mid s$, the residue of $s$ modulo $10^h$ determines $D(s)$. Thus the template modulo $P$ has one hole at $-1$, filled at $Pj-1$ by $10-D(j)$.
+
+For a word $w$ of length $l\le P$, let $A$ count starting residues matching it without meeting a hole, and $B$ those meeting one hole and matching at every fixed position. Each digit $1,\ldots,9$ has frequency $1/9$ among $D(j)$ by counting $10^v(10r+a)$ and summing $\sum_{v\ge0}10^{-v-1}$, with tail beyond $v\ge m$ at most $10^{-m}$. Thus the frequency is $(9A+B)/(9P)$. Among the first $HP$ starting positions the hole indices for each such residue run through $1,\ldots,H$ or $2,\ldots,H+1$. Each digit occurs $H/9$ times, by the same count of trailing zeros and $D(1)=D(H+1)=1$. The next $P-1$ digits after $HP$ agree with the initial $P-1$, including the possible hole. This proves the circular count.
+
+Consequently every occurring word has frequency at least $1/(9P)$. The number of distinct words is at most $P-l+9l=P+8l$. Gaps between successive occurrences are at most $10P$, since a prescribed nonzero residue modulo ten forces the required digit of $j$ on one compatible starting residue.
+
+\section*{Each block taken from a single integer}
+\textbf{Theorem 2.}
+For $J_k=\{1\le d<Q:10\nmid d\}$ and $d\in J_k$ let $c_{k,d}$ count $Q^2\le n<2Q^2$ with $n\not\equiv-1\bmod Q$ and $L_k(S(n))=d$. If $A_{k,d}(N)$ counts all occurrences up to $N$, then
+\[
+ A_{k,d}(N)=Nf_{k,d}+O_k(\log(2+N)),\qquad
+ f_{k,d}=\frac{9c_{k,d}+18\mathbf1_{\{2\mid d\}}+2}{9Q^2}.
+\]
+In particular every admissible block occurs with positive frequency whose reduced denominator is divisible by nine.
+
+\paragraph{Proof.}
+Use $T=\lfloor(N+1)/Q\rfloor$, $M=\lfloor T/5\rfloor$ and $e=Q-d$. Let $P_{k,d}(N)$ count the nonexceptional positions $Q\nmid n+1$. This count uses the stable period above with the first $2k-1$ positions corrected directly. At $n=Qj-1$ the value is $Q-L_k(2j)$. For $5\nmid j$, $L_k(2j)=e$ requires even $e$ and $j\equiv e/2\bmod(Q/2)$, automatically excluding $5\mid j$ since $10\nmid e$. For $5\mid j$ use $L_k(j/5)$. Thus
+\[
+ A_{k,d}(N)=P_{k,d}(N)+B_e(T)+C_e(M),
+\]
+where $B_e=0$ for odd $e$ and $B_e(T)=\lfloor(T+Q/2-e/2)/(Q/2)\rfloor$ otherwise. Here $C_e(M)$ counts $s\le M$ with $L_k(s)=e$. Write $M=\sum a_j10^j$, $W_j=\lfloor M/10^j\rfloor\bmod Q$. Grouping by the number of trailing zeros gives
+\[
+ \begin{aligned}
+ C_e(M)&=\sum_{j\ge0}\left(\lfloor M/10^{j+k}\rfloor+\mathbf1_{\{W_j\ge e\}}\right)\\
+ &=\frac{10M}{9Q}+\sum_{j\ge0}\left(\mathbf1_{\{W_j\ge e\}}-\frac{a_j}9\right)
+       +\sum_{i=1}^{k-1}\left\{\frac M{10^i}\right\}.
+ \end{aligned}
+\]
+The second equality subtracts the first $k-1$ terms from the ordinary floor sum $(M-\sum a_j)/9$. Braces denote fractional parts. The three main terms give the stated frequency. The numerator is 2 modulo nine, and $\sum_d c_{k,d}=Q^2-Q$. There are $4Q/10$ even admissible blocks among $9Q/10$ in total, giving frequency sum one.
+
+\section*{A polytope of simultaneous errors}
+\textbf{Theorem 3.}
+View the decimal strings $v$ of length $k$, including initial zeros, as directed edges from their length-$(k-1)$ prefix to their length-$(k-1)$ suffix. At $k=1$ the empty string is the only vertex. Let $\rho_v\ge0$ sum to one, with equal inflow and outflow at each vertex. All accumulation points of $(A_{k,d}(N)-Nf_{k,d})_{d\in J_k}/\log_{10}N$ are precisely
+\[
+ x_d=\sum_v\rho_v\left(\mathbf1_{\{[v]\ge Q-d\}}-\frac{\operatorname{last}(v)}9\right),
+\]
+where $[v]$ is the integer represented and $\operatorname{last}(v)$ its final digit. Each coordinate extremum is a simple cycle mean.
+
+\paragraph{Proof.}
+Prepend $k-1$ zeros to $M$ and read from most to least significant digit. Each digit $a_j$ completes the edge $W_j$. The number of edges is $\log_{10}N+O_k(1)$. The weight sum of these edges is the error up to $O_k(1)$ by the preceding formula. Incoming and outgoing counts at each vertex differ by at most one. Conversely a balanced flow is a convex combination of uniform cycle flows. Follow positive edges to a cycle, subtract its smallest edge weight along that cycle and repeat, eliminating at least one positive edge each time. Traverse the cycles repeatedly with total lengths in the required proportions. Connections cost at most $k-1$ steps by appending the target vertex, and a leading 1 ensures a nonzero first digit. Taking $N=5QM-1$ realizes the desired limiting flow. Linearity gives the assertion on extrema.
+
+\section*{Consecutive words of single digits}
+Let $p_D(l)$ and $p_d(l)$ count distinct consecutive words of length $l$ in $D(1),D(2),\ldots$ and $d_1,d_2,\ldots$, with value one at zero. Define
+\[
+ H(l,a)=
+ \begin{cases}
+ 16l-7a & a\le l\le2a,\\
+ 9l+7a & 2a\le l\le3a,\\
+ 8l+10a & 3a\le l\le10a .
+ \end{cases}
+\]
+\textbf{Theorem 4.}
+For $l\ge1$, $p_D(l)=H(l,a)$ with $a$ the largest power of ten at most $l$. For $l\ge500$, $p_d(l)=H(l,a)$ with $a$ the largest $500\cdot10^j\le l$ for $j\ge0$. At shorter lengths the values are
+\[
+\begin{array}{c|c}
+l & p_d(l)\\ \hline
+1,2,3 & 9,40,66\\
+4\le l\le20&16l+20\\
+20\le l\le100&12l+100\\
+100\le l\le500&8l+500.
+\end{array}
+\]
+Overlapping endpoints agree.
+
+\paragraph{Proof for ordinary integers.}
+The template modulo ten is $1,2,\ldots,9,?$ with $D(j)$ at $10j$. Two distinct starting residues have a common fixed position within three steps, with unequal digits. Thus for $l\ge3$ the starting residue is determined. Within one residue a word is determined by a consecutive factor in the holes. Every such factor occurs arbitrarily far along the sequence, since any finite stretch of positive integers retains its final nonzero digits upon adding a multiple of a sufficiently high power of ten. If $l=10t+s$, $0\le s<10$, the hole count is $t$ for $10-s$ residues and $t+1$ for $s$. Therefore
+\[
+ p_D(10t+s)=(10-s)p_D(t)+s p_D(t+1)\qquad(10t+s\ge3).
+\]
+The first two positive values are 9 and 25. For pairs there are eight fixed adjacent pairs and the two classes $9x,x1$ of nine each with sole overlap $91$. The recurrence gives $p_D(3)=34$, $p_D(10)=90$ and linearity from 3 through 10. On the next scale the recurrence interpolates linearly between successive tenfold multiples of the previous points. Since all breakpoints are integers, induction gives $H$.
+
+\paragraph{Proof for the power sum.}
+Use $P=500$ in Theorem 1. Two distinct starting residues must differ at some fixed position in any 100 consecutive comparisons. For a reproducible finite check, put $b_i=d_{1+i}$ for $0\le i<500$, replace $b_{498}$ by zero and extend periodically. For each shift $s=1,\ldots,499$, scan $0\le i<1000$, increasing a run counter when either entry is zero or $b_i=b_{i+s}$, resetting it otherwise. Two periods cover all wrapping runs. The histogram of maximal run lengths is
+\[
+\begin{array}{c|rrrrr}
+ \text{length}&1&2&3&19&99\\\hline
+ \text{shifts}&317&138&20&20&4 .
+\end{array}
+\]
+The last four shifts are 100, 200, 300 and 400. For $l=500t+s\ge100$, $0\le s<500$, the same argument now gives
+\[
+ p_d(l)=(500-s)p_D(t)+s p_D(t+1)
+\]
+since complementing the digits in the holes is a bijection. Linear interpolation again proves the formula. For $1\le l<100$ take the circular word of length 4500 from Theorem 1. Append its first $l-1$ entries, form the 4500 length-$l$ slices and count the distinct ones. The supplied exhaustive check verifies each reported value by this procedure. The positive frequency argument ensures no factors are missed.
+
+\paragraph{Equal frequencies.}
+All occurring length-$l$ factors of $D$ have equal frequency precisely at $l=10^j$, $j\ge0$. At length one this is the ordinary digit count. At length two eight fixed pairs have frequency $1/10$, sixteen have frequency $1/90$ and $91$ has frequency $1/45$. At length at least three each starting residue contributes mass $1/10$ and its frequencies are those in the holes divided by ten. This also proves existence of the frequencies inductively. If $s\ne0$, strict increase of $p_D(t)$ means that residues with $t$ and $t+1$ holes have unequal numbers of words and cannot give the same individual masses. At $s=0$ equality reduces to length $l/10$.
+
+For $d$ the corresponding lengths are exactly $500\cdot10^j$. At $l\ge100$ the identical residue argument uses 500 and the ordinary factors in the holes. For shorter lengths, the frequency $1/450$ of digit 1, obtained by counting $d_{50s-1}=1$ with $D(s)=9$, would be a multiple of $1/p_d(l)$ by grouping words with initial digit 1. None of the displayed values for $l<100$ is divisible by 450.
+
+\paragraph{Context.}
+See \href{https://doi.org/10.5802/jtnb.1135}{Bell} for densities of automatic sets and \href{https://doi.org/10.4064/fm-146-2-189-201}{Ziemian} for rotation sets of shifts of finite type. The explicit weights, finite period and word counts here are derived directly. \href{https://www.researchgate.net/publication/401857730_A_New_Transcendental_Number_Arising_from_the_Last_Non-Zero_Digits_of_nnn1nn2n}{Mandal's abstract} concerns transcendence for the same power sum. A comparison against the full preprint remains unavailable.
+\end{document}

@@ -1,0 +1,47 @@
+{
+  "id": "PC-NTC-01-029",
+  "title": "Distribution of divisors of a fixed length with overlapping moduli",
+  "type": "Correction",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Carmichael numbers and pseudoprimes"
+  ],
+  "status": "Correction proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For divisors sharing prime factors with the test modulus, the distribution among units depends on which factors were omitted. We identify a spacing issue and two distribution issues in the estimates of Larsen and Wright.",
+  "sources": [
+    {
+      "name": "math.colgate.edu",
+      "identifier": "aap15.pdf",
+      "url": "https://math.colgate.edu/~integers/aap15/aap15.pdf#page=5"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2510.16632",
+      "url": "https://arxiv.org/pdf/2510.16632#page=4"
+    },
+    {
+      "name": "zenodo.org",
+      "identifier": "23018145",
+      "url": "https://zenodo.org/records/23018145"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2504.09056v2",
+      "url": "https://arxiv.org/pdf/2504.09056v2#page=17"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

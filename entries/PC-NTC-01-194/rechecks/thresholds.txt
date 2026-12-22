@@ -1,0 +1,4 @@
+Affine gap comparisons including repeated prefixes 2150
+Strict and weak threshold pairs 52
+Finite local conditional weights 21194
+Mark at 35, both parities, unconditional and conditional 2/35 96/119

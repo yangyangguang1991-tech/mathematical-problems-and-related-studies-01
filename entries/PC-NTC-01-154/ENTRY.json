@@ -1,0 +1,37 @@
+{
+  "id": "PC-NTC-01-154",
+  "title": "Computability in Question 7.5 of Said Duran",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Integer dynamics and coalescence"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "Among all odd multipliers at least five and nonzero integer offsets the probability is highest at seven and absolute offset one. It exceeds 0.106 there and is below 0.095 elsewhere. The paper also gives rational enclosures.",
+  "sources": [
+    {
+      "name": "Zenodo 25061681",
+      "identifier": "said-duran-2026-qxr-balanced-merging.pdf",
+      "url": "https://zenodo.org/records/25061681/files/said-duran-2026-qxr-balanced-merging.pdf#page=8"
+    },
+    {
+      "name": "mathematics.distributed.systems",
+      "identifier": "open-dynamical-systems-general-offsets.html",
+      "url": "https://mathematics.distributed.systems/problems/open-dynamical-systems-general-offsets.html"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

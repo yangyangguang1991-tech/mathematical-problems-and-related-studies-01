@@ -1,0 +1,17 @@
+[
+  {
+    "path": "strong/check-classes.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "strong/enumerate3.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "strong/independent.py",
+    "args": [],
+    "optional": false
+  }
+]

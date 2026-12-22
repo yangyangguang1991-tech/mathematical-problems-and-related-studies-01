@@ -1,0 +1,3 @@
+R4 occurrences 2 no survivors at modulus 180 last prime 29611
+At modulus 2520 [1, 0, 2, 1, 0, 0]
+R4 occurrences 3 no survivors at modulus 5040 last prime 20161

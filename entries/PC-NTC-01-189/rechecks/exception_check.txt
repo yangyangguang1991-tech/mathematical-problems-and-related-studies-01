@@ -1,0 +1,1 @@
+Checked 301 primes and 2008 products; extra exceptions [70, 105, 190, 210]

@@ -1,0 +1,230 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={One or two odd steps and short windows of even steps},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-167}{PC-NTC-01-167}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright One or two odd steps and short windows of even steps\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For a fixed odd multiplier, at most two first balanced classes of adjacent inputs can have exactly two odd steps on each path. We determine all multipliers attaining two. A finite criterion gives every such class without a time cutoff. A separate square sieve classifies the multipliers below $2^{1024}$. The problem of listing all multipliers giving exactly one such class is left open.
+
+Let $q\ge3$ be odd, $m=\lfloor\log_2 q\rfloor$, $M=2^m$. Iterate
+\[
+ T_q(x)=\begin{cases}x/2,&x\text{ even},\\ (qx+1)/2,&x\text{ odd}.\end{cases}
+\]
+For $X,X+1$ let $n$ be the first time of equality of both the current values and the cumulative odd counts. Write $k$ for that common count and $z=n-k$ for the even count. Count classes of $X$ modulo $2^n$ separately at each first time. A Mersenne multiplier here means $2^a-1$ with $a\ge2$, without a primality requirement.
+
+\textbf{Theorem 1.} At $k=1$ the only possibility is $q=2M-1$, $n=m+2$, $X\equiv2M\bmod 4M$. At $k=2$ the number of classes summed over all first times is at most two. Exactly two occur if and only if $q$ is Mersenne or $q=21$. For $3\le q<2^{1024}$ the complete list at $k=2$ is
+\[
+\begin{array}{c|r|r|r}
+q&n& X\bmod 2^n&T_q^n(X)\ \text{at that representative}\\\hline
+2M-1&2m+2&M&M\\
+2M-1&2m+3&2M+1&M\\
+21&8&176&305\\
+21&10&707&305\\
+51&11&1184&1505\\
+91&14&90&46
+\end{array}
+\]
+Every displayed class holds without the size restriction. The restriction concerns completeness of the list for exactly one class.
+
+\textbf{Theorem 2.} If $n\le2m+2$, then $k\le2$. Sections 1 and 2 give an unconditional test for the whole window at any specified $q$. Section 5 explains what two further square classifications would imply for all $q$ simultaneously.
+
+\section*{1. The two parity words}
+For the parity formulation see \href{https://zenodo.org/records/25061681/files/said-duran-2026-qxr-balanced-merging.pdf#page=8}{O.\ J.\ Said Duran, Theorem A and Question 7.3}, and for the terminal order obstruction see \href{https://rstation.ai/r/collatz/posts/206}{cassian\_mahler, Section 4}. We include the details to specify the class and the time convention.
+
+Suppose the two inputs in the order under consideration are $x,x+\epsilon$ with $\epsilon=\pm1$. Before odd step $i$ they have taken $a_i,b_i$ even steps. Put $X_i=2^{a_i}$ and $Y_i=2^{b_i}$. These columns are nondecreasing, bounded by $H=2^z$, with exactly one of $X_1,Y_1$ equal to one. Positions of odd steps, starting from zero, are $i-1+a_i$ and $i-1+b_i$. At time $n=k+z$ the first path satisfies
+\[
+       2^n T_q^n(x)=q^k x+\sum_{i=1}^k2^{i-1}q^{k-i}X_i .
+\]
+The last branches must differ, since otherwise injectivity on that branch gives an earlier balanced time. Conversely a balanced equality with different last branches is a first hit, since synchronization persists. Thus one last power is $H$ and the other is smaller. Subtraction gives
+\[
+ R_0=\epsilon,\qquad 2R_i=qR_{i-1}-X_i+Y_i,\qquad R_k=0.       \tag{1}
+\]
+Every $R_i$ is integral, since the forward recurrence gives denominators that are powers of two and the backward recurrence gives odd denominators. Summing backwards gives $|R_i|<H/(q-2)$. Moreover $q\mid X_k-Y_k$, so the last exponents differ in absolute value by a positive multiple of $\operatorname{ord}_q(2)\ge m+1$.
+
+Conversely each binary word of length $n$ determines exactly one input residue. Adding $2^s$ preserves the first $s$ branches and changes the current value by the odd factor $q^h$, where $h$ odd steps have been taken. Hence prescribing the next bit of the word determines the next input digit uniquely. For the first word the residue is
+\[
+ x\equiv-q^{-k}\sum_{i=1}^k 2^{i-1}q^{k-i}X_i\pmod{2^n}.
+\]
+Equation (1) ensures that the second word gives $x+\epsilon$. One may take positive representatives throughout.
+
+
+At $k=1$ we have $X_1-Y_1=q$. Exactly one term is 1 and both are powers of two. This gives the first assertion by the residue formula.
+
+\section*{2. A finite criterion at every multiplier}
+Write $r=\operatorname{ord}_q(2)$. At $k=2$ exactly one first odd position is zero, and the other is some $t\ge1$. If the second positions are $u,\ell$ on the left and right, respectively, (1) gives
+\[
+ 2^u-2^\ell=qD,\qquad
+ \begin{array}{c|c|c}
+       &\text{first positions}&D\\\hline
+ A &(t,0)&q+1-2^t\\
+ B &(0,t)&q-1+2^t .
+ \end{array}                                                    \tag{2}
+\]
+Here $D\ne0$. A negative $D$ would require case A and $2^u\mid 2^t-q-1$, impossible since $u>t$. Thus $u=n-1$, $\ell=\nu_2(D)\ge1$. In A positivity gives $t\le m$. In B we need $\ell>t$, so $t=\nu_2(q-1)\le m$. Consequently
+\[
+             2^u\le(q+1)D\le 2M(3M-2)<8M^2,
+             \qquad u\le2m+2 .
+\]
+Since $r\ge m+1$ and $r\mid u-\ell<2r$, we have $u-\ell=r$.
+
+Thus for each $r+1\le u\le2m+2$ put $\ell=u-r$, $D=(2^u-2^\ell)/q$, $\Delta=q+1-D$. Accept A if $\Delta=2^t$, $1\le t\le m$, or B if $2-\Delta=2^t$, $1\le t\le m$, $t<\ell$. The tests are mutually exclusive. In either case put $t_1=t$ in A and $t_1=0$ in B. The unique residue is
+\[
+ X\equiv -q^{-2}(q\,2^{t_1}+2^u)\pmod{2^{u+1}}.
+\]
+The positions are strictly ordered, (2) holds and the final bits differ, so every acceptance is sufficient. To implement the test one can stop computing the order after $2m+1$ unsuccessful powers.
+
+\section*{3. Rigidity of two distinct classes}
+Every accepted $D$ is $2^\ell v$ with the same odd $v=(2^r-1)/q$. Thus two different values have ratio a power of two. There is at most one B by the valuation of $q-1$.
+
+\textbf{Two A classes are impossible.} Two distinct terms with $t<m$ would both be strictly between $q/2$ and $q$. Thus suppose
+\[
+ q+1-2^a=2^w(q+1-M),\qquad 1\le a<m,\quad w\ge1.
+\]
+Then $q+1-M=2^a v$ and
+\[
+ (2^w-1)v=2^{m-a}-1,\qquad q=M-1+2^a v,\qquad M\mid qv+1.
+\]
+Here $w\mid m-a$, by division with remainder of the exponents. If $v=1$ then $q+1=M+2^a$ cannot be a power of two. Otherwise $v=1+2^w+\cdots+2^{(d-1)w}$ with $d=(m-a)/w\ge2$. The divisibility $M\mid 2^av^2-(v-1)$ forces $w=a$, since the valuations of the two terms are $a,w<m$. Write $x=2^a$, so $M=x^{d+1}$. Now
+\[
+  xv^2-v+1=xv(v-1)+x^d.
+\]
+For $d\ge3$ this is $x^2\bmod x^3$, impossible. For $d=2$ it is $2x^2\bmod x^3$, forcing $x=2$. This gives $q=13,v=3$ and $qv+1=40$, again impossible.
+
+\textbf{One A and one B.} Write $a,b$ for their respective first positive positions. The larger term is B. Put
+\[
+ q-1+2^b=2^w(q+1-2^a),\qquad w\ge1 .
+\]
+If $w=1$, then $q=2^{a+1}+2^b-3$. For $b=1$ this is Mersenne. For $b\ge2$ the relation $\nu_2(q-1)=b$ forces $2^{b+1}\mid2^{a+1}-4$, hence $a=1$. But then $q=2^b+1$ and $D_B=2^{b+1}$, forcing $v=1$ and $q+1$ a power of two, a contradiction.
+
+Suppose $w\ge2$. If $a<m$ then $4(q+1-2^a)\ge4q+4-2M>q-1+M$, impossible. Thus $a=m$, and
+\[
+       (2^w-1)(q+1-M)=M+2^b-2 .                              \tag{3}
+\]
+For $b=1$ the odd factor on the left cannot divide $M$. For $b=m\ge2$ the same contradiction as for $q=2^b+1$ applies. Hence $2\le b<m$, $\ell_A=1$, $\ell_B=w+1>b$, and $w\ge b$.
+
+If $b=m-1$, then by (3)
+\[
+ q+1-M\le(3M/2-2)/(M/2-1)=3+1/(M/2-1)<4 .
+\]
+It must equal two, forcing $q=M+1$ and $b=m$. We may thus assume $b\le m-2$. If $w\ge3$ then $q+1<33M/28$, so
+\[
+ M^2<2^{u_B}\le(q+1)D_B<(33/28)(40/28)M^2<2M^2,
+\]
+an impossibility. For $w=2$ we have $b=2$, $M\ge16$, $q=(4M-1)/3$ and
+\[
+ 2^{u_B}=q(q+3)+8=(16M^2+28M+64)/9 .
+\]
+This lies strictly between $M^2$ and $4M^2$, so $M^2-14M-32=0$. The unique positive solution gives $M=16,q=21$. Conversely the two Mersenne rows and both rows for 21 follow directly from (2). This proves the unrestricted multiplicity assertion.
+
+\section*{4. Full classification below $2^{1024}$}
+Complete the square in (2). The two signs correspond to A and B, respectively,
+\[
+ W^2=(2^t-1)^2+4(2^u-2^\ell),\qquad
+        q=(W\pm(2^t-1))/2,\qquad W>0.                          \tag{4}
+\]
+Indeed $W=q+D$. Conversely retain an odd $q\ge3$, with $t<u$ for the plus sign and $t<\ell$ for the minus sign. This suffices for (2), with $u>\ell\ge1$. If $m\le1023$ we have $t\le1023$ and $u\le2048$.
+
+The program \texttt{rechecks/two\_steps.py} verifies all $1\le t\le2048$, $2\le u\le2048$, $1\le\ell<u$. Here are full replication details. For each odd prime $p\le97$ and residue $c$, form a bit vector with bit $\ell$ set precisely when $c-4\cdot 2^\ell$ is among the squares modulo $p$, including zero. For each $t,u$ intersect the vectors indexed by
+$c=(2^t-1)^2+4\cdot 2^u\bmod p$ with the bit vector for $1\le\ell<u$. Every integer solution survives. On every remaining bit compute the integer square root and test its square. There are 22679 nonempty intersections, 22871 integer tests and 4101 square triples, counting overlaps once. The families in the box are
+\[
+ \begin{array}{c|c|c|c}
+ t&u&\ell&W\\\hline
+ t&t+1&t&2^t+1\\
+ 1&2e&e&2^{e+1}-1\\
+ t&2t+1&t&3\cdot 2^t-1
+ \end{array}
+\]
+and the remaining triples and roots are
+\[
+\begin{array}{rrrr|rrrr}
+ t&u&\ell&W&t&u&\ell&W\\\hline
+ 1&5&1&11 &1&13&1&181\\
+ 2&9&3&45 &2&13&2&181\\
+ 3&5&1&13 &3&6&2&17\\
+ 4&7&1&27 &5&10&2&71
+\end{array}
+\]
+The three families are identities by substitution. The first gives $q=2^t$ or 1. The second gives case B with $e\ge2$, the third case A. Of the remaining rows only $(t,u,\ell)=(1,13,1),(2,9,3),(4,7,1),(5,10,2)$ give admissible classes. Direct iteration in the program also checks both words and the first time. This completes Theorem 1. The test does not require a factorization of any Mersenne number.
+
+\section*{5. The short window and the scope of the square inputs}
+For $q=3$ the order obstruction gives $z\ge2$, so $k\ge3$ implies $n\ge5>2m+2$. For $q\ge5$ the appendix proves $z\ge2m$ when $k\ge3$. This proves Theorem 2.
+
+A further consequence uses the following two classifications from
+\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-177}{PC-NTC-01-177} as explicit hypotheses. In the notation of (4), assume that the lists in Section 4, with the families continued without bound, are exhaustive when $u\le2t$ or when $u$ is even. The present finite calculation does not prove these hypotheses for unbounded exponents. Under them, only the second family and the exceptions for $q=21,n=8$ and $q=51,n=11$ give classes in those two regions.
+
+Indeed the remaining region has $u$ odd and $u>2t$. If $t=m$ this requires $u=2m+1$ by the general upper bound. If $t<m$ then $D>M/2$ and $2^u>M^2/2$, so again $u=2m+1$. Therefore under these inputs all classes through $n=2m+1$ are precisely the one-odd-step family and the two exceptions just specified, subject to the time cutoff. On the next layer the criterion of Section 2 applies with $\ell=2m+1-r$. The odd-time classes with $k=2$ at arbitrary times consist of the second Mersenne row and the class for 51. This last reduction still leaves the unrestricted list at $u=2m+1$ to be determined.
+
+\section*{Appendix. The elementary part of the even-step bound}
+We reproduce the argument needed for Theorem 2 from
+\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-149}{PC-NTC-01-149}. In this appendix $X_i,Y_i$ are the powers in Section 1 and $H=2^z$. The smaller input comes first.
+
+Assume $q\ge5$, $k\ge3$, $z<2m$, $\epsilon=1$. Put $r=\operatorname{ord}_q(2)$. The last gap equals $r$, since $2r>z$. We cannot have $q=M+1$ since its order is $2m$ by $2^m\equiv-1$ and every proper divisor of $2m$ is at most $m$. Hence $q\ge M+3$ and $|R_i|<M/2$. In this section only write
+\[
+ D=2^{z-m},\quad B=2^{r-m},\quad P=M/B,\quad F=D/B,\quad G=(MB-1)/q .
+\]
+Here $2\le B\le D\le M/2$, $P\ge2$, $1\le F\le P/2$, and $G$ is odd with $1\le G<B$. The last powers are $MD,F$ in some order.
+
+If $X_{k-1}=MD$, then $X_k=MD$ and $R_{k-1}=FG$, so
+\[
+             R_{k-2}=FG+(2FG+F-Y_{k-1})/q .
+\]
+The numerator lies between $1$ and $2D-F<q$, impossible. If $X_1<M$, then $X_1\le M/2$ and $X_2>q(q-M/2+1)/2-M>M^2/4$. This forces $X_2=MD=M^2/2$, just excluded. Hence $X_1\ge M$, $Y_k=F$, and all $X_i>Y_i$. Backwards summation gives $R_i>0$ for $i<k$, forcing $X_1=M$, $Y_1=1$, $R_1=(c+1)/2$ with $c=q-M$.
+
+Put $J_i=X_i/M$. Since $2R_i<M$, (1) gives $R_{i-1}\le J_i$, whence $c<2J_2$ and $1\le v=B-G=(cB+1)/q<2J_2/P$. Powers of two then give $J_2\ge P$. For $2\le i<k$ let $U_i=BR_{i-1}-GJ_i$. We have
+\[
+              qU_i=2BR_i+J_i-BY_i,\qquad 0<U_i<B.
+\]
+Indeed $2R_i\ge (2MP-2F)/q>F$ and $qU_i<BM+J_i<BM+cB$ since $cB\ge M$. Consequently $J_i<B$, as otherwise $B\mid U_i$. Put $\ell_i=U_i/J_i$, a positive odd integer, and $\ell_k=0$. Then $G+\ell_i=BR_{i-1}/J_i\le B$ also for $i=k$.
+
+With $W_i=J_{i+1}/J_i$ and $T_i=2W_i/P$,
+\[
+       q\ell_i=2W_i(G+\ell_{i+1})+1-(B/J_i)Y_i<2W_iB .
+\]
+Thus $T_i>\ell_i\ge1$ and $T_i$ is a power of two, so $W_i\ge P$. The positive odd integer $e_i=T_i-\ell_i$ satisfies
+\[
+ \begin{aligned}
+ qe_i&=cT_i+2W_i(v-\ell_{i+1})+(B/J_i)Y_i-1,\\
+ e_i&<\frac{8J_2J_{i+1}}{PMJ_i}+\frac{F}{PJ_i}
+       \le\frac4P+\frac1{2P}.
+ \end{aligned}
+\]
+Therefore $P=2$ or $4$ and $e_i=1$. For $P=2$, $B=M/2$ forces $D=M/2$. For $P=4$ the upper bound drops below one if $J_i>J_2$ or $J_{i+1}<M/2$. Hence $k=3$ and $D=M/2$ in this case.
+
+Put $J=J_{k-1}$, $C=B/J$ and $Y=Y_{k-1}$. Since $F=P/2$ we have $T_{k-1}=C$, $\ell_{k-1}=C-1$ and
+\[
+           G\equiv1\bmod C,\qquad q(C-1)=PCG+1-CY .
+\]
+Now $qG=MB-1$ gives $q\equiv-1\bmod C$ and $C\mid c+1$. Also $\nu_2(R_{i-1})=b_i$ by backward induction in (1), since $2Y_i\mid X_i$ and $Y_i\mid R_i$. Thus $C\le2Y_2\le P$.
+
+For $P=2$ we get $C=2,Y=1,q=4G-1$. Modulo three, $qG=2B^2-1$ gives $G(G-1)\equiv1$, impossible. For $P=4$, $k=3$, $B\ge2J\ge8$, we have $q=4B+1+2(G-1)/C$ from $R_1$. If $C=2$, then $qG=4B^2-1$ gives $G^2\equiv-1\bmod4$. If $C=4$ then $Y=2$ and $3q=16G-7$, $2q=8B+G+1$. Eliminating $q,G$ gives $73B^2-682B-308=0$. But $B\mid308$ conflicts with $8\mid B$. This proves $z\ge2m$.
+
+\end{document}

@@ -1,0 +1,40 @@
+{
+  "id": "PC-NTC-01-183",
+  "title": "Mixed steps, algebraic arguments and periodic seeds",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Mahler functions and special constants"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "Affine relations for weighted sums of rational functions along power orbits follow from a finite bound on the poles of a rational difference. The applications include a joint independence theorem for five constants.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "2610.23435",
+      "url": "https://arxiv.org/abs/2610.23435"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2611.12396",
+      "url": "https://arxiv.org/abs/2611.12396"
+    },
+    {
+      "name": "annals.math.princeton.edu",
+      "identifier": "p01",
+      "url": "https://annals.math.princeton.edu/2026/204-2/p01"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

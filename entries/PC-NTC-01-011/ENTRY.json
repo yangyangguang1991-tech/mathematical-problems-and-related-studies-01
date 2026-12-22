@@ -1,0 +1,37 @@
+{
+  "id": "PC-NTC-01-011",
+  "title": "The least size of a set with more products than quotients",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Additive and multiplicative sets"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "The least size for more products than quotients among nonzero reals is eight. The extremal size is attained by positive integers and also by integers of mixed signs.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "1908.00057v3",
+      "url": "https://arxiv.org/pdf/1908.00057v3#page=13"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2608.22189v2",
+      "url": "https://arxiv.org/html/2608.22189v2"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

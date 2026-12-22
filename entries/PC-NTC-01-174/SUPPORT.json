@@ -1,0 +1,38 @@
+[
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-01/cold4.py"
+  },
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-02/checks.py"
+  },
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-02/cold.py"
+  },
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-02/hot.py"
+  },
+  {
+    "engine": "node",
+    "args": [],
+    "requires": "",
+    "path": "support/set-03/tri.js"
+  },
+  {
+    "engine": "node",
+    "args": [],
+    "requires": "",
+    "path": "support/set-03/tri_more.js"
+  }
+]

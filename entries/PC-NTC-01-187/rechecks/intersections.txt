@@ -1,0 +1,2 @@
+Monic polynomial gcds checked 2275
+Two polynomial identities and 3000 cover lengths checked

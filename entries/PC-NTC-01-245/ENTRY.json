@@ -1,0 +1,37 @@
+{
+  "id": "PC-NTC-01-245",
+  "title": "The leading term in a strong Dickman local limit theorem",
+  "type": "Correction",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Probability and asymptotic laws"
+  ],
+  "status": "Correction proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "The full absolute lattice error for the Bernoulli record sum has order 1/n. A short summability proof contradicts the logarithmic equivalent in Theorem 1.1 of de la Bretèche and Tenenbaum. The companion papers evaluate the first two coefficients.",
+  "sources": [
+    {
+      "name": "tenenb.perso.math.cnrs.fr",
+      "identifier": "Dickman-distr.pdf",
+      "url": "https://tenenb.perso.math.cnrs.fr/PPP/Dickman-distr.pdf#page=2"
+    },
+    {
+      "name": "link.springer.com",
+      "identifier": "s10986-021-09529-6",
+      "url": "https://link.springer.com/article/10.1007/s10986-021-09529-6"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

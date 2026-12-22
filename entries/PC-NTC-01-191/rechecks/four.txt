@@ -1,0 +1,22 @@
+{
+  "nodes": 738,
+  "traces": 7144,
+  "maxS": 2192830,
+  "terminals": 2656,
+  "lastS": 17966,
+  "positions": 3858105,
+  "tested": 18988707,
+  "candidates": 6994301,
+  "largest": 1202125851648,
+  "fullChecks": 1,
+  "hits": [
+    1260
+  ],
+  "attained": [
+    [
+      1260,
+      24,
+      48
+    ]
+  ]
+}

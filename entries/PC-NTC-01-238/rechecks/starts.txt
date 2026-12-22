@@ -1,0 +1,3 @@
+Changes through 5000 [((5, 3), 116), ((5, 4), 1), ((9, 7), 7)]
+Nonperiodic starts through 73608 10000
+Nonzero differences through 50000 6

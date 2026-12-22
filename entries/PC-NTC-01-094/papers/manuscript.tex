@@ -1,0 +1,261 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,mathtools,fancyhdr,microtype,xcolor,hyperref,xurl}
+\usepackage{geometry}
+\definecolor{ink}{HTML}{154F52}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},pdftitle={Two questions on A090801}}
+
+\raggedbottom\allowdisplaybreaks
+\widowpenalty=8000\clubpenalty=8000
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\G}{\mathbb F_p^\times}
+\newcommand{\reff}[2]{\href{#1}{#2}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Two questions on A090801},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-094}{PC-NTC-01-094}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Two questions on A090801\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} The successive differences in Paul Curtz's question are all divisible by twelve, with a correction to the third quotient. For the proposed list of Bernoulli denominators of the form $2^k-2$ we prove restrictions on the odd part of $k-1$. Every further denominator has at least ten distinct prime factors. A propagation rule transfers exclusions to the least admissible index and back to the exponent. The six listed solutions are exhaustive for $2\le k\le11188$. Separating the four possible valuations of $k-1$ gives an upper natural density of at most $0.024128898749$ for the solution exponents. The unbounded classification remains open.
+\par\medskip
+
+\section{The sequence and the difference quotient}
+
+Let $D_j$ be the positive denominator of the Bernoulli number $B_j$ in lowest terms. Write $a(1),a(2),\ldots$ for the increasing list of the distinct denominators, as in \href{https://oeis.org/A090801/internal}{A090801}. The first two are $1,2$. For every positive even $j$ the von Staudt--Clausen theorem gives
+\[
+ D_j=\prod_{q-1\mid j,\ q\ {\rm prime}}q .
+\]
+In particular $D_j$ is squarefree and divisible by $6$, hence congruent to $6$ modulo $12$. Odd indices above one give denominator one. Consequently
+\[
+ \frac{a(n+4)-a(n+3)}{12}\in\Z\quad(n\ge0).
+\]
+The first four denominators from $a(3)$ onward are $6,30,42,66$. To see this, a candidate at most $66$ other than $6$ must be $6p$ with $p=5,7,11$ by squarefreeness. The respective indices $4,6,10$ realize these values. Thus the quotients begin $2,1,2$. The third entry in Curtz's comment should be $2$.
+
+\section{The exponent question}
+
+For $k\ge2$ put $r=k-1$, $M_r=2^r-1$ and $C_r=2M_r=2^k-2$. Thomas Ordowski lists six values and proposes that there are no others. The following rows verify membership directly.
+\[
+\begin{array}{c|rrrrrr}
+ r&1&2&4&8&16&32\\
+ k&2&3&5&9&17&33\\
+ j&1&2&4&16&256&65536\\
+ D_j&2&6&30&510&131070&8589934590
+\end{array}
+\]
+For $j$ a power of two, one need only check primality of $1+2^i$ for $0\le i\le\log_2 j$.
+
+Suppose $r>1$ and $C_r$ is a denominator. Let $L$ be the least common multiple of $q-1$ over primes $q\mid C_r$. Then $C_r$ is squarefree and
+\[
+ C_r=D_L,\qquad q\mid C_r\ \Longleftrightarrow\ q-1\mid L
+ \quad(q\ {\rm prime}). \tag{1}
+\]
+Indeed, $L$ divides any positive even index realizing $C_r$, and every prime factor of $C_r$ occurs in $D_L$. This is Dean Hickerson's membership test on A090801. See also \href{https://math.dartmouth.edu/~carlp/pw2.pdf}{Pomerance and Wagstaff, Proposition 1}. Moreover, the order of $2$ modulo $M_r$ is exactly $r$, since $0<2^i-1<M_r$ for $0<i<r$. By squarefreeness and Fermat's theorem, $2^L\equiv1\bmod M_r$. Thus $r\mid L$.
+
+\begin{lemma}\label{restr}
+Every additional solution has $r=2^s u$ with $2\le s\le5$, $u>1$ odd, $8\mid L$, and $(L,105)=1$.
+\end{lemma}
+\begin{proof}
+Since $3\mid M_r$, $r$ is even. If $3\mid r$ then $9\mid M_r$, impossible. If $3\mid L$ then $6\mid L$, forcing $7\mid M_r$ by (1), so $3\mid r$ by the order modulo $7$. Hence $3\nmid L$. If $5\mid L$, then $11\mid M_r$ and $10\mid r$. This gives $31\mid M_r$ and $30\mid L$, again impossible. In particular $64\nmid r$ since $641\mid2^{32}+1$ and $5\mid640$.
+
+The pure powers of two remaining are in the table. Write $r=2^s u$ with $u>1$ odd. Every prime $p\mid M_u$ has $2$ of odd order, so $2$ is a square modulo $p$, and $p\equiv1$ or $7\bmod8$. Also $p\ne3$ and $p\equiv2\bmod3$ because $3\nmid L$. The number of these primes is even since $M_u\equiv1\bmod3$. An odd number are $7\bmod8$ since $M_u\equiv7\bmod8$. Thus at least one is $1\bmod8$, proving $8\mid L$. Now $5\mid M_r$ by (1), so $4\mid r$. Finally, if $7\mid L$ then $28\mid L$, whence $29\mid M_r$ and $28\mid r$ by the order modulo $29$. This forces $127\mid M_r$ and $126\mid L$, a contradiction.
+\end{proof}
+
+The implication from even $r$ with $3\nmid r$ to a power of two in the \href{https://oeis.org/history?seq=A090801}{revision discussion} needs an extra argument. For instance $r=10$ meets these tests and $2^{10}-1=3\cdot11\cdot31$ is squarefree. This is a counterexample to that implication only. Ordowski's use of $641$ for large powers of two motivates the exclusion of every multiple of $64$ above. The comparison with \href{https://oeis.org/A074777}{A074777} does not provide a reduction to the different equation $2\sigma(\varphi(n))=n$.
+
+\section{Propagation and finite certification}
+
+\begin{prop}\label{prop}
+Let $E$ be a set of odd primes known not to divide $r$ in any additional solution. If $t\in E$ and $b\in\{2,4,8\}$ with $bt+1$ prime, then $t\nmid L$. Let $\ell,p$ be primes with $\ell$ odd. If $t\nmid L$, $t\mid p-1$ and $2^{4\ell}\equiv1\bmod p$, then $\ell\nmid r$.
+\end{prop}
+\begin{proof}
+If $t\mid L$ then $bt\mid L$ by Lemma~\ref{restr}, so $bt+1\mid M_r$. The order of $2$ modulo $bt+1$ divides $bt$ and $r$. If it were prime to $t$, it would divide $8$. But the prime factors of $2^8-1$ are $3,5,17$, each one more than a power of two. None equals $bt+1$ for $t$ odd prime. Thus $t\mid r$, a contradiction.
+
+For the second assertion, $\ell\mid r$ would give $4\ell\mid r$ by the lemma. Then $p\mid M_r$, hence $t\mid p-1\mid L$ by (1). This is impossible.
+\end{proof}
+
+\paragraph{Initial set.}
+For each of the $242$ odd primes $\ell<1549$, the program supplies a prime $p$ with $2^{4\ell}\equiv1\bmod p$ and $(p-1,105)>1$. This excludes $\ell$ by the lemma and the second part of Proposition~\ref{prop}. Of these witnesses, $200$ are at most four million. The larger witnesses and the primes used to certify them occur in a table of $48$ records. The \href{https://homes.cerias.purdue.edu/~ssw/cun/pmain1126a.txt}{Cunningham tables} and their \href{https://github.com/postvakje/Reformatted-Cunningham-Project-tables}{transcription} were used to locate candidates. All properties needed here are verified locally.
+
+For a large record $(p,a,q_1,\ldots,q_h)$ the distinct $q_i$ are previously certified primes dividing $p-1$. Put $F=\prod_i q_i^{v_{q_i}(p-1)}$. The checks are
+\[
+ a^{p-1}\equiv1\bmod p,\qquad
+ (a^{(p-1)/q_i}-1,p)=1,\qquad F^2>p.
+\]
+For every prime divisor $d$ of $p$ these conditions force the order of $a$ modulo $d$ to be divisible by $F$. Thus $d\ge F+1>\sqrt p$, which proves primality. This is the elementary Pocklington criterion in the form used here. Smaller primes are checked by a sieve of Eratosthenes.
+
+\paragraph{Two further exclusions.}
+Beyond the initial table we have the following exact checks.
+\[
+\begin{array}{r|r|r|r}
+ \ell & p & \operatorname{ord}_p(2)&\gcd(p-1,105)\\\hline
+ 1549&1592062201&3098&15\\
+ 1553&19846184569&3106&21
+\end{array}
+\]
+Trial division up to $\lfloor\sqrt p\rfloor$ proves primality. In each case $2^\ell\equiv-1\bmod p$, so the order is $2\ell$ since $p>3$ and $\ell$ is an odd prime. Thus neither $\ell$ can divide $r$.
+
+\paragraph{Larger prime divisors and density.}
+Starting with the $244$ exclusions, apply Proposition~\ref{prop} until no further prime is added. Use odd primes $\ell\le100000$, and for each $\ell$ test primes $p\le4000000$ in the progression $1\bmod 2\ell$. These finite choices restrict the search only. They suffice for an exclusion whenever a witness is found. For example, $\ell=1579$ has witness $p=34739$ with $11\mid p-1$. The initial set excludes $11$ from $r$, and $2\cdot11+1=23$ is prime, so $11\nmid L$.
+
+This yields a set $E$ of $4644$ odd primes excluded from $r$, and $1466$ primes excluded from $L$. In $448$ of the extension records the selected witness has $(p-1,105)=1$, so the extra propagation step is useful. The least odd prime outside $E$ is $1559$. Hence
+\[
+  k\ge1+4\cdot1559=6237
+\]
+for every solution outside the table. The next section strengthens this intermediate bound. By the Chinese remainder theorem the upper natural density of the set of solution exponents is at most
+\[
+ \left(\sum_{s=2}^5 2^{-s-1}\right)\prod_{t\in E}(1-1/t)
+ =\frac{15}{64}\prod_{t\in E}(1-1/t)<0.02695 .
+\]
+Indeed these necessary conditions on $r=k-1$ are periodic, and the six known exceptions do not affect the density. The last numerical bound follows by rounding the running product upwards to multiples of $10^{-12}$ after each factor.
+
+\section{Separate bounds for the four valuations}
+
+\begin{prop}\label{dyadic}
+In any additional solution write $v_2(r)=s$. For $s=2,3,4,5$, respectively, put $b_s=3,5,8,16$. Then $v_2(L)\ge b_s$, and $v_2(L)<2^s$ if $s\le4$. If $t>1$ is odd, $(t,u)=1$ and $2^jt+1$ is prime for some $1\le j\le b_s$, then $t\nmid L$.
+\end{prop}
+\begin{proof}
+For $s=2$ use Lemma~\ref{restr}. For $s=4$ use $257\mid M_r$ and for $s=5$ use $65537\mid M_r$. For $s=3$ choose a prime $p\mid u$. The divisor $B=(2^{4p}+1)/17$ of $M_r$ is $17\bmod32$ and $1\bmod3$. Each prime $q\mid B$ has order $8p$ for the base two, since the only other possibility is order eight, which would force $q=17$ and contradict squarefreeness. Thus $q\equiv1\bmod8$. As two is a square modulo $q$, we have $8p\mid(q-1)/2$. All these primes are $1\bmod16$ and $2\bmod3$ by $3\nmid L$. Their number is even, with an odd number congruent to $17\bmod32$. At least one is therefore $1\bmod32$.
+
+For $s\le4$ the prime $2^{2^s}+1$ has order $2^{s+1}$ for the base two. It cannot divide $M_r$, giving the upper bound by (1). Finally, if $t\mid L$ and $q=2^jt+1$ is prime, then $q-1\mid L$ and $q\mid M_r$. The order divides both $2^jt$ and $2^s u$, hence divides $2^s$. Every prime in $2^{2^s}-1$ has predecessor a power of two by the table in Section 2, a contradiction.
+\end{proof}
+
+We start every branch with the $4644$ exclusions above. We include $32$ further pairs $(\ell,p)$, where $\ell$ is an odd prime, $p\mid 2^{4\ell}-1$ is prime, and $p-1$ has a prime divisor already excluded from $L$ by Proposition~\ref{prop}. For example, for $\ell=1559$ take $p=1383751930212649$. Here $3\mid p-1$ and $2^{1559}\equiv-1\bmod p$. The \href{https://factordb.com/}{FactorDB} tables for $2^\ell-1$, $2^\ell+1$ and $2^{2\ell}+1$ supplied candidates. The local program includes every pair and all $34$ extra primality records. Only the integer tests above are needed to verify them.
+
+For each remaining odd prime $\ell\le250000$, consider primes $p\le16000000$ with $p\equiv1\bmod 2\ell$. In branch $s$ use only rows satisfying
+\[
+                         2^{2^s\ell}\equiv1\bmod p .
+\]
+If $\ell\mid r$ then $p\mid M_r$ and $p-1\mid L$. Therefore exclude $\ell$ from $r$ whenever $p-1$ is divisible by a prime already excluded from $L$ or, for $s\le4$, by $2^{2^s}$. Alternate this test with Proposition~\ref{dyadic} until the sets stabilize. For the test in that proposition we use prime $t$ excluded from $r$ and all $1\le j\le b_s$. The candidate $2^jt+1$ is at most $16384000001$. Above $16000000$ both programs use trial division by all primes up to its square root. Each inference uses a previously proved obstruction. The search bounds may miss obstructions but cannot cause a false exclusion.
+
+
+\paragraph{A short certificate for the example.}
+For $p=1383751930212649$ the two rows below suffice. The columns are the candidate $P$, the base $a$ and one previously certified prime $q$.
+\[
+\begin{array}{r|r|r}
+P&a&q\\ \hline
+78519943&3&484691\\
+1383751930212649&11&78519943
+\end{array}
+\]
+Trial division through $696$ proves primality of $484691$. In each row one checks $q\mid P-1$, $q^2>P$, $a^{P-1}\equiv1\bmod P$ and $\gcd(a^{(P-1)/q}-1,P)=1$. Thus $p$ is prime by the same criterion even without the smaller prime divisors of $P-1$ used by the program.
+
+\newpage
+\paragraph{Bounds by valuation.}
+Write $E_s$ for the resulting set of excluded odd primes, and $m_s$ for the least odd prime outside it. The last column bounds
+$10^{12}2^{-s-1}\prod_{t\in E_s}(1-1/t)$
+from above by taking the ceiling of each exact product.
+\[
+\begin{array}{c|r|r|r|r}
+s & |E_s| & m_s & 1+2^s m_s & \text{density numerator}\\ \hline
+2 & 12122 & 2797 & 11189 & 12934684295\\
+3 & 11973 & 2803 & 22425 & 6440615016\\
+4 & 12458 & 2803 & 44849 & 3175231098\\
+5 & 12575 & 2971 & 95073 & 1578368341
+\end{array}
+\]
+Thus any further exponent satisfies $k\ge 11189$. Indeed $r/2^s>1$ has an odd prime divisor outside $E_s$. For the upper natural density, the exact valuation condition has density $2^{-s-1}$ and is independent of these finitely many odd prime exclusions by the Chinese remainder theorem. The four branches are disjoint. Adding the exact products before rounding up, and ignoring finitely many exceptions, gives
+\[
+ \overline d\{k:2^k-2\text{ is a Bernoulli denominator}\}
+ \le \frac{24128898749}{10^{12}} < 0.02413 .
+\]
+
+\paragraph{Prime counts in the cyclotomic factors.}
+Write $\tau$ for the divisor count and $\omega$ for the number of distinct prime factors. Among the prime powers $p^a\mid u$ with $a\ge1$, let $H$ count those with $p\equiv2\bmod3$. Let $J$ count those with $p\equiv11\bmod12$ and either $s=5$ or $p^{a-1}<2^s$.
+\begin{prop}
+Every additional solution satisfies
+\[
+ \omega(M_r)\ \ge\ s+2(s+1)(\tau(u)-1)+H-2J .
+\]
+For each squarefree divisor $d>1$ of $u$, the number of prime divisors of $\Phi_{4d}(2)$ is odd in each of the classes $5,17\bmod24$.
+\end{prop}
+\begin{proof}
+The factor $M_{2^s}$ contributes $s$ primes by the table in Section 2. The remaining factors are $A_{j,d}=\Phi_{2^jd}(2)$ for $0\le j\le s$ and $1<d\mid u$. Each exceeds one by the product over primitive roots of unity. They are squarefree and pairwise coprime since $M_r$ is squarefree. If a prime $q$ divides $A_{j,d}$, the order of $2$ modulo $q$ is $2^jd$, since a smaller order would put $q$ in another factor. Thus $q\ne3$, and $q\equiv2\bmod3$ since $3\nmid L$.
+
+For odd $d>1$, $\Phi_d(-1)=1$ and $\Phi_d(1)$ equals $p$ if $d=p^a$ and one otherwise. These follow by induction over divisors from $(X^d-1)/(X-1)$ at $-1$ and $1$. For $j\ge1$ we have $A_{j,d}=\Phi_d(-2^{2^{j-1}})$. Thus modulo three every block is one except for $j=1$, $d=p^a$ with $p\equiv2\bmod3$. All nonexceptional blocks therefore contain at least two primes.
+
+Each exceptional block contains an odd number. If it is a prime $Q$, put $z=2^{p^{a-1}}$. Then
+\[
+ Q-1=z(z^{p-1}-1)/(z+1).
+\]
+If $p\equiv1\bmod4$, then $z\equiv2\bmod5$ and $5\mid Q-1$, contrary to $5\nmid L$. Hence $p\equiv11\bmod12$. Also $v_2(Q-1)=p^{a-1}$. For $s\le4$, Proposition 3 gives $p^{a-1}\le v_2(L)<2^s$. Thus at most $J$ of the $H$ odd counts can be one. The others are at least three. Summing gives the bound.
+
+For squarefree $d>1$ the identity $\Phi_{4d}(2)=\Phi_d(-4)$ gives $5\bmod8$. Indeed, in the product of $(1-(-4)^e)^{\mu(d/e)}$ over $e\mid d$, only $e=1$ matters modulo eight and $5^{-1}\equiv5\bmod8$. Here $\mu$ is the M\"obius function. Every prime in this block is $1\bmod4$ and $2\bmod3$, hence $5$ or $17\bmod24$. An odd number are $5\bmod8$ and the total count is even.
+\end{proof}
+
+Since $J\le H\le\tau(u)-1$, we obtain $\omega(M_r)\ge s+(2s+1)(\tau(u)-1)\ge3s+1$. In particular $2^k-2$ must have at least $3s+2$ distinct prime factors. For $u$ prime and $u\equiv5\bmod12$, we have $H=1$, $J=0$, so this last bound improves to $3s+4$.
+
+\newpage
+\paragraph{The two primitive parts.}
+We strengthen the bound by splitting the block $\Phi_{4d}(2)$. The underlying Aurifeuillian parts are classical. At index $2d$ the two gcd definitions below occur in \href{https://oeis.org/A250197/internal}{A250197} and \href{https://oeis.org/A250198/internal}{A250198}. We use the extra conditions on $L$ to constrain the two parts separately.
+
+\begin{prop}\label{parts}
+Put $N=\tau(u)-1$, retaining $H,J$ from Proposition 4. Among the prime powers $d=p^a\mid u$ with $a\ge1$, let $A$ count those with $p\equiv7\bmod24$. When $s\le4$ include also those with $a\ge2$ and $p\bmod8\in\{5,7\}$, counting each prime power only once.
+Let $B$ count those with $s=5$ and $p\equiv23\bmod24$. Then
+\[
+ \omega(M_r)\ge s+2(s+2)N+H-2J+2A-2B.
+\]
+In particular $\omega(C_r)\ge3s+4$ for $s\le4$, and $\omega(C_r)\ge17$ for $s=5$.
+\end{prop}
+\begin{proof}
+For odd $n$ put $\chi(n)=(-1)^{(n^2-1)/8}$. For $e=\pm1$ write
+\[
+ B_e(n)=2^n+e\,2^{(n+1)/2}+1,\qquad
+ P_e(d)=\gcd(B_e(d),\Phi_{4d}(2)).
+\]
+The product $B_+(n)B_-(n)=4^n+1$ has coprime factors, since their difference is a power of two. Hence $P_+(d)P_-(d)=\Phi_{4d}(2)$.
+
+If a prime $q$ divides $B_e(n)$, then $z=2^n\in\mathbb F_q$ satisfies $z^2=-1$ and $e2^{(n+1)/2}\equiv-(1+z)\bmod q$. For odd $k$, substitution of $k=1,3,5,7$ modulo eight gives
+\[
+        z^k+1-\chi(k)z^{(k-1)/2}(1+z)=0 .
+\]
+Thus $q\mid B_{e\chi(k)}(kn)$. For $n\mid u$ we have $4n\mid r$, so $4^n+1\mid M_r$. Each prime of $4^n+1$ has order $4f$ for a unique $f\mid n$, hence divides $\Phi_{4f}(2)$. It divides just one of $B_\pm(f)$, and its sign at $n$ is determined by the preceding rule. Squarefreeness and the multiplicativity of $\chi$ give
+\[
+ B_e(n)=\prod_{f\mid n}P_{e\chi(n/f)}(f),\qquad
+ P_e(d)=\prod_{k\mid d} B_{e\chi(k)}(d/k)^{\mu(k)} .
+\]
+The second formula follows by substitution and $\sum_{k\mid m}\mu(k)=0$ for $m>1$.
+
+For $d>1$ both parts exceed one. Indeed $|\log(B_e(1)/2)|<1$. For odd $n\ge3$ put $t=2^{-(n-1)/2}\le1/2$. The ratio $B_e(n)/2^n=1+et+t^2/2$ has logarithm of absolute value at most $2t$. The sum of $t$ over odd $n\ge3$ is one. Thus $\log P_e(d)>\varphi(d)\log2-3>0$, as $\varphi(d)\ge2796$ by the prime bound on $u$.
+
+Modulo three we have $B_e(n)\equiv-e(-1)^{(n-1)/2}$. In the product for $P_e(d)$ the constant factor cancels. The remaining sign is the product of $\chi(k)(-1)^{(k-1)/2}$ over the squarefree divisors $k$ of $d$. It is positive for $d$ with at least two distinct prime divisors. For $d=p^a$ it is positive if $p\bmod8\in\{1,3\}$ and negative otherwise. In the positive cases each part contains at least two primes by the residue condition modulo three in Proposition 4.
+
+In the negative cases each count is odd. Write $n=p^{a-1}$. We have $P_e(d)=B_e(pn)/B_{e\chi(p)}(n)$. If $p\equiv7\bmod24$, then $pn\equiv n\bmod6$ and $\chi(p)=1$. Both ratios are one modulo seven, since seven never divides $4^n+1$. Neither part can be prime as $7\nmid L$. If $p\equiv5\bmod8$, then $P_{-\chi(d)}(d)\equiv1\bmod5$. Indeed $B_{-\chi(m)}(m)\equiv1\bmod5$ for $m\equiv1,5\bmod8$, applicable to $m=d,n$. This part cannot be prime as $5\nmid L$.
+
+For $s\le4$ and $a\ge2$, subtraction in the ratio gives $v_2(P_e(d)-1)=(n+1)/2$ for either sign, since $n>1$. This exceeds $v_2(L)$, excluding primality. For $s\le4$ and $a=1$ the sign $e=-\chi(p)$ gives denominator $B_-(1)=1$ and valuation $(p+1)/2$, again too large.
+
+Thus the minimum counts supplied by these arguments are six for the blocks counted by $A$, two for those counted by $B$ and four for the others. In the proof of Proposition 4 the contribution used for these $N$ blocks was $2N$. Replacing it by $4N+2A-2B$ proves the estimate. Since $H-2J\ge-N$, $B\le N$ and $B=0$ for $s\le4$, the bounds for $C_r=2M_r$ follow from $N\ge1$.
+\end{proof}
+
+\paragraph{Reproduction and scope.}
+The entry includes \file{denominators.py}, the output table and a second implementation in \file{valuation.cjs}. The latter traverses primes first and reads the large prime records from the Python source as data. The Python program uses integer arithmetic. The second program uses arbitrary-precision integers for certificates and density bounds. Its remaining modular products are bounded by $16000000^2<2^{53}$ and are exact in binary64. The search bounds on $p$ are not universal bounds on possible witnesses. The classification of odd parts supported on primes outside the corresponding $E_s$ remains open. For separate results on distinct denominators and on translated power sums see \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-091}{PC-NTC-01-091} and \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-087}{PC-NTC-01-087}.
+\end{document}

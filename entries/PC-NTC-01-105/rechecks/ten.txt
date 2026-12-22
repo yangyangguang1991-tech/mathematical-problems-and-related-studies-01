@@ -1,0 +1,13 @@
+2 3 degree 2 polynomial, ascending [1, -3, 1]
+2 5 degree 4 polynomial, ascending [3, -9, 11, -9, 3]
+4 5 degree 6 polynomial, ascending [1, -3, 6, -10, 6, -3, 1]
+2 7 degree 6 polynomial, ascending [5, -15, 21, -23, 21, -15, 5]
+4 7 degree 8 polynomial, ascending [3, -9, 18, -30, 34, -30, 18, -9, 3]
+6 7 degree 10 polynomial, ascending [1, -3, 6, -10, 15, -21, 15, -10, 6, -3, 1]
+2 9 degree 8 polynomial, ascending [7, -21, 31, -37, 39, -37, 31, -21, 7]
+4 9 degree 10 polynomial, ascending [5, -15, 30, -50, 62, -66, 62, -50, 30, -15, 5]
+6 9 degree 6 polynomial, ascending [1, 0, 0, -3, 0, 0, 1]
+2 11 degree 10 polynomial, ascending [9, -27, 41, -51, 57, -59, 57, -51, 41, -27, 9]
+10 15 degree 10 polynomial, ascending [1, 0, 0, 0, 0, -3, 0, 0, 0, 0, 1]
+681 pairs, 669 modular exclusions, one valuation exclusion
+The valuation argument for (22,55) is in the paper.

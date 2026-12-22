@@ -1,0 +1,147 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Parity bias at fixed perimeter in A182906},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-210}{PC-NTC-01-210}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Parity bias at fixed perimeter in A182906\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For partitions into distinct parts we compute each signed difference between opposite excesses of odd parts. A reflection of weighted paths gives an explicit cancellation and a bijection to ordered peakless Motzkin paths. We obtain the asymptotic size and location of the largest difference across the columns.\par\medskip
+
+\section*{1. Columns and their sources}
+Let $r(n,m)$ count partitions into distinct parts with perimeter $n$ (largest part plus number of parts minus one) and excess $m$ of the number of odd parts over the number of even parts. Put $D(n,m)=r(n,m)-r(n,-m)$ for $n,m\ge1$. Define the formal series $H$ by
+\[
+                 H=1+xH+x^2H+x^3H^2.
+\]
+Its coefficients are determined successively, and each is at least one by the term $xH$. We have $D(n,m)=0$ for $n<3m-2$ and
+\[
+ D(3m-2+2j,m)=-D(3m-1+2j,m)=[x^j]H(x)^m,\qquad j\ge0 .          \tag{1}
+\]
+In particular the nonzero signs are $(-1)^{n-m}$. Pairing adjacent perimeters starts at $n\equiv m\bmod2$. For $n=10$ the nonzero entries are $-8,12,-3,1$.
+
+For the total bias see \href{https://arxiv.org/abs/2608.00421}{Gray, Payne, Swisher and Watson}, \href{https://arxiv.org/abs/2608.11684}{Mahanta} and \href{https://arxiv.org/html/2609.17389v1\#S4}{Cuthbertson, Section 4}. The \href{https://lean.up.railway.app/papers/perim-parity-v1.pdf}{Machina Mathematica manuscript on perimeter parity} records the column observations, finite sums and the peakless path question. Formula (1) can be extracted directly from Cuthbertson's generating function. We include the extraction to identify exactly which coefficients the bijection and the asymptotic estimate describe.
+
+\paragraph{Extraction.}
+By \href{https://arxiv.org/html/2609.17389v1\#S4}{Cuthbertson, Theorem 4.1}, or by the encoding in Section 2,
+\[
+ \sum_{n\ge1,\,k\in\mathbb Z}r(n,k)q^nz^k
+ =\frac{zq+z^{-1}q^2+q^3}{a-b(z+z^{-1})},\qquad
+ a=1-q^2-q^4,\quad b=q^3 .
+\]
+Write $G_k$ for the $z^k$ coefficient of the reciprocal denominator, so $G_k=G_{-k}$. As in the proof of his Theorem 4.2 the generating function for $D(n,m)$ is $(q-q^2)(G_{m-1}-G_{m+1})$. Set $R=q^3 H(q^2)$. Then $aR=b(1+R^2)$, so the denominator factors as $(b/R)(1-Rz)(1-R/z)$. Both geometric series are valid coefficientwise in $q$. For $k\ge0$ this gives $G_k=(R/b)R^k/(1-R^2)$, whence
+\[
+       \sum_{n\ge1}D(n,m)q^n=(1-q)q^{3m-2}H(q^2)^m .
+\]
+This proves (1).
+
+\section*{2. A cancellation on the original partitions}
+Read the pairs $(1,2),(3,4),\ldots,(2h-1,2h)$ in order when the largest part is $2h+1$ or $2h+2$. Encode neither part, both, only the odd part, or only the even part by $h_1,h_2,U,D$ respectively. The perimeter costs are $2,4,3,3$ and the height changes are $0,0,1,-1$. Attach one final label from the following table.
+\[
+\begin{array}{l|rr}
+ \text{remaining parts}&\text{cost}&\text{height change}\\\hline
+ 2h+1&1&1\\
+ 2h+2&2&-1\\
+ 2h+1,\ 2h+2&3&0
+\end{array}
+\]
+The word length determines $h$, so the encoding is invertible. The costs include the increase in the largest part from each pair.
+
+Give excess $m$ sign $+$ and excess $-m$ sign $-$. For the last label in the table, exchange $U,D$ throughout the word to pair opposite signs. For the first label, reflect the negative words in the horizontal axis, so the respective endpoints are $m-1$ and $m+1$. Reflect the prefix through the first visit to $-1$ in every positive word reaching $-1$. This sends it to a word ending at $m+1$, with inverse reflection through the first visit to $+1$. All costs are preserved. The remaining positive words are nonnegative paths ending at $m-1$. For the middle label, first reflect the negative words, giving endpoints $m+1$ and $m-1$ respectively. The same pairing leaves the nonnegative paths to $m-1$ with negative sign. Thus the same surviving word occurs with cost one less for the positive sign. Its cost before the label is congruent to $m-1$ modulo two.
+
+Give $h_1,h_2,U,D$ new weights $1,2,2,1$. A word of original cost $w$ ending at $k$ now has weight $(w+k)/2$. Consequently for $n\ge3m-2$,
+\[
+ |D(n,m)|=T\left(\left\lfloor(n+m-2)/2\right\rfloor,m-1\right),
+\]
+where $T(s,k)$ counts the paths of weight $s$ ending at $k$ in Deutsch's \href{https://oeis.org/A182906}{A182906}. The columns and single-sum formula in that entry provide prior descriptions of the same numbers.
+
+\paragraph{Ordered paths.}
+Mark the last upward step from level $i$ to $i+1$ for each $0\le i<m-1$. These steps occur in increasing order since the path can never return to level $i$ after such a step. Removing them gives $m$ excursions above their respective starting levels. Their total new weight is $j$ in (1). Concatenation with intervening up steps is the inverse. Each excursion is empty or has one of the forms $h_1E,h_2E,UIDO$, with $D$ the matching down step, so its generating function is $H$.
+
+There is a bijection $\Phi$ to nonempty peakless Motzkin paths, with length one more than the excursion weight. Use $L$ for a horizontal Motzkin step. The rules are
+\[
+ \Phi(\varnothing)=L,\quad\Phi(h_1E)=L\Phi(E),\quad
+ \Phi(h_2E)=U\Phi(E)D,\quad\Phi(UIDO)=U\Phi(I)D\Phi(O).
+\]
+The interior of each matched pair is nonempty. Conversely inspect the initial step and determine whether a suffix follows its match. This proves invertibility, including the one-step case. For $m=1$ it gives the excess class left after cancellation in terms of \href{https://oeis.org/A004148}{A004148}.
+
+\paragraph{Marked Dyck paths.}
+Encode $h_1,h_2,U,D$ in each excursion by $UD,UUDD,UUD,UDD$ respectively. The resulting Dyck path avoids $UUU,DDD$. Its semilength equals the weight because the numbers of original up and down steps agree. Each maximal ascent and the following maximal descent recover one block. A block attains its minimum at an endpoint. Insert $m-1$ marked copies of $UUDUDD$ at ground level between successive paths, allowing empty paths. Each such occurrence returns to ground only at its end, so cutting out the marked copies inverts the construction. For $N=j+3(m-1)$ this proves
+\[
+ [x^j]H^m=\sum_k\binom{k}{m-1}\mathrm{A166295}(N,k).
+\]
+The triangle and its column sums are due to Deutsch. See \href{https://oeis.org/A166295}{A166295} and its first moment \href{https://oeis.org/A166297}{A166297}. In particular the magnitudes of columns one and two are $\mathrm{A004148}(\lceil n/2\rceil)$ and $\mathrm{A166297}(\lfloor n/2\rfloor+1)$ respectively, with zero at the initial missing indices of column two.
+
+\section*{3. Sums and ties}
+Write $b_k=\lfloor(n-k)/2\rfloor$. With out-of-range binomial coefficients zero, the two sums in the Machina Mathematica manuscript have the form
+\begin{align*}
+ \sum_{m\ge1}D(n,m)
+   &=\sum_{k=1}^n(-1)^{n-k}
+       \binom{b_k}{\lfloor(k-1)/2\rfloor}\binom{b_k}{\lceil(k-1)/2\rceil},\\
+ r(n,0)&=\sum_{\substack{2\le k\le n\\2\mid k}}
+       \binom{\lceil(n-k)/2\rceil}{k/2}\binom{b_k}{k/2-1}.
+\end{align*}
+Indeed at length $k$ the largest part is $n-k+1$. If odd, choose $k-1$ parts from equally many odd and even candidates. The distribution of their excess $X$ is symmetric, and the final excess is $X+1$. Only $X=0$ for odd $k$ or the net contribution of $X=\pm1$ for even $k$ survives, giving the first product. For even largest part there is one extra odd candidate. Choosing it cancels the largest part's excess and leaves a symmetric distribution. Omitting it reverses the sign of the preceding calculation. A tie requires even $k$ and equal final numbers of each parity, giving the second product.
+
+For $n\equiv m\bmod2$ and $m\le k\le n$, $k\equiv m\bmod2$, put $a=(k+m)/2$, $d=(k-m)/2$, $b=b_k$. At length $k$ the difference is
+\[
+ \binom b{a-1}\binom bd-\binom b{d-1}\binom ba
+ =\frac m{b+1}\binom{b+1}a\binom{b+1}d.
+\]
+This follows by expressing both factors in each product in terms of row $b+1$, and is strictly positive for $k=m$ when $n\ge3m-2$.
+
+\section*{4. Location and size of the largest column}
+Set $\rho=(3-\sqrt5)/2$, $A=5^{1/4}/\sqrt\rho$. Write $J=(n+2)/2$ for $n\equiv m\bmod2$ and $J=(n+1)/2$ otherwise. Uniformly for $1\le m\le B\sqrt{n\log n}$ and any fixed $B>0$,
+\[
+ \rho^J |D(n,m)|=\frac{A m}{2\sqrt\pi J^{3/2}}
+           \exp\left(-\frac{A^2m^2}{4J}\right)+O_B(m J^{-5/2}).     \tag{2}
+\]
+In particular every maximizing column satisfies $m\sim\sqrt n/A$, eventually with $m\equiv n\bmod2$, and
+\[
+          \max_m|D(n,m)|\sim\sqrt{2/(\pi e)}\,\rho^{-(n+2)/2}/n .
+\]
+
+\paragraph{Proof.}
+Let $h(z)=\rho^{3/2}H(\rho z)$. The discriminant of the quadratic for $H(x)$ is $(1-3x+x^2)(1+x+x^2)$. The smaller branch at zero gives $h(1)=1$ and is analytic in a disc of radius $1+\delta$ slit to the right of one for small $\delta>0$. Its expansion is $1-A\sqrt{1-z}+O(1-z)$, since $1+\rho+\rho^2=4\rho$. On the upper side of the slit at $1+t$, the boundary value is
+\[
+             (1+t)^{-3/2}e^{i\theta(t)},\qquad
+                   \theta(t)=A\sqrt t+O(t^{3/2}).
+\]
+The modulus follows from the product of the conjugate roots. The expansion follows by taking the argument, an odd analytic function of $\sqrt t$ near zero.
+
+For $j=J-3m/2$, (1) gives the left side of (2) as $[z^j]h(z)^m$. Deform the Cauchy circle onto the two lips of the cut and an outer circle of fixed radius $1+\epsilon<1+\delta$. The small circle about one has vanishing integral by boundedness. Since $j\sim n/2$ and $m=o(n)$, the outer contribution is exponentially small. The lips give
+\[
+             \frac1\pi\int_0^\epsilon(1+t)^{-J-1}\sin(m\theta(t))\,dt .
+\]
+Replacing $\theta(t)$ by $A\sqrt t$ costs $O(mJ^{-5/2})$ by the Lipschitz bound. Replacing the weight by $e^{-Jt}$ costs the same since their difference is $O((t+Jt^2)e^{-cJt})$ and $|\sin(A m\sqrt t)|\le A m\sqrt t$. Extend the integral to infinity with exponentially small error. Substitution $t=v^2$ and differentiation of the Gaussian cosine integral give (2).
+
+For larger $m$ in the nonzero range, positivity gives $[z^j]h(z)^m\le e^{s j}h(e^{-s})^m$. For small $s>0$, $\log h(e^{-s})\le-c\sqrt s$. Choosing $\sqrt s=c' m/n$ with $c'>0$ sufficiently small gives $O(\exp(-c''m^2/n))$. Take $B$ large so this is $o(1/n)$ beyond the range of (2). Within that range the absolute error is uniformly $o(1/n)$. For each parity separately, scaling $m$ by $\sqrt n/A$ gives the limiting profile proportional to $v e^{-v^2/2}$, uniquely maximized at $v=1$. The opposite parity loses the factor $\sqrt\rho$ on restoring $\rho^{-J}$. This proves the asserted maximum.
+
+The checks in \texttt{columns.py} compare direct partition counts, ordered excursions, the binomial sums and marked paths. The last numerical test illustrates the asymptotic scale.
+\end{document}

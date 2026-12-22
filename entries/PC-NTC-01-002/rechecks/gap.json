@@ -1,0 +1,36 @@
+{
+  "X": 10000000000000000000000,
+  "initial_gap": 1297781794732,
+  "initial_product_cap": 100000000012977817947320000000000000000000000,
+  "minimum_gap_within_search": 1297781794732,
+  "winners_a_b_sigma_a_sigma_b": [
+    [
+      6973721041869150384393,
+      6973721043166932179125,
+      13968927565975388160000,
+      13972050120515531046912
+    ]
+  ],
+  "factor_search": {
+    "products_with_possible_center": 8212319,
+    "wheel_centers": 26318248,
+    "squared_differences": 1382,
+    "coprime_pairs": 705
+  },
+  "unique_product_census": {
+    "bound": 10000000000000000000000,
+    "last_odd": 9999999999999999999999,
+    "cap": 100000000012977817947320000000000000000000000,
+    "numerator": 4,
+    "denominator": 1,
+    "nodes": 12715580,
+    "eligible_prefixes": 7225963,
+    "distinct_qualifying_products": 8212319,
+    "isqrt_tests_after_mod256": 769818,
+    "smallest_qualifying_odd": 1853070540093840001956842537745897243375,
+    "hits": [],
+    "largest_branched_prime": 17257,
+    "envelopes": 1985,
+    "compressed_shapes_examined": 3411638
+  }
+}

@@ -1,0 +1,5 @@
+Reduced classes tested with four forms 18
+Earlier two-prime witnesses below 10000 64
+Two-divisor examples
+13 5 7
+61 13 31

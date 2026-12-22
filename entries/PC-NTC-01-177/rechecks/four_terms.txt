@@ -1,0 +1,7 @@
+degrees 0 through 24: 2925 monomials in 625 weight groups
+tuples tested: 589760
+a m r ell W
+2 1 4 1 11
+4 2 6 3 45
+6 1 12 1 181
+6 2 11 2 181

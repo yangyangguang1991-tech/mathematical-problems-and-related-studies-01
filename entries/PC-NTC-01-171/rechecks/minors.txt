@@ -1,0 +1,6 @@
+Minors 512 6 1 320
+Minors 513 6 1 320
+Minors 81000 6 0 320
+Minors 81001 6 0 320
+Circle configurations 342096 with ties 195668
+Integer and rational endpoints passed

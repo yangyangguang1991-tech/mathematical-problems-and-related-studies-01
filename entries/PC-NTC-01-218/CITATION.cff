@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+type: dataset
+message: "Cite this work by author, entry identifier, title and version. Cite the original sources separately."
+title: "PC-NTC-01-218 · Two combinatorial proofs for Fan and Xia"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "Two explicit injections settle the comparisons in Fan and Xia (1.2) and (1.3) under convention BW. Their equality sets are {0, 1, 4} and {0, 1, 2, 4}. The full chain is strict precisely for even weights at least 18 and odd weights at least 51."
+url: "https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-218"

@@ -1,0 +1,435 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={A linear lower bound and exact counting for the first balanced time},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-149}{PC-NTC-01-149}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright A linear lower bound and exact counting for the first balanced time\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We bound the number of halvings at a first balanced coalescence of adjacent inputs for the binary $qx+1$ map. With at least three odd steps on each path, the coefficient of $\lfloor\log_2 q\rfloor$ in our bound is $17/8$. At fixed upper excess over twice this logarithm we obtain a finite graph and an eventually polynomial count by odd steps. We compute the first six levels by exact integer arithmetic.
+
+Let $q\ge5$ be odd, $m=\lfloor\log_2 q\rfloor$ and $M=2^m$. Iterate
+\[
+       T_q(x)=\begin{cases} x/2,&x\text{ even},\\
+                           (qx+1)/2,&x\text{ odd}.\end{cases}
+\]
+From $X,X+1$ the first balanced time is the first time when both values and both cumulative odd counts agree. We consider only pairs having such a time. Let $k$ and $z$ be the numbers of odd and even steps on each path at that time, respectively. Here an even step means use of the branch $x/2$.
+
+\textbf{Theorem 1.} If $k\ge3$, then
+\[
+       \boxed{8z>17m-45.}
+\]
+More precisely $t=z-2m\ge0$ and $m<8t+45$. The calculation at $t=0$ below excludes this level as well. For example, $m=900$ forces $z\ge1907$. Optimality of the coefficient is open here.
+
+\textbf{Theorem 2.} For a fixed integer $b\ge0$, the first classes with $k\ge3$, $z\le2m+b$ have $q<2^{8b+45}$ and admit a finite directed graph description. Count separately by $q,z$ and by the initial residue modulo $2^{k+z}$. The total count is eventually a polynomial in $k$ with rational coefficients. The graph construction gives the generating function, including the finite initial range.
+
+The motivating problem is \href{https://zenodo.org/records/25061681/files/said-duran-2026-qxr-balanced-merging.pdf\#page=8}{Omar Javier Said Duran, Question 7.3}. We bound the cost of a hit when one exists. We do not prove that every odd multiplier admits a hit. The parity-word approach occurs in Said Duran's Theorem A. Section 4 of the \href{https://rstation.ai/r/collatz/posts/206}{rStation post by \texttt{cassian\_mahler}} also uses the terminal order obstruction. For the sharp additive boundary and the one- and two-odd-step cases see \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-152}{PC-NTC-01-152} and \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-167}{PC-NTC-01-167}. We include the elementary lower bound needed here.
+
+\section*{1. The recurrence}
+Suppose the two inputs in the order under consideration are $x,x+\epsilon$ with $\epsilon=\pm1$. Before odd step $i$ they have taken $a_i,b_i$ even steps. Put $X_i=2^{a_i}$ and $Y_i=2^{b_i}$. These columns are nondecreasing, bounded by $H=2^z$, with exactly one of $X_1,Y_1$ equal to one. Positions of odd steps, starting from zero, are $i-1+a_i$ and $i-1+b_i$. At time $n=k+z$ the first path satisfies
+\[
+       2^n T_q^n(x)=q^k x+\sum_{i=1}^k2^{i-1}q^{k-i}X_i .
+\]
+The last branches must differ, since otherwise injectivity on that branch gives an earlier balanced time. Conversely a balanced equality with different last branches is a first hit, since synchronization persists. Thus one last power is $H$ and the other is smaller. Subtraction gives
+\[
+ R_0=\epsilon,\qquad 2R_i=qR_{i-1}-X_i+Y_i,\qquad R_k=0.       \tag{1}
+\]
+Every $R_i$ is integral, since the forward recurrence gives denominators that are powers of two and the backward recurrence gives odd denominators. Summing backwards gives $|R_i|<H/(q-2)$. Moreover $q\mid X_k-Y_k$, so the last exponents differ in absolute value by a positive multiple of $\operatorname{ord}_q(2)\ge m+1$.
+
+Conversely each binary word of length $n$ determines exactly one input residue. Adding $2^s$ preserves the first $s$ branches and changes the current value by an odd power product $q^h$, where $h$ odd steps have been taken. Hence prescribing the next bit of the word determines the next input digit uniquely. For the first word the residue is
+\[
+ x\equiv-q^{-k}\sum_{i=1}^k 2^{i-1}q^{k-i}X_i\pmod{2^n}.
+\]
+Equation (1) ensures that the second word gives $x+\epsilon$. One may take positive representatives throughout.
+
+\section*{2. Excluding fewer than $2m$ even steps}
+Assume $k\ge3$, $z<2m$, $\epsilon=1$. Put $r=\operatorname{ord}_q(2)$. The last gap equals $r$, since $2r>z$. We cannot have $q=M+1$ since its order is $2m$ by $2^m\equiv-1$ and every proper divisor of $2m$ is at most $m$. Hence $q\ge M+3$ and $|R_i|<M/2$. In this section only write
+\[
+ D=2^{z-m},\quad B=2^{r-m},\quad P=M/B,\quad F=D/B,\quad G=(MB-1)/q .
+\]
+Here $2\le B\le D\le M/2$, $P\ge2$, $1\le F\le P/2$, and $G$ is odd with $1\le G<B$. The last powers are $MD,F$ in some order.
+
+If $X_{k-1}=MD$, then $X_k=MD$ and $R_{k-1}=FG$, so
+\[
+             R_{k-2}=FG+(2FG+F-Y_{k-1})/q .
+\]
+The numerator lies between $1$ and $2D-F<q$, impossible. If $X_1<M$, then $X_1\le M/2$ and $X_2>q(q-M/2+1)/2-M>M^2/4$. This forces $X_2=MD=M^2/2$, just excluded. Hence $X_1\ge M$, $Y_k=F$, and all $X_i>Y_i$. Backwards summation gives $R_i>0$ for $i<k$, forcing $X_1=M$, $Y_1=1$, $R_1=(c+1)/2$ with $c=q-M$.
+
+Put $J_i=X_i/M$. Since $2R_i<M$, (1) gives $R_{i-1}\le J_i$, whence $c<2J_2$ and $1\le v=B-G=(cB+1)/q<2J_2/P$. Powers of two then give $J_2\ge P$. For $2\le i<k$ let $U_i=BR_{i-1}-GJ_i$. We have
+\[
+              qU_i=2BR_i+J_i-BY_i,\qquad 0<U_i<B.
+\]
+Indeed $2R_i\ge (2MP-2F)/q>F$ and $qU_i<BM+J_i<BM+cB$ since $cB\ge M$. Consequently $J_i<B$, as otherwise $B\mid U_i$. Put $\ell_i=U_i/J_i$, a positive odd integer, and $\ell_k=0$. Then $G+\ell_i=BR_{i-1}/J_i\le B$ also for $i=k$.
+
+With $W_i=J_{i+1}/J_i$ and $T_i=2W_i/P$,
+\[
+       q\ell_i=2W_i(G+\ell_{i+1})+1-(B/J_i)Y_i<2W_iB .
+\]
+Thus $T_i>\ell_i\ge1$ and $T_i$ is a power of two, so $W_i\ge P$. The positive odd integer $e_i=T_i-\ell_i$ satisfies
+\[
+ \begin{aligned}
+ qe_i&=cT_i+2W_i(v-\ell_{i+1})+(B/J_i)Y_i-1,\\
+ e_i&<\frac{8J_2J_{i+1}}{PMJ_i}+\frac{F}{PJ_i}
+       \le\frac4P+\frac1{2P}.
+ \end{aligned}
+\]
+Therefore $P=2$ or $4$ and $e_i=1$. For $P=2$, $B=M/2$ forces $D=M/2$. For $P=4$ the upper bound drops below one if $J_i>J_2$ or $J_{i+1}<M/2$. Hence $k=3$ and $D=M/2$ in this case.
+
+Put $J=J_{k-1}$, $C=B/J$ and $Y=Y_{k-1}$. Since $F=P/2$ we have $T_{k-1}=C$, $\ell_{k-1}=C-1$ and
+\[
+           G\equiv1\bmod C,\qquad q(C-1)=PCG+1-CY .
+\]
+Now $qG=MB-1$ gives $q\equiv-1\bmod C$ and $C\mid c+1$. Also $\nu_2(R_{i-1})=b_i$ by backward induction in (1), since $2Y_i\mid X_i$ and $Y_i\mid R_i$. Thus $C\le2Y_2\le P$.
+
+For $P=2$ we get $C=2,Y=1,q=4G-1$. Modulo three, $qG=2B^2-1$ gives $G(G-1)\equiv1$, impossible. For $P=4$, $k=3$, $B\ge2J\ge8$, we have $q=4B+1+2(G-1)/C$ from $R_1$. If $C=2$, then $qG=4B^2-1$ gives $G^2\equiv-1\bmod4$. If $C=4$ then $Y=2$ and $3q=16G-7$, $2q=8B+G+1$. Eliminating $q,G$ gives $73B^2-682B-308=0$. But $B\mid308$ conflicts with $8\mid B$. This proves $z\ge2m$.
+
+\section*{3. The two end scales}
+For the remainder put $t=z-2m\ge0$, $A=2^t$ and $H=AM^2$. To prove Theorem 1 assume
+\[
+                           M\ge2^{45}A^8.                     \tag{2}
+\]
+Reorder the paths so $X_k=H$, allowing either $\epsilon$. Write $P=Y_k$, $s=\log_2(H/P)$, $B=2^{s-m}$, $G=(MB-1)/q$, $c=q-M$. The terminal order condition gives $B\ge2$. Then $P=AM/B$, $1\le G<B$ is odd, $|R_i|<2AM$ and, with $Y=Y_{k-1}$,
+\[
+        H=P(qG+1),\qquad R_{k-1}=PG,\qquad
+              qR_{k-2}=X_{k-1}-Y+2PG .                        \tag{3}
+\]
+As $c(B-1)\ge M-1$ we have $Bc\ge M$. Thus $P\le Ac$, and for $v=B-G=(Bc+1)/q$ we have $Pv=(AMc+P)/q\le Ac$.
+
+Put $L=H/X_{k-1}$. We split as follows.
+\begin{itemize}
+\item Case I has $L\le64A^2$ and either $P\ge L$ or $L\le64A$.
+\item Case II has $L>64A^2$, or $64A<L\le64A^2$ with $P<L$.
+\end{itemize}
+Allowing the second alternative in Case II will save a factor in the estimates for Case I.
+
+\section*{4. Case I. Divisibility at the last two odd steps}
+Let $\lambda_i=H/X_i$ for $i\ge2$, $F=\lambda_2\ge L$. Put
+\[
+ U_i=\lambda_iR_{i-1}-PG,\qquad d=U_{k-1},\qquad
+                  \Delta=P-LY,\qquad g=\min(P,L).
+\]
+Then
+\[
+ \begin{aligned}
+ qU_i&=P-\lambda_iY_i+2\lambda_iR_i,\\
+ dq&=2LPG+\Delta,\qquad 0<d<2AL,\qquad g\mid d,\\
+ dq^2&=2ALM^2-2LP+q\Delta .
+ \end{aligned}                                                 \tag{4}
+\]
+These follow from (1) and (3), using $Y\le P$ and $PG\le AM-P$.
+
+If $P>2AL$, write $d=Lh$. From $hq=2PG+P/L-Y$ and $h<2A<P/L$, all terms except $Y$ on the right are divisible by $P/L$. Thus $Y=2^{\nu_2(h)}<2A$. Multiplication of the second equation in (4) by $G$ gives $LYG\equiv d\bmod\min(P,M)$. Equality $LYG=d$ would give $LYB^2=A(2LG+1)$ by using $qG=MB-1$ and $P=AM/B$, impossible by the odd factor on the right. As $0<d<\min(P,M)$, we have $LYG\ge\min(P,M)$. If $P\ge M$, then $B\le A$ and $LYG<2LA^2<M$. Therefore $P<M$ and $P^2<ALYM$.
+
+Write $T=\sqrt{2AM}$ and $Z=\max(P,LY)$. We have
+\[
+ T/M\le2^{-22}A^{-7/2},\quad Y\le2Ag,\quad
+ Z\le\begin{cases}2ALg,&P\le2AL,\\
+                 \sqrt{AL}\,T,&P>2AL.
+     \end{cases}                                               \tag{5}
+\]
+For the first line use $P\le2Ag$ and $g\le L$. Also $2ALg\le\sqrt{AL}\,T$ since $2\sqrt{AL}g\le1024 A^{7/2}<T$. For the second use $Y<2A$ and the preceding square bound. In particular $Z\le8A^{3/2}T<M$.
+
+\section*{5. Case I. Bringing the first two odd steps into the comparison}
+We have $2LP+q|\Delta|<M^2/2$ by (5). Since $2AL-d\ge g$, (4) gives $3dMc>d(q^2-M^2)\ge gM^2/2$, so $c>gM/(12AL)$. If $\epsilon=-1$ then $2R_1\le-q+Y$ and $X_2=qR_1+Y_2-2R_2<0$ by $Y\le2AL$ and (2). If $X_1\ge2M$ then $Y_1=1$ and $R_1\le0$, although all $X_i>Y_i$ and backwards summation gives $R_1>0$. Therefore
+\[
+ \epsilon=1,\quad X_1\le M,\quad
+ X_2>qc/2-4AM>gM^2/(48AL),\quad F\le64A^2 L/g.                \tag{6}
+\]
+We also have $|U_i|\le5A\lambda_i$ by (4), $Y_i\le P<M$ and $|R_i|<2AM$.
+
+Set $W=F/\lambda_3$. We claim
+\[
+                         LU_2=Wd .                             \tag{7}
+\]
+For $k=3$ this is immediate. Otherwise $W\le F/L\le64A^2/g$. Substitution of $\lambda_3R_2=PG+U_3$ gives
+\[
+ q(LU_2-Wd)=(L-W)P+LWY-LFY_2+2LWU_3 .
+\]
+The right side has absolute value at most $64A^2P+2LF(Y+5A)$, which is at most
+$2^9 A^{7/2}T+2^{22}A^7<M$ by (5), (6), $Y\le2Ag$ and $L\le64A^2$. Hence (7).
+
+In fact $F\le64A^2$. For $P\ge L$ use (6). For $P<L$, $d$ and $U_2$ both have valuation $\nu_2(P)$ since $G$ is odd. Thus $W=L$, $U_2=d$, and $R_{k-2}=(F/L)R_1=\lambda_3 R_1$. But $2^{\nu_2(R_{k-2})}=Y$ by (3), since $2Y\mid X_{k-1}$ and $Y\mid P$. For $k\ge4$ this gives $Y\ge\lambda_3\ge L>P$, impossible. Thus $k=3$ and $F=L$ in this subcase.
+
+\section*{6. Case I. Exactness of a rational approximation}
+Put $p=d/(LF)$ and $E=2U_2/F-\Delta/(LF)-Y_1$. Using $FR_1=PG+U_2$ and (4),
+\[
+                 X_1=(1-p)q-E,\qquad |E|\le10A+Z/(LF)+Y .
+\]
+By (5), $Z\le L\sqrt A\,T$ and $|E|<M/(512A^2)$. If $p\ne1$ then $|1-p|\ge1/(256A^2)$. Indeed for $P\ge L$ we have $p=h/F$ with integer $h=d/L<2A$. Either $F\le4A$ or $p<1/2$. For $P<L$ we have $d<2AL\le128A^2$, and either $LF\le2d$ or $p<1/2$. This excludes $p>1$.
+
+Suppose $p<1$. Then $S=M/X_1$ is an integral power of two, $S\le512A^2$, $|SE|<M$ and $S(1-p)<2$. For $P\ge L$ the stronger gap just proved gives $S\le8A$. Put
+\[
+ \alpha=2AL S^2(1-p)^2-d,\qquad K=\frac{LF^2}{2AS^2g^2}.
+\]
+Since $g\mid d$ and $g\mid L$, $\alpha$ is an integer multiple of $1/K$ minus an integer. As $K$ is a power of two with possibly negative exponent, a nonzero $\alpha$ satisfies $|\alpha|\max(1,K)\ge1$.
+
+On the other hand $S(1-p)q=M+SE$ and (4) give
+\[
+            M|\alpha|\le V,\qquad V=3dS|E|+16Z .
+\]
+Indeed apply $|(1+u)^2-1|\le3|u|$ for $|u|\le1$, and use $S^2(1-p)^2<4$ and $2LP+q|\Delta|\le4MZ$.
+
+If $P\le2AL$, then $|E|\le14Ag$ and
+\[
+ \begin{aligned}
+ V&\le84A^2LSg+32ALg<2^{28}A^8,\\
+ KV&\le(42A/S+16/S^2)L^2F^2/g<2^{30}A^7 .
+ \end{aligned}
+\]
+The second estimate uses either $g=L$ or $P<L$ with $F=L\le64A$. If $P>2AL$, then $g=L$, $S\le8A$, $Z\le L\sqrt A\,T$ and $|E|\le12A+\sqrt A\,T/F$. Thus
+\[
+ \begin{aligned}
+ V&\le72A^2LS+(6ALS/F+16L)\sqrt A\,T
+        \le2^{16}A^5+2^{11}A^{5/2}T,\\
+ KV&\le36AF^2/S+(3F/S+8F^2/(AS^2))\sqrt A\,T
+        \le2^{18}A^5+2^{16}A^{7/2}T .
+ \end{aligned}
+\]
+All four bounds are below $M$ by (2) and (5). Hence $\alpha=0$, or
+\[
+                       2AL S^2(LF-d)^2=d(LF)^2 .               \tag{8}
+\]
+Any odd prime divisor of $d$ must divide $LF-d$, impossible. Thus both positive integers $d,LF-d$ are powers of two, as is their sum. Hence $LF=2d$. Equation (8) gives $d=AL S^2/2$. Since $d<2AL$, we get $S=1$, $F=A$.
+
+Now $LR_{k-2}=PG+d$ and $2^{\nu_2(R_{k-2})}=Y$. If $P>d$ this gives $LY=d$, so $\Delta\ge P/2$ and (4) gives $dq^2>2ALM^2$, contrary to $q<2M$ and $d=AL/2$. If $P\le d$ we get $LY\ge P$. Since $X_1=M$, $Y_1=1$, (7) and the formula for $E$ give
+\[
+                     q/2=M-1+W-\Delta/(LF)\ge M ,
+\]
+again impossible.
+
+\section*{7. Case I. The remaining quadratic}
+We are left with $p=1$, $d=LF$, $L\le F<2A$, so $F\le A$. If $P<d$, the valuation of $PG+d$ gives $LY=P$, and (4) gives $dq=2LPG$. Comparing powers of two gives $d=2LP$ and $q=G$, contradicting $q^2+1=MB\equiv0\bmod4$.
+
+Let $w=P/d$ and $\delta=\Delta/d=w-Y/F$. If $P=d$ then $w=1$ and $Y/F=2^{\nu_2(G+1)}$ is even and at most $L$. If $P>d$, then $Y=F$ and $X_1=-E$ gives $w=X_1-Y_1+1+2W$ by (7). When $Y_1=1$, $X_1+2W$ is a power of two, so $X_1=2W$ and $w=4W$. Otherwise $X_1=1$ and $w\le2W$. Hence $w\le4A$, $\delta$ is odd and $|\delta|\le4A$.
+
+Completing the square in (4) gives
+\[
+ (2q-\delta)^2+D=(8A/F)M^2=2^n,\qquad
+ D=8Lw-\delta^2,\qquad 0<|D|\le32A^2.                         \tag{9}
+\]
+Here $D$ is odd and $n\ge2m+3>15$. We use M. Bauer and M. A. Bennett, \href{https://personal.math.ubc.ca/~bennett/BaB.pdf\#page=7}{Applications of the hypergeometric method to the generalized Ramanujan--Nagell equation}, Ramanujan J. 6 (2002), 209--270, Table (1.18) and Corollary 1.7, pp.~215--216. At base two the table gives $\lambda_2(2)=1.48$. The two exceptional base-two exponents are $3,15$. Since $2q-\delta>0$, the corollary yields
+\[
+                2m+3\le n<(50/13)\log_2|D|\le(50/13)(5+2t).
+\]
+This contradicts $m\ge45+8t$ and completes Case I.
+
+\section*{8. Case II. Orientation}
+Now $X_{k-1}<M^2/64$ and if $L>64A^2$ the stronger bound $X_{k-1}<M^2/(64A)$ holds. For $2\le i\le k-1$ we have $|R_{i-1}|<X_{k-1}/M+5A$ by (1), $Y_i\le AM/2$ and $|R_i|<2AM$. Hence $|2R_1|+1<M/16$, or $<M/(16A)$ in the stronger range. For $\epsilon=1$ this forces $Y_1=1$ and $X_1$ within that distance of $q$. For $\epsilon=-1$ it forces $X_1=1$ and $Y_1$ within that distance. The nearby power must be $M$ or $2M$.
+
+If $P\ge M$, then $B\le A$ and the stronger bound applies, since in the other alternative $P<L\le64A^2<M$. We exclude $M$ by $c\ge M/B$. Near $2M$,
+\[
+            B/2-1<G=(MB-1)/q<B/2+B/(64A-2)<B/2+1 .
+\]
+Thus $G=B/2$ and oddness forces $B=2$, $q=2M-1$ and $R_1=0$. If $X_2,Y_2\ge2M$, each path has used exactly one odd step by time $m+2$ and (1) gives an earlier balanced time. Otherwise one second power is at least $2M$ and the other at most $M$, giving $|R_2|\ge M/2$. For $k\ge4$ this contradicts the bound on $R_{i-1}$ with $i=3$. For $k=3$ we would have $2PG=2R_2=Y_2-X_2<P$.
+
+Hence $P<M$, so $\epsilon=1$. If $X_1=2M$, all $X_i>Y_i$ give $R_1>0$ although $q+1\le2M$. Thus $X_1=M$, $R_1=(c+1)/2$, $c<M/16$ and $R_i>0$ for $i<k$. If $L>64A^2$ we have $c<M/(16A)$.
+
+\section*{9. Case II. Odd quotients}
+Put $J_i=X_i/M$ and $J=J_{k-1}=AM/L$. These are integral powers of two. For $2\le i\le k$ we have $R_{i-1}<J_i+4A$, so $c<2J_2+8A$. If $k\ge4$, then $2R_2<2J_3+8A<M$ by $J_3\le J<M/64$. Thus $qR_1<M(J_2+1)$, giving $R_1\le J_2$ and $c<2J_2$.
+
+With $U=BR_{k-2}-GJ$, (3) gives $qU=2AMG+J-BY$ and $0<U<2AB$, since $BY\le BP=AM$, $G\le B-1$ and $J<M/64$. If $J\ge B$ then $P\ge L$, so $L>64A^2$ and $c<M/(16A)$. But $U/B$ would be integral with
+\[
+       2A>U/B=2A(M/q)^2-2P/q^2+(J/B-Y)/q>2A-1
+\]
+using $(1+c/M)^{-2}\ge1-2c/M$ and $Y\le P\le Ac<M/16$.
+
+Therefore $C=B/J=L/P\ge2$ is an integral power of two. Define the positive odd integers $\ell=U/J=CR_{k-2}-G$ and $e=2AC-\ell$. We have
+\[
+ \begin{aligned}
+ q\ell&=2PCG+1-CY,\qquad qe=2ACc+2CPv+CY-1,\\
+ e&<5A^2c/(PJ),\qquad C\mid e+v .
+ \end{aligned}                                                \tag{10}
+\]
+Here use $C=AM/(PJ)$, $Pv\le Ac$ and $Y\le P\le Ac$. The divisibility follows from $G=B-v$. Moreover $J>A$. Indeed otherwise $c<10A$, $v\le Ac/P$ and $C\le e+v$ give $M=PCJ/A<c(5A+J)<60A^2$, contradicting (2). This avoids a small-$J$ quadratic case.
+
+\section*{10. At least four odd steps in Case II}
+Let $J'=J_{k-2}$, $W=J/J'$, $Y'=Y_{k-2}$ and $\ell'=CW R_{k-3}-G$. Since $c<2J_2\le2J'$, (10) gives $ePW<10A^2$. Also
+\[
+                  q\ell'=2W(G+\ell)+1-CWY' .
+\]
+The right side is positive. From $qR_{k-2}=MJ-Y+2PG$ and $Y\mid P$ we have $Y\mid R_{k-2}$, so $2R_{k-2}>Y'$. Using $J>A$ gives $G+\ell<B+2AC<3B$, hence $P\ell'<6AW$. Since $\ell'\equiv\ell\equiv-G\bmod C$ we obtain
+\[
+             W<10A^2/P,\qquad C\le e+\ell'<70A^3/P .
+\]
+
+Put $a=1-CY$ and $f=2W\ell+1-CWY'$. Eliminating $G$ gives
+\[
+                   (PC\ell'-W\ell)q=PC f-Wa.                    \tag{11}
+\]
+If the coefficient vanishes then $PC=W$ and $\ell=\ell'$ by oddness. Thus $a=f$, which would imply $P(2\ell-CY')=-Y$. The left side is a multiple of $2P$ although $1\le Y\le P$. Consequently the absolute coefficient is at least $\min(PC,W)$. Since $|a|\le CP$ and $|f|\le CW(4A+P+1)$,
+\[
+              q\le\max(PC,W)C(4A+P+2)<2^{16}A^7 ,
+\]
+contradicting (2).
+
+\section*{11. Three odd steps in Case II}
+Let $k=3$. Then $\ell=CR_1-G$, $2R_1=c+1$ and $Cq=S+2G$, where $S=MC+2\ell-C$. Define
+\[
+ H_0=2PC^2-2\ell,\qquad g_0=\ell S+C^2Y-C,\qquad Q_0=2PCS+2CY-2.
+\]
+We have $GH_0=g_0$, $qH_0=Q_0$ by (10), and $H_0/2$ is odd. From $qG=AM^2/P-1$ it follows that
+\[
+                      P Q_0g_0+(P-AM^2)H_0^2=0.                \tag{12}
+\]
+Set $V=PC$. Since $J>A$, $C\mid M$ and $AM^2/P=PB^2/A$ is a multiple of $C^2$. Divide (12) by $P$ and reduce modulo $C^2$. The three expansions are
+\[
+ \begin{aligned}
+  g_0&\equiv 2e^2-((8A-1)e+1)C,\\
+  Q_0&\equiv -2+(2Y-4Pe)C,\\
+  H_0^2&\equiv4e^2-16AeC .
+ \end{aligned}
+\]
+Hence $C\mid2K_0$ where $K_0=4Pe^3-2Ye^2+e-1$ satisfies $0<K_0\le5Pe^3$. Since $c<2J+8A<10J$, we have
+\[
+                  Pe<50A^2,\qquad V\le10P^2e^3<2^{21}A^6/P.    \tag{13}
+\]
+
+\section*{12. The quadratic coefficients}
+Write the left side of (12) as $a_2 M^2+a_1 M+a_0$ keeping $A,P,C,Y,\ell$ fixed. With $s_0=2\ell-C$, $a=CY-1$, we have
+\[
+ \begin{aligned}
+ a_2&=2P^2 C^3\ell-AH_0^2,\\
+ a_1/(2PC)&=2PC\ell s_0+PC^2a+\ell a\equiv e\pmod C,\\
+ |a_0|&\le 2^{10} A^3 P^2 C^4,\qquad |a_1|\le2^8 A^2 P^2C^4,\\
+ |a_2|M&\le2^{11}A^2V^2 C^2 .
+ \end{aligned}                                                \tag{14}
+\]
+For the bounds use $|s_0|\le4AC$, $\ell<2AC$ and $P\le50A^2$. The constant parts of $Q_0,g_0$ are bounded by $10APC^2,58A^2 C^2$ respectively. Also $PH_0^2/(P^2 C^4)\le\max(4P,16A^2/(PC^2))\le200A^2$. The final line follows by (12).
+
+We have $a_2\ne0$. Otherwise comparison of powers of two gives $2P^2 C^3=4A$, $\ell=(PC^2-\ell)^2$. The absolute value of $PC^2-\ell$ is then an odd divisor of $PC^2$, hence one. This would force $PC^2\le2$, impossible. If $2P^2C^3<8A$, then $V<2\sqrt A$ and the last line of (14) already contradicts (2). Otherwise $4A\mid a_2$, giving
+\[
+                       M\le2^9 A V^4 .
+\]
+By (2) it follows that $V\ge 2^9 A^{7/4}$.
+
+Set $r=8A^2-Pe$ and $F=a_2/(2C^2)$. Expansion gives
+\[
+ \begin{aligned}
+ F&=Vr-4APe-2A(\ell/C)^2\\
+  &=Vr-40A^3+4Ar+8A^2e/C-2A(e/C)^2,\qquad
+      |F|M\le2^{10}A^2 V^2 .
+ \end{aligned}                                                 \tag{15}
+\]
+
+\section*{13. A low-order congruence and the remaining sizes}
+Suppose first $V\le256A^2$. As $M$ is a power of two exceeding $2PC^2$, (14) and (12) give the integer congruence
+\[
+                     Pe+\frac{a_0}{2CM}\equiv0\pmod V.         \tag{16}
+\]
+Indeed divide by $2PCM$. The term $a_2M/(2PC)$ is a multiple of $C$, so $a_0/(2PCM)$ is integral and congruent to $-e$ modulo $C$. In magnitude,
+\[
+       \left|\frac{a_0}{2CM}\right|
+          \le 2^9 A^3 V^3/(PM)\le2^{-12}A/P .
+\]
+On the other hand $|F|\le2^{-19}A^{-2}$ by (15), and $Pe<50A^2$, $\ell/C<2A$ give $|Vr|<209A^3$. Hence $|r|<A^2$ and $|r|<V/2$ by the lower bound on $V$. Thus $Pe>7A^2$ and (15) gives $Vr>27A^3$, in particular $r>A/16$. If $V\le8A^2$, then $V\mid8A^2$, so $Pe=8A^2-r$ has distance $r$ to the nearest multiple of $V$. If $V>8A^2$, then $V\ge16A^2$ and the distance exceeds $7A^2$. Both contradict (16).
+
+We are left with $V>256A^2$.
+\begin{enumerate}
+\item If $r=0$, then $P=8A^2$ and $e=1$ by oddness. By (13), $V\le640A^4$. Since $|F|\ge32A^3$ we get $M<2^{25}A^7$.
+\item If $r\ne0$ and $|Vr|\ge2^9 A^3$, the remaining terms on the first line of (15) have total magnitude less than $208A^3$. Hence $|F|\ge V/2$ and $M<2^{32} A^8$ by (13).
+\item If $0<|Vr|<2^9 A^3$, then $|r|<2A$, $e/C=Pe/V<1/5$ and
+\[
+                 |4Ar+8A^2 e/C-2A(e/C)^2|<10A^2 .
+\]
+Here the case requires $A>1$ only for the following divisibility estimate. If $A=1$ then $V>256$ implies $V\ge512$, contrary to $0<|Vr|<512$. For $A\ge2$ the integer $Vr-40A^3$ is a multiple of $\min(V,8A^3)\ge16A^2$. If it vanishes then $r>0$ and the last three terms in (15) have sum greater than $4Ar$. Thus $|F|\ge1$ in all cases. As $V<2^9A^3$ we have $M<2^{28}A^8$.
+\end{enumerate}
+Each bound contradicts (2). This completes Theorem 1.
+
+\section*{14. Exact counting by a reverse graph}
+Fix $b\ge0$. By Theorem 1 only $0\le t\le b$ and $q<2^{8t+45}$ need be considered. For each $q,z$ keep the smaller input first, so $R_0=1$. For every ordered terminal pair $0\le a,d\le z$ with $\max(a,d)=z$, $a\ne d$, include the initial state
+\[
+               (a,d,R),\qquad R=(2^a-2^d)/q
+\]
+when $R$ is integral. Include all integral successors
+\[
+      \left(i,j,\frac{2R+2^i-2^j}{q}\right),
+         \qquad 0\le i\le a,\quad0\le j\le d .
+\]
+This is (1) read backwards. Every reachable state satisfies $|R|<2^z/(q-2)$, so the graph is finite. A path of $k$ vertices ending with $R=1$ gives the exponent pairs in reverse order. The first powers differ by an odd number by (1), so precisely one first exponent is zero. Section 1 recovers a unique class. Conversely each first class gives exactly one such path.
+
+In a directed cycle neither exponent can decrease. With the exponents fixed the update is affine with slope $2/q<1$, so every periodic point is fixed. All cycles are self-loops. Removing these gives finitely many paths. A path of $d$ vertices from an initial state to an accepting state with $s$ looped vertices contributes
+\[
+                              u^d/(1-u)^s .
+\]
+One may stop at any accepting state, including one with outgoing edges. First sum over all lengths and then drop the terms of degree below three. For $s>0$ the coefficient at $k\ge d$ is $\binom{k-d+s-1}{s-1}$, and $s=0$ contributes only at $k=d$. This proves Theorem 2. When any loop occurs on an accepting path the eventual degree is exactly the maximum such $s$ minus one, by positivity.
+
+\section*{15. The first six levels}
+Write $F_t(u)$ for the generating function over all $q\ge5$ odd with $z=2m+t$, keeping only $k\ge3$. The exact results are
+\[
+\begin{aligned}
+ F_0&=0,\\
+ F_1&=2u^3+2u^4,\\
+ F_2&=4u^3+3u^4+u^5,\\
+ F_3&=5u^3+7u^4+5u^5+u^6,\\
+ F_4&=5u^3+12u^4+17u^5+9u^6+u^7+u^6/(1-u),\\
+ F_5&=5u^3+10u^4+22u^5+32u^6+13u^7+3u^8+2u^7/(1-u).
+\end{aligned}
+\]
+Here and below the finite tables are part of the proof. The following counts are taken before removing terms of degree below three. The last column counts reachable states from which an accepting state can be reached, including by a path of zero edges.
+\[
+\begin{array}{c|rrrr}
+ t&\text{Candidate multipliers}&\text{Initial states}&\text{Reachable}&\text{Productive}\\\hline
+ 0&7018&14036&14132&90\\
+ 1&13093&26186&26468&115\\
+ 2&25016&50150&50566&24\\
+ 3&42817&85768&86444&48\\
+ 4&96285&192796&193784&105\\
+ 5&178368&356988&358544&178
+\end{array}
+\]
+
+\textbf{Completeness and verification.} For a terminal gap $s$ one must have $q\mid2^s-1$ and $m+1\le s\le 2m+t\le88+17t$. Thus the six levels use just $3\le s\le173$. In \texttt{rechecks/excess.py} the file \texttt{indices.json} supplies finite product identities and primality certificates. The checker verifies all products and proves each small prime by trial division. For a larger listed prime $p$ it verifies the product for $p-1$ recursively and exhibits a unit of order $p-1$ by testing the full exponent and its quotients by the distinct prime divisors. This forces primality, since a composite has fewer than $p-1$ units. The enumeration thus needs no external factor table or probable-prime assumption.
+
+For each $s$ the program takes all divisors $q\ge5$, retaining $m<8t+45$ and $s\le2m+t$, and both orientations of $(z,z-s)$. It builds Section 14's graph by indexing powers by their residues. The count at a vertex $v$ with third coordinate $R$ is
+\[
+ T_v(u)=\frac{u}{1-\eta_v u}\left({\bf1}_{R=1}+
+                        \sum_{v\to w,\ w\ne v} T_w(u)\right),
+\]
+where $\eta_v$ indicates a loop. The program counts the triples $(d,s',h)$ recording the length, number of looped vertices and multiplicity of each group of paths after loop removal. The sum over the initial vertices gives the displayed results. The complete per-multiplier results are in \texttt{rechecks/excess.txt}.
+
+The second implementation \texttt{rechecks/layers.py} uses the same verified input products. It enumerates subsets of factors, keeps only the orientation ending in an odd step on the first path, accepts either sign of $R_0$, and traverses paths directly. It reconstructs the initial residues and runs the original map for every contributing path after loop removal and again with three extra copies at each possible loop. It compares every grouped row with the first implementation. The proof for arbitrarily many repetitions is the graph argument of Section 14.
+
+\section*{16. The optimal additive bound at each odd count}
+The coefficients in Section 15 yield
+\[
+ \boxed{\displaystyle\min(z-2m)=
+   \begin{cases}1&k=3,4,\\2&k=5,\\3&k=6,\\4&k\ge7.\end{cases}}
+\]
+The minimum is over all odd multipliers at least five and all adjacent initial classes at the indicated odd count. At the minimum the possible multipliers are $7,21$ for $k=3$, $9,17$ for $k=4$, only $9$ for $k=5,6$, $5,9$ for $k=7$, and only $5$ for every $k\ge8$. In particular there is exactly one class at the minimum for each $k\ge8$.
+
+For clarity, when $q=5$ the counts for $z=5,6,7,8$ have respectively $4,14,52,142$ reachable states and $0,0,4,22$ productive states. The generating functions restricted to $k\ge3$ are $0,0,u^4$ and $u^4+5u^5+2u^6+u^6/(1-u)$. The $k=4$ representatives for $z=7,8$ are $909\bmod2048$ and $999\bmod4096$.
+
+The infinite family at $q=5,z=8$ is explicit. In forward order take
+\[
+             (2,0)^j,\quad (3,0),(3,0),(3,1),(3,1),(4,8)
+                             \qquad(j\ge0).
+\]
+Each initial copy of $(2,0)$ keeps $R=1$. The last five pairs give $-1,-6,-18,-48,0$. The terminal branches differ, so Section 1 proves first balanced equality for $k=5+j$. This also shows why finiteness of the multiplier range does not imply a finite number of classes when $k$ is unrestricted.
+\end{document}

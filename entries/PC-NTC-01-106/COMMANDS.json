@@ -1,0 +1,17 @@
+[
+  {
+    "path": "zero_patterns/four.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "zero_patterns/isolate.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "zero_patterns/totally_real.py",
+    "args": [],
+    "optional": false
+  }
+]

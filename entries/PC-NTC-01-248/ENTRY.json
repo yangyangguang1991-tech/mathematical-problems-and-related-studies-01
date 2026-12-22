@@ -1,0 +1,37 @@
+{
+  "id": "PC-NTC-01-248",
+  "title": "Two transition scales for mixed Poisson laws",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Probability and asymptotic laws"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "The total variation distance and overlap for two Poisson mixtures admit uniform relative estimates for all positive intensities. The small sites become visible at scale n and the bulk lattice at scale n squared.",
+  "sources": [
+    {
+      "name": "alea.impa.br",
+      "identifier": "23-26.pdf",
+      "url": "https://alea.impa.br/articles/v23/23-26.pdf#page=10"
+    },
+    {
+      "name": "columbia.edu",
+      "identifier": "ABT06.pdf",
+      "url": "https://www.columbia.edu/cu/simontavare/STpapers-pdf/ABT06.pdf#page=14"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

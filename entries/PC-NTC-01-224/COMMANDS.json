@@ -1,0 +1,12 @@
+[
+  {
+    "path": "verify_hirzebruch_mean.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "verify_hirzebruch_pointwise.py",
+    "args": [],
+    "optional": false
+  }
+]

@@ -1,0 +1,9 @@
+Rational bounds through k = 10000 and thresholds through N = 100000
+Exponent 1 products 1 sums per product 1
+Exponent 2 products 2 sums per product 1
+Exponent 3 products 4 sums per product 2
+Exponent 4 products 8 sums per product 3
+Exponent 5 products 16 sums per product 6
+Exponent 6 products 32 sums per product 11
+Exponent 7 products 64 sums per product 22
+Exponent 8 products 128 sums per product 43

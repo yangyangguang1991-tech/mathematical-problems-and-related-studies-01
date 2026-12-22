@@ -1,0 +1,1 @@
+input sizes 60 count indices per size 21 strict signs 1260

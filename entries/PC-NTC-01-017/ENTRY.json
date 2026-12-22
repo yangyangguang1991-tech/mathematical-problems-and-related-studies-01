@@ -1,0 +1,52 @@
+{
+  "id": "PC-NTC-01-017",
+  "title": "An equivalence between higher-order counts and lower bounds for prime weights",
+  "type": "Extension",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Carmichael numbers and pseudoprimes"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "A supremum of weighted prime sums describes a truncated remainder in the logarithm of the Carmichael count. An equivalent formulation uses an integral of cumulative prime counts.",
+  "sources": [
+    {
+      "name": "math.dartmouth.edu",
+      "identifier": "paper32.pdf",
+      "url": "https://math.dartmouth.edu/~carlp/PDF/paper32.pdf#page=4"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "1208.5992v1",
+      "url": "https://arxiv.org/pdf/1208.5992v1#page=3"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2612.25606v1",
+      "url": "https://arxiv.org/pdf/2612.25606v1#page=2"
+    },
+    {
+      "name": "github.com",
+      "identifier": "Challenge.lean",
+      "url": "https://github.com/JENW1N/erdos1057-lean/blob/fd7bc2cac0e0518406be9eb6f07b29cb5239b0e3/standalone/Challenge.lean#L354470"
+    },
+    {
+      "name": "github.com",
+      "identifier": "WeakCandidateTarget.lean",
+      "url": "https://github.com/JENW1N/erdos1057-lean/blob/fd7bc2cac0e0518406be9eb6f07b29cb5239b0e3/modular/src/WeakCandidateTarget.lean#L10-L60"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

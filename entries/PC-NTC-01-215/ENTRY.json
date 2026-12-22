@@ -1,0 +1,35 @@
+{
+  "id": "PC-NTC-01-215",
+  "title": "Tang's Conjectures 5.1 and 5.2 from 2025",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Partitions and combinatorial identities"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "The exact starting exponent for distinct-part pairs leads to lifts at all even exponents. The paper compares the common result with Wu, proves sharpness for Tang's prescribed scalar and classifies prime and composite dilations in a related identity.",
+  "sources": [
+    {
+      "name": "combinatorics.org",
+      "identifier": "pdf",
+      "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v31i3p32/pdf/#page=15"
+    },
+    {
+      "name": "cdm.ucalgary.ca",
+      "identifier": "271796",
+      "url": "https://cdm.ucalgary.ca/article/download/77692/58513/271796#page=22"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

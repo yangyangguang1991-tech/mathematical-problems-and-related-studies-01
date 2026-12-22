@@ -1,0 +1,2 @@
+Witness pairs, free supports, proper intermediate powers 56320 16236 8740
+Convolution values, prefix gcd matches, strict multiples 7208960 28815 27505

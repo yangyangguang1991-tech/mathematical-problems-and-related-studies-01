@@ -1,0 +1,171 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\LR}{K_{\rm LR}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Ph}{\mathbb P}
+\newcommand{\od}{\mathop{\rm ord}}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Equality at the upper bound for ordinary sums of inverse pairs},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-190}{PC-NTC-01-190}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Equality at the upper bound for ordinary sums of inverse pairs\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We determine all moduli with at most four distinct prime factors for which every attainable sum of an inverse pair modulo the modulus occurs as two ordinary sums. The answer consists of $87$ moduli. With exactly four distinct prime factors the only one is $1260$. The proof uses a finite family of square classes and tests whether a binary linear map can avoid zero on every member. This allows dependencies beyond a complete subspace of classes.
+
+\section{Statement and first obstruction}
+Let
+\[
+ S(c)=\{x+y:1\le x,y<c,\ xy\equiv1\bmod c\},\qquad
+ T(c)=S(c)\bmod c,\qquad
+ \mathcal E=\{c\ge2:|S(c)|=2|T(c)|\}.
+\]
+The upper bound $|S(c)|\le2|T(c)|$ in \href{https://math.colgate.edu/~integers/j3proc/j3proc.pdf\#page=7}{Eichhorn, Khan, Stein and Yankov, equation (3)} follows from the range $[2,2c-2]$ of ordinary sums. For example $S(9)=\{2,7,11,16\}$ and $T(9)=\{2,7\}$. We address equality. The accompanying \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-191}{paper on the deficit} proves finiteness without a restriction on the number $\omega(c)$ of distinct prime factors, including an explicit bound for all unit products. The exact unrestricted list remains undetermined.
+
+\textbf{Theorem.} The members of $\mathcal E$ with $\omega(c)\le4$ are precisely as follows.
+
+\textbf{One prime factor (10).} $2^e$ for $2\le e\le9$, together with $9,27$.
+
+\textbf{Two prime factors (40).}
+\begin{align*}
+ &12,18,20,24,36,44,48,54,63,72,80,108,112,135,144,\\
+ &192,216,224,272,288,324,384,432,448,576,832,864,896,\\
+ &1152,1280,1296,1728,2304,2592,3456,4608,5184,6912,9216,13824.
+\end{align*}
+\textbf{Three prime factors (36).}
+\begin{align*}
+ &84,90,180,240,252,360,396,684,720,756,900,1368,1440,\\
+ &1512,1584,1872,2736,2880,3024,5616,5760,7488,8064,11520,\\
+ &12672,13248,16128,19584,22464,25344,25920,28800,\\
+ &39168,44928,52992,112896.
+\end{align*}
+
+
+\textbf{Four prime factors (1).} $1260=2^2\cdot3^2\cdot5\cdot7$ with $|T(1260)|=24$ and $|S(1260)|=48$.
+
+\textbf{The divisor test.} Call an integer $s$ feasible at $c$ if $X^2-sX+1$ has a root modulo $c$. A root is a unit and the other coordinate is its inverse, so this is equivalent to $s\bmod c\in T(c)$. If $c\in\mathcal E$, every such residue $r\in[0,c-1]$ has ordinary representatives $r$ and $r+c$. In particular $2\le r\le c-2$. For any feasible $s\ge3$, add $s-r$ to one coordinate of the smaller representative and reorder. Thus for some integer $x$,
+\[
+ 1\le x\le s/2,\qquad c\mid x(s-x)-1,\qquad
+ c\le\lfloor s^2/4\rfloor-1 .                                        \tag{1}
+\]
+The last assertion uses $x(s-x)\ge s-1>1$. This also applies when $s\ge c$. Moreover a squarefree $c$ never belongs to $\mathcal E$ since trace two then forces $x\equiv1\bmod c$ and gives only one ordinary sum.
+
+\textbf{Local test.} For odd $p$ feasibility modulo $p^e$ means $s^2-4$ is a square modulo $p^e$. At two the test is that $s$ be even and $(s/2)^2-1$ a square modulo $2^e$. Both follow by completing the square. For a nonzero residue of valuation $v<e$, the valuation must be even and the unit part a square modulo $p$ for odd $p$, or one modulo $2^{\min(3,e-v)}$ at two. Zero is allowed. In particular, if $s^2-4=Dw^2$ with $D$ squarefree and a square in $\QQ_p$, feasibility holds at every exponent. The roots are $p$-integral by monicity. When $s$ is even, the local test at two can also be used directly.
+
+For prime powers alone this gives a short check. At $p\ge5$ the inverse pair starting at two gives distinct roots modulo $p$ with unique lifts at its fixed trace. The trace therefore determines a single unordered pair. At two use $s=46$, since $23^2-1=16\cdot33$. At three take $s=11$ since $11^2-4=9\cdot13$. Equation (1) then excludes $2^e\ge1024$ and $3^e\ge81$. Direct enumeration gives the first row.
+
+\section{A family of discriminants}
+Consider first a set $P$ of already known prime factors and at most $r$ further odd primes. Suppose we have integers $s_i>2$ locally feasible at the known factors, with
+$s_i^2-4=D_i w_i^2$ and $D_i$ squarefree. Regard each $D_i$ as its incidence vector of prime factors in a common binary vector space. Use the following property.
+\[
+ \text{Every linear map to }\mathbb F_2^r
+ \text{ sends at least one of the listed vectors to zero.}                 \tag{2}
+\]
+If no further prime divides any $D_i$, take the coordinates of the map to be the Legendre symbols at those primes, with $+1$ encoded by zero and $-1$ by one. Pad with zero coordinates as needed. The trace provided by (2) is feasible at every remaining prime power, and therefore globally. A complete list of nonzero vectors from a subspace of dimension $r+1$ suffices by rank and nullity. For four primes the certificate uses the more general test (2).
+
+There is a useful relaxation. For a further prime $q$ occurring just once, allow $q\mid D_i$ and assign any bit, say zero, to the generator $q$ in the $q$-coordinate. For classes divisible by $q$ the discriminant vanishes modulo $q$ and the trace is already feasible there. For classes prime to $q$ the bit is unused. Thus a prime dividing one of the listed classes requires a separate branch only if it occurs repeatedly. It is harmless to branch more often.
+
+\textbf{At most three primes.} The file \texttt{cover.json} contains $62$ nodes with $1,4,14,43$ at successive depths. The root has no fixed primes. At each node fix its listed primes $P$ and take $r=3-|P|$. Verify a basis of $r+1$ independent square classes and an integer trace for each nonzero vector in its span. Check that each basis class is a local square at every fixed prime. The root basis consists of $2,3,5,7$. For instance $502^2-4=70\cdot60^2$. If an unfixed divisor of a basis member or the prime two occurs, descend to the corresponding child. In this calculation even a single occurrence suffices for branching. Otherwise an applicable trace follows from (2). Depth three requires no further prime.
+
+The largest trace is $57902$. For each listed trace the program \texttt{three.py} enumerates the divisors in (1), requiring every fixed prime, excluding the primes reserved for children, and limiting the number of distinct prime factors to three. Taking the union gives $288667$ candidates, the largest $838160396$. Each is tested for a feasible residue with no lower sum. For efficiency the program searches $0\le s<\min(c,\max(256,2\lfloor\sqrt c\rfloor+1))$. Every exclusion has a direct witness. For the remaining $134$ candidates the program enumerates the standard inverse of every unit and counts distinct sums before and after reduction. This proves the first three rows, with $86$ moduli altogether.
+
+\section{The four-prime certificate}
+The file \texttt{tree43.json} is a proof input. The verification does not depend on a search for these traces. For clarity, each record has the following fields.
+\begin{itemize}
+\item $h=0$ means $c$ odd. For $h=1,3,5$ the allowed binary exponents are $h,h+1$. For $h=7$ all exponents at least seven are allowed.
+\item $P$ is a sorted list of odd primes whose squares divide $c$. Set $r=4-|P|-\mathbf1_{h>0}$. The root in each binary case has $P$ empty.
+\item The array $s$ lists proposed traces. The array \texttt{order} specifies an ordering for testing (2) when $r\ge2$.
+\end{itemize}
+Check that each trace meets the local conditions at the largest allowed binary exponent, or in $\QQ_2$ with even sum if $h=7$. At each $p\in P$ its squarefree class must be a nonzero square modulo $p$. The program factors $s-2$ and $s+2$ separately and retains precisely the primes of odd combined multiplicity.
+
+\textbf{Verifying the quantifier in (2).} For $r=1$ the records use an odd number of vectors with binary sum zero, so their images cannot all equal one. For larger $r$, form the incidence matrix with the vectors as rows. Choose a basis of its columns by binary elimination. A labeling of all columns by vectors in $\mathbb F_2^r$ gives the same row sums as some labeling supported on the basis columns, by expressing each other column in the basis. It suffices to assign those labels in order.
+
+After a prefix, suppose the assigned labels span the first $j$ coordinate directions. Try every label in this span and, for $j<r$, also the next standard basis vector. Any other choice outside the span is equivalent by an invertible transformation fixing the previous span pointwise. The recursion therefore loses no possible avoidance of zero. As soon as the last column of a row has been assigned, reject that branch if its sum is zero. Reaching the end without rejection would refute (2). The checker \texttt{check\_four.py} rejects all branches, visiting $16644$ recursive states.
+
+\textbf{Coverage.} For each odd prime $p$ in some listed class, verify the child $P\cup\{p\}$ when $r>1$. If $p^2\mid c$ this child applies. For $r=1$ such a step determines the entire prime support. These terminal cases use the first $s\ge3$ passing the local tests at all fixed odd primes to unlimited precision and the required binary test. The largest such trace is $17966$. Testing valuation and unit part at precision $90$ already suffices here since the nonzero discriminants are smaller than $2^{89}$. Without a required descent the relaxation after (2) gives a global trace in the current list. This proves exhaustiveness by induction on $r$. There are $738$ records with $7144$ trace occurrences, largest $2192830$, and $2656$ distinct terminal supports with their binary cases.
+
+\textbf{Divisors.} For each relevant $s$ let $M=2^h\prod_{p\in P}p^2$. Keep $x$ from (1) only when $M\mid x(s-x)-1$. To accelerate the test, enumerate first the permitted residues of $x$ modulo the largest of the factors $2^h,p^2$ of $M$, then check the full divisor. Factor each retained integer by trial division, enumerate its divisors with exactly four distinct primes, enforce $M$ and the binary case and drop squarefree candidates. For each distinct candidate use either (1) to exclude it by another feasible trace or count the ordinary sums directly. For example an attainable $s\ge3$ with $s^2<4c+4$ suffices for exclusion. All upper search limits in the exclusion step are accelerators. A large unresolved input stops the program with an error.
+
+The JavaScript calculation uses exact integers within the safe range. In particular $s^2$ and $x(s-x)$ are below $5\cdot10^{12}$. The trial division bound $2192832$ covers every required square root. The script uses the Jacobi algorithm at odd primes. A second implementation in C\# scans all $x$ without the initial progression sieve, selects fixed exponents before the other divisors, and uses Euler's criterion. Both runs give
+\[
+ \begin{array}{lr}
+ \text{positions passing divisibility by } M&3858105\\
+ \text{candidate occurrences}&18988707\\
+ \text{distinct candidate moduli}&6994301\\
+ \text{largest candidate modulus}&1202125851648 .
+ \end{array}
+\]
+In the first implementation only $1260$ requires a direct count at the end. In the second, the two coordinates there are enumerated by nested loops. This proves the fourth row. Both implementations use the same checked family of discriminants.
+
+\section{A bound on primes occurring once}
+Here is a further necessary condition, independent of all the tables. Put
+$d=\prod_{p^e\parallel c}p^{\lfloor e/2\rfloor}$.
+If $c\in\mathcal E$ then $d\ge2$ and every prime factor satisfies $p<81d^2$. This gives a finite search for any prescribed largest square divisor $d^2$.
+
+Indeed a repeated prime already divides $d$. For $q\parallel c$ set $c/q=hd$, so $d\mid h$, $hd\mid h^2$ and $(q,hd)=1$. Suppose $0\le U,V<q$ satisfy
+\[
+ U+V\equiv q\bmod d,\qquad (1+hU)(1+hV)\equiv1\bmod q.               \tag{3}
+\]
+Impose trace $2$ modulo $hd$ and $2+h(U+V)$ modulo $q$. Every endpoint is $1\bmod h$ since $(x-1)^2\equiv0\bmod hd$. At $q$ the pair is prescribed up to order. Thus after swapping if needed its standard representatives have the form
+\[
+ x=1+hU+hqi,\quad y=1+hV+hqj,\qquad 0\le i,j<d.
+\]
+Since $h\ge2$ these are precisely the permitted ranges. The product condition at $hd$ reduces to $U+V+q(i+j)\equiv0\bmod d$, forcing $i+j=d-1$. This is possible, yet gives only one ordinary sum. Thus (3) cannot have a solution.
+
+For $q\ge81d^2$ choose $H=d\lfloor(q+1)/(2d)\rfloor$ and put
+\[
+ g(u)=H^{-1}\#\{0\le i,j<H:i+j=u\},\qquad G_k(u)=g(u)e^{2\pi iku/d}\quad(0\le k<d)
+\]
+on $[0,q-1]$. No wrap occurs. The Fourier coefficients modulo $q$, normalized by $1/q$, are squares of geometric sums divided by $qH$. Orthogonality gives absolute sum one. Their constant terms vanish for $k\ne0$ by $d\mid H$ and equal $H/q$ for $k=0$. Weight (3) by $g(U)g(V)$, impose the first congruence by averaging $e^{2\pi ik(U+V-q)/d}$ over $k$, and expand both functions. After $x=1+hU$ the complete sums at frequencies $r,t$ are, up to a unit complex factor, Kloosterman sums with arguments $r/h,t/h$ modulo $q$. Each nonzero frequency pair contributes an inner sum bounded by $2\sqrt q$ by \href{https://www.renyi.hu/~gharcos/weil.pdf}{Weil's bound}, with the one-axis sum bounded by one. The weighted count is therefore at least
+\[
+ \frac{(q-1)H^2}{q^2 d}-2\sqrt q
+ \ge\frac qd\left(1-\frac1{324}\right)\left(\frac12-\frac1{162}\right)^2-2\sqrt q>0 .
+\]
+This contradiction gives the bound. For comparison, \href{https://www.impan.pl/shop/publication/transaction/download/product/83975\#page=2}{Lu and Yi} study an external congruence condition on coordinate sums. Here the size of $d$ varies and the use of (3) depends on the repeated factors of $c$.
+
+\section{Two further reductions}
+For fixed $\omega(c)\le k$ there is also a short finiteness proof. Choose $2k+1$ primes one modulo eight. At least $k+1$ do not divide $c$. Their Legendre vectors at the odd factors of $c$ are dependent over $\mathbb F_2$. A nonempty product $D$ from this dependence is squarefree, greater than one, and a square modulo $c$, including the dyadic part. For a positive solution $A^2-DB^2=1$ of Pell's equation, $A\pm B\sqrt D$ modulo $c$ give trace $2A$, hence $c\le A^2-1$. Taking the maximum over the finitely many products suffices. For the underlying least-square-residue problem see \href{https://arxiv.org/pdf/2607.29566\#page=1}{Soundararajan and Vargas, Theorem 1.1}. The uniform finiteness result in the companion paper also implies zero density and every upper bound of the form $O(X\exp(-b\sqrt{\log X\log\log X}))$ for fixed $b>0$.
+
+For an odd $c=3^e m$ where each prime in $m>1$ exceeds three and divides $m$ at least twice, write $R=\prod_{p\mid m}p$. Then $c\ge3^eR^2$. Choose the trace
+\[
+\begin{array}{c|cccc}
+e&0&1&2,3&\ge4\\ \hline
+s&(R+5)/2&(3R-5)/2&(9R\pm5)/2&(27R-5)/2 .
+\end{array}
+\]
+For $e=2,3$ use the minus sign if $R\equiv1\bmod3$ and the plus sign otherwise. At $p\mid R$ the simple pair is $\pm(2,1/2)$ with the sign matching the trace modulo $p$. At three the conditions are respectively vacuous, $2\bmod3$, $\pm2\bmod27$, and $11\bmod27$. Each suffices by the local criterion. In every case $2<s\le2\sqrt c$, impossible by (1). This independently leaves only $9,27$ among odd squarefull moduli.
+
+The \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-191}{accompanying paper} supplies the squarefull sieve and the bound for unrestricted moduli. The \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-189}{lower-bound problem} instead asks when every residue determines exactly one ordinary sum.
+\end{document}

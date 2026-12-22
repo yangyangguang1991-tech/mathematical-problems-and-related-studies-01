@@ -1,0 +1,272 @@
+{
+  "coneCounts": [
+    1,
+    1,
+    2,
+    9,
+    80,
+    1305,
+    36519
+  ],
+  "rows": [
+    {
+      "n": 1,
+      "labelings": 1,
+      "models": 1,
+      "physical": 1,
+      "byRank": [
+        {
+          "rank": 0,
+          "checked": 1,
+          "balanced": 1,
+          "positive": 0,
+          "maximum": 0
+        }
+      ],
+      "cells": 0
+    },
+    {
+      "n": 2,
+      "labelings": 2,
+      "models": 2,
+      "physical": 3,
+      "byRank": [
+        {
+          "rank": 0,
+          "checked": 1,
+          "balanced": 1,
+          "positive": 0,
+          "maximum": 0
+        },
+        {
+          "rank": 1,
+          "checked": 2,
+          "balanced": 2,
+          "positive": 0,
+          "maximum": 0
+        }
+      ],
+      "cells": 0
+    },
+    {
+      "n": 3,
+      "labelings": 5,
+      "models": 5,
+      "physical": 17,
+      "byRank": [
+        {
+          "rank": 0,
+          "checked": 2,
+          "balanced": 1,
+          "positive": 0,
+          "maximum": 0
+        },
+        {
+          "rank": 1,
+          "checked": 10,
+          "balanced": 1,
+          "positive": 0,
+          "maximum": 0
+        },
+        {
+          "rank": 2,
+          "checked": 5,
+          "balanced": 1,
+          "positive": 0,
+          "maximum": 0
+        }
+      ],
+      "cells": 4
+    },
+    {
+      "n": 4,
+      "labelings": 16,
+      "models": 19,
+      "physical": 230,
+      "byRank": [
+        {
+          "rank": 0,
+          "checked": 9,
+          "balanced": 2,
+          "positive": 0,
+          "maximum": 0
+        },
+        {
+          "rank": 1,
+          "checked": 89,
+          "balanced": 12,
+          "positive": 0,
+          "maximum": 0
+        },
+        {
+          "rank": 2,
+          "checked": 113,
+          "balanced": 6,
+          "positive": 0,
+          "maximum": 0
+        },
+        {
+          "rank": 3,
+          "checked": 19,
+          "balanced": 1,
+          "positive": 0,
+          "maximum": 0
+        }
+      ],
+      "cells": 30
+    },
+    {
+      "n": 5,
+      "labelings": 67,
+      "models": 133,
+      "physical": 7692,
+      "byRank": [
+        {
+          "rank": 0,
+          "checked": 80,
+          "balanced": 5,
+          "positive": 0,
+          "maximum": 0
+        },
+        {
+          "rank": 1,
+          "checked": 1512,
+          "balanced": 15,
+          "positive": 0,
+          "maximum": 0
+        },
+        {
+          "rank": 2,
+          "checked": 4068,
+          "balanced": 9,
+          "positive": 0,
+          "maximum": 0
+        },
+        {
+          "rank": 3,
+          "checked": 1899,
+          "balanced": 6,
+          "positive": 0,
+          "maximum": 0
+        },
+        {
+          "rank": 4,
+          "checked": 133,
+          "balanced": 1,
+          "positive": 0,
+          "maximum": 0
+        }
+      ],
+      "cells": 130
+    },
+    {
+      "n": 6,
+      "labelings": 374,
+      "models": 1821,
+      "physical": 635818,
+      "byRank": [
+        {
+          "rank": 0,
+          "checked": 1305,
+          "balanced": 17,
+          "positive": 0,
+          "maximum": 0
+        },
+        {
+          "rank": 1,
+          "checked": 47295,
+          "balanced": 143,
+          "positive": 0,
+          "maximum": 0
+        },
+        {
+          "rank": 2,
+          "checked": 258407,
+          "balanced": 219,
+          "positive": 0,
+          "maximum": 0
+        },
+        {
+          "rank": 3,
+          "checked": 271300,
+          "balanced": 62,
+          "positive": 0,
+          "maximum": 0
+        },
+        {
+          "rank": 4,
+          "checked": 55690,
+          "balanced": 17,
+          "positive": 0,
+          "maximum": 0
+        },
+        {
+          "rank": 5,
+          "checked": 1821,
+          "balanced": 1,
+          "positive": 0,
+          "maximum": 0
+        }
+      ],
+      "cells": 502
+    },
+    {
+      "n": 7,
+      "labelings": 2825,
+      "models": 45766,
+      "physical": 125134181,
+      "byRank": [
+        {
+          "rank": 0,
+          "checked": 36519,
+          "balanced": 58,
+          "positive": 0,
+          "maximum": 0
+        },
+        {
+          "rank": 1,
+          "checked": 2564345,
+          "balanced": 294,
+          "positive": 0,
+          "maximum": 0
+        },
+        {
+          "rank": 2,
+          "checked": 28096077,
+          "balanced": 422,
+          "positive": 0,
+          "maximum": 0
+        },
+        {
+          "rank": 3,
+          "checked": 62084847,
+          "balanced": 186,
+          "positive": 0,
+          "maximum": 0
+        },
+        {
+          "rank": 4,
+          "checked": 29435056,
+          "balanced": 201,
+          "positive": 0,
+          "maximum": 0
+        },
+        {
+          "rank": 5,
+          "checked": 2871571,
+          "balanced": 43,
+          "positive": 0,
+          "maximum": 0
+        },
+        {
+          "rank": 6,
+          "checked": 45766,
+          "balanced": 1,
+          "positive": 0,
+          "maximum": 0
+        }
+      ],
+      "cells": 1886
+    }
+  ]
+}

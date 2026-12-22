@@ -1,0 +1,17 @@
+[
+  {
+    "path": "mixed_radix_joint/check_constants.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "mixed_radix_joint/check_layers.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "mixed_radix_joint/check_roots.py",
+    "args": [],
+    "optional": false
+  }
+]

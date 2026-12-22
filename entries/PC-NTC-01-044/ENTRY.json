@@ -1,0 +1,72 @@
+{
+  "id": "PC-NTC-01-044",
+  "title": "Simultaneous growth of composite counts and admissible parameters",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Carmichael numbers and pseudoprimes"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "We give simultaneous lower bounds for the number of Carmichael moduli and the number of parameters in three quadratic congruence problems. We also give a second estimate allowing longer lists with invertible differences of squares.",
+  "sources": [
+    {
+      "name": "t5k.org",
+      "identifier": "page.php",
+      "url": "https://t5k.org/bios/page.php?id=181"
+    },
+    {
+      "name": "math.colgate.edu",
+      "identifier": "graham19.pdf",
+      "url": "https://math.colgate.edu/~integers/graham19/graham19.pdf#page=4"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2101.09906",
+      "url": "https://arxiv.org/pdf/2101.09906"
+    },
+    {
+      "name": "math.dartmouth.edu",
+      "identifier": "paper95.pdf",
+      "url": "https://math.dartmouth.edu/~carlp/PDF/paper95.pdf#page=3"
+    },
+    {
+      "name": "github.com",
+      "identifier": "README.md",
+      "url": "https://github.com/google-deepmind/formal-papers-2021/blob/44d59df0aa601f2129f6a1eab8d44caedfddbccc/arxiv/2101.09906/README.md"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "1707.05002",
+      "url": "https://arxiv.org/pdf/1707.05002"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2503.17330",
+      "url": "https://arxiv.org/pdf/2503.17330"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2611.33446",
+      "url": "https://arxiv.org/abs/2611.33446"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2607.02738",
+      "url": "https://arxiv.org/abs/2607.02738"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

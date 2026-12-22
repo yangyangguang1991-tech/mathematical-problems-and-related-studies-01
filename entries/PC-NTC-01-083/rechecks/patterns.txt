@@ -1,0 +1,3 @@
+families 512 realized patterns 6624
+levels 4120 with multiple patterns 1590
+finite tree 14 extra generators 8 checked values at level one 9

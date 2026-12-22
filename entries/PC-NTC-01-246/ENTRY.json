@@ -1,0 +1,32 @@
+{
+  "id": "PC-NTC-01-246",
+  "title": "The sign of the bias in A368246",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Probability and asymptotic laws"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For A368246 divided by the factorial of the preceding index, the leading bias is the alternating sign divided by the square of the index. The seven positive exceptions are 1, 2, 3, 4, 14, 20 and 21.",
+  "sources": [
+    {
+      "name": "OEIS",
+      "identifier": "A368246",
+      "url": "https://oeis.org/A368246/internal"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

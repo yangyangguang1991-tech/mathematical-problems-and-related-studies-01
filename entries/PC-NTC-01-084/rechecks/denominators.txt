@@ -1,0 +1,5 @@
+Even indices 6000 distinct denominators 3128
+Direct Bernoulli denominators through 100
+Shifted divisors checked
+Shared-factor inequality checked
+Exact random sieve expectations 319

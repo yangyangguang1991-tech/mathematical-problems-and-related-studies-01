@@ -1,0 +1,5 @@
+Truncated modulus, units, atoms 720 192 18
+Comparable pairs 90
+100000 1135 600 480 275
+1000000 8772 4312 3543 1933
+Last Table 6 ratio to five places 0.01987

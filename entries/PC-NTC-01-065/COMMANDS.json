@@ -1,0 +1,12 @@
+[
+  {
+    "path": "verify_oller_grau26.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "verify_oller_grau26_digits.py",
+    "args": [],
+    "optional": false
+  }
+]

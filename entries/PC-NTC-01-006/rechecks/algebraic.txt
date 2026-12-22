@@ -1,0 +1,9 @@
+Family 1 ascending h and y [-1, 1, 1, 1] [0, 1, 1] (75, 107, 60, 59)
+Family 2 ascending h and y [-1, 1, 1, 1] [0, 1, 1] (87, 125, 64, 63)
+Family 3 ascending h and y [-1, -1, 0, 2, 1] [0, -1, 1, 1] (79, 113, 60, 59)
+Family 3 ascending h and y [-1, 1, -1, 2, -1, 1] [0, 0, 1, -1, 1] (79, 113, 60, 59)
+Family 4 ascending h and y [-1, 2, 0, -1, 1] [1, 0, 0, 1] (88, 131, 68, 67)
+Family 4 ascending h and y [-1, -2, -1, 2, 2, 1] [1, 2, 0, -1, -1] (94, 137, 68, 67)
+Family 5 ascending h and y [-1, 1, -1, 2, -1, 1] [0, 0, 1, 0, 1] (59, 85, 52, 51)
+Family 5 ascending h and y [-1, 1, -1, 2, -1, 1] [1, -1, 1] (59, 85, 52, 51)
+Retained fibers, trace calculations and positive pairs 61399 2995 709

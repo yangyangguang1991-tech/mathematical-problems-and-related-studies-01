@@ -1,0 +1,5 @@
+Local bound for t/F(t): 217/250
+Small-v bound and three convexity checks passed
+All tangent inequalities passed
+Majorant cost: 5568773/10000000
+Verified comparison with 279/500

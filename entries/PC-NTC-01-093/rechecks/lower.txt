@@ -1,0 +1,12 @@
+{
+  "log_S": 860,
+  "log_log_T": 200,
+  "far_tail_upper": "19/495",
+  "rough_middle_reciprocal_sum_upper": "850043/860000",
+  "rough_probability_lower": "7/10750",
+  "conditional_middle_lower": "37/100",
+  "far_survival_lower": "24/25",
+  "full_density_lower": "777/13437500",
+  "simple_full_density_lower": "1/17500",
+  "external_computational_bound_inputs": []
+}

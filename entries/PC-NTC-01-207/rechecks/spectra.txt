@@ -1,0 +1,34 @@
+Sturm tests for the 21 rows 32688
+Coefficient digest through 1163263 67dc0daef5b6593fc64faeb7f06fd170edd74a5ef7ded92155c669c832a30c50
+p k u n N residue 5 2 29 1 6 4
+p k u n N residue 7 3 31 1 9 8
+p k u n N residue 11 5 227 9 104 28960
+p k u n N residue 13 6 157 6 85 56256
+p k u n N residue 17 8 137 5 97 18176
+p k u n N residue 19 9 163 6 129 62976
+p k u n N residue 23 11 167 6 160 55296
+p k u n N residue 29 2 53 1 64 16444
+p k u n N residue 31 3 127 4 164 38088
+p k u n N residue 37 6 157 5 242 10432
+p k u n N residue 41 8 137 4 234 46848
+p k u n N residue 43 9 163 5 292 16896
+p k u n N residue 47 11 167 5 327 26624
+p k u n N residue 53 2 101 2 223 1140
+p k u n N residue 59 6 227 7 558 10816
+p k u n N residue 61 6 157 4 399 7488
+p k u n N residue 67 10 163 4 455 37888
+p k u n N residue 71 13 167 4 494 57344
+p k u n N residue 73 1 121 2 368 49158
+p k u n N residue 79 3 127 2 418 3624
+p k u n N residue 83 5 227 6 785 15904
+p k u n N residue 89 9 137 2 508 30208
+p k u n N residue 97 1 121 1 489 32774
+p k u n N residue 101 2 149 2 627 32300
+p k u n N residue 103 3 127 1 545 33000
+p k u n N residue 107 6 227 5 1012 52800
+p k u n N residue 109 6 157 2 713 23232
+p k u n N residue 113 9 137 1 645 57856
+p k u n N residue 127 3 151 1 799 60760
+p k u n N residue 131 7 155 1 846 51328
+Classes 1202 different first witnesses 32
+Largest first positive index 209326

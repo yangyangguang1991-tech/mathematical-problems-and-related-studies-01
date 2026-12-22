@@ -1,0 +1,273 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+\hypersetup{pdftitle={A Brun bound for consecutive square-prime numbers},pdfauthor={Yang-Guang Yang}}
+\providecommand{\topic}[1]{\subsection*{#1}}
+\providecommand{\secname}[1]{\par\smallskip\textbf{#1}\par\nobreak}
+\newcommand{\SP}{\mathcal S}
+\newcommand{\BS}{B_{\mathrm{SP}}}
+\newcommand{\WW}{\mathcal W}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={A Brun bound for consecutive square-prime numbers},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-008}{PC-NTC-01-008} \quad \href{https://oeis.org/A228056}{OEIS A228056}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright A Brun bound for consecutive square-prime numbers\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We estimate pairs of integers of the form $a^2p$, with $a\ge2$ and $p$ prime, at a prescribed positive distance. A uniform sieve bound gives convergence of the reciprocal sum for each distance. For consecutive pairs the sum, with both endpoints counted, lies strictly between $0.51576$ and $0.88$.\par\medskip
+
+\topic{1. The question and the bounds}
+A square-prime number is an integer $a^2p$ with $a\ge2$ an integer and $p$ prime. Write $\SP$ for this set. The prime with odd exponent is unique, so the representation is unique. In \href{https://arxiv.org/html/2210.04622v4\#S6}{Section 6 of his paper on sequences and series}, Raghavendra N. Bhat asks about convergence for adjacent pairs and a possible relation to Brun's constant. We use
+\[
+ \BS=\sum_{n,n+1\in\SP}\left(\frac1n+\frac1{n+1}\right),\qquad
+ B_2=\sum_{p,\,p+2\ {\rm prime}}\left(\frac1p+\frac1{p+2}\right).
+\]
+Both endpoints count for each pair. A common endpoint contributes twice.
+
+\secname{Theorem 1}
+With no prime-tuple hypothesis,
+\[
+                      0.51576<\BS<0.88<B_2/2.                          \tag{1}
+\]
+More generally put $E(h)=h/\varphi(h)$ and $T_h(x)=\#\{1\le n\le x:n,n+h\in\SP\}$. Uniformly in positive integers $h\le x$ for $x\ge3$,
+\[
+ T_h(x)\ll E(h)\frac{x}{\log^2 x},\qquad
+ \sum_{\substack{n\ge x\\n,n+h\in\SP}}\left(\frac1n+\frac1{n+h}\right)
+          \ll\frac{E(h)}{\log x}.                                       \tag{2}
+\]
+The constants in (2) are absolute. The explicit comparison (1) uses the finite computations in Sections 4 and 5. We also give a conditional asymptotic for the ratio of tails, a different quantity from the ratio in (1).
+
+\secname{What follows from previous work}
+Qualitative convergence for fixed $h$ already follows from \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v172-n2-p17-p.pdf\#page=5}{Holowinsky, Theorem 1.2}. Indeed let $w(n)$ count prime factors of odd multiplicity, counting each such prime once. The multiplicative function $f(n)=4^{-w(n)}$ is bounded by one and equals $1/4$ on $\SP$. Hence $T_h(x)\le16\sum_{n\le x} f(n) f(n+h)$. The prime product in that theorem is at most $\prod_{p\le x}(1+1/(4p))^2\ll(\log x)^{1/2}$ by Mertens' theorem. The choice $\varepsilon=1/4$ gives $T_h(x)\ll_h x/(\log x)^{5/4}$. This already suffices by partial summation. For a published bound on ordinary Brun sums see \href{https://arxiv.org/abs/1803.01925}{Platt and Trudgian}. We use our own finite lower bound for $B_2$ to keep the numerical comparison reproducible.
+
+\topic{2. A uniform estimate from the large sieve}
+From an interval of $H$ consecutive integers remove a prescribed set of $\nu(p)$ classes at each prime $p\le z$. For $z>1$ and $0<\nu(p)<p$ define the squarefree weight and its sum by
+\[
+ g(d)=\mu^2(d)\prod_{p\mid d}\frac{\nu(p)}{p-\nu(p)},\qquad
+ G(z)=\sum_{d\le z}g(d).
+\]
+The number of survivors is at most $(H+z^2)/G(z)$ by the \href{https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf\#page=1}{Montgomery--Vaughan large sieve, Theorem 1}. To see the precise normalization, at each prime use the function equal to one on allowed classes and $-(p-\nu(p))/\nu(p)$ elsewhere. It has mean zero and mean square $1/g(p)$. For squarefree $d$ multiply these functions over $p\mid d$. Its normalized Fourier expansion is supported on reduced fractions with denominator $d$, by the Chinese remainder theorem. The sum of squares of its coefficients is $1/g(d)$ by Parseval. For $d=1$ use the constant one. If $S$ is the surviving set, Cauchy--Schwarz gives
+\[
+       \sum_{a\bmod d,\ (a,d)=1}\left|\sum_{t\in S}e^{2\pi iat/d}\right|^2
+                          \ge |S|^2g(d).
+\]
+The distinct reduced fractions are spaced by at least $z^{-2}$ modulo one. The cited theorem applied to the indicator of $S$ gives $|S|^2G(z)\le(H+z^2)|S|$.
+
+\secname{A first lower bound for the denominator}
+Let $W$ be even. Use $\nu(p)=1$ for primes dividing $W$ and two for all others, and denote the resulting sum by $G_W(z)$. Then
+\[
+ G_W(z)\ \ge\sum_{\substack{ij\le z\\(j,W)=1}}\frac1{ij}
+            \ \ge\frac{\log^2 z}{2E(W)}.                                \tag{3}
+\]
+For the first inequality group by the radical of $ij$. At $p\mid W$ the positive-exponent weight is $1/(p-1)$. At other primes it is $(1-1/p)^{-2}-1\le2/(p-2)$. Extending those weights to all exponents gives the bound. Removing the restriction on $j$ increases the sum by at most $E(W)$, by taking out its prime powers supported on $W$. Finally $\sum_{j\le y}1/j\ge\log y$ and $\sum_{i\le z}\log(z/i)/i\ge\int_1^z\log(z/t)\,dt/t$.
+
+\secname{The two forms}
+Suppose $n=a^2p,\ n+h=b^2q$, and set $U=\log^3 x$. A square multiplier $a$ or $b$ above $U$ costs at most $3x\sum_{j>U}j^{-2}\ll x/\log^3x$ possibilities. For a remaining pair write $a=du,b=dv$ with $(u,v)=1$. We need $d^2\mid h$. The two divisibilities for $n$ give one residue class modulo $L=d^2u^2v^2$, and the prime factors have the forms
+\[
+           p=p_0+v^2t,\qquad q=q_0+u^2t,\qquad
+                         v^2q_0-u^2p_0=h/d^2 .
+\]
+The interval of $t$ contains at most $x/L+1$ integers. At primes outside $W=2abh$ there are two distinct roots of the product of the forms. At primes dividing $W$ choose one root, possible since the slopes are coprime. A prime pair removed in the sieve has one prime at most $z$, at a cost of at most $2z$ parameters by strict monotonicity. With $z=x^{1/4}$ the contribution is therefore
+\[
+             \ll\frac{xE(W)}{L\log^2x}+x^{1/4},
+\]
+since $L\le U^4$ and $x$ can first be taken sufficiently large. The interval error summed over the pairs is harmless. As $E(W)\le2E(h)E(u)E(v)$, the sum of $E(W)/L$ is bounded by $2E(h)\zeta(2)(\sum_{u\ge1}E(u)/u^2)^2$. The Euler factors in the latter series are $1+O(p^{-2})$. This proves the first estimate in (2) after adjustment on a bounded interval. Integrating $2T_h(t)/t^2$ from $x$ to infinity gives the second.
+
+\secname{Order of magnitude when the shift varies}
+In fact $\sum_{1\le h\le x}T_h(x)\sim(\zeta(2)-1)^2x^2/\log^2x$. By \href{https://arxiv.org/pdf/2109.10238v4\#page=2}{Bhat, Theorem 4.1}, the counting function $S$ of $\SP$ satisfies $S(x)\sim(\zeta(2)-1)x/\log x$. Monotonicity and a finite mesh give $S(tx)=(t+o(1))(\zeta(2)-1)x/\log x$ uniformly on $0\le t\le2$. Sum $S(n+x)-S(n)$ over $n\in\SP$ up to $x$. In particular a positive proportion of the shifts have $T_h(x)\gg x/\log^2x$. Indeed $\sum_{h\le x} E(h)^2\ll x$ by expanding $\prod_{p\mid h}(1+((1-1/p)^{-2}-1))$ and summing over multiples. Discard shifts below half the asymptotic mean, then apply (2) and Cauchy--Schwarz.
+
+\topic{3. An explicit denominator for adjacent pairs}
+We now specialize to $h=1$, so $(a,b)=1$. Put $r=ab$. When $r$ is even we may use $W=r$. The following lower bound is chosen for the numerical proof. All terminating decimals below are exact.
+
+Let $P=210$, $\rho=\varphi(P)/P=8/35$, $A=(P,r)$ and $\nu(p)=1$ if $p\mid A$ and $2$ otherwise. Set
+\[
+ K_A=\prod_{p\mid P}\frac{(1-1/p)^2}{1-\nu(p)/p},\qquad
+ C_r=K_A\prod_{\substack{p\mid r\\p>7}}\frac{p-2}{p-1}.
+\]
+Use the following shifts.
+\[
+\begin{array}{c|rrrrrrrr}
+ A&2&6&10&14&30&42&70&210\\ \hline
+ \eta_A&1.8&2.1&2.1&2.1&2.4&2.4&2.4&2.8
+\end{array}
+\]
+
+\secname{Lemma}
+For every even $r$ and real $z\ge8$,
+\[
+                   G_r(z)\ge\tfrac12 C_r(\log z+\eta_A)^2.              \tag{4}
+\]
+It suffices to treat $r=A$. Changing $\nu(p)$ from two to one at $p>7$ changes a sum $U+2V/(p-2)$ into $U+V/(p-1)$, where $U$ sums the terms prime to $p$ through $z$ and $V$ through $z/p$. Thus $0\le V\le U$. The ratio is at least $(p-2)/(p-1)$.
+
+\secname{The finite part}
+For $8\le j<6720$ sum the defining squarefree weights through $j$, and check the right side of (4) at $j+1$. This covers $8\le z<6720$ by monotonicity on each unit interval. The complete check for all eight $A$ is in \texttt{sp\_tail.py}. We describe the rational bounds used there in Section 5.
+
+\secname{The infinite part}
+Write $c_0=1.97,\ b_0=0.49,\ c=c_0+b_0=2.46$. The harmonic sum on the reduced classes satisfies
+\[
+ H_P(y)=\sum_{\substack{j\le y\\ (j,P)=1}}\frac1j
+       \ge\rho(\log y+c_0+b_0[\,y\ge32\,]),\qquad y\ge1 .                 \tag{5}
+\]
+Again test the sum through each integer $j$ against the logarithm of $j+1$ with the indicator at $j$, for $1\le j\le16P$. Also check $H_P(16P)\ge\rho(\log(17P)+c)$. Each successive complete block ending at $iP$ contributes at least $\rho/i$. For $j=\lfloor y/P\rfloor\ge16$ the blocks after the sixteenth add at least $\rho\log((j+1)/17)$, proving (5).
+
+Let $F(x)=\sum_{ij\le e^x,\ (ij,P)=1}1/(ij)$. In the logarithmic coordinate, (5) says the measure giving weight $1/j$ at $\log j$ for $(j,P)=1$ dominates in cumulative mass the measure
+\[
+             \rho\big(dt+c_0\delta_0+b_0\delta_{\log32}\big)
+                    \quad\text{on }[0,\infty).
+\]
+Cumulative dominance permits integration against nonnegative decreasing functions by the layer-cake formula. Replace each of the two measures in the integral of $[s+t\le x]$ in turn. For $x\ge\log32$, omitting the product of the two atoms at $\log32$ gives
+\[
+ \begin{aligned}
+ F(x)/\rho^2&\ge x^2/2+2c_0x+2b_0(x-\log32)+c_0^2+2b_0c_0\\
+             &= (x+2c)^2/2-c^2-b_0^2-2b_0\log32 .
+ \end{aligned}
+\]
+
+For $z\ge32P$ split off the divisors of $P$ in $G_A(z)$. The radical argument in (3), now outside $P$, gives
+\[
+                 G_A(z)\ge\sum_{d\mid P} g(d) F(\log(z/d)).
+\]
+Here $g$ uses $W=A$. Normalize the weights $g(d)$ to a probability distribution on $d\mid P$. Each $p\mid P$ is included independently with probability $\nu(p)/p=f_p$. Thus the mean and variance of $\log d$ are
+\[
+       M=\sum_{p\mid P} f_p\log p,\qquad
+       V=\sum_{p\mid P} f_p(1-f_p)\log^2p .
+\]
+Since $\rho^2\sum_{d\mid P}g(d)=K_A$, for $t=2c-M$ we obtain
+\[
+    2G_A(z)/K_A\ge(\log z+t)^2+V-2c^2-2b_0^2-4b_0\log32 .
+\]
+For each of the eight divisors $A$, $t>\eta_A$ and the last expression exceeds $(\log z+\eta_A)^2$ by more than $0.64$ at $z=6720$. The difference increases thereafter. This proves (4).
+
+\topic{4. Integrating the explicit bound}
+Put $X=2^{37}$. We bound the tail with lower endpoint $n\ge X$ by $2\int_X^\infty T_1(y)y^{-2}\,dy$. The estimate includes a harmless contribution from earlier pairs. For $y\ge X$ first remove the pairs with $r>\sqrt y$ or $r$ odd.
+
+If $r>\sqrt y$, at least one of $a,b$ exceeds $y^{1/4}$. For either multiplier $j$ there are at most $\pi((y+1)/j^2)$ possibilities. The elementary bound $\pi(t)\le t/3+2$ follows by considering residues modulo six. Summing over $j>y^{1/4}$ costs at most $(y+1)/(3\lfloor y^{1/4}\rfloor)+2\sqrt{y+1}$ per side. For odd $r$ one prime must equal two, adding at most $2\sqrt{(y+1)/2}$ pairs. Altogether this is at most
+\[
+            \frac{2(y+1)}{3\lfloor y^{1/4}\rfloor}+6\sqrt y
+                   <0.69 y^{3/4}.
+\]
+Here $X>608^4$ and $y^{1/4}/\lfloor y^{1/4}\rfloor\le609/608$. Integration gives a contribution at most $8(0.69)/608$.
+
+\secname{Contribution from one product}
+For even $r\le\sqrt y$ there are $k_r=2^{\omega(r)}-2$ ordered coprime splittings $r=ab$ with $a,b\ge2$. For each splitting put $w=\sqrt y/r$. The number of parameters is at most $w^2+1$. For $w\ge32$ use $z=w/4$ in (4) and Section 2. The number of successful parameters is then at most
+\[
+             \frac{2(1089/1024) w^2}{C_r(\log(w/4)+\eta_A)^2}+w/2.
+\]
+Indeed $w^2+1+z^2\le(1089/1024)w^2$ and the primes at most $z$ cost $2z$. Put $v=\max(1,\sqrt X/r)$ and $u=\max(32,v)$. The measure $2\,dy/y^2$ becomes $4\,dw/(r^2 w^3)$. Integrating the last bound from $u$ to infinity and $w^2+1$ from $v$ to 32 when applicable gives
+\[
+ \frac{k_r}{r^2}\left[
+ \frac{8(1089/1024)}{C_r(\log(u/4)+\eta_A)}
+       +\frac2u+[v<32]\left(4\log(32/v)+\frac{2}{v^2}\right)\right].  \tag{6}
+\]
+The last term discards a negative endpoint. All terms are nonincreasing as $\sqrt X$ increases. We may replace $\sqrt X$ by $370727$.
+
+\secname{Truncating the sum of (6)}
+For $r\le R=2^{20}$ the four terms of (6), summed over even $r\ge6$, have upper numerators, in order, with common denominator $10^{12}$ given by
+\[
+                 351359236349,\quad103812812,\quad1362623402,\quad42046015 .
+\]
+Their total is less than $0.353$. For the remaining products use
+\[
+ C_r^{-1}\le E(r)\prod_{n\ge11}\frac{(n-1)^2}{n(n-2)}
+             =\tfrac{10}9 E(r).
+\]
+Indeed at $p\mid P$ dividing $r$ the reciprocal factor equals $p/(p-1)$, and at other $p\mid P$ it is below one. Thus the first term in brackets in (6) is less than $2.5E(r)$ and the remaining terms sum to less than 17.
+
+Let $\tau$ count positive divisors. For $T\ge1$,
+\[
+  \sum_{r>T}\frac{\tau(r)}{r^2}\le\frac{2(\log T+2)}{T}.
+\]
+Indeed $\sum_{r\le y}\tau(r)\le y(1+\log y)$, so integrate this bound against $2\,dy/y^3$ from $T$ to infinity. Write $E(r)=\sum_{k\mid r}\mu^2(k)/\varphi(k)$ and use $\tau(km)\le\tau(k)\tau(m)$. The sum of $\tau(m)/m^2$ for $m>R/k$ is at most $2k(\log R+2)/R$, also for $k>R$ since $\zeta(2)^2<4$. The additional factor in bounding the $E$-weighted tail is therefore at most
+\[
+            \prod_p\left(1+\frac2{p(p-1)}\right)\le e^2<8
+\]
+by telescoping over all integers at least two. As $k_r\le\tau(r)$ the omitted sum is at most $(2.5\cdot8+17)2(\log R+2)/R<0.0012$.
+
+\topic{5. Integer and rational checks}
+The finite count for $n<X$ is $124715748$. On replacing each reciprocal $1/j$ by $\lfloor10^{17}/j\rfloor$, the sum of these integers is
+\[
+                          51576152487657817 .
+\]
+Thus the partial sum lies between $0.51576$ and $0.516$, since the error in the scaled sum is less than twice the pair count. For ordinary twin primes with both endpoints below $2^{35}$ the same rounding gives $179331320376284085$ from $84384508$ pairs, so $B_2>1.79$. Consequently
+\[
+           \BS<0.516+0.353+0.0012+8(0.69)/608<0.88<B_2/2 .
+\]
+This proves Theorem 1.
+
+\secname{Checking the finite sum}
+The file \texttt{adjacent.cs} first sieves odd numbers through $X/4$. This suffices since every $a\ge2$. The prime two is inserted separately. For lower endpoints in $[l,l+2^{25})$ mark all $a^2p$ through the extra right endpoint. Intersect the bit string with a shift by one, including adjacent machine words. This counts each pair once even at block boundaries. The ordinary twin count uses the same operation on odd prime indices.
+
+The independent program \texttt{neighbors.cs} instead computes the prime intervals for each $2\le a<128$ by segmented sieving. For $a\ge128$ it needs primes only through $2^{23}$. It stores a byte per point and checks both odd neighbors of every even term. The endpoint $X=2(2^{18})^2$ is checked separately for its left neighbor. Both methods give the integers above for $\SP$. All sums are of integer quotients. The small independent test \texttt{odd\_powers.py} uses the parity of prime valuations.
+
+\secname{Checking the inequalities}
+The program \texttt{sp\_tail.py} proves the finite inequalities of Sections 3 and 4 by integer and rational arithmetic. It rounds down individual positive weights for the lower estimates and rounds up each contribution to (6), with scale $D=10^{12}$. To enclose a logarithm it extracts powers of two and brackets the mantissa in $[1,2]$ on a grid of spacing $1/2048$. For each grid point $x$ use $y=(x-1)/(x+1)$ and
+\[
+ 0\le\log x-2\sum_{j=0}^{13}\frac{y^{2j+1}}{2j+1}
+           \le 3/3^{29}<1/D.
+\]
+The upper endpoint adds two units of $1/D$ per logarithm, including each copy of $\log 2$, to allow for truncation and integer division. In the polynomial check the mean $M$ is rounded up, the variance $V$ down and the positive slope times $\log(6720)$ down. Commands and expected outputs are included in the entry.
+
+\topic{6. A conditional comparison of the tails}
+Assume the Hardy--Littlewood prediction for every fixed admissible pair of nonproportional primitive linear forms with positive slopes. Define the twin-prime product $C_2$ and Artin's constant $\mathcal A$ by
+\[
+ C_2=\prod_{p>2}\left(1-\frac1{(p-1)^2}\right),\qquad
+ \mathcal A=\prod_p\left(1-\frac1{p(p-1)}\right).
+\]
+
+\secname{Theorem 2}
+Under this assumption,
+\[
+           T_1(x)\sim C_{\rm SP}\frac{x}{\log^2x},\qquad
+                 C_{\rm SP}=\zeta(2)(1-2\mathcal A).
+\]
+The ratio of the two reciprocal tails, each starting with lower endpoints at least $x$, tends to $C_{\rm SP}/(2C_2)$.
+
+Indeed the determinant in Section 2 is one. This makes each form primitive and gives exactly one root of the product at primes dividing $ab$ and two at the other primes. For $ab$ odd at most two prime pairs are possible. For $ab$ even the predicted factor for fixed $a,b$ is
+\[
+          \frac{2C_2}{a^2b^2}\prod_{\substack{p\mid ab\\p>2}}\frac{p-1}{p-2}.
+\]
+The parameter interval has length $x/(a^2b^2)+O(1)$ and the two linear logarithms give the standard integral asymptotic. To pass to the sum first fix $a,b\le H$. Up to the cutoff $\log^3 x$ the complementary main bounds of Section 2 are summable after division by $x/\log^2x$, and the accumulated errors are $o(1)$. Beyond that cutoff the large-square bound suffices. Thus one may send $H$ to infinity after taking the limit in $x$.
+
+Allow $a,b\ge1$ first. The prime two must have positive exponent on exactly one side, with total weight $2/3$. For each odd prime assign any positive exponent to at most one side. Subtract the two disjoint cases $a=1$ and $b=1$. The resulting constant is
+\[
+ \frac{4C_2}3
+ \left[\prod_{p>2}\left(1+\frac2{(p-2)(p+1)}\right)
+       -\prod_{p>2}\left(1+\frac1{(p-2)(p+1)}\right)\right].
+\]
+The first term including the prefactor is $\zeta(2)$. The second product divided by the first is $2\mathcal A$, by cancellation prime by prime. Partial summation gives tails asymptotic to $2C_{\rm SP}/\log x$ and $4C_2/\log x$ respectively. The fixed-shift asymptotic here remains conditional.
+
+\topic{7. A correction for the last digit}
+For $j\in\{1,3,7,9\}$ the count of terms in $\SP$ through $x$ ending in $j$ is asymptotic to
+\[
+ \frac14\left(\sum_{(a,10)=1}a^{-2}-1\right)\frac{x}{\log x}
+       =\left(\frac{3\pi^2}{100}-\frac14\right)\frac{x}{\log x}.
+\]
+Indeed, for fixed $a\ge2$ prime to ten the prime lies in the single reduced class $ja^{-2}\bmod10$. Use the prime number theorem in arithmetic progressions. For $H<a\le x^{1/4}$ the estimate $\pi(x/a^2)\ll x/(a^2\log x)$ gives a total $O(x/(H\log x))$, and larger $a$ cost $O(x^{3/4})$. Let $H\to\infty$. Equivalently, apply \href{https://doi.org/10.1007/s13226-023-00449-4}{Feng, Li and Wang, Theorem 1.1} on each of the four reduced classes of $a$, starting at the first representative at least two. Their Corollary 2 treats cubes.
+
+With $H_{10}=\sum_{j=1,3,7,9}\zeta(2,j/10)$ using the Hurwitz zeta function, the coefficient is $(H_{10}-100)/400$. The formulas in \href{https://arxiv.org/pdf/2109.10238v4\#page=5}{Bhat, Theorem 6.1} and \href{https://arxiv.org/html/2210.04622v4\#S1}{Bhat, Section 1} have $4$ in place of $100$. Removing $a=1$ removes the full contribution $(1/10)^{-2}$ in $H_{10}$. This comparison concerns the indicated versions.
+\end{document}

@@ -1,0 +1,35 @@
+{
+  "id": "PC-NTC-01-190",
+  "title": "Exceptions to the coordinate-sum upper bound",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Modular geometry and special integrals"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "For product one, exactly 87 moduli with at most four distinct prime factors attain twice as many ordinary coordinate sums as residue sums. Only 1260 has exactly four distinct prime factors. The squarefull classification gives 34 moduli.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "1103.2879",
+      "url": "https://arxiv.org/pdf/1103.2879#page=29"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2205.10074v2",
+      "url": "https://arxiv.org/pdf/2205.10074v2#page=21"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

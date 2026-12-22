@@ -1,0 +1,127 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Residue classes of signed odd-multiplicity counts},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-216}{PC-NTC-01-216}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Residue classes of signed odd-multiplicity counts\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For $k$ distinct part sizes, the leading proportions in progressions coincide with the value distribution of a quadratic form in $2k$ variables. Summing the power sums before taking their convolutions gives an error of order $mX^{k-1/2}$ for modulus $m$.\par\medskip
+
+
+\section*{Statement}
+Write $a_k(n)$ for the signed count of partitions of $n$ into exactly $k$ distinct sizes, each occurring an odd number of times. A size with multiplicity $2l+1$ contributes a factor $(-1)^l$. Then
+\[
+ A_k(q)=\sum_{n\ge0}a_k(n)q^n=e_k\left(\frac{q^j}{1+q^{2j}}:j\ge1\right),
+\]
+where $e_k$ is the elementary symmetric function. Set $\delta=k\bmod 2$. For $m\ge1$, let $N_{k,m}(a)$ count the vectors modulo $m$ at which
+\[
+ Q_k(\mathbf x)=\sum_{i=1}^{k+\delta} x_i^2-
+                     \sum_{i=k+\delta+1}^{2k}x_i^2
+\]
+is congruent to $a$. For every $k\ge1$ and $X\ge1$ we have, uniformly in $m,a$,
+\[
+ \sum_{\substack{0\le n\le X\\ n\equiv a\pmod m}}a_k(n)
+ =\frac{(\pi/4)^k}{(k!)^2}\frac{N_{k,m}(a)}{m^{2k}}X^k+O_k(mX^{k-1/2}).
+ \tag{1}
+\]
+For $k=1$ the absent classes are exactly those unrepresented by a sum of two squares modulo $m$. For $k\ge2$ all classes occur with positive main terms. For $m=4$ the proportions at $0,1,2,3$ are $(1/4,1/2,1/4,0)$ when $k=1$ and $(3/8,1/4,1/8,1/4)$ when $k=2$.
+
+\section*{Twisted partial sums}
+Let $e(x)=e^{2\pi i x}$ and $\zeta=e(h/d)$ with $(h,d)=1$, allowing $h=0,d=1$. Write
+\[
+ P_r(q)=\sum_{j\ge1}\left(\frac{q^j}{1+q^{2j}}\right)^r,\quad
+ G=\sum_{x\bmod d}e(hx^2/d).
+\]
+We prove
+\[
+ \sum_{n\le X}\zeta^n[q^n]P_r(q)
+   =L_r\,X^r/r!+O_r(dX^{r-1/2}),\qquad
+ \sum_{n\le X}|[q^n]P_r(q)|\ll_r X^r,                             \tag{2}
+\]
+where $L_r$ are bounded uniformly in the root for each $r$.
+
+Write $\chi$ for the nonprincipal character modulo 4. For $r=1$, expanding and applying the two-square identity gives $[q^n]P_1=\sum_{v\mid n}\chi(v)=r_2(n)/4$ for $n>0$. In a disk of radius $\sqrt X$, each pair of residues modulo $d$ occurs $\pi X/d^2+O(\sqrt X/d+1)$ times by covering with squares of side $d$. Subtract the origin. Summing with weights gives (2) for $d\le\sqrt X$, with $L_1=(\pi/4)(G/d)^2$. For larger $d$ use the untwisted count to bound both sides. The quadratic Gauss sum satisfies
+\[
+ G^2=\begin{cases}
+ \chi(d)d & d\ \text{odd},\\
+ 0&d\equiv2\pmod4,\\
+ 2i\chi(h)d&4\mid d .
+ \end{cases}
+\]
+
+For $r\ge2$ the contribution at fixed $j$ is
+\[
+  \zeta^{rj}\sum_{\substack{l\ge0\\r+2l\le X/j}}
+       (-\zeta^{2j})^l \binom{l+r-1}{r-1}.
+\]
+The absolute sum over $j$ is $O_r(\sum_{j\le X}(X/j)^r)=O_r(X^r)$. If $-\zeta^{2j}\ne1$, the geometric sums are $O(d)$, giving $O_r(d(X/j)^{r-1})$ by summation by parts. Otherwise the binomial sum is $(X/(2j))^r/r!+O_r((X/j)^{r-1})$ for $j\le X$, including the empty range. The total error is $O_r(dX^{r-1}\log(2X))$, and extending the main term past $j=X$ costs $O_r(X)$. Resonance requires $4\mid d$ and $j=du/4$ for positive odd $u$. Thus
+\[
+ L_r=0\quad(4\nmid d),\qquad
+ L_r=\sum_{u>0,\ u\ {\rm odd}}(2i\chi(h)\chi(u)/(du))^r
+                 \quad(4\mid d).
+\]
+For $4\mid d$ this formula also gives $L_1$ in increasing order of $u$, by the alternating series for $\pi/4$.
+
+\section*{Convolution and the constants}
+If two twisted sequences satisfy (2) at orders $r,s$, their additive convolution satisfies (2) at order $r+s$ with the product of the constants. Indeed sum first over the second sequence. Its error times the first absolute mass is $O_{r,s}(dX^{r+s-1/2})$, with the same bound if a partial argument is below one. Summing its leading polynomial against the first sequence by parts gives the integral
+\[
+ \frac{L_r L_s}{(r-1)!\,s!}\int_0^X u^{r-1}(X-u)^s\,du
+     =\frac{L_r L_s X^{r+s}}{(r+s)!}
+\]
+with error of the same order. The absolute mass bound follows by multiplication. Each sequence here vanishes at zero. Newton's identity therefore gives for the leading constant of $A_k$ the coefficient of $z^k$ in
+\[
+ \exp\left(\sum_{r\ge1}(-1)^{r+1}L_r z^r/r\right).
+\]
+For odd $d$ this is the series $\exp((\pi/4)\chi(d)z/d)$, and for $d\equiv2\bmod4$ it is 1. For $4\mid d$, set $c=2i\chi(h)z/d$. Pairing consecutive odd indices gives
+\[
+ \begin{aligned}
+ \prod_{j\ge0}\left(1+\frac c{4j+1}\right)
+              \left(1-\frac c{4j+3}\right)
+ &=\frac{\Gamma(1/4)\Gamma(3/4)}
+         {\Gamma((1+c)/4)\Gamma((3-c)/4)}\\
+ &=\cos(\pi c/4)+\sin(\pi c/4).
+ \end{aligned}
+\]
+The deviations from one of the paired factors are $O((j+1)^{-2})$ on compact sets of $c$. The gamma ratios for a finite product have cancelling powers of the endpoint, and reflection gives the last equality. Substitution yields $\cosh(\pi z/(2d))+i\chi(h)\sinh(\pi z/(2d))$. In all three cases the coefficient is
+\[
+ \frac{(\pi/4)^k}{k!}(G/d)^{k+\delta}(\overline G/d)^{k-\delta}.
+\]
+The normalized Gauss sum for a fraction with denominator $m$ equals the one for its reduction. Average over $h\bmod m$ with the factors $e(-ha/m)$, using $d\le m$ for the errors. Character orthogonality identifies the average of the powers of normalized sums with $N_{k,m}(a)/m^{2k}$. This proves (1).
+
+For $k\ge2$ there are at least two positive and two negative squares. An odd integer $b$ is $((b+1)/2)^2-((b-1)/2)^2$, and any even integer is a sum of two odd integers. For $k=1$ the coefficient formula in terms of $r_2$ proves the asserted zero criterion.
+
+\section*{Sources and checks}
+For the signed counts and their positivity see \href{https://arxiv.org/abs/2611.22720}{Merca}. His \href{https://arxiv.org/abs/2609.33770}{two-block formula} gives a separate way to test $k=2$. The proportions at modulus four through $100\,000$, rounded to nine places, are
+\[
+ 0.375007879,\quad 0.249987360,\quad 0.124996400,\quad 0.250008361.
+\]
+For the standard analytic formulas see \href{https://www.cmi.ac.in/~siddhi/Quadratic_Gauss_Sum.pdf}{Murty and Pathak on quadratic Gauss sums} and the \href{https://dlmf.nist.gov/5.5\#E3}{gamma reflection identity}. The convolution estimate uses the absolute mass of each power sum and does not require a Tauberian error estimate.
+\end{document}

@@ -1,0 +1,142 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,hyperref}
+\definecolor{ink}{HTML}{203E51}
+
+\newcommand{\ph}{\varphi}
+\newcommand{\E}{E}
+\newcommand{\pagehead}[1]{{\large\bfseries\color{ink}#1}\par\medskip}
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{ntc}{HTML}{195955}
+
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\hypersetup{hypertexnames=false}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={The preperiod of the Euler up/down numbers at odd prime powers},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-076}{PC-NTC-01-076}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright The preperiod of the Euler up/down numbers at odd prime powers\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} A congruence for the unit terms in a finite frequency expansion makes the drop of the preperiod periodic as a function of the exponent after a computable initial range. We give a finite description at every odd prime and determine the exact answer for 43.
+
+Define the positive Euler up/down numbers by
+\(\sum_{n\ge0} E_n x^n/n!=\sec x+\tan x\).
+Let \(s(m)\) be the least index \(N\ge0\) from which the residues \(E_n\bmod m\) are periodic. In Question 5.1, Korea Superintelligence Labs asks whether, for each odd prime \(p\), the exponents \(r\) such that \(s(p^r)\le r-2\) eventually form a union of progressions of common difference dividing \(p(p-1)\). It also asks whether \(s(43^{980+1806k})=978+1806k\) for every \(k\ge0\).
+
+\textbf{Theorem 1.} Fix an odd prime \(p\) and an integer \(d\ge1\). For \(r\ge d+1\), the truth of \(s(p^r)\le r-d\) depends only on \(r\bmod\ph(p^d)\).
+
+\textbf{Theorem 2.} For all \(r\ge1\),
+\[
+s(43^r)=\begin{cases}
+r-2,&r\equiv980\pmod{1806},\\
+r-1,&r\not\equiv980\pmod{1806},\quad r\bmod42\in\{13,14,28\},\\
+r,&\text{otherwise}.
+\end{cases}
+\]
+Both parts of Question 5.1 follow. No hypothesis on consecutive coprimality of the Euler numbers is required.
+
+\pagehead{Proof of Theorem 1}
+For \(j\ge1\), \(n\ge j\), write the signed congruence as
+\begin{equation}
+E_{n+\ph(p^j)}\equiv (-1)^{\ph(p^j)/2}E_n\pmod{p^j}. \tag{1}
+\end{equation}
+This follows from the tangent and secant congruences in Knuth--Buckholtz, p.~671, (36)--(38). The preperiod criterion of G\"ule\c{c}, \S6, gives, for \(1\le d<r\),
+\begin{equation}
+s(p^r)\le r-d\quad\Longleftrightarrow\quad
+       p^j\mid E_{r-j}\quad\text{for every }1\le j\le d. \tag{2}
+\end{equation}
+For the preliminary range \(r\ge2d\), each \(r-j\ge j\). Since \(\ph(p^j)\mid\ph(p^d)\), translating \(r\) by \(\ph(p^d)\) preserves every divisibility on the right of (2), by (1). The remaining range is proved below using the same expansion. The common difference claimed in Question 5.1 is \(\ph(p^2)=p(p-1)\). The theorem supplies a period without requiring it to be the least one.
+
+\pagehead{A direct derivation of the two congruences}
+The following calculation verifies both inputs to Theorem 1. Fix \(m=p^j\) and work in \((\mathbb Z/m\mathbb Z)[i]\), \(i^2=-1\). Put \(\eta=-i\) and \(K_m=2i/(1-\eta^m)\). The denominator is a unit since it has norm 2. For \(n\ge1\),
+\begin{equation}
+E_n\equiv K_m i^n \sum_{u=0}^{m-1}\eta^u u^n \pmod m .\tag{3}
+\end{equation}
+Indeed, in characteristic zero, with \(X=e^{ix}\),
+\(\sec x+\tan x=-i+2i/(1-\eta X)\).
+Differentiate using \(iD=iX\,d/dX\) and evaluate at \(X=1\). Before reducing modulo \(m\), rewrite the reciprocal as
+\[
+(1-\eta X)^{-1}=\frac{\sum_{u=0}^{m-1}(\eta X)^u}{1-(\eta X)^m}.
+\]
+Every positive-order \(D\)-derivative of the reciprocal of the new denominator has a factor \(m\). The denominator remains invertible at \(X=1\). Thus, modulo \(m\), differentiating the numerator alone suffices. Here \(D^n X^u=u^n X^u\). This proves (3) without dividing by a factorial modulo \(m\). For \(n\ge j\), only units \(u\) contribute, and \(u^{\ph(m)}=1\bmod m\). The remaining common factor \(i^{\ph(m)}\) gives (1).
+
+Now put \(m=p^r\), \(T=\operatorname{lcm}(4,\ph(m))\). Then \(T\ge r\). Formula (3) makes \(T\) a period from index \(r\). When \(1\le n<r\), the unit terms agree at \(n\) and \(n+T\), and the nonunit terms vanish at \(n+T\). Writing \(m'=p^{r-1}\) and \(u=pv\) gives
+\[
+ E_n-E_{n+T}\equiv p^n K_m i^n
+ \sum_{v=0}^{m'-1}(\eta^p)^v v^n\pmod{p^r}.
+\]
+If \(p\equiv1\bmod4\), then \(\eta^p=\eta\) and \(K_m=K_{m'}\), giving \(p^n E_n\bmod p^r\) by (3). If \(p\equiv3\bmod4\), conjugate (3) modulo \(m'\). Since \(\eta^p=\bar\eta\) and \(K_m=-\overline{K_{m'}}\), the answer is \((-1)^{n+1}p^n E_n\bmod p^r\). In both cases the term at \(n\) agrees with its \(T\)-translate exactly when \(p^{r-n}\mid E_n\).
+
+If any period \(U\) works from some earlier index \(N\), add a sufficiently large multiple of \(U\) to both \(n\) and \(n+T\) for each \(n\ge N\). Comparing them on the \(T\)-periodic tail and shifting back shows that \(T\) works from \(N\) as well. Testing the \(d\) predecessors of \(r\) therefore yields exactly (2).
+
+\pagehead{Removing the restriction on the indices}
+In (3) let \(U_j(n)\) denote the part of the right side with \(p\nmid u\), taking modulus \(p^j\). For every \(n\ge1\) we have
+\[
+ U_j(n)\equiv(1-\epsilon_n p^n)E_n\bmod p^j,\qquad
+ \epsilon_n=\begin{cases}1,&p\equiv1\pmod4,\\
+ (-1)^{n+1},&p\equiv3\pmod4.
+ \end{cases}
+\]
+For \(n<j\) this is the preceding nonunit calculation with \(r=j\). For \(n\ge j\) it holds because the nonunit terms vanish. The factor is a unit. The signed translation law (1) holds for \(U_j\) at every positive index, by Euler's theorem term by term. It follows that
+\[
+ p^j\mid E_{n+\ph(p^j)}\quad\Longleftrightarrow\quad p^j\mid E_n
+ \qquad(n\ge1).
+\]
+Only divisibility is being transported at small indices. Substituting this equivalence in (2) proves Theorem 1 over its entire stated range.
+
+\textbf{A finite description of the full drop.}
+Let \(B\) be the length of the longest circular run of zeros among \(E_1,\ldots,E_{p-1}\bmod p\), taking \(B=0\) if none occur. Since \(E_1=E_2=1\), \(B\le p-3\). The preperiod cannot be zero. In fact, for every sufficiently large positive multiple \(N\) of \(4(p-1)\), (3) modulo \(p\) gives
+\[
+ E_N\equiv K_p\sum_{u=1}^{p-1}\eta^u=1+i-K_p
+ \equiv\begin{cases}0,&p\equiv1\bmod4,\\2,&p\equiv3\bmod4,\end{cases}
+\]
+whereas \(E_0=1\). A period from zero would allow \(N\) to be taken as a multiple of it, a contradiction.
+
+Now each drop of size \(d\) requires \(d\) consecutive zeros modulo \(p\). Thus \(0\le r-s(p^r)\le B\). For \(B=0\) the preperiod is always \(r\). Otherwise, for \(r\ge B+1\), the entire drop is periodic in \(r\) with period dividing \(\ph(p^B)\), by Theorem 1 applied to each \(1\le d\le B\). To compute it even for earlier \(r\), test (2) successively through \(\min(B,r-1)\), reducing each positive index to the interval \([1,\ph(p^j)]\) at precision \(j\). The size of these tables can grow rapidly. This is a finite determination for each fixed prime.
+
+\pagehead{The complete classification at \(p=43\)}
+A short integer certificate uses the Entringer triangle given by \(A(0,0)=1\), \(A(n,0)=0\) for \(n>0\), and \(A(n,t)=A(n,t-1)+A(n-1,n-t)\) for \(1\le t\le n\). Then \(E_n=A(n,n)\). Computing through \(E_{54}\) modulo \(1849=43^2\) gives
+\[
+\begin{gathered}
+\{n\in[1,42]:43\mid E_n\}=\{12,13,27\},\\
+ E_{11}\equiv31\pmod{43},\qquad E_{12}\equiv1376=43\cdot32,\quad
+ E_{54}\equiv774=43\cdot18\pmod{1849}.
+\end{gathered}
+\]
+By (1) and (2), a first drop occurs precisely for \(r\bmod42\in\{13,14,28\}\), for \(r\ge2\). Two consecutive zeros modulo \(43\) require \(r=14+42j\), \(j\ge0\). Let \(v_j=(-1)^j E_{12+42j}\). The second difference of \(v_j\) is zero modulo \(43^2\) by Knuth--Buckholtz (37). Alternatively each unit frequency in (3) is multiplied by \((iu)^{42}\equiv-1\bmod43\). Squaring \(1+(iu)^{42}\) therefore annihilates its contribution to the second difference modulo \(43^2\). Thus
+\[
+\frac{v_j}{43}\equiv 32+j(-18-32)\equiv32+36j\pmod{43}.
+\]
+The unique root is \(j\equiv23\bmod43\), giving \(r\equiv980\bmod1806\). In that class \(E_{r-3}\not\equiv0\bmod43\), by (1) and the value of \(E_{11}\). Thus a third drop is impossible. For \(r=2,3\), \(E_1=E_2=1\) rules out a first drop. For \(r=1\) the exclusion of a preperiod of zero suffices. This proves Theorem 2. The drop has least eventual period \(1806\), since the indices of drop two are exactly one class modulo \(1806\). Thus the modulus in Theorem 1 is sharp for \(d=2\). The accompanying software also verifies every \(E_n\bmod1849\), \(0\le n\le1808\), using both the triangle and (3).
+
+\medskip
+\textbf{Sources and attribution}\par
+Korea Superintelligence Labs, \href{https://ideosphere.ai/papers/updown-preperiod-v1.pdf}{\emph{Coprimality of consecutive Euler up/down numbers and the preperiod at odd prime powers}}, Question 5.1, p.~7.\par
+D. E. Knuth and T. J. Buckholtz, \href{https://doi.org/10.1090/S0025-5718-1967-0221735-9}{\emph{Computation of tangent, Euler, and Bernoulli numbers}}, Math. Comp. 21 (1967), 663--688, esp.\ p.~671.\par
+B. G\"ule\c{c}, \href{https://arxiv.org/abs/2608.27058v2}{\emph{Modular periodicity of the Euler up/down numbers at odd prime powers}}, Prop.~4.4, Lemmas 6.1--6.2 and \S6. The paper already gives \(s(43^{980})=978\).\par
+S. Ramassamy, \href{https://doi.org/10.1007/s40598-018-0079-0}{\emph{Modular periodicity of the Euler numbers and a sequence by Arnold}}. Priority for the exact specialization in Theorem 2 has not been established.
+\end{document}

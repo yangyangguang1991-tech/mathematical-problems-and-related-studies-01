@@ -1,0 +1,2 @@
+Last left pair False
+Pairs 124715748 scaled sum 51576152487657817

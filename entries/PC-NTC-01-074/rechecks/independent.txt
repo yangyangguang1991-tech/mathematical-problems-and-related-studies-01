@@ -1,0 +1,2 @@
+074 and 077: direct integer checks of 161 positive polynomial cases on 20 prime-power grids.
+Observed least periods for base 16 and width 1: [1, 4, 8, 16]

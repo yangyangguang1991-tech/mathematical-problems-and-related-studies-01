@@ -1,0 +1,14 @@
+Survivors by iteration [30122, 15609, 9116, 4482, 1919, 1119, 800, 489, 298, 238, 184, 142, 110, 89, 77, 63, 51, 43, 37, 33, 22, 19]
+Precision 3 levels 3 to 5 (3, 3, 3)
+Precision 9 levels 3 to 5 (27, 21, 27)
+Precision 27 levels 3 to 5 (207, 132, 207)
+Precision 81 levels 3 to 5 (1113, 592, 1155)
+Precision 243 levels 3 to 5 (2472, 1012, 2968)
+Precision 729 levels 3 to 5 (772, 100, 1340)
+Precision 2187 levels 3 to 5 (4, 0, 0)
+Multiplier 16 input sets 966
+Multiplier 32 input sets 128
+Multiplier 64 input sets 77
+Multiplier 128 input sets 153
+Multiplier 256 input sets 144
+Six digits, central sums and maximum gap 48 19

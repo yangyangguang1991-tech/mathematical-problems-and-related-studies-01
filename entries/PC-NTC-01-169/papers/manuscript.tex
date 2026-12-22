@@ -1,0 +1,378 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,hyperref,fancyhdr}
+\definecolor{inkblue}{HTML}{12625F}
+
+\renewcommand{\headrulewidth}{0.25pt}
+
+\newcommand{\topic}[1]{{\LARGE\bfseries #1}\par}
+\newcommand{\secname}[1]{\par\smallskip{\large\bfseries #1}\par}
+\newcommand{\src}[2]{\href{#1}{#2}\quad}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\M}{\mathcal M}\newcommand{\F}{\mathcal F}\newcommand{\T}{\mathbb T}
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\den}{\operatorname{den}}
+\newcommand{\PP}{\mathbb P}\newcommand{\E}{\mathbb E}
+
+\raggedbottom
+
+\usepackage{booktabs}
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{ntc}{HTML}{195955}
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+
+\hypersetup{pdftitle={Counted coalescence for generalized Collatz maps},pdfauthor={Yang-Guang Yang},colorlinks=true,urlcolor=ntc,linkcolor=ntc}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Counted coalescence for generalized Collatz maps},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-166}{PC-NTC-01-166} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-169}{PC-NTC-01-169}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Counted coalescence for generalized Collatz maps\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} Under the finite merger hypothesis for a generalized Collatz map, we identify the leading coefficient of the probability that two shifted trajectories have yet to merge with equal branch counts. For a nonzero admissible shift this probability decays as the inverse square root of time. An expected number of departures determines the coefficient and admits an effective truncation bound.\par\medskip
+
+Fix coprime integers $\ell\ge3$ and $m\ge2$ with $m^{\ell-1}<\ell^\ell$. For $0<j<\ell$ let $r_j\equiv-mj\bmod\ell$ be integers with $mj+r_j>1$, and take $r_0=0$. Write
+\[
+ I(j)=\mathbf1_{\{j\ne0\}},\qquad
+ F(x)=\frac{m^{I(j)}x+r_j}{\ell},\quad j=x\bmod\ell,\qquad
+ K_n(x)=\sum_{i=0}^{n-1} I(F^i(x)\bmod\ell).
+\]
+Let $R=\max_j|r_j|$. The obstruction index $d$ is the largest \emph{positive divisor} coprime to $\ell m$ of
+$\gcd((\ell-1)r_1,r_2-r_1,\dots,r_{\ell-1}-r_1)$.
+Sample $X$ from Haar probability on $\mathbb Z_\ell=\varprojlim\Z/\ell^n\Z$. The time $A_c$ is the first $n\ge0$ such that $X$ and $X+c$ have both the same iterate and the same count. Put $f_n(c)=\Pr(A_c>n)$. Assume the finite condition $(A_r)$ of \href{https://arxiv.org/pdf/2611.39424v1\#page=102}{Petojevi\'c and Tamura}. Each nonzero $c\in d\Z$ of absolute value at most $C_0=R(\ell+1)/(\ell^2-m)$ admits a finite prefix leading to counted coalescence.
+
+\secname{Theorem 1. The leading coefficient}
+Let $M_c$ count all departures of $|K_n(X+c)-K_n(X)|$ from zero to one. For every $c\in d\Z\setminus\{0\}$,
+\[
+ \boxed{\ \kappa_r(c)=\lim_{n\to\infty}\sqrt n\, f_n(c)
+       =\frac{\ell\,\E M_c}{\sqrt{\pi(\ell-1)}}\in(0,\infty).\ }          \tag{P1}
+\]
+Sections 1--9 give a proof and an effective approximation to $\E M_c$ with an explicit truncation error. These address \href{https://arxiv.org/pdf/2611.39424v1\#page=113}{Problem 14.2} under its stated hypotheses. We retain $(A_r)$, which is the subject of the separate Problem 14.3. Sections 10 and 11 give exact rational values for a centered family. Sections 12 and 13 treat blocks. Section 14 specifies the overlap with results for canonical systems and binary input.
+
+\topic{1. The pair process}
+Order two paths by accumulated count, retaining the order at a tie. Let $s$ be the nonnegative gap and $X_*,Y_*$ the current endpoints. Then $Y_*=m^s X_*+D$ for an integer $D$ determined by the revealed prefix. Indeed changing the initial integer representative by $\ell^n q$ changes the endpoint after $n$ steps by $m^{K_n}q$. These coefficients cancel in the relation, and each is a unit modulo $\ell$. Thus the next residue $j$ of the lower path is conditionally uniform and $j'\equiv m^s j+D\bmod\ell$ is the upper residue. This remains true at prefix stopping times by conditioning on the stopped prefix. Each single path has independent uniform successive residues. The paths share the same random input.
+
+Without a swap the next state is
+\[
+ s'=s+I(j')-I(j),\qquad D'=(m^{I(j')}D+r_{j'}-m^{s'}r_j)/\ell.
+\]
+When $s=0$ and $j\ne0,j'=0$ exchange the labels, giving $s'=1$ and $D'=(r_j-mD)/\ell$. The state $(0,0)$ is absorbing. If $\ell\nmid D$, the two distinct residues $j=0$ and $j\equiv-m^{-s}D\bmod\ell$ change the signed gap in opposite directions. If $\ell\mid D$ the indicators always agree.
+
+In the original label order the signed gap is a martingale. Its absolute value $S_n$ has zero conditional drift off zero and at zero increases exactly on departure. Starting from zero gap,
+\[
+                      \E S_n=\E M_{[0,n)},                               \tag{6}
+\]
+where the count on the right includes the transitions from times $0,\ldots,n-1$. On positive levels, when a change occurs its direction is a fair sign. Section 3 proves that each holding time is finite almost surely.
+
+\topic{2. Reduction to the finite absorption condition}
+For $c\in d\Z$ every return to gap zero has $D\in d\Z$. In fact put $\rho=r_1\bmod d$. All nonzero branches have the same remainder modulo $d$ and $\ell\rho=\rho$. For an ordinary integer representative with $K_n(x)=k$,
+\[
+          \ell^n F^n(x)\equiv m^k x+\rho\sum_{i=0}^{k-1}m^i\pmod d.
+\]
+Subtract at equal counts. Both $\ell$ and $m$ are units modulo $d$. The same calculation rules out coalescence when $d\nmid c$. It uses ordinary representatives, avoiding any reduction of a general $\ell$-adic integer modulo $d$.
+
+Here is the finite reduction of \href{https://arxiv.org/pdf/2611.39424v1\#page=102}{Proposition 13.37 and Theorem 13.38} in this notation. From gap zero and a nonzero admissible $D$ divide by $\ell$ via $j=0$ while possible. Orient the remaining difference positively by choosing the smaller endpoint first at the tie. Taking that endpoint's residue zero gives gap one and
+\[
+                         D_1=(m|D|+r_{|D|\bmod\ell})/\ell>0
+\]
+with $D$ now the reduced difference. Divide by $\ell$ at gap one while possible, obtaining $\widetilde D$. Then prescribe $j'=0$ to return to gap zero. This gives
+\[
+             |D_{\rm ret}|\le(\widetilde D+R)/\ell
+                  \le (m|D|+R(\ell+1))/\ell^2 .
+\]
+The bound is strictly below $|D|$ for $|D|>C_0$. Thus every admissible difference admits a finite word by $(A_r)$. Reorienting at a tie merely changes the sign and which residue is prescribed. For any fixed finite range a common length bound can be computed by enumerating prefixes until a witness has been found for every required difference.
+
+\topic{3. Holding times for signed remainders}
+Let $\nu_\ell(u)=\max\{a:\ell^a\mid u\}$ for $u\ne0$, also for composite $\ell$, and $\nu_\ell(0)=\infty$. Set $h_0=\operatorname{ord}_\ell m$. For $s\ge1$ let
+\[
+ A_s=\min_{0\le j<\ell}
+ \nu_\ell(r_{m^sj\bmod\ell}-m^s r_j).
+\]
+We have $A_s\ge1$. Iterating the permutation $j\mapsto m^s j$ from $j=1$ for $h_0$ steps gives $\ell^{A_s}\mid(m^{s h_0}-1)r_1$, with $\gcd(r_1,\ell)=1$. Applying this first with any finite truncation proves $A_s<\infty$. For any fixed prime $P\mid\ell$, lifting the exponent yields
+\[
+ A_s\le a_*+\nu_P(s),\quad
+ a_*=\nu_P(m^{h_0}-1)+\mathbf1_{\{P=2\}}\nu_2(m^{h_0}+1).
+\]
+For $P=2$ this upper bound covers both parities of $s$.
+
+While $\ell\mid D$, the gap stays fixed and
+\[
+       D'=(m^{I(j)}D+r_{m^sj\bmod\ell}-m^sr_j)/\ell.
+\]
+When $1\le\nu_\ell(D)<A_s$ the valuation decreases by one for every choice. At equality choose $j=0$ to decrease it by one. Above $A_s$, including infinity, choose a minimizing $j$ to get valuation $A_s-1$. The argument uses only divisibility by consecutive powers of $\ell$ and the fact that $m$ is a unit. At most one specified choice is needed to obtain $\ell\nmid D$ within $A_s$ steps, with probability at least $1/\ell$. The next step then changes level with probability $2/\ell$.
+
+Retry after blocks of $A_s+1$ steps. A uniform upper bound $W_s$ for the conditional mean duration of one visit and a bound for its sum are
+\[
+ W_s=\ell^2(1+a_*+\nu_P(s)),\quad
+ \sum_{j=1}^h W_j\le C_*h,\qquad C_*=\ell^2(2+a_*),                       \tag{P2}
+\]
+since $\sum_{j\le h}\nu_P(j)\le h/(P-1)$.
+\topic{4. The embedded walk and the offset}
+Until its first return to zero, the walk at changes of level is simple symmetric. Starting at $s>0$ it makes $2\min(s,j)$ visits to $j\ge1$ in expectation. Indeed the chance of reaching $j$ is $\min(1,s/j)$ and each visit ends with probability $1/(2j)$ of hitting zero before another visit. Stop instead at zero or $h>s$. The chance of reaching $h$ is $s/h$ and the expected duration, including holding times, is at most $2C_*sh$ by (P2). Take $h=\lceil\sqrt t\rceil$ and use the trivial estimate for $s\ge h$. For the first hitting time $\tau_0$ of zero this gives
+\[
+                   \Pr_{s,D}(\tau_0>t)\ll\min(1,s/\sqrt t).              \tag{7}
+\]
+The conditional mean bound for each visit suffices. Holding times may be dependent.
+
+Put $p=1-1/\ell$, $\lambda=\log\ell-p\log m>0$ and
+\[
+                  \phi(q)=(1-p)\ell^{-q}+p(m/\ell)^q.
+\]
+Choose rational $0<q<1/2$ with $\phi(2q)<1$, then rational $\phi(q)<w<1$. These choices can be found by enumeration and algebraic comparisons since $\phi'(0)=-\lambda<0$ and $\phi$ is convex. Set $z=D/m^s$, $V=w^s|z|^q$, $C_R=2R/\ell$. Without a swap,
+\[
+ z'=\frac{m^{I(j)}}{\ell}z+\frac{r_{j'}}{\ell m^{s'}}-\frac{r_j}{\ell}.
+\]
+At a swap $z'=r_j/(\ell m)-z/\ell$. Hence $|z'|\le m^{I(j)}|z|/\ell+C_R$ in both cases. With $\mathcal F$ denoting the history, subadditivity and $s'\ge s-1$ give
+\[
+ \E(V'\mid\mathcal F)\le\gamma V+C_R^q w^s/w,\qquad
+                   \gamma=\phi(q)/w<1 .                                 \tag{P3}
+\]
+Use the constants
+\[
+ G_w=2\ell^2\left((1+a_*)\frac{w}{(1-w)^2}
+                  +\frac{w(1+w)}{(1-w)^3}\right),\quad
+ a_0=\frac1{1-\gamma},\quad B=\frac{C_R^q(1+G_w)}{w(1-\gamma)} .
+\]
+Here $G_w$ bounds $2\sum_{j\ge1}jW_j w^j$ by $\nu_P(j)\le j$.
+
+\topic{5. Expected visits to level zero}
+Start at any state reachable from an admissible initial difference. Write $A$ for the remaining absorption time and $N_n$ for the number of visits to level zero strictly before $n\wedge A$. During an excursion the expected sum of $w^s$ before the next zero is at most $G_w$ from any positive level by Section 4. There are at most $1+N_n$ excursion starts including a possible initial positive segment. Decompose at these starts and sum (P3) up to $n\wedge A$. Dropping the nonnegative terminal value gives
+\[
+           \E\sum_{j<n\wedge A}V_j\le a_0 V_0+B(1+\E N_n).                \tag{P4}
+\]
+Choose an integer $L\ge1$ with $B L^{-q}\le1/2$. Let $H\ge1$ bound the lengths of the merging words of Section 2 for all $0<|D|\le L$, $d\mid D$. At the first such visit start a trial lasting at most $H$ steps, with conditional success probability at least $\ell^{-H}$. On failure wait until the next uncovered visit. These trials cover at most $H\ell^H$ visits in expectation. The visits at $|D|>L$ are bounded by $L^{-q}\sum_{j<n\wedge A}V_j$. Substitute (P4), absorb the term containing $\E N_n$ and let $n$ increase to obtain
+\[
+ \E N_\infty\le C_N(1+V_0),\qquad
+ C_N=2\bigl(H\ell^H+L^{-q}(a_0+B)\bigr).                                  \tag{P5}
+\]
+Every positive excursion returns almost surely by (7). Thus nonabsorption would force infinitely many visits, contradicting (P5). Also $\E\sum_{j<A}V_j\ll1+V_0$. The same conclusions hold with any fixed $w'\in(w,1)$, using its own constants.
+
+From $(0,c)$ stop at absorption or $h=\lceil\sqrt n\rceil$. Each departure has probability $1/h$ of reaching $h$ before returning to zero, and the expected time from level one to either boundary is at most $2C_*h$. Including the steps on level zero and using Markov's inequality gives
+\[
+ f_n(c)\le C_N(1+|c|^q)
+    \left(\frac1h+\frac{1+2C_* h}{n}\right)
+ \le \frac{B_c}{\sqrt n},\qquad
+ B_c=(2+4C_*) C_N(1+|c|^q).                                              \tag{P6}
+\]
+For a reachable initial state $(s,D)$ with $s<h$ the initial positive segment adds at most $2C_*sh$ to the expected time and $s/h$ to the upper exit probability. Consequently for all $t\ge1$,
+\[
+                   \Pr_{s,D}(A>t)\ll(s+1+V_0)/\sqrt t .                  \tag{11}
+\]
+
+\topic{6. Joint residues at large count separation}
+For the first hit of level zero from $s>0$ we prove, uniformly in all integer offsets, that whenever $s/\sqrt b\to u\ge0$,
+\[
+ \Pr_{s,D}(\tau_0>b)\to G(u)=2\Phi(u/\sigma)-1,\quad
+ \sigma^2=2p(1-p).
+\]
+Use $Y=m^s X+D$ and keep the original labels without reordering. Let $a_r,l_r$ count the nonzero branches of $X,Y$ in $r$ rounds, and put $A_r=F^r(X)$, $B_r=F^r(Y)$ in this section only. Write $c(r,l)=m^l/\ell^r$ and $k=\lceil b^{1/3}\rceil$.
+
+\secname{A high-probability bound}
+Fix a time horizon $H b$ and any $K>0$. Each path separately has independent Bernoulli indicators of parameter $p$. By Hoeffding's inequality and summation over $O_H(b^2)$ subintervals, except on an event of probability $O_{H,K}(b^{-K})$, each product of slopes on a subinterval of length $n\ge C_K\log b$ is at most $\exp(-\lambda n/2)$. Shorter products are at most $\max(1,m/\ell)^{C_K\log b}$. Summing the propagated additive errors, each initially at most $R/\ell$, gives a polynomial $P=b^{C'_K}$ large enough that for all prefixes
+\[
+ c(r,l_r)\le P,\qquad |B_r-c(r,l_r)Y|\le P,                               \tag{12}
+\]
+and likewise for $X$. Below we retain these inequalities only at the current block start, so no future condition is placed on the upcoming digits.
+
+\secname{A counting bound}
+Fix $l$ and an integer $y$. The joint mass of $l_r=l$, (12) and $B_r\equiv y\bmod m^l$ is at most $3P m^{-l}$. Each qualifying class of $Y\bmod\ell^r$ has a unique integer representative whose endpoint is exactly $y$, by the free-tail coefficient. Its starting value lies in an interval of length $2P/c(r,l)$. Divide the number of possibilities by $\ell^r$ and use $c(r,l)\le P$. This one-coordinate count allows negative representatives.
+
+Fix $a=a_r,l=l_r$ and put $d'=s+l-a$. Suppose $a\ge s$ and $m^{d'}\ge\ell^k$, so $0<d'\le l$. Using common representatives,
+\[
+ e_r=B_r-m^{d'}A_r,\qquad |e_r-c(r,l)D|\le P(1+m^{d'}).
+\]
+This difference depends only on the prefix. Its residue modulo $m^{d'}$ equals that of $B_r$, and hence has joint mass at most $3P m^{-d'}$ after summing over the $m^{l-d'}$ lifts. Each residue modulo $\ell^k$ has at most $1+2P(1+m^{d'})/\ell^k$ representatives in the displayed interval. The joint mass of that residue and the prefix data is $O(P^2\ell^{-k})$. The next $k$ digits make $A_r\bmod\ell^k$ uniform. Thus each prescribed residue pair $(A_r,B_r)\bmod\ell^k$, together with these data, has mass
+\[
+                               O(P^2\ell^{-2k}).                           \tag{13}
+\]
+We never divide by the probability of the specified counts.
+\topic{7. Cross-variation before the first approach}
+Let $v=p(1-p)$, $s=O(\sqrt b)$, $J=\lceil k\log_m\ell\rceil$. Let $R_0$ be the first time the signed gap $s+l_r-a_r$ is at most $J$. Ignore the first $\lceil b^{2/3}\rceil$ steps. The lower path then has count at least $s$ except with exponentially small probability. Split the rest into blocks of length $k$. At a block start $r<R_0$ the gap exceeds $J$, as required in (13).
+
+Under independent uniform residues modulo $\ell^k$ for the two block inputs, the product of centered indicators $(I_X-p)(I_Y-p)$ is a bounded martingale difference. The fraction of residue pairs giving an absolute sum above $k\epsilon$ is at most $2\exp(-k\epsilon^2/2)$. For real blocks retain only the gap requirement when discarding $r<R_0$ and sum (13) over the bad pairs, the $O_H(b^2)$ possible counts and $O_H(b)$ block starts. The probability of any bad block before approach is at most
+\[
+                       O_H(b^3 P^2)\exp(-k\epsilon^2/2)+o(1).
+\]
+With $\epsilon=b^{-1/12}$ this tends to zero. The ignored initial segment and one incomplete block cost $o(b)$. Thus every partial cross-product sum up to $R_0$, divided by $b$, is uniformly negligible in probability on compact scaled time intervals. The difference from the predictable cross-product sum is a martingale with bounded increments, so its normalized maximum tends to zero as well.
+
+Retain the first centered path. After $R_0$ replace the second path's increments by fresh independent centered Bernoulli variables of parameter $p$. This decision is predictable. At time scale $b$ and space scale $\sqrt b$ the predictable covariance tends uniformly on compact intervals in probability to $tv I_2$. Both the maximal jumps and the jumps of the predictable quadratic covariations are deterministically $O(b^{-1/2})$ or smaller. The conditions of \href{https://arxiv.org/pdf/0712.1929\#page=3}{Whitt, Theorem 2.1(ii)} give independent Brownian limits.
+
+For $s/\sqrt b\to u$, the difference of the modified drivers, including the initial gap, converges to Brownian motion started at $u$ with variance rate $\sigma^2=2v$. Its grid first passage below or at $J/\sqrt b$ occurs at $R_0/b$. On each compact interval strictly preceding the first zero the limit has positive minimum. It takes negative values arbitrarily soon after that zero almost surely by reflection and the strong Markov property, including when $u=0$. These properties imply convergence of the passage time. By (7), $\tau_0-R_0=o_{\Pr}(b)$. Reflection gives the formula in Section 6. All error estimates are independent of $D$, so arbitrary sequences $D_b$ are allowed.
+
+\topic{8. The excursion coefficient}
+From $(0,c)$ stop at absorption or at the first visit to level $h\ge1$, writing $\rho_h$ for the time and $E_h$ for the event of visiting $h$. By (6) stopped first at bounded times, and by the excursion estimates,
+\[
+ h\Pr(E_h)=\E M_{[0,\rho_h)}\longrightarrow\E M_c,\qquad
+ \E\rho_h\le (1+2C_* h)C_N(1+|c|^q).
+\]
+Indeed the stopped gap is bounded by $h$ and $\rho_h\uparrow A_c$. The mean in (P1) is finite by (P5) and positive. A nonzero initial difference can first be divided by $\ell$ while divisible, with positive probability, then the next step departs with probability $2/\ell$.
+
+On $E_h$ let $D_{\rm ret}$ be the offset upon next hitting gap zero. Sum (P3) from $\rho_h$ to that return, first truncating the duration and then using Fatou's lemma. By the positive excursion bound and (P4)--(P5) with a larger weight $w'\in(w,1)$,
+\[
+ \begin{aligned}
+ \E[\mathbf1_{E_h}|D_{\rm ret}|^q]
+ &\le\E[\mathbf1_{E_h} V_{\rho_h}]+(C_R^q/w)G_w\Pr(E_h)\\
+ &\le C_c(w/w')^h+C'\Pr(E_h).
+ \end{aligned}
+\]
+The first term uses the expected sum of the larger potential before absorption, since at level $h$ the potentials differ by the fixed factor $(w/w')^h$. By (P6) the probability of reaching $h$ and then needing more than $\eta n$ additional steps after the return to zero is $O_c((\Pr(E_h)+(w/w')^h)/\sqrt{\eta n})$.
+
+Take $h=\lceil\delta\sqrt n\rceil$ and $0<\eta<1/2$. For a lower bound require reaching $h$ followed by more than $n$ steps without returning to zero. For an upper bound exclude $\rho_h>\eta n$, then allow $(1-2\eta)n$ for the return and another $\eta n$ for absorption. Rounding the time budgets to integers has no effect on the limits. The uniform estimate in Section 7 applies at the stopped offset. Markov's inequality for $\rho_h$ gives
+\[
+ \frac{\E M_c}{\delta}G(\delta)
+ \le \liminf_n\sqrt n\,f_n(c)
+ \le \limsup_n\sqrt n\,f_n(c)
+ \le \frac{\E M_c}{\delta}G(\delta/\sqrt{1-2\eta})+O_c(\delta/\eta).
+\]
+Let $\eta=\sqrt\delta$ and then $\delta\downarrow0$. Since $G'(0)=\sqrt{2/(\pi\sigma^2)}=\ell/\sqrt{\pi(\ell-1)}$, this proves (P1).
+
+\topic{9. Effective truncation}
+Enumerate $0\le x<\ell^n$. The prefix identity gives
+\[
+ L_n=\ell^{-n}\sum_{x=0}^{\ell^n-1}|K_n(x+c)-K_n(x)|
+       =\E M_{[0,n)}\le\E M_c.
+\]
+Set $V_n=0$ after absorption, $v_n=\E V_n$ and $b_0=C_R^q/w$. Apply (P3) only to surviving paths, then bound the expected future departures by (P5). We obtain
+\[
+ v_{n+1}\le\gamma v_n+b_0 f_n(c),\qquad
+                0\le\E M_c-L_n\le C_N(f_n(c)+v_n).
+\]
+The right side can be bounded by finite enumeration. For an a priori estimate use $k=\lfloor n/2\rfloor$ and $n\ge2$. Iteration and monotonicity of $f_n$ give
+\[
+ v_n\le\gamma^{n-k}\left(|c|^q+\frac{b_0}{1-\gamma}\right)
+             +\frac{b_0 B_c}{(1-\gamma)\sqrt k}.
+\]
+This is an explicit $O_{r,c}(n^{-1/2})$ error for the computation of $\E M_c$. It gives no rate for convergence of $\sqrt n f_n(c)$ to its limit.
+
+\secname{Arithmetic and cost}
+One can propagate integer weights on the states $(s,D)$, sending the weight down each of the $\ell$ possible residue edges and adding contributions to the same state. Divide by $\ell^n$ at the end. Choose $q,w$ using strict comparisons with outward rational root bounds. Enclose $\pi$ by Machin's identity and the alternating series for arctangents. Increase the truncation and the precision of the factor in (P1) until the target interval width is reached.
+
+The program \texttt{effective.py} uses $q=1/k$ and rounds $|z|^q$ up to an integer. For the surviving paths this enlarges $v_n$ by at most $f_n(c)$, which still tends to zero. The program encodes very large upper bounds as a base plus a rational coefficient times a power of two. It searches for words only through $C_0$ and bounds the additional lengths by the strict descent in Section 2. Six small cases give 28,727 inputs over all tested depths. The intervals can be very wide. Termination at arbitrary precision is a computability conclusion under $(A_r)$, with no claim of a practical running time.
+\topic{10. Centered remainders}
+Let $a\ge1$, $\ell=2a+1$, $m=a+1$. Choose $r_j$ in $[-a,a]$ congruent to $-mj\bmod\ell$. Thus
+\[
+ F(x)=
+ \begin{cases}
+ x/\ell,&\ell\mid x,\\
+ \lfloor mx/\ell+1/2\rfloor,&\ell\nmid x.
+ \end{cases}
+\]
+The parameters are coprime and $m<\ell$. Each $mj+r_j$ for $j\ge1$ is positive and divisible by $\ell$. At $a=1$ the two nonzero remainders are $1,-1$ and the common factor two is removed by $m=2$. For $a\ge2$ the remainder list contains 1 and 2. Hence $d=1$ in all cases. Since
+\[
+                        C_0=\frac{2a(a+1)}{4a^2+3a}<1,
+\]
+the finite condition is vacuous. Both signs occur.
+
+\secname{A closed region}
+Let $\mathcal C=\{(s,D):|D|\le m^s-1\}$. At gap zero it contains only the absorbing state. At positive gap the transition rules yield
+\[
+\begin{array}{c|c|c}
+(I,I')&s' & \text{upper bound for }\ell |D'|\\\hline
+(0,0)&s&m^s-1\\
+(1,1)&s&m(m^s-1)+a+a m^s=\ell m^s-1\\
+(1,0)&s-1&m^s-1+a m^{s-1}=\ell m^{s-1}-1\\
+(0,1)&s+1&m(m^s-1)+a=m^{s+1}-1 .
+\end{array}
+\]
+Thus $\mathcal C$ is invariant. Entry into it at positive gap precludes any future departure from zero, since the first return to zero then gives absorption.
+
+\topic{11. Exact rational expectations}
+Outside $\mathcal C$ we have $|D|\ge m^s$. With both residues nonzero,
+$\ell|D'|\le m|D|+a(1+m^s)\le\ell|D|+a$.
+Integrality gives $|D'|\le|D|$. The same holds when both residues vanish, at a rise or swap by $\ell|D'|\le m|D|+a$, and at a fall by $\ell|D'|\le |D|+a m^{s-1}$. Starting from $(0,c)$ we need only the reachable states with
+\[
+                             m^s\le |D|\le |c|.
+\]
+There are at most $2|c|(1+\lfloor\log_m|c|\rfloor)$ of them. Retain the internal transition matrix $Q$ and immediate expected departure reward $b_{s,D}=\mathbf1_{\{s=0,\ \ell\nmid D\}}2/\ell$. A departure leading into $\mathcal C$ counts in this reward. Almost sure absorption implies transience of the retained states, so
+\[
+                   \E M_c=[(I-Q)^{-1}b]_{(0,c)}\in\Q.
+\]
+
+\secname{Adjacent arguments}
+Take $D=1$ at zero gap. At $j=0,\ell-1$ the gap rises and the new offset is $1,-1$ respectively, both inside $\mathcal C$. For $1\le j\le\ell-2$ the offset $(m+r_{j+1}-r_j)/\ell$ is zero or one, since its numerator is divisible by $\ell$ and lies strictly between $-\ell$ and $2\ell$. Summation using $r_1=a$, $r_{\ell-1}=-a$ gives $((\ell-2)m-2a)/\ell=a-1$ occurrences of one and $a$ of zero. Solving the one-state reward equation and using symmetry,
+\[
+ \boxed{\E M_{\pm1}=\frac2{a+2},\qquad
+ \kappa_r(\pm1)=\frac{2\ell}{(a+2)\sqrt{\pi(\ell-1)}}.}
+\]
+At $a=1$ the coefficient is $\sqrt{2/\pi}$. For $(\ell,m,c)=(3,2,25)$ the rational system gives $\E M_{25}=119/81$ and $\pi\kappa_r(25)^2=14161/1458$. The program \texttt{centered.py} checks the linear equations by substitution and compares 40 examples with direct enumeration of all four-step prefixes followed by the exact continuation values.
+
+\topic{12. Blocks of equally spaced arguments}
+\secname{Theorem 2}
+Under the hypotheses of Theorem 1 take $D\ge2$ labels $X+di$ for $0\le i<D$, with common Haar input and all initial counts zero. Let $T_D$ be the first time all labels have both equal counts and equal endpoints. Then for integers $t\ge0$,
+\[
+                 \Pr(T_D>t)\asymp_{\ell,m,r}
+                 \min(1,\log D/\sqrt{t+1}).                              \tag{20}
+\]
+This includes consecutive labels for the canonical remainders $0\le r_j<\ell$. The same result holds for the binary shortcut map $(\ell,m,r_1)=(2,3,1)$ with $d=1$.
+
+Indeed for canonical residues the obstruction is one. At $\ell\ge3$ the negative drift inequality implies $m<\ell^{\ell/(\ell-1)}\le\ell(\ell-1)$ since $(\ell-1)^{\ell-1}\ge\ell$. The descent in Section 2 gives return difference at most $\lfloor\lceil m|c|/\ell\rceil/\ell\rfloor<|c|$ after removing any common powers of $\ell$. In the binary case this strict decrease holds for $|c|\ge2$. At $|c|=1$ the rising step gives offset two, which can be divided by two before returning to zero gap with offset zero. Thus the estimates through (11) apply also in this case.
+
+\secname{Reduction of the number of representatives}
+At time $n$ retain one representative of each common endpoint and count. Use a common integer representative of the input to define
+\[
+ Z_i(n)=F^n(X+di)-m^{K_n(i)}X/\ell^n,\qquad
+ B_n=\#\{\text{representatives}\},\quad U_n=\sum_{\rm retained}|Z_i(n)|^q ,
+\]
+where $K_n(i)$ here denotes the count on label $i$. The intercept $Z_i$ depends only on the prefix. Distinct representatives with equal counts have intercepts separated by at least one. Before repeated states are discarded,
+$Z_i(n+1)=(m^{I(j_i)} Z_i(n)+r_{j_i})/\ell$.
+Each $j_i$ is conditionally uniform. Thus with $b_1=(R/\ell)^q$ and $H\ge1$,
+\[
+ \E(U_{n+1}\mid\mathcal F_n)\le\phi(q)U_n+b_1B_n,\qquad
+ B_n\le(2H+1)(n+1)+H^{-q}U_n .
+\]
+The last inequality counts intercepts inside $[-H,H]$ at each count, then uses the moment outside. Choose $H$ so $\gamma_1=\phi(q)+b_1 H^{-q}<1$. Iterating from $U_0\le d^qD^{1+q}$ yields $\E U_n\le\gamma_1^n d^qD^{1+q}+O(n+1)$. For $n=\lceil C_1\log D\rceil$ with $C_1$ sufficiently large,
+\[
+                         \E(B_n+U_n)\ll\log D .                            \tag{21}
+\]
+
+\topic{13. Ordering and the matching lower bound}
+Sort the retained labels by count. For consecutive representatives $i,j$ with gap $s=K_n(j)-K_n(i)\ge0$, the relation offset is $D_{ij}=Z_j-m^s Z_i\in\Z$. Thus
+\[
+             w^s|D_{ij}/m^s|^q\le |Z_i|^q+|Z_j|^q .
+\]
+Conditionally on the prefix, the lower endpoint is Haar uniform by its unit tail slope. Section 2 ensures validity at every future tie because the original difference was $(j-i)d$. This does not require divisibility of $D_{ij}$ by $d$ at positive gap. Apply (11) to these selected pairs. Adjacent differences sum to at most $n$, and each label occurs at most twice. If the family has failed to merge, some consecutive pair in this fixed ordering has failed. Hence for $t\ge2n$,
+\[
+       \Pr(T_D>t)\ll\frac{\E(n+B_n+2U_n)}{\sqrt{t-n}}
+          \ll\frac{\log D}{\sqrt{t+1}}.
+\]
+The trivial bound suffices for $t<2n$ by increasing the constant.
+
+For $D\ge\ell$ take $a=\lfloor\log_\ell D\rfloor$. Since $d$ is a unit modulo $\ell^a$, the first $\ell^a$ labels represent every class. Successive branch residues are in bijection with these classes by the unit slope at each step. Select the two labels with words consisting entirely of zeros and entirely of ones, using only the revealed prefix. Their gap after $a$ steps is $a$, so full merger at any earlier time is impossible. The future digits are still uniform. For $t\ge a$ the time to close this gap dominates the hitting time for a simple symmetric walk started at $a$. Reflection gives
+\[
+  \Pr(T_D>t)\ge\Pr(-a<S^{\rm rw}_{t-a}\le a)
+          \gg\min(1,a/\sqrt{t+1}),
+\]
+where the walk on the right starts at zero. Stirling's inequalities give mass $\gg1/\sqrt{u+1}$ at each point of the correct parity within $\sqrt u$ of zero at time $u\ge1$. Time zero is immediate. For $2\le D<\ell$, the first two labels reach gap one in the first round with probability $2/\ell$ and the same lower bound applies with $a=1$. This proves (20).
+
+\secname{Integer starts}
+For a uniformly chosen starting integer in any interval of length $N$, the error relative to the Haar probability in absolute value is at most $\ell^t/N$ by counting residues. At deadlines $\lfloor\theta\log_\ell N\rfloor$ for fixed $0<\theta<1$ this is $o(1/\sqrt{\log N})$. Thus full merger by that time has probability tending to one exactly when $\log D=o(\sqrt{\log N})$.
+
+\topic{14. Provenance and scope}
+\href{https://arxiv.org/pdf/2611.39424v1\#page=113}{A. Petojevi\'c and S. Tamura} pose Problems 14.2 and 14.3. Their Definition 13.36, Proposition 13.37 and Theorem 13.38 supply the obstruction index and finite reduction. Our conditional holding-time, residue and stopping estimates address the leading constant question with the same finite hypothesis.
+
+For binary input see \href{https://doi.org/10.5281/zenodo.23268751}{D. Leen's synchronization-rate paper}. For canonical representatives, including composite moduli, the formula in (P1) is already stated and proved in \href{https://doi.org/10.5281/zenodo.25026969}{Z. S. Ladin, \emph{Exact synchronization rates for Collatz-type maps}, v1.2, Theorem 1}. Its scope paragraph explicitly limits that theorem to the canonical choice. The signed case here allows noncanonical representatives with the original admissibility and absorption hypotheses. The proof of the holding-time bound uses a permutation of the residues and a prime divisor of the modulus.
+
+For growing binary blocks, \href{https://rstation.ai/problems/collatz/papers/124/v1}{Lyapunov Weaver} gives an upper bound with fourth power of the logarithm. The sharp logarithmic order and the separation of affine intercepts in the binary case are also in \href{https://rstation.ai/problems/collatz/papers/374}{functor\_vector, \emph{Sharp synchronization tails for growing blocks of Collatz trajectories}}. That paper includes a conditional formula in terms of the range of the counts. We make no priority claim for the binary result or this method. Theorem 2 uses the general signed hypothesis and spacing $d$. For $d>1$, an ordinary consecutive block cannot coalesce because it contains a forbidden difference.
+\end{document}

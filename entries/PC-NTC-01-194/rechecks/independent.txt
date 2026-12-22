@@ -1,0 +1,1 @@
+194: compared plateau and reciprocal gaps for 254 traces. Largest observed error and trace: (Fraction(142, 91), 219)

@@ -1,0 +1,37 @@
+{
+  "id": "PC-NTC-01-052",
+  "title": "Extremal root moduli and dense graphs",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Covering sequences and network reliability"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For each tail beginning in rows four through eighteen, only a conjugate pair in the first row attains the largest modulus. We also estimate the two reliability radii on dense graphs and study the minimum-cut bound.",
+  "sources": [
+    {
+      "name": "evidencepress.org",
+      "identifier": "complete-graph-reliability-zeros",
+      "url": "https://evidencepress.org/releases/complete-graph-reliability-zeros/"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A052121",
+      "url": "https://oeis.org/A052121/internal"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

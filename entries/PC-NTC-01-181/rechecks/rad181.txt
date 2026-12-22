@@ -1,0 +1,3 @@
+unit tests 32
+iterated powers 3159
+constant exponent check 52 2

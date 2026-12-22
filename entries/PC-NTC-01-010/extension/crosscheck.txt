@@ -1,0 +1,3 @@
+All integer comparisons passed.
+Arb lower grid margin 343027883564836519801843445
+Arb upper grid margin 776628021603469189388963517

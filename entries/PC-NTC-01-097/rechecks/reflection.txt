@@ -1,0 +1,4 @@
+Reflection, reversal and corner coefficient checks passed
+Divided-difference derivative pairs 1820
+Three-term row tests 37
+Centered tuple length 112 unit equation exponent 58368

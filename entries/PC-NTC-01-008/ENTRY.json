@@ -1,0 +1,35 @@
+{
+  "id": "PC-NTC-01-008",
+  "title": "A Brun bound for consecutive square-prime numbers in A228056",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Additive and multiplicative sets"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "The sum over consecutive square-prime pairs lies strictly between 0.51576 and 0.88 and is less than half the ordinary Brun constant. The proof gives a uniform upper bound for shifted pairs.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "2210.04622v1",
+      "url": "https://arxiv.org/pdf/2210.04622v1#page=6"
+    },
+    {
+      "name": "annals.math.princeton.edu",
+      "identifier": "annals-v172-n2-p17-p.pdf",
+      "url": "https://annals.math.princeton.edu/wp-content/uploads/annals-v172-n2-p17-p.pdf#page=5"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

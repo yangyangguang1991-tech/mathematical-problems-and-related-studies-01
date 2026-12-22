@@ -1,0 +1,110 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Joint digit distributions for sums of three powers},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-069}{PC-NTC-01-069}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Joint digit distributions for sums of three powers\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For the last nonzero decimal digit of $n^n+(n+1)^n+(n+2)^n$, we give an exact prefix formula and determine the simplex of simultaneous logarithmic errors. We obtain a joint central limit theorem and a large deviation principle for the eight consecutive differences of these errors.\par\medskip
+
+\section*{Counting formula}
+Write $D(s)$ for the last nonzero decimal digit of a positive integer and put
+\[
+ S(n)=n^n+(n+1)^n+(n+2)^n,\qquad d_n=D(S(n)),\qquad
+ A_d(N)=\#\{1\le n\le N:d_n=d\}.
+\]
+For all nine digits $A_d(N)=f_dN+O(\log(2+N))$, with
+\[
+\begin{array}{c|rrrrrrrrr}
+d&1&2&3&4&5&6&7&8&9\\\hline
+b_d&0&1&2&3&2&3&4&1&2\\
+900f_d&2&65&92&155&92&155&182&65&92
+\end{array}
+\]
+Indeed, positive powers modulo 10 are determined by the base modulo 10 and the exponent modulo four, using parity and Fermat's theorem modulo five. One period of $S(n)\bmod10$ is
+\[
+ 6,9,6,7,8,9,4,7,0,5,6,3,2,7,4,3,4,5,0,7 .
+\]
+Let $b_d$ count occurrences of $d$ in this list and $P_d(N)$ count them in the first $N$ positions of its periodic repetition. Only $n=10t-1$ requires further analysis. Writing $m=10t$, binomial expansion gives
+\[
+ S(n)=2mW,\qquad
+ W=n+\sum_{\substack{3\le j\le n\\j\ {\rm odd}}}\binom njm^{j-1}+m^{n-1}/2
+ \equiv-1\pmod{10},
+\]
+where the congruence refers to $W$ and $n\ge9$. Thus $d_{10t-1}=10-D(2t)$. If $5\nmid t$, $D(2t)$ equals the residue of $2t$ modulo 10. Otherwise $D(2t)=D(t/5)$.
+
+Put $T=\lfloor(N+1)/10\rfloor$, $M=\lfloor T/5\rfloor$, $e=10-d$. For even $e$ put $B_e(T)=\lfloor(T+5-e/2)/5\rfloor$, and for odd $e$ set $B_e(T)=0$. If $M=\sum a_j10^j$ and $s_{10}(M)=\sum a_j$, we have
+\[
+ \begin{aligned}
+ A_d(N)&=P_d(N)+B_e(T)+C_e(M),\\
+ C_e(M)&=\#\{1\le s\le M:D(s)=e\}\\
+ &=\sum_{j\ge0}\left(\lfloor M/10^{j+1}\rfloor+\mathbf1_{\{a_j\ge e\}}\right)
+ =\frac{M-s_{10}(M)}9+\sum_{j\ge0}\mathbf1_{\{a_j\ge e\}} .
+ \end{aligned}
+\]
+The summand counts integers with exactly $j$ trailing zeros. Summing the floors digit by digit gives the last equality. Hence $f_d=b_d/20+\mathbf1_{\{2\mid d\}}/50+1/450$.
+
+\section*{The simultaneous error set}
+Let $E_d(N)=A_d(N)-Nf_d$ and put $w_d(a)=\mathbf1_{\{a\ge10-d\}}-a/9$. Then $E(N)=\sum_j w(a_j)+O(1)$ in all coordinates. In fact the remainder is periodic with period 100, since shifting $N$ by 100 adds two to $M$ and ten to $T$. We have $w(0)=w(9)=0$. The number of digits of $M$ is $\log_{10}N+O(1)$ as $N\to\infty$. Thus all accumulation points of $E(N)/\log_{10}N$ belong to the convex hull $K$ of $0,w(1),\ldots,w(8)$. Conversely approximate any convex coefficients by proportions of digits in $M$, using nines for the zero vector. A leading nine costs at most one extra digit. Taking $N=50M-1$ realizes the desired limit.
+
+Every column sums to zero and $w_{d+1}(a)-w_d(a)=\mathbf1_{\{a=9-d\}}$ for $1\le d\le8$. Thus the eight nonzero weights in a convex combination are determined by the consecutive coordinate differences, in reverse order. Conversely these differences and the sum determine the coordinates. Therefore $K$ is the eight-dimensional simplex
+\[
+ \{x\in\mathbb R^9:\ \sum x_d=0,\ x_1\le\cdots\le x_9,\ x_9-x_1\le1\}.
+\]
+In coordinate $d$ the extreme limits are $-(9-d)/9$ and $(d-1)/9$. For example, $M$ consisting of $m$ eights gives $A_1(50M-1)-M/9=-8m/9$.
+
+\paragraph{Intervals.}
+The corresponding accumulation set for $(E(N+H)-E(N))/\log_{10}H$ as $H\to\infty$, allowing $N$ to vary, is exactly $K-K$. Indeed the two arguments $M$ differ by at most $H/50+1$. Split off the last $\lceil\log_{10}(H+2)\rceil$ digits. The upper parts differ by at most one, and a carry through nines has bounded total effect because $w(0)=w(9)$. The lower strings give the required inclusion. For the reverse inclusion choose two strings of $m$ digits with the desired proportions and prepend 1 and 3 respectively. Use $50M-1$ for the corresponding endpoints. Their difference is between $50\cdot10^m$ and $150\cdot10^m$.
+
+\section*{Random prefixes}
+Let $J$ be uniform on $1,\ldots,T$, let $h=\log_{10}T$, and let $Z_d=E_{d+1}(J)-E_d(J)$ for $1\le d\le8$. Then
+\[
+ \frac{Z-(h/10)\mathbf1}{\sqrt h}
+ \ \Longrightarrow\ \mathcal N_8\left(0,\frac1{10}I_8-\frac1{100}\mathbf1\mathbf1^{\mathsf T}\right).
+\]
+Also $Z/h$ satisfies a large deviation principle of speed $h$ with rate
+\[
+ I(y)=\sum_{i=1}^8y_i\log(10y_i)+y_0\log(5y_0),
+ \qquad y_0=1-\sum_{i=1}^8y_i .
+\]
+Here all nine components must be nonnegative, the rate elsewhere is infinite, logarithms in the rate are natural, and $0\log0=0$. For open sets take the lower limit of $h^{-1}\log\Pr(Z/h\in G)$ and bound it below by $-\inf_G I$. For closed sets take the upper limit and the reverse inequality.
+
+Indeed $Z_d$ counts digits $9-d$ in $\lfloor(J+1)/50\rfloor$ up to a uniformly bounded error. Among $50\cdot10^r$ successive choices of $J$ every residue of this quotient modulo $10^r$ occurs exactly 50 times. Hence each string of $r$ low digits has probability differing from $10^{-r}$ by at most $50/T$. For the normal limit take $r=\lfloor h\rfloor-\lceil\log_{10}h\rceil-2$. The total variation distance to uniform is $O(10^r/T)=o(1)$. Both the number of higher digits and $h-r$ are $O(\log h)=o(\sqrt h)$. The result follows by applying the multivariate central limit theorem to independent uniform digits, whose indicator vectors have the stated covariance.
+
+For large deviations take $r=\lfloor\log_{10}(T/50)\rfloor-1$. Each string has probability between $0.9$ and $1.1$ times its uniform probability. Here $r=h+O(1)$ and the omitted digits contribute $O(1)$. For the uniform string the count vector of digits $8,\ldots,1$ and the remaining two digits combined has mass
+\[
+ \frac{r!}{\prod_{i=0}^8 k_i!}\,10^{-(r-k_0)}5^{-k_0},\qquad \sum k_i=r.
+\]
+Stirling's formula gives logarithm $-rI((k_i/r)_{i=1}^8)+O(\log(r+2))$ uniformly including zero counts. There are at most $(r+1)^9$ count vectors. For closed sets use the largest mass in the shrinking $O(1/h)$ neighborhood and compactness of the simplex. For open sets approximate a point by types inside a fixed ball contained in the set. The constant factors disappear at speed $h$. This is the \href{https://doi.org/10.1109/18.720546}{method of types}.
+
+\paragraph{Related work.}
+\href{https://www.researchgate.net/publication/401857730_A_New_Transcendental_Number_Arising_from_the_Last_Non-Zero_Digits_of_nnn1nn2n}{Sagar Mandal's public abstract} reports transcendence for a number constructed from these last nonzero digits. The full text was unavailable for comparison. The accompanying paper on longer blocks proves the word-frequency and complexity results. For a separate approximation theorem see \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-063}{PC-NTC-01-063}.
+\end{document}

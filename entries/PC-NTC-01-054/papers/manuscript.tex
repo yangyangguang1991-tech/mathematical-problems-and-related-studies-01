@@ -1,0 +1,201 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Gaps in covering density at a fixed common ratio},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-054}{PC-NTC-01-054}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Gaps in covering density at a fixed common ratio\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We classify the five largest covering densities strictly below one half for powers of a fixed ratio. Each forces exactly one admissible triple up to translation. When the ratio has no rational positive power and admits two or more shapes, a periodic packing gives a density at most $13/38$. We determine the full one-triple spectrum, prove dense realization, and compute every prefix at the top endpoint.\par\medskip
+
+\section*{Statement}
+For $q>1$ let $A_q(n)$ be the least number of arithmetic progressions with positive real steps covering $1,q,\ldots,q^{n-1}$, allowing skipped terms. Put $A_q(0)=0$ and $\gamma(q)=\lim_{n\to\infty} A_q(n)/n$. Call each admissible pair $(a,b)$ defined below a shape. With $g=\gcd(a,b)$ write $a=gu$, $b=g(u+v)$.
+
+\textbf{Theorem 1.} The limit exists and belongs to
+\[
+ \{0\}\ \cup\ [1/3,13/38]\ \cup\
+ \{11/32,\ 9/26,\ 7/20,\ 5/14,\ 3/8,\ 1/2\}.
+\]
+In descending order the five values immediately below $1/2$ are
+$\gamma_j=1/3+1/(6(3j+1))$ for $1\le j\le5$. Each occurs precisely when there is a single admissible shape and one of $2u+v,u+2v$ equals $3j+1$. For a single shape the complete set of possible limits is
+\[
+ \{1/3\}\cup\{\gamma_j:j\ge1\}.
+\]
+Each of these values is realized by a dense set of ratios. The theorem does not assert that every point of the displayed interval is attained. The bound for mixed shapes uses a finite certificate in addition to the analytic argument.
+
+\textbf{Theorem 2.} For $\gamma=3/8$ the shape is $(g,3g)$ or $(2g,3g)$. If $n=4gk+r$ with $0\le r<4g$, then
+\[
+ A_q(n)=\left\lceil\frac{n-gk-\max(0,r-3g)}{2}\right\rceil.
+\]
+The least eventual additive period is $4g$ for even $g$ and $8g$ for odd $g$. The increments are respectively $3g/2$ and $3g$, and the recurrences hold from zero.
+
+The setting comes from \href{https://arxiv.org/pdf/1311.4331v1\#page=2}{Sanna's second covering problem}. If some $q^m$ is rational, splitting exponents modulo $m$ and clearing denominators within each residue class gives $A_q(n)\le m$, so $\gamma=0$. In this case there are infinitely many shapes, including $(m,jm)$ for every $j\ge2$. We assume henceforth that no positive power is rational.
+
+\section*{Which powers can share an arithmetic progression?}
+Normalize three exponents by subtracting the smallest. A triple belongs to some arithmetic progression precisely when
+\[
+ (a,b)\in E_q=\left\{(a,b):0<a<b,\quad
+     R_{a,b}=\frac{q^b-1}{q^a-1}\in\mathbb Q\right\},
+\]
+where $a,b$ are integers. Indeed the ratio must be a ratio of index differences. If it is $u/v$ in lowest terms, take first term $1$ and step $(q^a-1)/v$. Translation of the exponents scales these data. Every such pair forces $q$ algebraic by clearing denominators.
+
+Assume no positive integer power of $q$ is rational. When $q$ is algebraic, take a conjugate $z$ with $s=|z|\notin\{1,q\}$. If every conjugate had modulus $q$, the absolute norm would give a rational power. If a conjugate has modulus one, its complex conjugate is its reciprocal. The minimal polynomial and its reciprocal then share a root, so by irreducibility $1/q$ is also a conjugate. This proves the assertion in all cases.
+
+\textbf{Intersection bound.} No four powers can share one arithmetic progression. Otherwise normalize the exponents to $0=k_0<k_1<k_2<k_3$. The ratios $(q^{k_i}-1)/(q^{k_1}-1)$ are rational. Under the embedding taking $q$ to $z$ we obtain
+\[
+ z^{k_i}=1+V(q^{k_i}-1),\qquad V=(z^{k_1}-1)/(q^{k_1}-1)\ne0.
+\]
+The four distinct positive numbers $x=q^{k_i}$ would satisfy
+\[
+ x^\beta=|1+V(x-1)|^2,\qquad \beta=2\log s/\log q .
+\]
+The right side is a real quadratic with leading coefficient $|V|^2>0$. Applying Rolle's theorem three times forces $\beta\in\{0,1,2\}$. Our choice of $s$ excludes zero and two, while a linear polynomial cannot agree at four points with a genuine quadratic.
+
+\textbf{Packing formula.} Let $\nu(n)$ denote the largest number of disjoint translates of triples $\{0,a,b\}$, allowing every pair in $E_q$, in the integer interval $[0,n-1]$. Assign each target to just one progression that covers it. At most $\nu(n)$ assigned groups have size three, and all the others have size at most two. Conversely use an optimal packing and pair off all remaining powers. Hence
+\[
+ A_q(n)=\left\lceil\frac{n-\nu(n)}2\right\rceil . \tag{1}
+\]
+Concatenation makes $\nu$ superadditive, so $D=\lim\nu(n)/n=\sup_{n\ge1}\nu(n)/n$ and $\gamma(q)=(1-D)/2$. We have $D\le1/3$.
+
+If $E_q$ is empty then $\gamma=1/2$. Otherwise $q$ is algebraic. For effective enumeration of all shapes and the eventual recurrence for arbitrary $q$, see \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-056}{PC-NTC-01-056}. The bounds below do not require that algorithm.
+
+\section*{One shape}
+Write $(a,b)=g(u,u+v)$ with $\gcd(u,v)=1$. By
+\href{https://arxiv.org/pdf/2203.03873v2\#page=2}{Frankl, Kupavskii and Sagdeev, Theorem 1}, the maximum density of starting positions for this shape alone is
+\[
+ D(u,v)=\max\left\{
+ \frac{\lfloor(2u+v)/3\rfloor}{2u+v},
+ \frac{\lfloor(u+2v)/3\rfloor}{u+2v}\right\}. \tag{2}
+\]
+The integer-line density equals the finite-interval limit. A packing in a finite interval can be repeated on consecutive disjoint intervals, and restricting starting positions of an infinite packing to a long interval loses at most $b$ starts at its right end. The factor $g$ just splits the problem into residue classes. In the covering problem (2) gives an upper bound $(1-D(u,v))/2$ on $\gamma$, with equality if the shape is unique.
+
+If $u\equiv v\pmod3$, (2) equals $1/3$. Otherwise one denominator, $M$, is one modulo three, and the other, $N$, is two modulo three. Since $N<2M$, the maximum is $(M-1)/(3M)$. Write $M=3j+1$, $j\ge1$. In either orientation the triple is a three-term progression modulo $M$ with invertible step. Indeed $2u+v=M$ gives residues $0,u,-u$, and $u+2v=M$ gives $0,-2v,-v$. After multiplying by the inverse step we can pack $j$ disjoint consecutive triples leaving one hole in a period of $M$. This explicit attainment will also be useful for combining shapes.
+
+\section*{What two different shapes can share}
+\textbf{Disjoint differences.} Two distinct admissible shapes have disjoint sets of positive differences. Otherwise translate their exponent sets to align the two positions realizing the same difference, adding a common shift if needed for nonnegative exponents. Two arithmetic progressions through the same two points have commensurable steps, both rational multiples of the shared difference of the values. The finite union of the selected points is therefore covered by a single arithmetic progression, by clearing denominators and beginning at the least selected point. There would be at least four distinct powers, a contradiction. Within one shape the adjacent differences cannot coincide either, since $(q^{2a}-1)/(q^a-1)=1+q^a$ would be rational.
+
+\textbf{Uniqueness at $j=1$.} The shapes with $M=4$ are exactly $(g,3g)$ and $(2g,3g)$. Their conditions are respectively $x^2+x\in\mathbb Q$ for $x=q^g$ and $x=q^{-g}$. Indeed replacing $q$ by $q^{-1}$ reflects $(a,b)$ to $(b-a,b)$ by rescaling and reversing the three terms. The irrational $x$ has conjugate $-1-x$. Extend this conjugation to an embedding of $\mathbb Q(q)$ and write $s$ for the modulus of the image of $q$. Then $s>q$ in the positive case and $s<1$ in the negative case. Under the same embedding a second signed scale must also go to its other quadratic root, because its modulus changes. Opposite signs are incompatible. For the same sign the equation would be
+$s^h-q^h=1$ or $s^{-h}-q^{-h}=1$ respectively. Each applicable left side is strictly increasing for $h>0$, giving uniqueness.
+
+\section*{Packing two distinct shapes}
+\textbf{Lemma.} If two different shapes are admissible, then $D\ge6/19$.
+
+By (2) we need only consider shapes with $M=3j+1$, $1\le j\le5$. Two indices equal to one are excluded above. Write the two shapes as
+\[
+ g\{0,a,b\},\qquad h\{0,c,d\}
+\]
+with the triples primitive and indices $j,l$. Divide both scales by their greatest common divisor. A packing in the reduced problem can be repeated in every residue class for the original scales, and the reduced shapes are admissible for the corresponding positive integer power of $q$. Thus we can assume $\gcd(g,h)=1$.
+
+First use the periodic packing in (2) in each residue class modulo $g$. There are $jg$ starts per period $g(3j+1)$, leaving exactly one hole in each residue class. Its position in that class is freely adjustable by translation. Let $B$ be any attainable number of disjoint translates of $\{0,c,d\}$ in $\mathbb Z/g\mathbb Z$, each having three distinct residues. Multiplication by $h$ is invertible there. Lift the resulting starts to integers and translate the first packings independently to leave holes at all the prescribed positions of the second shape modulo $g(3j+1)$. No residue is prescribed twice. Repeat with this period. This yields
+\[
+                         D\ge\frac{jg+B}{g(3j+1)}. \tag{3}
+\]
+
+Two elementary lower bounds suffice for the infinite ranges. If $0,c,d$ are distinct modulo $g$, a greedy packing gives $\lceil g/7\rceil$, since a start conflicts with at most six others. Independently we may take
+\[
+ B\ge\max\big(0,\lceil (g-d)l/(3l+1)\rceil\big)
+\]
+for the maximum $B$. Indeed average a translate of the periodic packing of the second primitive shape over its period and restrict starts to $[0,g-d-1]$. For $g\le d$ use zero. Use the larger bound and apply the same argument with the shapes exchanged.
+
+For clarity, the finite check uses
+\[
+ e=19l-(3l+1)\big(6(3j+1)-19j\big)=3jl+j+l-6.
+\]
+This is positive for $j,l\ge1$ except at the excluded pair $(1,1)$. The interval bound in (3) reaches $6/19$ whenever $ge\ge19ld$. It therefore suffices to loop through $g\le\lfloor19ld/e\rfloor$ and, by symmetry, $h\le\lfloor19jb/e\rfloor$. The following specification makes the remaining check reproducible.
+\begin{enumerate}
+\item In increasing order of $j=1,\ldots,5$, take $M=3j+1$ and all $1\le u<M/2$ coprime to $M$, in order. Set $v=M-2u$ and append the oriented pairs $(u,u+v)$ and $(v,u+v)$. This gives 32 primitive shapes. These are all possibilities because the two denominators in (2) interchange on reflection.
+\item Take pairs with repetition from this ordered list, using the later member as $(a,b)$ and earlier member as $(c,d)$. Skip two indices one. Loop over the two positive scales up to the bounds just given, skipping noncoprime scales, overlapping difference sets and cases where (3) in either direction reaches $6/19$ with either elementary bound.
+\item This leaves $26\,414$ ordered quadruples $(ga,gb,hc,hd)$. For $26\,410$ of them the finite search in \texttt{mixed\_packing.py} supplies a witness in \texttt{placements.dat}. Each row gives a period $p\le53$ and a list of starts. A code $r<p$ starts the first shape at $r$, and a code $p+r$ starts the second at $r$. In either case $0\le r<p$. For a list of length $m$, check $19m\ge6p$ and that all $3m$ resulting residues modulo $p$ are distinct. Lifting by multiples of $p$ now packs the integer line. The program \texttt{mixed\_packing.py} reenumerates the required quadruples, checks their exact coverage without duplicates, and verifies every placement. The separate program \texttt{checkpairs.py} uses the uniform bound $g,h<475$ from $e\ge3$, $b,d\le15$, $j,l\le5$, reconstructs the unordered cases and checks the occupied residues by counting.
+\end{enumerate}
+
+\textbf{Four algebraic exclusions.} The remaining quadruples are
+\[
+ (3,5,4,12),\quad(2,5,8,12),\quad(1,7,4,9),\quad(6,7,5,9).
+\]
+Reflection interchanges the first two and the last two. It suffices to treat the first and third, allowing the base $y$ to be $q$ or $q^{-1}$.
+
+For $(3,5,4,12)$ the number $x=y^4$ is irrational quadratic with other root $-1-x<0$. Put $K=\mathbb Q(x)$ and $d_0=[K(y):K]\le4$. The relative norm has absolute value $y^{d_0}$ because all $K$-conjugates have modulus $y$. Thus $y^{d_0}\in K$ as $K\subset\mathbb R$. The least positive exponent giving an element of $K$ divides $4$ and $d_0$, and is at least $d_0$ by the binomial equation. Hence $d_0\mid4$. If $d_0<4$, then $x$ is a square in $K$, impossible at its other real embedding. Therefore $y$ has degree eight over $\mathbb Q$. But $(3,5)$ gives a nonzero rational polynomial of degree five vanishing at $y$.
+
+For $(1,7,4,9)$ put $A=(y^7-1)/(y-1)$ and $B=(y^9-1)/(y^4-1)$. Both are rational and greater than one. Substitute $y^7=Ay+1-A$ into $y^9=By^4+1-B$ and divide by $y-1$. This gives
+\[
+ By^3+(B-A)y^2+(B-1)y+B-1=0 .
+\]
+The degree is two or three. In degree two there is another real conjugate, necessarily negative since $1+x+\cdots+x^6=A$ has just one positive root. In degree three the displayed cubic is a multiple of the minimal polynomial and has a negative real root by its constant and leading coefficients. In both cases let $-s$ be a negative conjugate. Then $(1+s^7)/(1+s)=A>1$ gives $s>1$, so $B=(-s^9-1)/(s^4-1)<0$, a contradiction. This completes the lemma.
+
+By (1) two shapes therefore imply $\gamma\le13/38$. A single shape gives precisely the values in (2), and the case $j=6$ gives $13/38$. This proves the exclusion and uniqueness assertions of Theorem 1.
+
+\section*{One shape at any prescribed scale}
+To prove realization, fix $d\ge2$ and a prime $p\ge2d$. Let $q$ be the positive root of
+\[
+ P(X)=X^d-p(1+X+\cdots+X^{d-1}).
+\]
+There is one such root by Descartes' rule, with $p<q<p+1$. Multiplying by $X-1$ gives $X^{d+1}-(p+1)X^d+p$, whence $\delta=q-p=1-p/q^d>1-1/p$. The polynomial is Eisenstein at $p$, with absolute norm $p$ for $q$. Some other root $z$ satisfies $s=|z|\le (p/q)^{1/(d-1)}<1$ by the product formula. Thus $q$ has no rational positive power.
+
+If $R=(q^{a+k}-1)/(q^a-1)$ is rational with $a,k\ge1$, the norm of each $q^i-1$ is a $p$-adic unit, since the resultant of $P$ and $X^i-1$ reduces modulo $p$ to $(-1)^d$. Taking norms in
+$R-1=q^a(q^k-1)/(q^a-1)$ gives $d\,v_p(R-1)=a$. In particular $d\mid a$.
+The conjugate bound and concavity of $x^{1/(d-1)}$ yield
+\[
+ q^k<R\le\frac{1+s^{a+k}}{1-s^a}<\frac{1+s^a}{1-s^a}
+ \le\frac{2}{1-s}\le\frac{2(d-1)q}{\delta}<q^2,
+\]
+since $q\delta>p-1\ge2(d-1)$. Thus $k=1$. Now $s^a>(q-1)/(q+1)$ gives
+\[
+ a<\frac{(d-1)\log((q+1)/(q-1))}{\log(q/p)}
+ <\frac{2(d-1)q}{(q-1)\delta}
+ <2(d-1)\left(\frac p{p-1}\right)^2<2d .
+\]
+Here $\log(q/p)>\delta/q$ and $(d-1)(2d/(2d-1))^2<d$. Hence $a=d$, and the polynomial identity gives $R_{d,d+1}=p+1$.
+
+For any positive integer $m$, $P(X^m)$ remains Eisenstein. For $r=q^{1/m}$ the basis $1,r,\ldots,r^{m-1}$ over $\mathbb Q(q)$ forces all three exponents of any admissible relation into the same residue class. Otherwise a class would occur only once. This proves $E_r=\{(md,m(d+1))\}$. Taking $d=3j-1$ gives $d+2=3j+1$, and taking $d=4$ gives equal gaps modulo three. Finally for any fixed target $t>1$, let $p$ grow through primes and take $m$ nearest to $\log q/\log t$. Then $q^{1/m}\to t$, proving all the density assertions.
+
+\section*{Exact counts at three eighths}
+For $(g,3g)$ or $(2g,3g)$ the two possible unit-scale triples have the same forbidden start differences $1,2,3$. In a layer of length $L$ a triple spans four sites and starts at $0,4,8,\ldots$ give the maximum $\lfloor L/4\rfloor$. Adding the $g$ layer counts gives
+\[
+ \nu(n)=gk+\max(0,r-3g),\qquad n-\nu(n)=3gk+\min(r,3g)
+\]
+for $n=4gk+r$. This proves the formula of Theorem 2.
+
+The first difference $\Delta(n)=A_q(n+1)-A_q(n)$ equals one exactly when $r<3g$ and $3gk+r$ is even. For even $g$, the ones in a block are at $0,2,\ldots,3g-2$. A gap of $g+2$ between successive ones uniquely marks each block boundary. For odd $g$ the ones are at $0,2,\ldots,3g-1$ in even blocks and $1,3,\ldots,3g-2$ in odd blocks. The two longer gaps start at $3g-1,7g-2$ modulo $8g$. These marks are separated by unequal arcs $4g-1$ and $4g+1$, so no nonidentity translation preserves them. This includes $g=1$. Since an eventual additive period induces an eventual period of the first differences, and the displayed words repeat from the start, the stated periods are minimal. Summing the differences gives the increments.
+
+\section*{Recognizing the endpoint}
+Suppose $\theta=q$ or $q^{-1}$ and $x=\theta^g$ satisfies $x^2+x=c\in\mathbb Q$, with $1+4c$ a nonsquare. Put $K=\mathbb Q(x)$, $d=[K(\theta):K]$, $e=g/d$, $y=\theta^d$. As in the first algebraic exclusion, the norm shows that $d$ is the least positive exponent with $\theta^d\in K$, so $d\mid g$ and $E_\theta=dE_y$ by grouping exponents in the relative basis. The field $\mathbb Q(y)$ equals $K$ since $y^e=x$. Its other conjugate is real and has $e$th power $-1-y^e$. Thus $e$ is odd and this conjugate is $-z$ with $z>\max(1,y)$, $z^e-y^e=1$.
+
+In this quadratic field a pair is admissible precisely when $V_a=V_b$, where $V_i=((-z)^i-1)/(y^i-1)$. Indeed this is invariance of the ratio under conjugation. The two parities have opposite signs. The even absolute values strictly increase by factoring out $|z^2-1|/|y^2-1|$ and taking weighted averages of $(z/y)^{2j}$ with weights $y^{2j}$. The odd absolute values are given by $H(t)=(z^t+1)/|y^t-1|$ at odd positive integers. For $F=\log H$,
+\[
+ F''(t)=\frac{(\log z)^2}{4\cosh^2(t\log z/2)}
+       +\frac{(\log y)^2}{4\sinh^2(t\log y/2)}>0.
+\]
+This is strictly decreasing. Hence $F'$ is strictly concave. Since $F(e)=F(3e)$, strict Jensen gives $F'(2e)>(F(3e)-F(e))/(2e)=0$. For each odd $a<2e$, find the first odd $b>a$ with $H(b)\ge H(a)$. This search terminates as $H(t)\to\infty$, and strict convexity excludes a later equality. Every comparison is algebraic. The known pair is $(e,3e)$, leaving at most $e-1$ other trials.
+
+For positive integral $c$ the numbers $\theta,y$ are algebraic integers. Then $z-y=-\operatorname{Tr}(y)$ is a positive integer, so $e>1$ would imply $z^e-y^e>(z-y)^e\ge1$. Hence $e=1$ and the endpoint is attained. For example $q=(1+\sqrt5)/2$ and its square root correspond to $c=1$ in the reciprocal orientation. By contrast, for $y=(\sqrt{85}-1)/8$ and $z=(\sqrt{85}+1)/8$ one has $z^3-y^3=1$. Here $e=3$ and the first crossings at $a=1,3,5$ are $17,9,7$, respectively. Only the middle one gives equality. These comparisons and prefix examples are checked by \texttt{endpoint.py}.
+
+\section*{Prior work}
+\href{https://doi.org/10.1007/s00574-010-0025-9}{Dubickas and Jankauskas} give three-power relations of the type used in the realization argument. The point here is to exclude every other relation. The single-shape packing value is prior work. See \href{https://doi.org/10.1216/RMJ-1986-16-2-277}{Stein}, \href{https://doi.org/10.1002/jgt.20020}{Liu and Zhu} and their \href{https://www.calstatela.edu/sites/default/files/erratumfinal.pdf}{erratum}. We use (2) directly from Frankl, Kupavskii and Sagdeev. A more general nonmixed-gap formula is reported in the \href{https://itsdavis.com/solved-conjectures/results/nonmixed-gap-packing/proof/}{unrefereed manuscript of Davis and GPT-6.2 Astra}. Its question concerns translates of a single set. Our finite comparison allows two distinct sets.
+\end{document}

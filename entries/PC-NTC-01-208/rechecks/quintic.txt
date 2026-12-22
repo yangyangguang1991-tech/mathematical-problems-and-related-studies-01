@@ -1,0 +1,6 @@
+g[104], g[729], g[1354] modulo 256: 77 66 66
+S(1) in H, modulo 256: 77 168 96
+Coefficient of q^104 in gH, modulo 256: 10
+Starting diagonals: [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1]]
+Number of translated monomials: 12
+Next bits for the four off-axis witnesses: [1, 1, 1, 1]

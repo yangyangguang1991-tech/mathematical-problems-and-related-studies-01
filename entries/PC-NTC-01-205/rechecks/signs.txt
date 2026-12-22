@@ -1,0 +1,7 @@
+Three coefficient identities through 12000
+b8(84) and b8(105): 14245727 161284907
+k, modulus, admissible primes, excluded primes, comparisons: 4 4 22 6 10538
+k, modulus, admissible primes, excluded primes, comparisons: 8 2 24 4 9441
+k, modulus, admissible primes, excluded primes, comparisons: 8 4 17 11 5030
+k, modulus, admissible primes, excluded primes, comparisons: 16 2 20 8 6759
+Prime range: 5 through 113

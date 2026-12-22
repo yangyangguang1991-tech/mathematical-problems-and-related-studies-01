@@ -1,0 +1,20 @@
+[
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-01/distinct.py"
+  },
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-01/rank.py"
+  },
+  {
+    "path": "support/prior/reproduce_he.py",
+    "engine": "python",
+    "args": [],
+    "requires": ""
+  }
+]

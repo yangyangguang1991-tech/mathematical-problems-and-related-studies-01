@@ -1,0 +1,3 @@
+Prime 2521 primitive root 17
+Durfee coefficients checked: 4980
+Product coefficients checked: 1452

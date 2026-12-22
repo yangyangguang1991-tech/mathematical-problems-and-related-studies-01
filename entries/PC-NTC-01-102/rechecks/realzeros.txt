@@ -1,0 +1,4 @@
+Triple zero [(0, 0), (0, 0), (0, 0), (1440, -1440)]
+Parity examples checked at 41 frequencies
+Even cubic factorization and odd cubic reduction verified
+Five-term factorization verified

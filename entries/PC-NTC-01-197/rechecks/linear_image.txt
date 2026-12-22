@@ -1,0 +1,11 @@
+2 30
+4 444
+8 9936
+16 75072
+3 138
+9 17523
+5 1155
+7 5292
+11 14157
+All coefficient multisets and products 123747
+Additional cases 3830

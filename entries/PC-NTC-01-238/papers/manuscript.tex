@@ -1,0 +1,113 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={The earliest starting point in Hampel's problem and A185358},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-238}{PC-NTC-01-238}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright The earliest starting point in Hampel's problem and A185358\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We extract the last exceptional self-power from the pointwise test of Grau and Oller-Marc\'en. The older sufficient bound exceeds the earliest starting point first at modulus 32 and on a set of density about 0.025004. We also obtain a uniform counting estimate for the joint distribution of both starting points.\par\medskip
+
+\section*{The least starting index}
+For $m\ge1$ put $u_m(n)=n^n\bmod m$, $n\ge1$. Define $N(m)$ to be the least $r\ge1$ such that for some $T\ge1$ we have $u_m(n+T)=u_m(n)$ for all $n\ge r$. Let $T_m$ be the least eventual period. Use zero for an empty maximum. For each $p^a\parallel m$ put
+\[
+ j_p=\left\lfloor\frac{a-1}p\right\rfloor,\qquad
+ H_p=pj_p,\qquad t_p=H_p-p\,\mathbf{1}_{j_p>0,\ p\mid j_p}.
+\]
+Set $H=\max H_p$, $t=\max t_p$. Then
+\[
+ \boxed{N(m)=1+t,\qquad T_m=\operatorname{lcm}\bigl(m,\{p-1:p\mid m\}\bigr).}
+\]
+The expression $N_H(m)=1+H$ from \href{https://doi.org/10.4064/ap-1-2-360-366}{Hampel, (14) and p. 366} is a sufficient starting index. The period in (15) is unchanged. The distinction matters for \href{https://oeis.org/A185358}{A185358} if its starting index is understood to be the earliest possible one.
+
+At $m=32$ the earlier bound is five. Every even $n\ge4$ gives zero modulo 32, including $4^4$, and the odd terms agree after a shift of 32. But $2^2=4$ disagrees with the term 32 places later. The argument below excludes any other period starting that early. Thus $N(32)=3$.
+
+\paragraph{Period and exception criterion.}
+For an eventual period $T$ and $p^a\parallel m$, take arbitrarily large multiples $n$ of $p$. Reduction modulo $p$ forces $p\mid T$. Varying the nonzero residue of $n$ then forces $p-1\mid T$ by cyclicity. At a sufficiently large $n\equiv1\bmod p^a$, periodicity implies $(1+T)^{n+T}\equiv1\bmod p^a$. The valuation of the difference from one is $v_p(T)$ by the binomial expansion, since $p\nmid n+T$. Thus $p^a\mid T$.
+
+Conversely take any $T$ divisible by the displayed least common multiple. Modulo $p^a$ the difference is $n^n(n^T-1)$. If $p\nmid n$ this vanishes by $\varphi(p^a)\mid T$. Otherwise its valuation is $n v_p(n)$. Consequently
+\[
+ u_m(n+T)\ne u_m(n)
+ \quad\Longleftrightarrow\quad
+ \exists p^a\parallel m,\quad p\mid n,\quad n v_p(n)<a .                   \tag{1}
+\]
+This is the criterion of \href{https://arxiv.org/pdf/1203.4066\#page=4}{Grau and Oller-Marc\'en, Proposition 1} for the least period, here stated for all multiples. It gives only finitely many exceptions, identical for all possible periods.
+
+\paragraph{The maximum.}
+At a given prime the largest candidate is the largest multiple $H_p$ of $p$ strictly below $a$. Zero means there is no candidate. For $p\nmid j_p$, $H_p$ has valuation one and is exceptional. If $j_p>0$ and $p\mid j_p$, then $H_p\ge p^2$ and
+\[
+ H_p v_p(H_p)\ge2H_p\ge H_p+p\ge a.
+\]
+The preceding positive multiple $H_p-p$ has valuation one and is exceptional. This proves the formula. The extra valuation arises from $v_p(kp)=1+v_p(k)$.
+
+Thus $H>t$ precisely when $H>0$ and every maximizing prime satisfies $p^2\mid H$. For a prime power this means $kp^2+1\le a\le kp^2+p$ for some $k\ge1$. The smallest possible modulus is $2^5$. Pure periodicity still fails precisely when $p^{p+1}\mid m$ for some prime, in agreement with \href{https://oeis.org/A185359}{A185359}.
+
+\section*{Density of the discrepancy}
+For $h\ge1$ let $c_p=\lceil h/p\rceil$, $e_p=\mathbf{1}_{p^2\mid h}$. The density is
+\[
+ \delta=\sum_{h\ge1}\left(
+ \prod_p(1-p^{-1-p(c_p+e_p)})
+ -\prod_p(1-p^{-1-pc_p})\right).                                          \tag{2}
+\]
+In fact $\{H=h,t<h\}$ is $\{H\le h,t<h\}$ with $\{H<h\}$ removed. In the latter event $v_p(m)\le pc_p$ at every prime. The former event also allows equality $H_p=h$ precisely if $p^2\mid h$, raising the cap by $p$. For finite prime sets multiplication of local densities follows by the Chinese remainder theorem.
+
+Truncating at $p\le B$ and $h\le J$ can change the classification only if $p^{p+1}\mid m$ for some $p>B$ or $H>J$. The latter implies $p^{J+2}\mid m$ for some $p$. Counting multiples by $\lfloor x/d\rfloor\le x/d$ bounds the error in proportion, in either direction, by
+\[
+ \sum_{n>B}n^{-B-2}+\sum_{n\ge2}n^{-J-2}
+ \le \frac2{(B+1)^{B+2}}+2^{-J-2}\left(1+\frac2{J+1}\right).
+\]
+This proves existence and (2) by taking $B$ and then $J$ to infinity. For $B=29,J=120$ the bound is less than $1.912\cdot10^{-37}$. Exact products and a separate count of residue classes give
+\[
+ 0.02500405572016220206781883569454164
+ <\delta<0.02500405572016220206781883569454165 .
+\]
+
+\section*{A uniform estimate}
+For any subset $A$ of pairs of nonnegative integers there is a density $\delta_A$ such that, uniformly in $A$,
+\[
+ \#\{m\le x:(H,t)\in A\}=x\delta_A+
+ O\left(\exp\left(C\frac{\sqrt{\log x}}{\log\log x}\right)\right)
+ \qquad(x\longrightarrow\infty) .                                         \tag{3}
+\]
+In particular (3) applies to the discrepancy, to an exact size of the excess, or to any joint threshold.
+
+Put $f(m)=\mathbf1_{(H,t)\in A}$ and $g=\mu*f$, using Dirichlet convolution. The mixed finite difference $g(n)$ has absolute value at most $2^{\omega(n)}$. It vanishes unless every positive prime exponent of $n$ has the form $pj+1$ with $j\ge1$ at the corresponding prime $p$, because only then can decreasing it by one change the local pair. Thus
+\[
+ \sum_{n\ge1}\frac{|g(n)|}{n^\sigma}
+ \le \prod_p\left(1+\frac{2p^{-\sigma}}{p^{\sigma p}-1}\right)
+ \quad(\sigma>0).
+\]
+For small $\sigma$ set $L=\log(1/\sigma)$, $Y=1/(\sigma L)$. We bound the logarithm by $O(Y/L)$. Primes up to $\sqrt Y$ contribute $O(\sqrt Y L)$ using $e^v-1\ge v$. For $\sqrt Y<p\le Y$, $\log p\gg L$. On $Y/2^{j+1}<p\le Y/2^j$ the logarithm of one factor is $O(1+j)$, with $O(Y2^{-j}/L)$ primes by Chebyshev's bound. On $2^jY<p\le2^{j+1}Y$, $j\ge0$, it is $O(\exp(-c2^j))$, with $O(2^jY/L)$ primes. Summing proves the estimate.
+
+Take $\delta_A=\sum_{n\ge1}g(n)/n$. In $\sum_{n\le x}g(n)\lfloor x/n\rfloor$ both the rounding error and the omitted tail of the main term are bounded by $x^\sigma\sum |g(n)|n^{-\sigma}$ for $0<\sigma<1$. Choose $\sigma=1/(\sqrt{\log x}\log\log x)$ to obtain (3).
+
+\paragraph{Data.}
+The \href{https://oeis.org/A185358/b185358.txt}{table by G. C. Greubel} associated with revision 30 uses the sufficient bound. Of the first 5000 values, 124 change for the least start, including 32 and 64 in the displayed prefix. The accompanying code computes the bounds in (2), checks three shifts directly through modulus 8192 and finds 25004 discrepancies through one million. These finite counts play no role in (3).
+\end{document}

@@ -1,0 +1,203 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Conjecture 12 of Du and Tang and a sharp lifting bound},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-204}{PC-NTC-01-204}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Conjecture 12 of Du and Tang and a sharp lifting bound\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For 4-regular partitions the largest possible starting modulus is determined by finitely many coefficients of a partition product. We prove the lift for every even exponent, determine its scalar, and identify the progressions where the vanishing bound is sharp. A single operator argument also handles two related products.\par\medskip
+
+\section*{The question and the assertion}
+Let $b_4(n)$ count partitions into parts not divisible by four, with $b_4(0)=1$ and zero at nonintegral arguments. Fix a prime $p\ge5$. Suppose for some $h\ge1$ and integer $c$,
+\[
+ b_4(pn+(p^2-1)/8)\equiv c\,b_4(n/p)\pmod{2^h}
+                       \qquad(n\ge0).                                  \tag{1}
+\]
+Let $E=2L$, $L\ge1$, and $K=h+v_2(L)$. Then for $n\ge0$ and $1\le i<p$,
+\begin{align*}
+ b_4\left(p^E n+(p^E-1)/8\right)&\equiv C_L b_4(n)\pmod{2^K},\\
+ b_4\left(p^E n+((8i+p)p^{E-1}-1)/8\right)&\equiv0\pmod{2^K},\\
+ C_L&=(-p^{-1})^L\left(1-\binom L2(1+p\,b_4((p^2-1)/8))\right).
+\end{align*}
+The inverse here is the inverse of $p$ modulo $2^K$. For $E=2^\alpha$ these are (39)--(40) of \href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v31i3p32/pdf\#page=14}{Du and Tang, Conjecture 12}. We use the nonzero classes for the unspecified $i$ in (40), as in their earlier vanishing congruences. Setting $i=0$ would contradict the first formula at zero. We do not need the additional hypothesis of failure with the same scalar at the next modulus.
+
+The largest possible $h$ when $c$ may vary is the integer $k$ below for $d=8$. At this choice the vanishing bound is sharp infinitely often, with a separate criterion for each $i$ at the end of the paper. The assertions follow from the first row of the lemma by taking $m=8n+1$ and $u=8pn+8i+p$. Reducing the resulting congruences gives every smaller admissible $h$.
+
+The base families and fixed-modulus iterations appear in \href{https://doi.org/10.37236/11919}{Du and Tang, Theorem 1, Table 1 and Theorem 3}. The \href{https://doi.org/10.1007/s13398-025-01726-z}{abstract of Jie, Sang and Yao} reports proofs of three self-similarity conjectures for $b_4,b_8,b_{16}$. The abstract does not specify whether they include the variable modulus in (39)--(40). See \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-205}{entry 205} for the sign question. The lemma is also included in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-215}{entry 215} for pairs. The third row supplies the distinct-part argument used for \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-208}{entry 208}.
+
+\section*{A common lifting lemma}
+Here is the full proof for three closely related products. We include the shared argument so that the applications can be read separately. Let $q=e^{2\pi iz}$ and $\eta(z)=q^{1/24}\prod_{j\ge1}(1-q^j)$. Use any one row of the table
+\[
+\begin{array}{c|ccccl}
+ d&R&b&\lambda&\chi(\ell)&\text{function}\\ \hline
+ 8&4&1&1&1&\text{4-regular partitions}\\
+ 12&2&2&1&1&\text{ordered pairs of distinct-part partitions}\\
+ 24&2&1&1/2&(2/\ell)&\text{distinct-part partitions}
+\end{array}
+\]
+and set
+\[
+ F(z)=\left(\frac{\eta(Rdz)}{\eta(dz)}\right)^b
+     =qB(q^d)=\sum_{m\ge1}a(m)q^m,\qquad B(x)=\prod_{j\ge1}\left(\frac{1-x^{Rj}}{1-x^j}\right)^b.
+\]
+Take $a(m)=0$ away from the positive integers. All operator primes $\ell$ are coprime to $d$. For the prime $p$ in the assertion take $p\ge5$, with $p\equiv5\bmod24$ required only in the last row. Put
+\[
+ D=\chi(p)/p,\quad v=v_2,\quad u_j=[q^p]F^j,\qquad
+ k=\min_{\substack{1\le j\le p\\j\equiv p\bmod d}}\{\lambda(j-1)+v(u_j)\},
+ \qquad v(0)=+\infty .
+\]
+
+\paragraph{Lemma.}
+For $h\ge1$, the congruence $a(p(p+dn))\equiv c\,a(1+dn/p)\pmod{2^h}$ for all $n\ge0$ holds precisely when $h\le k$ and $c\equiv-D\pmod{2^h}$. Moreover $k\ge1$. For any $L\ge1$ put $A=v(L)$, $K=k+A$ and $\delta=a(p^2)+D$. For all positive $m,u$ with $p\nmid u$,
+\begin{align*}
+ a(p^{2L}m)&\equiv C_L a(m),\qquad
+ C_L=(-D)^L\left(1-\binom L2\delta/D\right)\pmod{2^K},\\
+ a(p^{2L-1}u)&\equiv0\pmod{2^K}.                                      \tag{L}
+\end{align*}
+For each $p,L$ the last valuation is exactly $K$ at infinitely many $u$ prime to $p$.
+
+\paragraph{1. The polynomial action.}
+Write $U_\ell$ for coefficient extraction at multiples of $\ell$, $V_\ell f(q)=f(q^\ell)$ and $T_\ell=U_\ell+\chi(\ell)V_\ell/\ell$. For $s>0$ prime to $d$ we need
+\[
+ T_\ell F^s=\sum_{\substack{1\le j\le\ell s\\j\equiv\ell s\bmod d}}b_{js}F^j,
+ \quad v(b_{js})\ge\max(0,\lambda(j-s)),\qquad
+ b_{\ell s,s}=2^{\lambda(\ell-1)s}/\ell .                              \tag{P}
+\]
+The \href{https://math.jhu.edu/~savitt/papers/pdfs/newman.pdf}{eta quotient criterion} gives level $N=Rd^2$ and character $\chi$ for $F$. The two sums in the criterion are $bd(R-1)=24$ and $-24$, and the character parameter is $R^b$. In particular odd powers have this same character. Write $y=dz$, $f(y)=(\eta(Ry)/\eta(y))^b$ and $W_c y=-1/(cy)$. Then $f(W_R y)=2^{-\lambda}/f(y)$. The eta criterion also gives the modular function $f^d$ on $X_0(R)$, with a simple zero at infinity and a simple pole at zero. It is a unit on the upper half-plane. For $R=4$ the only other cusp is $1/2$, where the order is zero by the divisor degree. A meromorphic function with a unique simple pole gives a coordinate on the compact curve, so all functions with poles confined to zero are polynomials in this coordinate. Compare \href{https://arxiv.org/abs/math/0611041}{Maier's eta coordinates}.
+
+For $H=F^{\pm s}$ the Fourier definition yields
+\[
+        (T_\ell H)\circ W_N=\chi(\ell)T_\ell(H\circ W_N).
+\]
+Indeed in the average of $H((W_Nz+i)/\ell)$, the branch $i=0$ exchanges with the dilation. For $1\le i<\ell$ choose $i'$ with $1+Nii'\equiv0\bmod\ell$. The matrix
+$\left(\begin{smallmatrix}(1+Nii')/\ell&i\\ Ni'&\ell\end{smallmatrix}\right)$
+sends $W_N((z+i')/\ell)$ to $(W_Nz+i)/\ell$ and contributes the character $\chi(\ell)$.
+
+For $G(y)=(T_\ell F^s)(y/d)$ the translation $y\mapsto y+1$ gives multiplier $\zeta_d^{\ell s}$ where $\zeta_d=e^{2\pi i/d}$, since $\ell^2\equiv1\bmod d$. For $G\circ W_R$ the multiplier is its inverse by the preceding identity. The same two multipliers hold for $f^r$ with $1\le r<d$, $r\equiv\ell s\bmod d$. Thus $G/f^r$ is invariant under translation and its Fricke conjugate, generating $\Gamma_0(R)$ together with $-I$. To see generation, reduce the first column $(a,Rc)$ by $a\mapsto a+jRc$ and $c\mapsto c+ja$. First reduce $|c|$ to at most $|a|/2$, strictly less since $a$ is odd. If $c\ne0$, reduce $|a|$ to at most $R|c|/2<|a|$. Repetition yields an upper triangular matrix.
+
+The quotient is regular at infinity by its support. At $1/2$ when present, all branches $\ell y$ and $(y+di)/\ell$ preserve a reduced denominator with exactly one factor of two, so each branch stays bounded at that cusp. The quotient is meromorphic at the cusps since each branch has a Laurent expansion in a fractional local parameter. It is therefore a polynomial in $f^d$. Comparing successively from the lowest powers of $q$ gives $2$-integral coefficients since $F^j=q^j+\cdots$. Applying the Fricke identity gives
+\[
+        T_\ell F^{-s}=\chi(\ell)\sum_j 2^{\lambda(s-j)}b_{js}F^{-j}.
+\]
+The leading term on the left is $\chi(\ell)q^{-\ell s}/\ell$. Triangular comparison of negative powers proves (P).
+
+\paragraph{2. The first column and the initial modulus.}
+Write $T=T_p$ and $h(q)=1/F(q)$. Define $\Phi_i$ by
+\[
+ \sum_{i\ge1}\Phi_i(Y)q^i/i=-\log(q(h(q)-Y)).
+\]
+The constant term of $\Phi_p(Y)$ vanishes since $q h(q)$ has only powers divisible by $d$. The coefficient of $Y^j$ is $p u_j/j$ for $j>0$. Substituting $Y=h(t)$ gives $\Phi_p(h(t))=t^{-p}+O(t)$, since $q(h(q)-h(t))/(1-q/t)$ lies in $1+qt\,\mathbb Z[[q,t]]$ by differencing each monomial. By (P) and Fricke inversion $p\chi(p)Th$ is a polynomial in $h$ with the same principal part and zero polynomial constant term. They coincide by triangularity. Therefore
+\[
+ TF=\sum_j 2^{\lambda(j-1)}u_jF^j/j,\qquad
+ \delta=[q]T^2F=\sum_j2^{\lambda(j-1)}u_j^2/j.                         \tag{F}
+\]
+For a polynomial in positive powers of $F$, the least coefficient valuation is the same in the $F$ and $q$ expansions by triangularity. In particular $k=v(TF)$ in this sense.
+
+Modulo two, $F$ becomes $C=\sum_{r>0,\,(r,d)=1}q^{r^2}$ by Jacobi's cube identity for $d=8$ and Euler's pentagonal identity for the other two rows. In the first row $C=\Delta\bmod2$. We use that every $T_\ell$ strictly lowers degree on polynomials in $C$ with exponents prime to $d$, allowing zero output. For $d=8$ see \href{https://arxiv.org/pdf/1204.1036\#page=2}{Nicolas and Serre, Section 2}. For $d=12,24$ see \href{https://arxiv.org/pdf/1508.07523\#page=5}{Monsky, Theorem 2.17} and \href{https://arxiv.org/pdf/1508.07523\#page=20}{the end of Section 5}. The former gives degree nonincrease and the latter local nilpotence, so the diagonal of every finite triangular restriction vanishes. The coefficient formula modulo two is $U_\ell+V_\ell$. Thus $T_\ell C=0$, giving $k\ge1$.
+
+The initial assertion is equivalent to
+\[
+             TF\equiv(c+D)V_pF+R_0(q)\pmod{2^h}
+\]
+for some polynomial supported on $0<m<p$, since only $m\equiv p\bmod d$ occur and the assertion starts at $m=p$. Modulo two an identity $P(C)=b_0 V_pC+R_0$ of this kind forces $R_0=0$. Indeed a power of $T_\ell$, $\ell\ne p$, annihilates both infinite series, whereas each application multiplies the degree of a nonzero positive-power polynomial in $q$ by $\ell$. Also $b_0=0$, since $T_p^i V_p C$ has highest translate $V_p^{i+1}C$ with coefficient one by $U_p V_p=I$, and distinct translates have different leading powers. Thus $TF$ has even polynomial coefficients. Divide the congruence by two and repeat to prove the necessity. Sufficiency follows from (F).
+
+\paragraph{3. Bounds for iterates.}
+Factor any $s$ prime to $d$ into primes and apply their $T_\ell$ successively to $F$. By (P) the top term is $2^{\lambda(s-1)}F^s/s$, and each lower $F^j$ coefficient is divisible by $2^{\lambda(j-1)}$ by telescoping. Triangular elimination expresses $2^{\lambda(s-1)}F^s$ as a $2$-integral combination of these products of operators applied to $F$, including the empty product. As the operators commute and preserve integrality,
+\[
+ v([F^j]TF^s)\ge\max(0,\lambda(j-s),k-\lambda(s-1)).
+\]
+For $d=24$ all degrees reachable from $F$ by $T$ are $1,5\bmod24$, since multiplication by $p$ interchanges the two classes. On reachable indices put $h_j=\lambda(j-1)/2$ and $e_j=2^{h_j}F^j$. The $h_j$ are distinct integers. The matrix entry in row $j$ and column $s$ of $T$ in this basis has valuation at least
+\[
+                  \max(1,|h_j-h_s|,k-h_j-h_s).
+\]
+The diagonal bound uses degree decrease modulo two. In a product of $m\ge2$ entries starting at $F$, the first edge to height $x$ costs at least $\max(x,k-x)$. The final edge from height $y$ to $z$, with the conversion back to ordinary powers costing $z$, contributes at least $\max(y,k-y)$. Each intermediate edge costs at least one. Thus
+\[
+                    v(T^m F)\ge k+m-2.                                 \tag{I}
+\]
+
+Put $G=TF/2^k$, $g=\bar G\bmod2$. The degree of $g$ in $C$ is at most $1+k/\lambda$ by (F), and $T C^s=0$ for $\lambda(s-1)<k$. If $s=1+k/\lambda$ occurs, then $T_\ell T C^s=T T_\ell C^s=0$ for every good prime by strict degree decrease. On series supported at indices coprime to $d$ the common kernel consists of multiples of $C$, since $a(\ell n)=a(n/\ell)$ removes square factors and kills nonsquares. Comparing the coefficient at one proves
+\[
+                  T^2F\equiv\delta F\pmod{2^{k+1}}.                    \tag{I'}
+\]
+
+\paragraph{4. Even powers and the next digit.}
+Let $P_0=1$, $P_1=X$, $P_{i+1}=XP_i-DP_{i-1}$. The recurrence gives
+$[q^u]P_i(T)F=a(p^i u)$ for $p\nmid u$ by induction, or by the coefficient formula
+$\sum_{p^b\mid(p^i,m)}D^b a(p^i m/p^{2b})$ at $q^m$. For $0\le j<L$,
+\begin{align*}
+ [X^{2j+1}]P_{2L-1}&=(-D)^{L-1-j}\binom{L+j}{2j+1},\\
+ [X^{2j}]P_{2L-2}&=(-D)^{L-1-j}\binom{L-1+j}{2j}.
+\end{align*}
+For $j<2^A$ the binomial valuations are $A-s_2(j)$ and, for $j>0$, $A-s_2(j)-v(j)$, where $s_2$ denotes binary digit sum. Use $L\prod_{i=1}^j(L^2-i^2)/(2j+1)!$ for the first and multiply by $(2j+1)/(L+j)$ for the second. Here $v(L\pm i)=v(i)$.
+
+By (I), odd terms with $j\ge2$ have valuation strictly above $K$ and even terms with $j\ge2$ have valuation at least $K$, using $2j-1>s_2(j)$ and $2j-2\ge s_2(j)+v(j)=1+s_2(j-1)$. For $j\ge2^A$ use $2j-1>A$ and $2j-2\ge A$ without a binomial gain. The $j=1$ terms use (I) and (I'). Consequently
+\[
+ P_{2L-1}(T)F\equiv0,\qquad -DP_{2L-2}(T)F\equiv C_L F\pmod{2^K}.
+\]
+For $L=1$ the second polynomial is constant. The recurrence gives $P_{2L+i}(T)F\equiv C_L P_i(T)F$ for all $i\ge0$, proving (L) after writing $m=p^i u$.
+
+Modulo two the normalized obstruction is
+\[
+ H_L=\overline{2^{-K}P_{2L-1}(T)F}
+     =g+\mathbf1_{A>0}\,\overline{T^2G/2}.
+\]
+Indeed the linear coefficient has valuation $A$ and the cubic coefficient has valuation $A-1$ for $A>0$. For $A=0$ the cubic term vanishes after normalization by (I). Put $J=\deg_C g$ and write $G=U+2V$ with $U$ the lift of $g$ using zero and one coefficients. We have $\deg_C\bar V\le1+(k+1)/\lambda$. For the first two rows $T$ lowers odd degree by at least two, so $T^2\bar V=0$. For the last row $k=2$ as verified below, and the reachable degrees at most seven are one and five, also killed by $T^2$. For $s\le J$ occurring in $U$ and $j\ge J$, the coefficient of $F^j$ in $T^2 F^s$ has valuation at least $2+h_j-h_s\ge2$ by the scaled matrix bound. Therefore $H_L$ has degree exactly $J$ and is nonzero.
+
+\paragraph{5. Witnesses.}
+In the first two rows when $p>d$ take $j=p-d$ in (F). We have $u_j=j$ or $2j$, respectively, so $J\le k+1<p$. The lowest exponent in $H_L$ gives some $u<p$ with $[q^u]H_L=1$. For $p<d$, support modulo $d$ and $J\le p$ force $H_L=C^p$. Take $u=p+8$ in the first row or $p+24$ in the second, using the next square after one. These are prime to $p$. To repeat a witness take a good prime $\ell\nmid pu$. On the finite space of allowed powers up to degree $J$ the block matrix $\left(\begin{smallmatrix}T_\ell&I\\ I&0\end{smallmatrix}\right)$ over $\mathbb F_2$ has finite order $b_0$. The recurrence at $\ell$ then gives $[q^{u\ell^{ib_0}}]H_L=[q^u]H_L$ for every $i\ge1$.
+
+For the third row $u_5$ is odd. Indeed $[q^p]C^5$ counts positive solutions of $p=x^2+4y^2$ with $(xy,6)=1$ modulo two. The unique positive representation follows from the two-square theorem, with both variables odd by reduction modulo eight and prime to three since $p\equiv2\bmod3$. Thus $k=2$, $g=H_L=C^5$ by the degree and support. Dirichlet's theorem supplies infinitely many primes $u\equiv5\bmod24$ in any prescribed nonzero class modulo $p$, and $[q^u]C^5=1$ by the same argument. Also $\delta/4$ is odd by (F). For $L$ odd $C_L\equiv1\bmod4$. For even $L$, $p^{-L}\equiv1\bmod 2^{A+2}$ by successive squaring and the scalar correction has valuation $A+1$, so $C_L\equiv1+2^{A+1}\bmod2^{A+2}$. This completes the lemma.
+
+\section*{Evaluation and sharpness for 4-regular partitions}
+Here $d=8$. Formula (F) shows that $\epsilon=2^{-k}\delta\bmod2$ equals one precisely when $j=k+1$ is admissible and $u_j$ is odd. Indeed squaring the even $u_j$ gains at least one further digit. Thus $C_L\equiv(-p^{-1})^L$ for odd $L$ and $C_L\equiv p^{-L}+2^{K-1}\epsilon$ for even $L$, modulo $2^K$ with $K=k+v_2(L)$.
+
+For $p\equiv1,3,5\bmod8$, the pair $(k,\epsilon)$ is respectively $(1,0),(2,1),(4,1)$. In the first case Jacobi products give
+\[
+ B(x)=\frac{\sum_{a\ge0}x^{a(a+1)/2}}{\sum_{b\in\mathbb Z}(-1)^b x^{2b^2}}.
+\]
+The denominator inverse modulo four is $1+2\sum_{b\ge1}x^{2b^2}$. Thus $u_1\equiv2\bmod4$ by the unique representation of $p$ by an odd square and a nonzero square divisible by 16. In the other two cases $[q^p]C^3$ and $[q^p]C^5$ count modulo two the positive odd solutions of $p=x^2+2y^2$ and $p=x^2+4y^2$, respectively. Each count is one by splitting and unique factorization in the norm-Euclidean rings $\mathbb Z[\sqrt{-2}]$ and $\mathbb Z[i]$, with parity forced modulo eight.
+
+For $p\equiv7\bmod8$, we have $k\ge6$ with equality precisely at $p\equiv7\bmod16$ by the action on $\Delta^7$ in \href{https://arxiv.org/pdf/1204.1036\#page=3}{Nicolas and Serre, Section 2}. For example, (F) gives $k=6,8,7,11$ at $p=7,31,47,127$. When $L=2^{\alpha-1}$ and $\alpha\ge2$ the two small-prime scalars are
+\[
+ C_L\equiv1+3\cdot2^{\alpha+1}\pmod{2^{\alpha+3}}\ (p=5),\qquad
+ C_L\equiv1+2^{\alpha+2}\pmod{2^{\alpha+5}}\ (p=7).
+\]
+Indeed the values at $\alpha=2$ are $25,17$. The preceding expression for $C_L$ gives $C_{2L}\equiv C_L^2\bmod2^{K+1}$, proving the formulas by induction.
+
+\paragraph{Individual classes.}
+For $p\equiv1\bmod8$, the degree bound gives $H_L=\Delta\bmod2$. Equality of the valuation with $K$ occurs precisely when $8pn+8i+p$ is a square. There are none for $8i$ a nonsquare modulo $p$. Otherwise the two odd root classes modulo $2p$ give
+$\sqrt{8pX+8i+p}/p+O_p(1)$ such $n$ in $[0,X]$.
+
+For the other classes $H_L$ is supported on $p\bmod8$ and cannot be $\Delta$. Write $X=T_3,Y=T_5$ modulo two. By \href{https://arxiv.org/pdf/1204.1039\#page=4}{Nicolas and Serre, Sections 6--7}, their common kernel on odd powers is spanned by $\Delta$. Repeatedly choose a nonzero image, decreasing degree, until $X^aY^b H_L=\Delta$, with $a+b>0$. For primes $3,5\bmod8$ the corresponding operators are $X,Y$ respectively times units of $\mathbb F_2[[X,Y]]$. These units act as the identity on $\Delta$. Choose $a,b$ distinct primes in those classes, all distinct from $p$. Their product $u$ satisfies $[q^u]H_L=1$ by taking the coefficient at one after applying the product of operators. Fix all but the last prime and use the Chinese remainder theorem and Dirichlet's theorem to arrange $u\equiv8i\bmod p$ in infinitely many ways. All sufficiently large such $u$ have the required form $8pn+8i+p$.
+
+\paragraph{Checks.}
+The computational supplement for entry 204 uses the logarithmic derivative of $B$ and a separate computation from the partition product. When checking iterates modulo $2^b$, terms with $j>b$ can be discarded in the first two rows, since the reachable polynomials from $F$ have $F^j$ coefficients divisible by $2^{j-1}$ by (P), and subsequent operators preserve coefficientwise divisibility. These checks do not replace the operator proof.
+\end{document}

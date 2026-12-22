@@ -1,0 +1,109 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Four congruences from Tang's 2024 work},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-208}{PC-NTC-01-208}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Four congruences from Tang's 2024 work\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We give all-level proofs for distinct-part partitions and one-shell totally symmetric plane partitions. In the one-shell case we compute the first omitted binary digit of both extracted series for every positive multiple of four in the exponent. Fixed indices witness sharpness in each of the four vanishing progressions.\par\medskip
+
+\section*{1. Formulation}
+Let $Q(n)$ count partitions into distinct parts. Let $f(n)$ count one-shell totally symmetric plane partitions, with the normalization of \href{https://www.d.umn.edu/~jsellers/1shellTSPP_arithmetic_properties_bullaustms_final.pdf}{Hirschhorn and Sellers}. Write $v=v_2$. Take $L\ge1$, $E=4L$, $K=3+v(L)$. For $n\ge0$ and $1\le i\le4$ we have, modulo $2^K$,
+\begin{align*}
+ Q\left(5^E n+(5^E-1)/24\right)&\equiv(1+E)Q(n),                              \tag{1}\\
+ Q\left(5^E n+((24i+5)5^{E-1}-1)/24\right)&\equiv0,                            \tag{2}\\
+ f\left(5^E(6n+1)\right)&\equiv(1+E)f(6n+1),                                 \tag{3}\\
+ f\left(6\cdot5^E n+(6i+5)5^{E-1}\right)&\equiv0.                             \tag{4}
+\end{align*}
+The choice $L=2^{\alpha-1}$ gives the four congruences associated with \href{https://www.mathjournals.org/jrms/2024-039-002/2024-039-002-005.html}{D. Tang, J. Ramanujan Math. Soc. 39 (2024), 171--185}. We follow the formulation attributed to \href{https://api.zbmath.org/v1/document/7922355}{D. Q. J. Dou, Zbl 1562.11167}, which reports the first seven levels. The journal abstract confirms the two families. Comparison with the full journal text remains outstanding, so no conjecture numbering is assigned here.
+
+For (1) and (2) use the accompanying paper \emph{Conjecture 12 of Du and Tang and a sharp lifting bound}, also available as \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-204}{entry 204}. In its common lemma use the third row with prime five and half-exponent $2L$. The scalar is $1+2^{2+v(L)}\equiv1+4L\bmod2^K$. The indices in (2) correspond to $u=120n+24i+5$ in that lemma. Its prime witnesses give exact valuation $K$ infinitely often in each class, since one may prescribe $u\equiv24i\bmod5$.
+
+\section*{2. Extraction for the one-shell series}
+Write $F_d=\prod_{j\ge1}(1-q^{dj})$. Hirschhorn and Sellers give
+\[
+ g(q)=\sum_{n\ge0}g_nq^n=F_2^3/F_1^2,\qquad g_n=f(6n+1).
+\]
+The operators and polynomial identities below are those of \href{https://arxiv.org/pdf/1802.04344\#page=8}{S. Chern, Theorems 2.1--2.2}, used there for powers of five. Put
+\[
+ \xi=q^{-4}g(q)/g(q^{25}),\qquad X=\frac{F_2^2F_5^4}{F_1^4F_{10}^2},
+ \qquad H=\frac{X-1}{4}=\frac{qF_2F_{10}^3}{F_1^3F_5}
+\]
+by Chern's (2.14)--(2.15). Let $A(\sum a_nq^n)=\sum a_{5n}q^n$, $B(w)=A(\xi w)$ and $P=AB$. These operators preserve $\mathbb Z[X]$. Directly
+$P(w)=g(q)^{-1}\sum_n [q^{25n+4}](gw)\,q^n$, since no negative multiple of 25 occurs. Induction gives
+\begin{align*}
+ \sum_{n\ge0}g_{5^{2h}n+(5^{2h}-1)/6}q^n&=g(q)P^h1,\\
+ \sum_{n\ge0}g_{5^{2h-1}n+(5^{2h}-1)/6}q^n&=g(q^5)BP^{h-1}1
+                       \qquad(h\ge1).
+\end{align*}
+For the second formula apply $B$ to $P^{h-1}1$, extracting the terms with index $5n+4$ after multiplication by $g$.
+
+\paragraph{The extra digit.}
+We prove that for $h=2L$ the two polynomial factors $P^{2L}1$ and $BP^{2L-1}1$ have the same Fourier expansion modulo $2^{K+1}$, namely
+\[
+                     (1+4L)+2^K(1+H).                                   \tag{5}
+\]
+This yields (3) at every coefficient of the first series. In the second take $5n+i$, so that the scalar term times $g(q^5)$ contributes zero and the argument of $f$ becomes the one in (4). For (3) the error divided by $2^K$ at $n=0$ is odd. For (4) it is odd at $n=0,0,1,0$ for $i=1,2,3,4$, respectively. Indeed the coefficients of $g(q^5)H$ at $1,2,8,4$ are odd since $g_1=2$ and $H$ starts with
+$q+3q^2+8q^3+19q^4+41q^5+84q^6+164q^7+307q^8$.
+This proves sharpness for every $L$.
+
+\section*{3. An integral polynomial module}
+Write $Y=X-1=4H$ and $e_j=(2H)^j$. Put $\mathcal L=\bigoplus_{j\ge0}\mathbb Z_{(2)}e_j$. For $C=A$ or $B$, write $C(Y^j)=\sum_i c_{ji}Y^i$ with integral coefficients by Chern. Its Fourier coefficients are divisible by $4^j$ by extraction, also for $B$ since $\xi$ is integral. The parameter $H=q+O(q^2)$ has an integral compositional inverse, so $4^ic_{ji}$ is divisible by $4^j$. Hence the entry $2^{i-j}c_{ji}$ in the $e$ basis is divisible by $2^{|i-j|}$.
+
+To compute the diagonal, Chern's quintic in the proof of Theorem 2.1 for $Z=X(\zeta_5^r q^{1/5})$ reduces modulo two to
+\[
+ Z^5+(X+X^3+X^5)Z^4+(X^2+X^4)Z^3+(X+X^3)Z^2+X^2Z+X=0 .
+\]
+Substitute $Z=1+V$, $X=1+Y$. There are no terms of total degree below five, and the component of degree five is $\sum_{i=0}^5 V^iY^{5-i}$. For $j\ge5$, multiply by $V^{j-5}$, average over the five roots, and take the coefficient of $Y^j$. For $B$ weight each term before averaging by the corresponding conjugate of $\xi$. These averages implement the coefficient filters, since five is odd. The weighted averages of powers of $V$ are integral polynomials in $Y$, so the operation may equally be performed before reduction. In characteristic two $C(Y^a)$ starts in degree at least $a$ by the preceding divisibility. Hence the higher terms contribute nothing and the diagonal $d_j=c_{jj}\bmod2$ satisfies
+\[
+            d_j=d_{j-1}+d_{j-2}+d_{j-3}+d_{j-4}+d_{j-5}.
+\]
+For both operators $d_0,\ldots,d_4$ are all one. To verify them, compute $[H^j]C(H^j)$ for $j\le4$ by removing successive multiples of $1,H,\ldots,H^j$ in ascending degree. Only degrees through 24 of $H$ and $q^4\xi$ are needed since $5j+4\le24$. This also follows from Chern's (2.1)--(2.10). The recurrence proves $A\equiv B\equiv I\bmod2$ on $\mathcal L$.
+
+\section*{4. Lifting and evaluation}
+We have $P\equiv I\bmod2$, so $S=P^2=I+4D$ for an integral endomorphism $D$ of $\mathcal L$. A single vector and one more constant coefficient determine (5). Indeed
+\[
+                    D1\equiv1+e_1\pmod{2\mathcal L},\qquad
+               [q^0]D1\equiv3\pmod4,\qquad [q^0]D^2 1\equiv0\pmod2.     \tag{6}
+\]
+Here are the small computations. The first coefficients of $g$ are $1,2,2$, and $g_{104},g_{729},g_{1354}$ reduce modulo 256 to $77,66,66$. Divide the corresponding extracted series by $g$ to obtain $77,168,88$ modulo 256. In the $H$ parameter these become $77,168,96$. Since $S1\in\mathbb Z[Y]$, its $e_j$ coefficients for $j\ge3$ are multiples of eight. Thus $S1\equiv5+4e_1\bmod8\mathcal L$, with constant term $77\bmod256$. This gives the first two statements. For the third, $[q^0]S(e_1)=2[q^{104}]gH$ by the formula for $P$ applied twice. The latter product has coefficient $10\bmod256$ at 104. Hence $[q^0]D(e_1)$ is odd, proving (6). All product computations use factors of degree at most the requested index. For a numerator $1-q^s$ subtract the coefficient $s$ positions earlier in decreasing degree order. For its inverse add in increasing order, starting from the constant polynomial one.
+
+Write $a=v(L)$. The expansion of $S^L1$ through the quadratic term gives
+\[
+ S^L1=1+4L D1+16\binom L2 D^2 1\pmod{2^{a+4}\mathcal L}.
+\]
+Indeed for $j\ge3$, $2j+a-v(j)\ge a+4$. The quadratic coefficient is divisible by $2^{a+3}$, and $D^2 1$ has even Fourier coefficients by (6), since $e_j$ is even for $j>0$. Also $D1\equiv3+2H\bmod4$ in Fourier coefficients. This yields (5) for $S^L1$.
+
+For $b=BP^{2L-1}1$ we have $Ab=S^L1$ and $A1=1$. The relation $A\equiv I\bmod2$ implies $Aw\in2^r\mathcal L$ only if $w\in2^r\mathcal L$, by successive division. Applying it to $w=b-(1+4L)$ gives $w\in2^{a+2}\mathcal L$ and $w/2^{a+2}\equiv e_1\bmod2\mathcal L$. Moreover $A$ preserves the constant coefficient exactly. Thus the constant term of $w$ equals that of $Aw$, the $e_1$ term contributes $2^{a+3}H$ modulo $2^{a+4}$, and the other positive degrees contribute zero. This proves (5) for the second factor as well.
+
+\paragraph{Related method.}
+\href{https://arxiv.org/pdf/2505.01344\#page=2}{Garvan and Morrow, Example 1.2} give a related recurrence modulo $2^{12}$ for the same product coefficients. The argument above uses Chern's identities over the integers and therefore has no fixed cap on the modulus.
+\end{document}

@@ -1,0 +1,122 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Colored partitions and overpartitions},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-203}{PC-NTC-01-203}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Colored partitions and overpartitions\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We extend a threshold identity for overpartitions to a variable number of colors. A local limit estimate gives the leading term with any fixed number of missing integers and positive real weight per distinct size.\par\medskip
+
+\section*{An identity for the first copy of each size}
+For an integer $a\ge1$ give each size present a choice of $a$ states for its first copy. One state is ordinary and the other $a-1$ are marked. Subsequent copies are ordinary. There are $a^D$ states of a partition with $D$ distinct sizes. The cases $a=1,2$ are ordinary partitions and overpartitions respectively.
+
+Sum over all states of partitions of $n$. Let $T_a$ count all parts, and $H_{a,j}$ count all ordinary copies of size $j$. For a positive integer $k$, let $U_{a,k}$ count, in each state, integers from one through the largest part whose total multiplicity is less than $k$. Absent sizes count. The statistic counts integers without weighting them by their value. For the empty partition all three statistics are zero. Then
+\[
+ U_{a,k}(n)=T_a(n)-a\sum_{j=k}^n (1-a)^{j-k}H_{a,j}(n). \tag{1}
+\]
+An empty sum vanishes and $0^0=1$. For example at $a=3,n=3,k=2$ the partitions $3,2+1,1+1+1$ have $3,9,3$ states. Equation (1) reads $27=30-3(3-2\cdot1)$.
+
+\paragraph{Proof.}
+Ferrers conjugation preserves the number of corners, so the total of the largest parts equals $T_a$. We must subtract one for each size with at least $k$ copies. Write
+\[
+ Z(x)=\frac{1+(a-1)x}{1-x},\qquad P_a(q)=\prod_{r\ge1}Z(q^r).
+\]
+At multiplicity $m\ge1$, the number of ordinary copies over the $a$ choices is $am-(a-1)$. Dividing the corresponding local series by $Z(x)$ gives $x/(1-x)$. Thus the generating function for $H_{a,j}$ is $P_a(q)q^j/(1-q^j)$. The generating function for $T_a-U_{a,k}$ divided by $P_a$ is
+\[
+          \sum_{r\ge1}\frac{a q^{kr}}{1+(a-1)q^r}
+       =a\sum_{j\ge k}(1-a)^{j-k}\frac{q^j}{1-q^j}.
+\]
+Every coefficient involves only finite sums. This proves (1), and the resulting polynomial identity in $a$ follows from equality at all positive integers.
+
+\paragraph{Earlier results and the two forms for overpartitions.}
+At $a=1$ this is \href{https://arxiv.org/pdf/2604.12557}{Bhoria, Eyyunni and Santra, Theorem 2.9}. Their \href{https://arxiv.org/pdf/2604.12557\#page=17}{Question 3} asks for an overpartition analogue. At $a=2$ formula (1) is exactly the identity in the \href{https://the-omega-institute.github.io/trureturing-mdbook/Problems/bhoria-eyyunni-santra-2026-overpartition-threshold-identity.html}{trureturing project}. It also follows from \href{https://arxiv.org/pdf/2611.40580\#page=2}{Du and Singh, Theorem 1.2}. To see the equivalence put $H_j=H_{2,j}(n)$ and let $O$ count overlined copies. Then
+\[
+    O=\sum_{j\ {\rm odd}}H_j-\sum_{j\ {\rm even}}H_j,\qquad
+    T_2=2\sum_{j\ {\rm odd}}H_j ,
+\]
+since the normalized generating function of $O$ is $\sum_j q^j/(1+q^j)=\sum_j(q^j/(1-q^j)-2q^{2j}/(1-q^{2j}))$. Substitution into (1) shows that $U_{2,k}/2$ counts ordinary copies of sizes below $k$ of its parity and above $k$ of opposite parity, plus $O$ when $k$ is even. This is their formulation.
+
+\section*{Weighted profiles of repeated sizes}
+Give an ordinary partition with $D$ distinct sizes weight $a^D$ for a fixed real $a>0$. Put
+\[
+ Q_a(q)=\prod_{j\ge1}(1+a q^j),\quad q_a(n)=[q^n]Q_a(q),\quad
+ J_a=\int_0^\infty\log(1+a e^{-x})\,dx,\quad t=\sqrt{J_a/n}.
+\]
+Prescribe exactly $c_h$ sizes of multiplicity $h$ for each $h\ge2$, with the $c_h$ fixed nonnegative integers of finite support. All other present sizes occur once. Put $d=\sum_{h\ge2}c_h$.
+
+\paragraph{Profile estimate.}
+The sum of the weights is asymptotic to
+\[
+ q_a(n)t^{-d}\prod_{h\ge2}\frac{I_h(a)^{c_h}}{c_h!},
+ \qquad I_h(a)=\int_0^1\frac{a y^{h-1}}{1+a y}\,dy,\qquad
+ q_a(n)\sim\frac{J_a^{1/4}e^{2\sqrt{J_an}}}
+                       {2\sqrt{\pi(1+a)}\,n^{3/4}}. \tag{P}
+\]
+The last equivalent for positive integer $a$ is recorded by V. Kote\v{s}ovec in \href{https://oeis.org/A032302}{A032302}. Indeed $J_a=-\operatorname{Li}_2(-a)$ by differentiation in $a$ and the value at zero. At $a=1$ this is $\pi^2/12$.
+
+\paragraph{Local limit.}
+Let the $B_j$ be independent with $\Pr(B_j=1)=a e^{-tj}/(1+a e^{-tj})$ and $\Pr(B_j=0)=1-\Pr(B_j=1)$. For $N_0=\sum_{j\ge1} j B_j$, Euler--Maclaurin summation gives
+\[
+ \log Q_a(e^{-t})=J_a/t-\tfrac12\log(1+a)+O_a(t),\quad
+ \mathbb E N_0=J_a/t^2+O_a(t^{-1}),\quad
+ \operatorname{Var}N_0\sim 2J_a/t^3 .
+\]
+The last two integrals are obtained by integrating $-xf'(x)$ and $x^2 f''(x)$ for $f(x)=\log(1+a e^{-x})$. Let $S$ be any set of at most $d$ indices and write $N_S=\sum_{j\notin S}jB_j$. Then
+\[
+ \sup_{S,m}\Pr(N_S=m)\ll_{a,d}t^{3/2},\qquad
+ \Pr(N_S=m)\sim \frac{t^{3/2}}{2\sqrt{\pi J_a}}
+       \quad\text{uniformly for } |m-n|\le C/t
+\]
+for each fixed $C$. Removing the terms changes mean and variance by $O_{a,d}(t^{-1})$ and $O_{a,d}(t^{-2})$, since $x^r e^{-x}$ is bounded for $r=1,2$. At frequency $t^{3/2}v$ the centered characteristic function tends to $e^{-J_av^2}$ uniformly on bounded $v$ intervals. Indeed the sum of third absolute moments after scaling is $O_a(t^{9/2}\sum_j j^3 e^{-tj})=O_a(\sqrt t)$.
+
+For inversion put $m_0=\lfloor1/t\rfloor$. On $m_0\le j<2m_0$ both atom probabilities are bounded below. The modulus of the product at $|\theta|\le\pi$ is bounded by
+\[
+ \exp\left(O_{a,d}(1)-c_a\sum_{j=m_0}^{2m_0-1}(1-\cos(j\theta))\right).
+\]
+For $|\theta|\ge4\pi/m_0$ the cosine sum is at most $\pi/|\theta|\le m_0/4$ in modulus. On compact subintervals of $0<|m_0\theta|\le4\pi$, the normalized sum of $1-\cos$ converges uniformly to $\int_1^2(1-\cos(xm_0\theta))\,dx$, bounded below there. Near zero the unnormalized sum is $\gg m_0^3\theta^2$. Gaussian domination gives both assertions by inversion. The identity $q_a(n)=e^{tn}Q_a(e^{-t})\Pr(N_0=n)$ now proves the second part of (P).
+
+\paragraph{Imposing the profile.}
+List the prescribed multiplicities as $h_1,\ldots,h_d$. For an ordered tuple of distinct sizes $j_1,\ldots,j_d$ with set $S$, the contribution is
+\[
+ e^{tn}Q_a(e^{-t})\prod_{i=1}^d\frac{a e^{-t h_i j_i}}{1+a e^{-t j_i}}\,
+ \Pr\left(N_S=n-\sum_i h_i j_i\right).
+\]
+Sum and divide by $\prod_h c_h!$. When every $j_i\le T/t$ for fixed $T$, the probability divided by $\Pr(N_0=n)$ tends uniformly to one. This ratio stays bounded for the other tuples and the sum of their product weights is $O_{a,\mathbf h}(e^{-2T}t^{-d})$. Removing the distinctness restriction in the product sum introduces $O_{a,\mathbf h}(t^{1-d})$ from collisions when $d\ge2$. Each one-dimensional sum, multiplied by $t$, tends to $I_{h_i}(a)$ by the substitution $y=e^{-x}$. Taking $n\to\infty$ and then $T\to\infty$ proves (P).
+
+\paragraph{Exactly $k$ missing integers.}
+Ferrers conjugation preserves $D$, since the distinct row lengths and distinct column lengths both count the corners. It converts the number of missing positive integers up to the largest part into the excess $L-D$, with $L$ the number of parts. In $\sum_{h\ge2}(h-1)c_h=k$ the largest possible $d$ is $k$, attained only by $c_2=k$ and all other $c_h=0$. There are finitely many profiles. Thus for exactly $k$, or at most $k$, missing integers the total weight is
+\[
+             \sim\frac{q_a(n)}{k!}\left(\frac{1-\log(1+a)/a}{t}\right)^k . \tag{M}
+\]
+Here $I_2(a)=1-\log(1+a)/a$. At $k=0$ the count is exactly $q_a(n)$. For $a=1$, $k=1$, compare \href{https://oeis.org/A090858}{A090858}.
+
+The profile estimate is also used in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-212}{entry 212} for products of multiplicities. The proof of (P) is also shared with \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-200}{entry 200}. For general size colorings see also \href{https://arxiv.org/abs/2001.08351}{the literature on restricted color use} and \href{https://arxiv.org/abs/2611.07908}{Du and Singh on parity differences}.
+\end{document}

@@ -1,0 +1,97 @@
+{
+  "input": [
+    2,
+    3,
+    4,
+    6,
+    8,
+    9,
+    27,
+    32,
+    72,
+    96,
+    108,
+    144,
+    216,
+    288
+  ],
+  "exponents": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      5,
+      2
+    ]
+  ],
+  "raw_equations": 4095,
+  "normalized_equations": 3669,
+  "retained_irreducibles": 3338,
+  "max_generic_or_single_factor_gap": -68,
+  "resultants": 5532801,
+  "distinct_endpoint_pairs": 429,
+  "candidate_x_count": 285,
+  "specializations_checked": 87552,
+  "max_checked_gap": -56,
+  "max_example": [
+    2,
+    1,
+    3,
+    1,
+    91,
+    147
+  ],
+  "additively_dominant": [],
+  "input_indices": [
+    2
+  ]
+}

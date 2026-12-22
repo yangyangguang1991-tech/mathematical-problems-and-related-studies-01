@@ -1,0 +1,304 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Irrationality exponents and independence for last nonzero digits},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-062}{PC-NTC-01-062} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-186}{PC-NTC-01-186}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Irrationality exponents and independence for last nonzero digits\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} Take decimal last nonzero digits of the self-powers, Fibonacci numbers and factorials, then evaluate their series at the reciprocal of an integer $a\ge2$. The three values are algebraically independent. The Fibonacci value has irrationality exponent five and critical constant nine. The factorial value has irrationality exponent two. For the latter result we combine a binary Hankel determinant calculation with rational approximants depending polynomially on the direction of a complex projection.\par\medskip
+
+\section*{Statement}
+Write $d(n)$ for the last decimal digit after deleting the trailing zeros of a positive integer $n$. Let $F_0=0,F_1=1,F_{n+2}=F_{n+1}+F_n$. Set
+\[
+ A_a=\sum_{n\ge1}\frac{d(n^n)}{a^n},\qquad
+ B_a=\sum_{n\ge1}\frac{d(F_n)}{a^n},\qquad
+ C_a=\sum_{n\ge1}\frac{d(n!)}{a^n}.
+\]
+The evaluation base $a$ need not accommodate all the coefficients as digits. Write $\mu(\xi)$ for the supremum of the exponents $\eta$ such that $|\xi-p/q|<q^{-\eta}$ for infinitely many reduced fractions with $q>0$.
+
+\textbf{Theorem.} For every integer $a\ge2$ the three numbers $A_a,B_a,C_a$ are algebraically independent over $\overline{\mathbb Q}$. Moreover
+\[
+       \mu(B_a)=5,\qquad
+       \liminf_{\substack{q\to\infty\\(p,q)=1}} q^5 |B_a-p/q|=9,
+       \qquad \mu(C_a)=2.
+\]
+The factorial assertion holds more generally for the nonconstant rational codings specified below. The proof of that assertion does not use the algebraic independence of the three values.
+
+\href{https://doi.org/10.1080/0025570X.2008.11953536}{Dresden} established the individual transcendence results at $a=10$. His \href{https://dresden.academic.wlu.edu/files/2017/08/lnzd2.pdf\#page=9}{Fibonacci approximants} already give the principal fractions used here, up to the rational periodic part. We evaluate their leading error and exclude all competing fractions above a threshold. For the independence assertion we apply the lifting and purity results of \href{https://annals.math.princeton.edu/2026/204-2/p01}{Adamczewski and Faverjon}, abbreviated AF, with \href{https://adamczewski.perso.math.cnrs.fr/MahlerFiniteAutomata_Final.pdf}{numbering in the full text}. We make no claim of priority.
+
+\section*{1. The Fibonacci digits}
+Let $N=7500$, $P=2N$. Starting from $(0,1)$ iterate $(u,v)\mapsto(v,u+v)$ modulo $10^4$. The first coordinate is zero for $1\le n\le P$ precisely at $N,P$, and the pair at $P$ is $(0,1)$. Modulo $10^5$ the pair at $N$ is $(90000,45001)$. These finite checks use only addition and reduction. Thus for $N\nmid n$, at most three zeros need to be removed and the answer follows the period $P$. Compare \href{https://link.springer.com/article/10.1007/s11139-023-00710-8}{Sobolewski, Example 5.2}.
+
+For $t\ge1$ we have $d(F_{Nt})=10-d(t)$. Indeed put
+$M=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$, $u=F_{N-1}$, $v=F_N$. Then $M^N=uI+vM$, $u\equiv1\bmod10$, $v/10^4\equiv9\bmod10$. Taking the off-diagonal entry of the $t$th power gives
+\[
+ \frac{F_{Nt}}{tv} =
+ u^{t-1}+\sum_{j=2}^t \binom{t-1}{j-1}u^{t-j}\frac{v^{j-1}}j F_j.
+\]
+At $p=2,5$ every summand with $j\ge2$ has valuation at least $4(j-1)-v_p(j)\ge1$. The quotient is a unit congruent to one at both primes. Consequently $F_{Nt}$ and $tv$ have identical valuations at both primes, and after division by the same power of ten their residues modulo ten agree. Multiplication by $v/10^4$ negates the last digit modulo ten, as asserted.
+
+Let $u_n=d(F_n)$ for $N\nmid n$ and $u_n=10$ otherwise. This periodic sequence gives
+\[
+ D(z)=\sum_{n\ge1}d(n)z^n,\qquad
+ U_a=\frac{\sum_{r=1}^P u_r a^{P-r}}{a^P-1},\qquad
+ B_a=U_a-D(a^{-N}) .
+\]
+All these are series identities even when a coefficient is ten.
+
+\section*{2. The principal fractions}
+Write $H(z)=(\sum_{r=1}^9rz^r)/(1-z^{10})$, so $D(z)=H(z)+D(z^{10})$. For $y=a^N$, $m\ge1$, $Y=y^{10^m}$ and $V=Y-1$ put
+\[
+ S_m=\sum_{j=0}^{m-1}H(y^{-10^j}),\qquad
+ b_m=U_a-S_m-\frac{Y}{(Y-1)^2}.
+\]
+All denominators in $S_m$ divide $V$, as does $a^P-1$ since $2\mid10^m$. Thus $V^2 b_m$ is an integer congruent to $-1$ modulo $V$, giving the reduced denominator $q_m=V^2$. In complementary notation the last term combines with $10/(Y-1)$ to give Dresden's $(9Y-10)/(Y-1)^2$.
+
+Since $z/(1-z)^2-D(z)=\sum_{j\ge1}(j-d(j))z^j$ has nonnegative coefficients and starts at $9z^{10}$,
+\[
+            0<E_m=B_a-b_m=9Y^{-10}+O(Y^{-11}),\qquad
+                           q_m^5 E_m\to9 .
+\]
+A rational value would be separated from each different fraction by a fixed positive multiple of $1/q_m$. This proves irrationality and $\mu(B_a)\ge5$.
+
+Given a large $q$ choose the first $m$ for which $qq_m E_m\le1/2$. As $q\to\infty$ this $m$ tends to infinity. Failure at $m-1$ and $q_{m-1}E_{m-1}\asymp Y^{-4/5}$ imply $q\gg Y^{4/5}$, hence $q_m\ll q^{5/2}$. For every reduced $p/q$ outside the list,
+\[
+            |B_a-p/q|\ge(qq_m)^{-1}-E_m\ge(2qq_m)^{-1}\gg q^{-7/2}.
+\]
+Thus for $7/2<\eta<5$ the list gives all sufficiently large solutions. The only finite accumulation point of the fifth-power normalized errors is nine. If unreduced fractions are allowed, the finite accumulation points become $9j^5$ for $j\ge1$, since bounded normalized error forces bounded multiplicity of the reduced denominator.
+
+\section*{3. A cyclic description of the factorial word}
+Following the convention of \href{https://digicoll.lib.berkeley.edu/record/113092/files/math_s5_v2_p2_article-26.pdf\#page=6}{Kakutani, Section 5}, put $e(0)=e(1)=6$ and $e(n)=d(n!)$ for $n\ge2$. Define $t(n)$ modulo four by
+\[
+           2^{t(n)}\equiv n!/10^{v_5(n!)}\pmod5 .
+\]
+The quotient is integral and prime to five. For $n\ge2$ it is even, since $v_2(n!)>v_5(n!)$. Thus $e(n)=g(t(n))$ with $(g(0),g(1),g(2),g(3))=(6,2,4,8)$. For $0\le r<5$, removal of the multiples of five leaves $n$ complete groups with product $-1$ modulo five and a last product $r!$. Accounting for the removed factors of two gives
+\[
+  t(5n+r)=t(n)+n+\delta_r\pmod4,\qquad
+  \delta=(0,0,1,0,2),\qquad t(0)=0 ,
+\]
+since $-1/2\equiv2\bmod5$. Iteration using $5\equiv1\bmod4$ gives
+\[
+      t(5^m n+r)=t(n)+mn+t(r)\pmod4\qquad(0\le r<5^m).
+\]
+Write $\mathrm i^2=-1$ and define the coefficientwise real and imaginary parts $U,V$ by
+\[
+ Z(z)=\sum_{n\ge0}\mathrm i^{t(n)}z^n=U(z)+\mathrm i V(z),\qquad
+ B_m(z)=\sum_{0\le n<5^m}\mathrm i^{t(n)}z^n .
+\]
+Here $B_m(z)$ is a polynomial, distinct from the numerical series $B_a$ in Section 1. Put $W(z)=1+z+\mathrm iz^2+z^3-z^4$. The digit formula gives
+\[
+ Z(z)=\prod_{r\ge0}W(\mathrm i^r z^{5^r}),\qquad
+ Z(z)=B_m(z) Z(z^{5^m})\quad(4\mid m).
+\]
+Indeed the contribution of a base-five digit $j$ at place $r$ is $\delta_j+rj$ modulo four. The products converge locally uniformly on the open unit disc.
+
+\textbf{Projection theorem.}
+At $x=1/a$ and for every nonzero Gaussian rational $\gamma$,
+\[
+                  \mu\big(\operatorname{Re}(\gamma Z(x))\big)=2 .
+\]
+In fact these projections are transcendental. Since $g(t)=5+\operatorname{Re}((1+3\mathrm i)\mathrm i^t)$ we have
+\[
+ C_a=\frac5{1-x}+\operatorname{Re}((1+3\mathrm i)Z(x))-6-5x .
+\]
+More generally any nonconstant rational coding with $g(0)+g(2)=g(1)+g(3)$ is a rational constant plus such a real projection on the letters. Adding a fixed rational and multiplying by a fixed nonzero rational preserve the irrationality exponent by transforming fractions in both directions, with at most constant changes of denominator. Finite changes of digits are therefore harmless.
+
+\section*{4. The limiting direction}
+Denote coefficientwise conjugation by a bar and put $J(z)=Z(z)/\overline Z(z)$. We first show that $J$ is transcendental over $\mathbb C(z)$. The polynomial $W$ has a zero of minimum modulus $\rho<1$. The product of all root moduli is one, and if all roots had modulus one the reversed conjugate polynomial would be proportional to $W$, contrary to the coefficients of degrees zero and one. Choose a root $\zeta$ of modulus $\rho$. It is not a root of $\overline W$ since $W-\overline W=2\mathrm iz^2$.
+
+For each $r=4j$ consider the $5^r$ distinct solutions of $z^{5^r}=\zeta$. Factor $r$ in the numerator vanishes and its counterpart in the denominator does not. All later factors of either product are nonzero by minimality of $\rho$, and their product is nonzero by absolute convergence of the deviations from one. The earlier denominator factors together have degree
+$4\sum_{s<r}5^s=5^r-1$.
+They cannot vanish at every solution. This gives infinitely many zeros of $J$ at distinct radii. A nonzero algebraic function would have only finitely many zeros by the constant term of its minimal polynomial.
+
+We have $J(z)=(B_4(z)/\overline B_4(z))J(z^{625})$. Every factor at $|z|\le1/2$ differs from one by at most $15/16$, and the same applies to conjugate factors. Thus the point $x$ is regular for this scalar system. The orbit tends to zero without meeting zero, so a nonzero analytic germ is eventually nonvanishing there. This verifies one-variable admissibility, with the exponential decay in the iteration index given by $x^{625^j}$. By \href{https://adamczewski.perso.math.cnrs.fr/MahlerFiniteAutomata_Final.pdf\#page=11}{AF, Corollary 3.5}, $J(x)$ is transcendental.
+
+After clearing the coefficients suppose $\gamma$ is a nonzero Gaussian integer. For $4\mid m$ put $M=5^m$, $Y=a^M$ and
+\[
+      \alpha_m+\mathrm i\beta_m=\gamma B_m(x),\qquad
+      u_m=Y\alpha_m,\quad v_m=-Y\beta_m,\quad T_m=v_m/u_m .
+\]
+The integers $u_m,v_m$ are $O(Y)$. The limiting real part $\alpha=\operatorname{Re}(\gamma Z(x))$ is nonzero since otherwise $\gamma J(x)/\overline\gamma=-1$. For large $m$, $T_m$ is defined and converges to a transcendental $T_*$ since
+\[
+                \frac{1-\mathrm iT_*}{1+\mathrm iT_*}
+                       =\frac{\gamma}{\overline\gamma}J(x).
+\]
+Hence for $F(T,z)=U(z)+TV(z)$,
+\[
+                   \alpha=\alpha_m F(T_m,1/Y).
+\]
+In particular any fixed nonzero polynomial in $T,z$ over $\mathbb Q$, evaluated at $(T_m,1/Y)$, has size comparable to $Y^{-e}$ if its first nonzero power of $z$ is $e$. This follows from the nonvanishing of the leading coefficient at $T_*$.
+
+\section*{5. A binary rank certificate}
+Write $U(z)=\sum U_n z^n$ so that $U_n\equiv1+t(n)\bmod2$. Put
+\[
+             r_n=U_{n+1}-U_n\bmod2\qquad(n\ge0).
+\]
+The digit recurrence gives
+\[
+        (r_{5n},r_{5n+1},r_{5n+2},r_{5n+3},r_{5n+4})
+               =(0,1,1,0,1+r_n)
+\]
+in $\mathbb F_2$. Let $H_{s,t}=(r_{i+j})_{0\le i<s,\,0\le j<t}$, $H_n=H_{n,n}$. With all-ones columns of the appropriate lengths define
+\[
+ D_n=\det H_n,\qquad E_n=\det\begin{pmatrix}H_n&\mathbf1\\\mathbf1^{\mathsf T}&0\end{pmatrix},
+ \qquad R_n=\det[H_{n+1,n}\ \mathbf1] .
+\]
+In particular $D_0=R_0=1$ and $E_0=0$.
+
+\textbf{Lemma.} At least one of $D_n,D_{n+1}$ equals one for every $n\ge0$.
+
+Encode a triple by $w_n=D_n+2E_n+4R_n$ using ordinary integers, and let $s_n=w_n+8w_{n+1}$. The initial state is $s_0=53$. The following table gives $s_{5n+b}$.
+\begin{center}
+\begin{tabular}{@{}c|rrrrr@{}}
+$s_n\backslash b$&0&1&2&3&4\\ \midrule
+46&47&53&62&55&46\\
+47&62&47&61&55&46\\
+53&53&62&55&46&61\\
+55&62&47&53&46&61\\
+61&53&62&47&61&55\\
+62&47&53&46&61&55\\ \bottomrule
+\end{tabular}
+\end{center}
+Each row label has a one in bit zero or bit three, as required. Here are the rules for checking every transition.
+
+Group the rows by residues $i=0,\ldots,4$ modulo five and the columns by residues $4-j$ in order of $j=0,\ldots,4$. The resulting matrix is a rectangular block diagonal matrix with blocks $H_{m_i,n_i}$ plus constant blocks of entries $C_{ij}=c_{(i-j)\bmod5}$, $c=(1,0,1,1,0)$. Indeed the original sum of residues is four on the diagonal and is never nine. To compute $D_{5n+b}$ take
+\[
+         m_i=n+\mathbf1_{i<b},\qquad n_i=n+\mathbf1_{4-i<b}.
+\]
+For the determinant with an all-ones matrix added, replace $C_{ij}$ by $C_{ij}+1$. The sum of these two determinants is $E_{5n+b}$ by the rank-one determinant identity, valid even when the matrix is singular. To compute $R_{5n+b}$ instead take $m_i=n+\mathbf1_{i<b+1}$, leave $n_i$ unchanged and append the all-ones column.
+
+In each calculation sum over subsets $I,J$ of the five block indices with $|I|-|J|$ equal to the number of appended columns, zero or one. Put $p_i=\mathbf1_{i\in I}$, $q_i=\mathbf1_{i\in J}$. Require $m_i-p_i=n_i-q_i$ for every $i$. Use the determinant on rows $I$ and columns $J$ of the constant matrix, with a column of ones appended in the rectangular case. Multiply it by the product over $i$ of the following factors:
+\[
+ \begin{cases}
+ D_{m_i},&p_i=q_i=0,\\
+ E_{m_i},&p_i=q_i=1,\\
+ R_{\min(m_i,n_i)},&p_i\ne q_i .
+ \end{cases}
+\]
+This rule is just the minor expansion of a determinant of a sum. The constant part can use at most one row or column from each group since repeats give identical rows or columns in its minor. The appended column, if present, must be in that minor. The complementary minor is a product over the diagonal blocks. Summing over the positions of a single deletion gives the bordered determinant $R$, by transposition when needed. Summing over one row and one column deletion gives $E$. Signs disappear in characteristic two.
+
+These operations give $w_{5n+b}$ using $w_n,w_{n+1}$. For $b=4$ the second triple in the output is $w_{5(n+1)}$, obtained by applying the rule for $b=0$ to $w_{n+1}$ alone. In that rule the only rectangular block uses the smaller index. This proves the table and its closure by finite arithmetic. The program \texttt{binary.py} constructs it and compares direct elimination through $s_{100}$.
+
+\paragraph{A formal approximation bound.}
+Suppose a rational function $P_0/Q_0$ over $\mathbb Q(T)$, regular at zero, agrees with $F(T,z)$ through its first $L$ coefficients starting with the constant term. In reduced form put $D=\max(\deg Q_0,1+\deg P_0)$ with degrees in $z$ and $\deg0=-\infty$. Then
+\[
+                                  L\le2D+3. \tag{5}
+\]
+Indeed its coefficient sequence satisfies a homogeneous recurrence of order at most $D$ from index $D$ onward, by multiplication by $Q_0$. Its first differences satisfy the same recurrence and have Hankel rank at most $D$. Among the sizes $\lfloor L/2\rfloor$ and $\lfloor L/2\rfloor-1$ there is a size $n$ with $D_n=1$ by the lemma if $L\ge2$. The corresponding difference determinant for $F$ uses only the first $2n$ coefficients. It is nonzero over $\mathbb Q(T)$ since at $T=0$ it reduces to one modulo two. Thus $D\ge n$, giving (5). For smaller $L$ the assertion is immediate.
+
+\section*{6. Two distinct approximations in a variable direction}
+Take positive integers $k,h,d$ with
+\[
+                     (d-h-3)(k+1)>2h.
+\]
+Seek $Q\in\mathbb Q[T,z]$ of degrees at most $k,d$ in $T,z$ respectively, and let $P$ be the truncation of $QF$ to $z$-degree below $d$. Impose
+\[
+                         QF-P=O(z^{d+h}).
+\]
+These are homogeneous linear constraints on $Q$, at most $h(k+2)$ since the coefficients of $F$ are linear in $T$. The solution space has dimension at least
+\[
+                      (d+1)(k+1)-h(k+2).                  \tag{6}
+\]
+We claim that there exist two nonzero solutions giving distinct rational functions $P/Q$.
+
+Suppose on the contrary that all give a single reduced fraction $P_0/Q_0$ over $\mathbb Q(T)$. The fraction is regular at zero because $\operatorname{ord}_z Q\le d$. Let $e$ be the least vanishing order of a nonzero solution $Q$. By (5) at this solution, $d+h-e\le2D+3$, hence $D+e\ge(d+h-3)/2$. Every pair $(P,Q)$ is a polynomial multiple of $(P_0,Q_0)$ over $\mathbb Q(T)[z]$. The multiplier has degree at most $d-D$ and order at least $e$. Thus the span of the denominators over $\mathbb Q(T)$ has dimension at most $d-D-e+1$. This also covers the zero numerator with $Q_0=1$.
+
+Projection onto at most $d-D-e+1$ coefficient positions of $Q$ in $z$ is injective on that span, by choosing pivot columns of a basis. On the original solution space each projected coefficient is a polynomial in $T$ of degree at most $k$. Its dimension over $\mathbb Q$ is therefore at most
+\[
+          (d-D-e+1)(k+1)\le\frac{d-h+5}{2}(k+1).
+\]
+This is strictly smaller than (6). We have proved the claim.
+
+Clear rational denominators in the two pairs. Their cross product $P_1 Q_2-P_2 Q_1$ is a nonzero polynomial. Section 4 ensures that it and both denominators are nonzero at $(T_m,1/Y)$ for all sufficiently large $m$ divisible by four. Thus
+\[
+                     \xi_i=\alpha_m\,\frac{P_i(T_m,1/Y)}{Q_i(T_m,1/Y)}
+                         \qquad (i=1,2)
+\]
+are distinct rationals. Write $e_i=\operatorname{ord}_z Q_i$. They have integer denominators in absolute value
+\[
+        q_i^*=\left|Y^d u_m^k Q_i(T_m,1/Y)\right|
+                         \ll Y^{d+k-e_i}.
+\]
+Indeed the signed denominator gives numerator $Y^{d-1}u_m^{k+1}P_i(T_m,1/Y)$, an integer since $\deg_T P_i\le k+1$ and $\deg_z P_i\le d-1$. The remainder is uniformly $O(Y^{-d-h})$ for the bounded values $T_m$, since $U,V$ have bounded coefficients and the pairs are fixed. Consequently
+\[
+ q_i^*\ll Y^{d+k},\qquad
+ q_i^*|\alpha-\xi_i|\ll Y^{k-h}.                         \tag{7}
+\]
+The second bound follows by cancelling $Q_i$ before estimating the error. It is independent of $e_i$. No lower bound on the reduced denominator is needed.
+
+\section*{7. Passing from the finite families to exponent two}
+Fix $k\ge2$, put $H=k^2$, and for each integer $H\le l<625H$ use
+\[
+          h=k+l,\qquad d=h+4+\lfloor2h/(k+1)\rfloor .
+\]
+The strict dimension inequality holds. All implied constants in (7) can be replaced by one common $C\ge1$ for this finite collection. For large $q$ take the first threshold $Y^l\ge 2Cq$ in the order of increasing $m$ through multiples of four, then increasing $l$ within the row. The ratio of consecutive logarithms is at most $1+1/H$, including the transition to the next row because $Y$ is then raised to the power 625. Hence $Y^l\le(2Cq)^{1+1/H}$.
+
+For any fraction $p/q$ at least one $\xi_i$ is different. Using (7),
+\[
+ |\alpha-p/q|\ge\frac1{q q_i^*}-|\alpha-\xi_i|
+       \ge\frac1{2q q_i^*}\gg_k q^{-1-(1+1/H)\max_l (d+k)/l}.
+\]
+The suppressed constants may also depend on $a,\gamma$. This proves irrationality by applying it to arbitrarily large multiples of a hypothetical rational representation. As $k\to\infty$ we have uniformly
+\[
+        \frac{d+k}l\le1+\frac{2k+4}{H}
+                         +\frac2{k+1}\left(1+\frac kH\right)\longrightarrow1.
+\]
+Thus $\mu(\alpha)\le2$, and Dirichlet's theorem gives equality.
+
+For transcendence, the analytic function $G(z)=(\gamma Z(z)+\overline\gamma\,\overline Z(z))/2$ has rational coefficients. Its iterates under $z\mapsto z^{625}$ lie in the two-dimensional span over $\mathbb Q(\mathrm i)(z)$ of $Z,\overline Z$ by Section 3. A linear dependence of three iterates descends to $\mathbb Q(z)$ by clearing denominators and taking real and imaginary parts. Thus $G$ is a Mahler function over $\mathbb Q$. Apply \href{https://adamczewski.perso.math.cnrs.fr/MahlerFiniteAutomata_Final.pdf\#page=3}{AF, Theorem 1.1} with one function and field $\mathbb Q$. Irrationality excludes the rational alternative. This completes the projection theorem.
+
+\section*{8. Independence for two additive equations}
+Put $h(n)$ equal to the least nonnegative residue of $d(n)^4$ modulo ten. At $n=100s$ we have $d(n^n)=h(s)$, since positive powers of any nonzero decimal digit repeat with period dividing four. At $100\nmid n$, $n\bmod100$ determines $d(n)$ and $n\bmod4$, so it determines $d(n^n)$. Replacing the exceptional terms by zeros gives a periodic sequence of period 100. Compare \href{https://arxiv.org/pdf/1908.03855v1}{Chu, proof of Theorem 1.4}, and Dresden. With $w=a^{-100}$ set
+\[
+ f_1(z)=\sum_{n\ge1}h(n)z^n,\qquad f_2(z)=D(z^{75}).
+\]
+We have $A_a=V_a+f_1(w)$ with $V_a\in\mathbb Q$ the periodic sum, and $B_a=U_a-f_2(w)$. Moreover $f_j(z)-f_j(z^{10})=r_j(z)$, where
+\[
+ r_1(z)=\frac{\sum_{u=1}^9h(u)z^u}{1-z^{10}},\qquad r_2(z)=H(z^{75}).
+\]
+
+No nonzero constant linear combination of $f_1,f_2$ belongs to $\mathbb C(z)$. If it did, its coefficients would obey an eventual recurrence with constant coefficients. They take only finitely many values. Successive windows of the length of the recurrence therefore eventually repeat, giving a period $T>0$. Compare positions $n=10^e u$ and $n+3T$ for $u=1,2,5$ and $e$ sufficiently large. Both positions are prime to three, so the second function contributes zero. At the first position $h(n)$ takes the three values $1,6,5$, whereas $h(n+3T)=h(3T)$ is fixed. The coefficient of $f_1$ must vanish. An eventual period of $f_2$ would induce an eventual period $T'$ of $d(n)$ by taking every 75th coefficient. But $d(10^e u+T')=d(T')$ for large $e$ and $d(10^e u)$ varies. This excludes the second coefficient as well.
+
+Here is the general argument for passing from constant linear to algebraic independence in a system $f_j(z^{10})=f_j(z)-r_j(z)$ with rational functions $r_j$. Assume a polynomial relation over $\mathbb C(z)$ and choose a nonzero one $P(z,X)$ with smallest leading monomial in graded lexicographic order, normalized to leading coefficient one. Then
+\[
+                P(z^{10},X-r(z))=P(z,X)
+\]
+since the left side is another relation and subtraction cancels its leading term. Partial differentiation in $X_j$ followed by evaluation at $X=f(z)$ gives a meromorphic germ invariant under $z\mapsto z^{10}$. Its Laurent series is constant. Subtracting this constant from the derivative gives a smaller relation, hence the zero polynomial. All partial derivatives are constant, forcing a nonzero constant linear combination of the $f_j$ to be rational. This contradiction proves algebraic independence.
+
+\section*{9. Specialization and purity}
+The vector $(1,f_1,f_2)^{\mathsf T}$ satisfies a unit triangular system under the tenth power map. Its matrix and inverse have no pole on the open unit disc. Thus $w$ is regular and admissible as in Section 4. AF, Corollary 3.5 gives transcendence degree two at $w$. For the 625th power map take the diagonal system with coordinates $Z,\overline Z$ at $x$. Its diagonal entries $B_4,\overline B_4$ are nonzero on the orbit, and admissibility was verified in Section 4. Make a constant invertible change of coordinates with first coordinate
+\[
+           ((1+3\mathrm i)Z+(1-3\mathrm i)\overline Z)/2.
+\]
+The new system is again regular. By Section 7 this coordinate takes a transcendental value at $x$. Since 10 and 625 are multiplicatively independent, \href{https://adamczewski.perso.math.cnrs.fr/MahlerFiniteAutomata_Final.pdf\#page=14}{AF, Theorem 3.8} applies to the selected coordinates, two from the first system and one from the second. It says that all polynomial relations over $\overline{\mathbb Q}$ are generated by relations internal to the two groups. Neither group contributes any. The separate rational affine changes give the stated result for $A_a,B_a,C_a$.
+
+\paragraph{Scope.} The projection proof treats all rational directions in a two-dimensional system. For approaches based on Hankel determinants and scalar functional equations see \href{https://arxiv.org/abs/1503.02797}{Bugeaud, Han, Wen and Yao} and \href{https://arxiv.org/abs/1806.02946}{Badziahin}. A scalar equation for the complex product alone does not furnish that equation for each of its real projections. Sections 5--7 use the parameter $T$ to construct approximants uniformly along the varying directions of a fixed projection.
+\end{document}

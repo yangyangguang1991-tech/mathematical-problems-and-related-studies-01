@@ -1,0 +1,6 @@
+exponent classes through 599 7520
+admissible exponent modulo 390 195
+maximum extra exponents, odd inputs below 50000 and four examples [(0, 3), (1, 642), (2, 439), (3, 139), (4, 44), (5, 22), (6, 6), (7, 3)]
+5455590801 (1, 5455590800, 5455590800, 1) 5455590803
+186082586691 (1, 1, 1, 1) 372165173382
+719565156651 (1, 1, 1, 1) 719565156651

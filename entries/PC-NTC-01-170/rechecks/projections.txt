@@ -1,0 +1,4 @@
+Projected block inequalities 138683
+Forced prefixes 10000
+Residue tests satisfying the finite spacing criterion 68
+Certified interval for the lower-bound coefficient (4.1351900765, 4.1351900766)

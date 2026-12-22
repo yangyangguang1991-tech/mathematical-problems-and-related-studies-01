@@ -1,0 +1,12 @@
+[
+  {
+    "path": "spectrum/check.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "spectrum/gamma.py",
+    "args": [],
+    "optional": false
+  }
+]

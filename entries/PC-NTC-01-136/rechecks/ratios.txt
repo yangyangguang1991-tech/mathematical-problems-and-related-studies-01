@@ -1,0 +1,2 @@
+Cycle weights through order 28
+Families, full-interval equalities, endpoint pairs 23816 665 450

@@ -1,0 +1,117 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Luschny's ratio and A397607},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-234}{PC-NTC-01-234}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Luschny's ratio and A397607\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} The relative densities of the two classes in Luschny's question are $c_6$ and $1/4-c_6$ in the notation of Pomerance and Wagstaff. We give a finite sieve bound $c_6<0.108659$. The accompanying paper uses Maynard's theorem to produce arbitrarily long chains of Bernoulli-primitive primes in every reduced residue class.\par\medskip
+
+\section*{From divided Bernoulli numbers to prime densities}
+Let $D_t=\operatorname{den}(B_t)$ and $L_t=\operatorname{den}(B_t/t)$ for $t>0$, with denominators in lowest terms. Among primes $p\equiv11\bmod12$ up to $x$ let $S(x)$ count those with $L_{p-1}=12p$ and $C(x)$ the remainder. \href{http://www.luschny.de/math/zeta/VonStaudtPrimes.html}{Peter Luschny} asked about infinitude, predominance and convergence of the ratio. We obtain
+\[
+ 0<\lim_{x\to\infty}\frac{S(x)}{C(x)}=\frac{c_6}{1/4-c_6}<0.769,\qquad
+ \lim_{x\to\infty}\frac{C(x)}{S(x)}>1.300 .
+\]
+Thus both classes are infinite and eventually the second is larger. To disambiguate the direction of comparison, the counts are
+\begin{center}\small
+\begin{tabular}{c|rrrrrr}
+$x$&$10^2$&$10^3$&$10^4$&$10^5$&$10^6$&$10^7$\\\hline
+$S(x)$ &5&28&159&1\,133&8\,770&71\,419\\
+$C(x)$ &1&14&148&1\,264&10\,884&94\,795
+\end{tabular}
+\end{center}
+
+For even $t>0$ the classical formulas are
+\[
+ D_t=\prod_{q-1\mid t}q,\qquad L_t=\prod_{q-1\mid t}q^{1+v_q(t)},            \tag{1}
+\]
+where the products run over primes. See \href{https://math.colgate.edu/~integers/s95/s95.pdf\#page=7}{Kellner and Sondow, (13)--(14)}. For completeness, von Staudt--Clausen gives valuation $-1$ at each displayed prime. If $q-1\nmid t$, choose $u$ with $q\nmid u(u^t-1)$. For $i\equiv j\bmod q^k$ the binomial theorem gives $i^t\equiv j^t\bmod q^{k+v_q(t)}$, since $v_q\binom th\ge v_q(t)-v_q(h)$ and $kh-v_q(h)\ge k$ for $1\le h\le t$, $k\ge1$. Multiplication by $u$ permutes residues modulo $q^k$, so $q^{-k}\sum_{0\le i<q^k}i^t$ has valuation at least $v_q(t)$. Its $q$-adic limit is $B_t$ by the power sum formula. This proves the second formula.
+
+For every integer $n>1$,
+\[
+ L_{n-1}=12n\quad\Longleftrightarrow\quad n\equiv11\bmod12,\quad D_{n-1}=6n. \tag{2}
+\]
+Even $n$ are excluded by $B_1=-1/2$ and the vanishing of later odd Bernoulli numbers. For odd $n$ put $t=n-1$. Comparing at two gives $v_2(t)=1$. If $3\mid n$ then $v_3(L_t)=1$, a contradiction. Thus comparison at three gives $3\nmid t$, yielding $n\equiv11\bmod12$. Every remaining prime in (1) divides $n$, so it cannot divide $t$ and has exponent one. This gives (2), with the reverse implication by the same valuations.
+
+For primes $p>7$ the condition $D_{p-1}=6p$ already excludes divisibility of $p-1$ by four and by three, since otherwise five or seven would occur. Thus the first class is \href{https://oeis.org/A092307}{A092307} with five and seven removed. By \href{https://math.dartmouth.edu/~carlp/pw2.pdf\#page=11}{Pomerance and Wagstaff, Theorem 3}, $S(x)/\pi(x)$ tends to a positive constant $c_6$. The prime number theorem for progressions gives the complementary limit. We next bound $c_6$ without needing an exact value.
+
+\section*{A finite sieve}
+Only finitely many congruences enter at a time. Put $z=10^8$, and discard the primes $p\le z$, which do not affect density. Conditional on $p\equiv11\bmod12$, the indicators $I_s=\mathbf1_{s\mid p-1}$, for any fixed finite family of primes $s\ge5$, have independent limiting distributions with $\Pr(I_s=1)=1/(s-1)$. This follows from the Chinese remainder theorem and the prime number theorem for a fixed modulus. If $d>1$ divides $(p-1)/2$ and $2d+1\le z$ is prime, the target condition fails. The case $d=s$ gives the single-prime sieve associated with \href{https://www.antonlebed.com/code/dvalue.py}{Anton Lebed}. Already the 761 primes $5\le s\le58601$ with $2s+1$ prime give
+\[
+ c_6\le \tfrac14\prod_s(1-1/(s-1))<0.124999 .
+\]
+This shorter computation suffices for qualitative predominance.
+
+\paragraph{Conditioning.}
+Let $H$ be the first fifteen primes $r\ge5$ for which $2r+1$ is composite,
+\[
+ H=\{7,13,17,19,31,37,43,47,59,61,67,71,73,79,97\}.
+\]
+Condition on $A=\{r\in H:I_r=1\}$. Write $R$ for any positive divisor of $\prod_{r\in A}r$. Discard $A$ if some $R>1$ has $2R+1\le z$ prime. For the other $A$ let $B_A$ contain primes $s\ge5$ outside $H$ with $2Rs+1\le z$ prime for at least one such $R$, allowing $R=1$. Each $s$ is banned only once. Thus
+\[
+ c_6\le W=\frac14\sum_{A\ {\rm retained}}
+ \frac{\prod_{r\in H\setminus A}(r-2)}{\prod_{r\in H}(r-1)}
+ \prod_{s\in B_A}\frac{s-2}{s-1}
+ \le10976456127349092114\cdot10^{-20}.
+\]
+For the last bound start each product at $w=10^{20}$, updating in increasing order first for $B_\varnothing$ and then for the other exclusions by $w\gets w-\lfloor w/(s-1)\rfloor$. This rounds upward. The common set has 229566 primes and the 2236 retained subsets use 97538460 further updates. Weight the results exactly and round upward once more. The two implementations enumerate either $R,s$ or the factorizations of $(q-1)/2$ for primes $q\le z$.
+
+\paragraph{Two outside primes.}
+Consider just the summand with $A=\varnothing$, whose contribution is at least $w_0 W$, where $w_0=\prod_{r\in H}(r-2)/(r-1)$. Indeed $B_\varnothing\subseteq B_A$ for every retained $A$ and the subset probabilities sum to at most one. Conditional on this empty choice and its exclusions, the remaining indicators are still independent. Use the primes $101\le s<100000$ with $2s+1$ composite as vertices, and connect distinct $r,s$ when $2rs+1\le z$ is prime. Both endpoints of any edge cannot occur together in the target event.
+
+Write $b_r=1/(r-1)$ and $P=\sum_{\{r,s\}\ {\rm edge}}b_rb_s$. By the first two terms of inclusion-exclusion the probability of at least one occupied edge is at least
+\[
+ U=P-\frac{P^2}{2}-\frac12\sum_r b_r\left(\sum_{s\sim r}b_s\right)^2.
+\]
+Indeed the first square bounds pair intersections for disjoint edges and the last sum bounds those sharing a vertex. The graph has 8406 vertices and 115677 edges. The integer check gives $U>0.018374$, so
+\[
+                      c_6\le W(1-w_0 U)<0.108659.
+\]
+The program rounds each edge weight down in the positive term and up in the square, and each neighbor weight up in the last sum, at scale $10^{15}$. These are one-sided bounds. A lower approximation to $W$ would not bound $c_6$ below.
+
+\section*{What if composite indices are admitted?}
+Equation (2) allows composite $n$. One example from the comments on \href{https://oeis.org/A092307/internal}{A092307} is
+\begin{align*}
+ n&=310049210890163447=82163\cdot1068107\cdot3532967,\\
+ n-1&=2\cdot13\cdot43\cdot41081\cdot6750684637 .
+\end{align*}
+Adding one to each of the 32 divisors of $n-1$ gives exactly five primes, namely two, three and the three factors of $n$. Hence (2) applies.
+
+Every composite solution is squarefree and $r-1\mid n-1$ for each $r\mid n$ prime. For the largest such prime, $n/r>1$ and $n/r\equiv1\bmod(r-1)$, so $r\le\sqrt n$. Put $y=(\log x)^2$. Solutions with $r>y$ number at most
+\[
+ \sum_{y<r\le\sqrt x}\left(\frac{x}{r(r-1)}+1\right)
+ \ll x/(\log x)^2+\sqrt x.
+\]
+The others number at most $x^{3/4}\prod_{q\le y}(1-q^{-3/4})^{-1}\le x^{3/4}\exp(O(y^{1/4}))$ by Rankin's trick. Both terms are $o(\pi(x))$. Thus allowing all integer solutions in the first count leaves the limiting ratio unchanged.
+
+For the generating function formulation, the coefficient of $x^n$ in $12x\log((e^x-1)/x)$ multiplied by $(n-1)!$ is $12B_{n-1}/(n-1)$ for $n\ge3$, by differentiation of the logarithm. For odd $n$ we have $12\mid L_{n-1}$, so the resulting denominator is $n$ precisely in (2). For even $n$, including two, the denominator is one.
+\end{document}

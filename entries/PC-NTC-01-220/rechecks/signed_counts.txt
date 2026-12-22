@@ -1,0 +1,5 @@
+signed comparisons 48773
+k 1 modulo four [4, 8, 4, 0]
+k 2 modulo four [96, 64, 32, 64]
+k 3 modulo four [1024, 1280, 1024, 768]
+two-block totals [578308495, 385511405, 192759896, 385543791]

@@ -1,0 +1,692 @@
+{
+  "closed_transitions": 65696,
+  "adjacent_offsets_checked": 128,
+  "adjacent_parameter_range": [
+    1,
+    64
+  ],
+  "direct_words": 452072,
+  "interpretation": "pi_times_kappa_squared = pi * kappa(c)^2. All numbers are exact.",
+  "cases": [
+    {
+      "a": 1,
+      "ell": 3,
+      "m": 2,
+      "c": -12,
+      "active_states": 10,
+      "E_M": "31/27",
+      "pi_times_kappa_squared": "961/162",
+      "direct": {
+        "depth": 4,
+        "words": 81,
+        "gap_sum": 82,
+        "departures": 82,
+        "expected_future": "11/81",
+        "prefix_mean": "82/81"
+      }
+    },
+    {
+      "a": 1,
+      "ell": 3,
+      "m": 2,
+      "c": -3,
+      "active_states": 3,
+      "E_M": "8/9",
+      "pi_times_kappa_squared": "32/9",
+      "direct": {
+        "depth": 4,
+        "words": 81,
+        "gap_sum": 70,
+        "departures": 70,
+        "expected_future": "2/81",
+        "prefix_mean": "70/81"
+      }
+    },
+    {
+      "a": 1,
+      "ell": 3,
+      "m": 2,
+      "c": -1,
+      "active_states": 1,
+      "E_M": "2/3",
+      "pi_times_kappa_squared": "2",
+      "direct": {
+        "depth": 4,
+        "words": 81,
+        "gap_sum": 54,
+        "departures": 54,
+        "expected_future": "0",
+        "prefix_mean": "2/3"
+      }
+    },
+    {
+      "a": 1,
+      "ell": 3,
+      "m": 2,
+      "c": 1,
+      "active_states": 1,
+      "E_M": "2/3",
+      "pi_times_kappa_squared": "2",
+      "direct": {
+        "depth": 4,
+        "words": 81,
+        "gap_sum": 54,
+        "departures": 54,
+        "expected_future": "0",
+        "prefix_mean": "2/3"
+      }
+    },
+    {
+      "a": 1,
+      "ell": 3,
+      "m": 2,
+      "c": 3,
+      "active_states": 3,
+      "E_M": "8/9",
+      "pi_times_kappa_squared": "32/9",
+      "direct": {
+        "depth": 4,
+        "words": 81,
+        "gap_sum": 70,
+        "departures": 70,
+        "expected_future": "2/81",
+        "prefix_mean": "70/81"
+      }
+    },
+    {
+      "a": 1,
+      "ell": 3,
+      "m": 2,
+      "c": 12,
+      "active_states": 10,
+      "E_M": "31/27",
+      "pi_times_kappa_squared": "961/162",
+      "direct": {
+        "depth": 4,
+        "words": 81,
+        "gap_sum": 82,
+        "departures": 82,
+        "expected_future": "11/81",
+        "prefix_mean": "82/81"
+      }
+    },
+    {
+      "a": 2,
+      "ell": 5,
+      "m": 3,
+      "c": -12,
+      "active_states": 15,
+      "E_M": "634/625",
+      "pi_times_kappa_squared": "100489/15625",
+      "direct": {
+        "depth": 4,
+        "words": 625,
+        "gap_sum": 556,
+        "departures": 556,
+        "expected_future": "78/625",
+        "prefix_mean": "556/625"
+      }
+    },
+    {
+      "a": 2,
+      "ell": 5,
+      "m": 3,
+      "c": -3,
+      "active_states": 3,
+      "E_M": "4/5",
+      "pi_times_kappa_squared": "4",
+      "direct": {
+        "depth": 4,
+        "words": 625,
+        "gap_sum": 492,
+        "departures": 492,
+        "expected_future": "8/625",
+        "prefix_mean": "492/625"
+      }
+    },
+    {
+      "a": 2,
+      "ell": 5,
+      "m": 3,
+      "c": -1,
+      "active_states": 1,
+      "E_M": "1/2",
+      "pi_times_kappa_squared": "25/16",
+      "direct": {
+        "depth": 4,
+        "words": 625,
+        "gap_sum": 312,
+        "departures": 312,
+        "expected_future": "1/1250",
+        "prefix_mean": "312/625"
+      }
+    },
+    {
+      "a": 2,
+      "ell": 5,
+      "m": 3,
+      "c": 1,
+      "active_states": 1,
+      "E_M": "1/2",
+      "pi_times_kappa_squared": "25/16",
+      "direct": {
+        "depth": 4,
+        "words": 625,
+        "gap_sum": 312,
+        "departures": 312,
+        "expected_future": "1/1250",
+        "prefix_mean": "312/625"
+      }
+    },
+    {
+      "a": 2,
+      "ell": 5,
+      "m": 3,
+      "c": 3,
+      "active_states": 3,
+      "E_M": "4/5",
+      "pi_times_kappa_squared": "4",
+      "direct": {
+        "depth": 4,
+        "words": 625,
+        "gap_sum": 492,
+        "departures": 492,
+        "expected_future": "8/625",
+        "prefix_mean": "492/625"
+      }
+    },
+    {
+      "a": 2,
+      "ell": 5,
+      "m": 3,
+      "c": 12,
+      "active_states": 15,
+      "E_M": "634/625",
+      "pi_times_kappa_squared": "100489/15625",
+      "direct": {
+        "depth": 4,
+        "words": 625,
+        "gap_sum": 556,
+        "departures": 556,
+        "expected_future": "78/625",
+        "prefix_mean": "556/625"
+      }
+    },
+    {
+      "a": 3,
+      "ell": 7,
+      "m": 4,
+      "c": -12,
+      "active_states": 14,
+      "E_M": "28709/36015",
+      "pi_times_kappa_squared": "824206681/158826150",
+      "direct": {
+        "depth": 4,
+        "words": 2401,
+        "gap_sum": 1564,
+        "departures": 1564,
+        "expected_future": "5249/36015",
+        "prefix_mean": "1564/2401"
+      }
+    },
+    {
+      "a": 3,
+      "ell": 7,
+      "m": 4,
+      "c": -3,
+      "active_states": 3,
+      "E_M": "23/35",
+      "pi_times_kappa_squared": "529/150",
+      "direct": {
+        "depth": 4,
+        "words": 2401,
+        "gap_sum": 1536,
+        "departures": 1536,
+        "expected_future": "209/12005",
+        "prefix_mean": "1536/2401"
+      }
+    },
+    {
+      "a": 3,
+      "ell": 7,
+      "m": 4,
+      "c": -1,
+      "active_states": 1,
+      "E_M": "2/5",
+      "pi_times_kappa_squared": "98/75",
+      "direct": {
+        "depth": 4,
+        "words": 2401,
+        "gap_sum": 954,
+        "departures": 954,
+        "expected_future": "32/12005",
+        "prefix_mean": "954/2401"
+      }
+    },
+    {
+      "a": 3,
+      "ell": 7,
+      "m": 4,
+      "c": 1,
+      "active_states": 1,
+      "E_M": "2/5",
+      "pi_times_kappa_squared": "98/75",
+      "direct": {
+        "depth": 4,
+        "words": 2401,
+        "gap_sum": 954,
+        "departures": 954,
+        "expected_future": "32/12005",
+        "prefix_mean": "954/2401"
+      }
+    },
+    {
+      "a": 3,
+      "ell": 7,
+      "m": 4,
+      "c": 3,
+      "active_states": 3,
+      "E_M": "23/35",
+      "pi_times_kappa_squared": "529/150",
+      "direct": {
+        "depth": 4,
+        "words": 2401,
+        "gap_sum": 1536,
+        "departures": 1536,
+        "expected_future": "209/12005",
+        "prefix_mean": "1536/2401"
+      }
+    },
+    {
+      "a": 3,
+      "ell": 7,
+      "m": 4,
+      "c": 12,
+      "active_states": 14,
+      "E_M": "28709/36015",
+      "pi_times_kappa_squared": "824206681/158826150",
+      "direct": {
+        "depth": 4,
+        "words": 2401,
+        "gap_sum": 1564,
+        "departures": 1564,
+        "expected_future": "5249/36015",
+        "prefix_mean": "1564/2401"
+      }
+    },
+    {
+      "a": 4,
+      "ell": 9,
+      "m": 5,
+      "c": -12,
+      "active_states": 12,
+      "E_M": "1682/2187",
+      "pi_times_kappa_squared": "707281/118098",
+      "direct": {
+        "depth": 4,
+        "words": 6561,
+        "gap_sum": 4216,
+        "departures": 4216,
+        "expected_future": "830/6561",
+        "prefix_mean": "4216/6561"
+      }
+    },
+    {
+      "a": 4,
+      "ell": 9,
+      "m": 5,
+      "c": -3,
+      "active_states": 3,
+      "E_M": "5/9",
+      "pi_times_kappa_squared": "25/8",
+      "direct": {
+        "depth": 4,
+        "words": 6561,
+        "gap_sum": 3512,
+        "departures": 3512,
+        "expected_future": "133/6561",
+        "prefix_mean": "3512/6561"
+      }
+    },
+    {
+      "a": 4,
+      "ell": 9,
+      "m": 5,
+      "c": -1,
+      "active_states": 1,
+      "E_M": "1/3",
+      "pi_times_kappa_squared": "9/8",
+      "direct": {
+        "depth": 4,
+        "words": 6561,
+        "gap_sum": 2160,
+        "departures": 2160,
+        "expected_future": "1/243",
+        "prefix_mean": "80/243"
+      }
+    },
+    {
+      "a": 4,
+      "ell": 9,
+      "m": 5,
+      "c": 1,
+      "active_states": 1,
+      "E_M": "1/3",
+      "pi_times_kappa_squared": "9/8",
+      "direct": {
+        "depth": 4,
+        "words": 6561,
+        "gap_sum": 2160,
+        "departures": 2160,
+        "expected_future": "1/243",
+        "prefix_mean": "80/243"
+      }
+    },
+    {
+      "a": 4,
+      "ell": 9,
+      "m": 5,
+      "c": 3,
+      "active_states": 3,
+      "E_M": "5/9",
+      "pi_times_kappa_squared": "25/8",
+      "direct": {
+        "depth": 4,
+        "words": 6561,
+        "gap_sum": 3512,
+        "departures": 3512,
+        "expected_future": "133/6561",
+        "prefix_mean": "3512/6561"
+      }
+    },
+    {
+      "a": 4,
+      "ell": 9,
+      "m": 5,
+      "c": 12,
+      "active_states": 12,
+      "E_M": "1682/2187",
+      "pi_times_kappa_squared": "707281/118098",
+      "direct": {
+        "depth": 4,
+        "words": 6561,
+        "gap_sum": 4216,
+        "departures": 4216,
+        "expected_future": "830/6561",
+        "prefix_mean": "4216/6561"
+      }
+    },
+    {
+      "a": 5,
+      "ell": 11,
+      "m": 6,
+      "c": -12,
+      "active_states": 10,
+      "E_M": "348077/512435",
+      "pi_times_kappa_squared": "121157597929/21701622250",
+      "direct": {
+        "depth": 4,
+        "words": 14641,
+        "gap_sum": 8144,
+        "departures": 8144,
+        "expected_future": "63037/512435",
+        "prefix_mean": "8144/14641"
+      }
+    },
+    {
+      "a": 5,
+      "ell": 11,
+      "m": 6,
+      "c": -3,
+      "active_states": 3,
+      "E_M": "37/77",
+      "pi_times_kappa_squared": "1369/490",
+      "direct": {
+        "depth": 4,
+        "words": 14641,
+        "gap_sum": 6720,
+        "departures": 6720,
+        "expected_future": "2207/102487",
+        "prefix_mean": "6720/14641"
+      }
+    },
+    {
+      "a": 5,
+      "ell": 11,
+      "m": 6,
+      "c": -1,
+      "active_states": 1,
+      "E_M": "2/7",
+      "pi_times_kappa_squared": "242/245",
+      "direct": {
+        "depth": 4,
+        "words": 14641,
+        "gap_sum": 4110,
+        "departures": 4110,
+        "expected_future": "512/102487",
+        "prefix_mean": "4110/14641"
+      }
+    },
+    {
+      "a": 5,
+      "ell": 11,
+      "m": 6,
+      "c": 1,
+      "active_states": 1,
+      "E_M": "2/7",
+      "pi_times_kappa_squared": "242/245",
+      "direct": {
+        "depth": 4,
+        "words": 14641,
+        "gap_sum": 4110,
+        "departures": 4110,
+        "expected_future": "512/102487",
+        "prefix_mean": "4110/14641"
+      }
+    },
+    {
+      "a": 5,
+      "ell": 11,
+      "m": 6,
+      "c": 3,
+      "active_states": 3,
+      "E_M": "37/77",
+      "pi_times_kappa_squared": "1369/490",
+      "direct": {
+        "depth": 4,
+        "words": 14641,
+        "gap_sum": 6720,
+        "departures": 6720,
+        "expected_future": "2207/102487",
+        "prefix_mean": "6720/14641"
+      }
+    },
+    {
+      "a": 5,
+      "ell": 11,
+      "m": 6,
+      "c": 12,
+      "active_states": 10,
+      "E_M": "348077/512435",
+      "pi_times_kappa_squared": "121157597929/21701622250",
+      "direct": {
+        "depth": 4,
+        "words": 14641,
+        "gap_sum": 8144,
+        "departures": 8144,
+        "expected_future": "63037/512435",
+        "prefix_mean": "8144/14641"
+      }
+    },
+    {
+      "a": 6,
+      "ell": 13,
+      "m": 7,
+      "c": -12,
+      "active_states": 7,
+      "E_M": "138833/228488",
+      "pi_times_kappa_squared": "19274601889/3706989312",
+      "direct": {
+        "depth": 4,
+        "words": 28561,
+        "gap_sum": 13920,
+        "departures": 13920,
+        "expected_future": "27473/228488",
+        "prefix_mean": "13920/28561"
+      }
+    },
+    {
+      "a": 6,
+      "ell": 13,
+      "m": 7,
+      "c": -3,
+      "active_states": 3,
+      "E_M": "11/26",
+      "pi_times_kappa_squared": "121/48",
+      "direct": {
+        "depth": 4,
+        "words": 28561,
+        "gap_sum": 11460,
+        "departures": 11460,
+        "expected_future": "1247/57122",
+        "prefix_mean": "11460/28561"
+      }
+    },
+    {
+      "a": 6,
+      "ell": 13,
+      "m": 7,
+      "c": -1,
+      "active_states": 1,
+      "E_M": "1/4",
+      "pi_times_kappa_squared": "169/192",
+      "direct": {
+        "depth": 4,
+        "words": 28561,
+        "gap_sum": 6984,
+        "departures": 6984,
+        "expected_future": "625/114244",
+        "prefix_mean": "6984/28561"
+      }
+    },
+    {
+      "a": 6,
+      "ell": 13,
+      "m": 7,
+      "c": 1,
+      "active_states": 1,
+      "E_M": "1/4",
+      "pi_times_kappa_squared": "169/192",
+      "direct": {
+        "depth": 4,
+        "words": 28561,
+        "gap_sum": 6984,
+        "departures": 6984,
+        "expected_future": "625/114244",
+        "prefix_mean": "6984/28561"
+      }
+    },
+    {
+      "a": 6,
+      "ell": 13,
+      "m": 7,
+      "c": 3,
+      "active_states": 3,
+      "E_M": "11/26",
+      "pi_times_kappa_squared": "121/48",
+      "direct": {
+        "depth": 4,
+        "words": 28561,
+        "gap_sum": 11460,
+        "departures": 11460,
+        "expected_future": "1247/57122",
+        "prefix_mean": "11460/28561"
+      }
+    },
+    {
+      "a": 6,
+      "ell": 13,
+      "m": 7,
+      "c": 12,
+      "active_states": 7,
+      "E_M": "138833/228488",
+      "pi_times_kappa_squared": "19274601889/3706989312",
+      "direct": {
+        "depth": 4,
+        "words": 28561,
+        "gap_sum": 13920,
+        "departures": 13920,
+        "expected_future": "27473/228488",
+        "prefix_mean": "13920/28561"
+      }
+    },
+    {
+      "a": 1,
+      "ell": 3,
+      "m": 2,
+      "c": 25,
+      "active_states": 27,
+      "E_M": "119/81",
+      "pi_times_kappa_squared": "14161/1458",
+      "direct": {
+        "depth": 4,
+        "words": 81,
+        "gap_sum": 98,
+        "departures": 98,
+        "expected_future": "7/27",
+        "prefix_mean": "98/81"
+      }
+    },
+    {
+      "a": 2,
+      "ell": 5,
+      "m": 3,
+      "c": -25,
+      "active_states": 14,
+      "E_M": "27537/31250",
+      "pi_times_kappa_squared": "758286369/156250000",
+      "direct": {
+        "depth": 4,
+        "words": 625,
+        "gap_sum": 364,
+        "departures": 364,
+        "expected_future": "9337/31250",
+        "prefix_mean": "364/625"
+      }
+    },
+    {
+      "a": 7,
+      "ell": 15,
+      "m": 8,
+      "c": 17,
+      "active_states": 12,
+      "E_M": "620497/1063125",
+      "pi_times_kappa_squared": "385016527009/70325718750",
+      "direct": {
+        "depth": 4,
+        "words": 50625,
+        "gap_sum": 22152,
+        "departures": 22152,
+        "expected_future": "31061/212625",
+        "prefix_mean": "7384/16875"
+      }
+    },
+    {
+      "a": 8,
+      "ell": 17,
+      "m": 9,
+      "c": -21,
+      "active_states": 15,
+      "E_M": "15704437/28397140",
+      "pi_times_kappa_squared": "246629341486969/44644847622400",
+      "direct": {
+        "depth": 4,
+        "words": 83521,
+        "gap_sum": 33000,
+        "departures": 33000,
+        "expected_future": "4484437/28397140",
+        "prefix_mean": "33000/83521"
+      }
+    }
+  ]
+}

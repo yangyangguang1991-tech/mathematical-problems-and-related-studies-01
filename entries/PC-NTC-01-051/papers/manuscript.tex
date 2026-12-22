@@ -1,0 +1,130 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Complete-graph reliability and A052121},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-051}{PC-NTC-01-051}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Complete-graph reliability and A052121\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We determine the largest common zero-free polydisc for all-terminal reliability on complete graphs and on complete graphs with a matching deleted. Its radius is $1/2$ in the first family and $1/3$ in the second. We identify the boundary zeros and deduce a sharp bound for the tree inversion polynomials.\par\medskip
+
+\section*{Two radii}
+For a finite graph $G=(V,E)$ let the failure parameters $q_e$ vary independently in $\mathbb C$. Define
+\[
+ R_G(\mathbf q)=\sum_{\substack{A\subseteq E\\(V,A)\ {\rm connected}}}
+             \prod_{e\in A}(1-q_e)\prod_{e\notin A}q_e .
+\]
+Use the convention that a single vertex is connected. Write $R_G(q)$ when the parameters coincide.
+
+\textbf{Theorem 1.} On $|q_e|\le1/2$ the real part of $R_{K_n}$ is strictly positive, with one exception. On $K_3$ the point with every $q_e=-1/2$ gives zero.
+
+\textbf{Theorem 2.} Suppose $G$ is connected and can be obtained from a complete graph by deleting a matching, possibly empty. On $|q_e|\le1/3$ the only zero in this family is the point on $C_4$ with every $q_e=-1/3$.
+
+Thus neither common open polydisc can be enlarged. In the univariate case there is an immediate application to the row polynomials $I_n(y)$ of \href{https://oeis.org/A052121}{OEIS A052121}. The coefficient of $y^k$ counts trees on $[n]$, rooted at $1$, with $k$ inversions. An inversion is a pair $i>j>1$ in which $i$ is an ancestor of $j$. The connected-subgraph identity in
+\href{https://www.qmul.ac.uk/maths/media/maths/research/sokal.pdf\#page=31}{Sokal's notes} gives, on putting $v=(1-q)/q$ in $\sum_{A\ {\rm connected}}v^{|A|}=v^{n-1}I_n(1+v)$,
+\[
+ R_{K_n}(q)=(1-q)^{n-1}q^{\binom{n-1}{2}}I_n(1/q).
+\]
+Consequently every root of every $I_n$ has modulus at most two. Only the root $-2$ of $I_3(y)=2+y$ attains the bound. For the next largest modulus see \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-052}{PC-NTC-01-052}.
+
+\section*{Decomposition at a fixed vertex}
+Fix $v$ and let $\delta(S)$ denote the edge boundary of $S$. Sorting edge sets according to the component of $v$ gives
+\[
+ 1-R_G(\mathbf q)=\sum_{v\in S\subsetneq V} R_{G[S]}(\mathbf q)
+                         \prod_{e\in\delta(S)}q_e . \tag{1}
+\]
+Indeed the weights of the unrestricted edges outside $S$ sum to one. A disconnected induced graph contributes zero. The derivation is polynomial and uses no positivity.
+
+For a complete graph let $M_j$ bound $|R_{K_j}|$ on the closed polydisc of radius $1/2$. We can take $M_1=1$, $M_2=3/2$, $M_3=2$. For the triangle,
+$1-R=xy+xz+yz-2xyz$. The absolute values of the four summands sum to at most one. If $\Re R\le0$, all four attain their maximal moduli and are positive real. The three pairwise products then force equal real parameters of modulus $1/2$, and the cubic term fixes the negative sign.
+
+For $j=4$, (1) gives $M_4=1+1/8+9/32+3/4=69/32$ as an upper bound. We prove the separate real-part assertion below. For $j=5$, the four contributions to $|1-R|$, in order of increasing $|S|$, are bounded by
+$1/16,3/32,3/16,69/128$. Their sum is $113/128$. For $n\ge6$ take $M_j\le69/32$ for all smaller orders. There are $n$ cuts isolating a vertex. All other cuts have at least $2(n-2)$ edges and there are fewer than $2^{n-1}$ of them. Hence
+\[
+ |1-R_{K_n}|\le\frac{69}{32}\left(\frac{n}{2^{n-1}}+2^{3-n}\right)
+ \le\frac{345}{512}<1.
+\]
+Both terms decrease. This proves positivity and preserves the bound on the modulus.
+
+\section*{Two integer certificates for four vertices}
+The real part is affine in each complex coordinate viewed as a pair of real coordinates, with the others fixed. Its minimum over a product of convex polygons is attained at a tuple of vertices. We use two polygons, with vertices generated from the following lists by successive quarter turns and division by $D$.
+\[
+\begin{array}{c|l|r}
+ D & \text{initial numerators}&\text{number of vertices}\\\hline
+ 1000 &(511,0),(472,196),(362,362),(196,472)&16\\
+ 30 &(15,4),(11,11),(4,15)&12
+\end{array}
+\]
+For consecutive integer vertices $u,v$ in cyclic order check that all vertices are to the left of or on the directed line $uv$, $\det(u,v)>0$ and
+$4\det(u,v)^2\ge D^2\|v-u\|^2$. Each polygon therefore contains the closed half-unit disc. Equality is allowed in the second polygon.
+
+Use edge order $12,13,14,23,24,34$. Permuting $2,3,4$ sorts the first three vertex indices. For $p$ polygon vertices this leaves $\binom{p+2}3p^3$ cases, since the last three indices are unrestricted. Zero-based indices refer to the order just given. The exact results are
+\[
+\begin{array}{c|r|r|l}
+ D &\text{cases}& \min D^6\Re R_{K_4}&\text{one minimizer}\\\hline
+ 1000&3\,342\,336&15\,521\,766\,690\,748\,634&(0,8,8,8,8,0)\\
+ 30&628\,992&2\,538\,726&(0,5,5,5,5,0)
+\end{array}
+\]
+The first computation, in \texttt{k4.cjs}, starts with the $64$ connectivity indicators indexed by failure masks. For each coordinate of numerator $z$, replace a pair $A,B$ of values for a working and a failed edge by $(D-z)A+zB$. The second, in \texttt{dodecagon.py}, enumerates the $38$ connected spanning subgraphs, groups them by the states of the last three edges and sums the products of the six Gaussian integer weights. Either positive minimum suffices for Theorem 1.
+
+\section*{Proof with a matching deleted}
+Set $r=1/3$. Through three vertices the connected possibilities are trees and a triangle. For four vertices the complete case follows from Theorem 1. Deleting one edge leaves a direct edge of parameter $x$ and two paths of length two with parameters $(a,b)$ and $(c,d)$. Both internal vertices must attach to at least one endpoint. If the direct edge fails we must also exclude the case in which each attaches to exactly one endpoint. Thus
+\[
+ R=(1-ab)(1-cd)\left(1-x\,\frac{a+b-2ab}{1-ab}\,
+                                   \frac{c+d-2cd}{1-cd}\right).
+\]
+The fractions have modulus at most $(2r+2r^2)/(1-r^2)=1$, which proves nonvanishing. Deleting two disjoint edges leaves $C_4$. At most one cycle edge can fail, so
+\[
+ R=\prod_e(1-q_e)\left(1+\sum_e\frac{q_e}{1-q_e}\right).
+\]
+On $|q|\le r$, the map $q/(1-q)$ has least real part $-r/(1+r)=-1/4$, attained only at $-r$. This follows by writing $|z|\le r|1+z|$ for the image disc. The cycle gives precisely the stated exception.
+
+Every induced graph still has a matching as its complement. Through order four use the bounds $1,4/3,16/9,58/27$ on $|R|$, also valid for disconnected graphs. The triangle bound here follows from $1+3r^2+2r^3\le16/9$. Every four-vertex cut has at least two edges, so the last bound follows from
+$1+(1+3(4/3)+3(16/9))/9=58/27$.
+
+For $n\ge5$ a cut with smaller side of size $s$ has at least $s(n-s-1)$ edges. For $s=1$ this is $n-2$. For $2\le s\le n/2$ subtracting $2(n-3)$ leaves $(s-2)(n-s-3)\ge0$. Inductively, (1) gives
+\[
+ |1-R_G|\le\frac{58}{27}\left(\frac{n}{3^{n-2}}+
+                     \frac{2^{n-1}}{3^{2(n-3)}}\right)
+ \le\frac{1798}{2187}<1.
+\]
+The maximum on the right occurs at $n=5$. This preserves the bound on the modulus and completes Theorem 2. Direct edge-set enumeration and (1) agree through six vertices in \texttt{small\_graphs.py}.
+
+\section*{Negative real roots and prior work}
+A separate finite assertion concerns the common parameter. For $2\le n\le64$ there is one simple negative real root if $n\equiv0,3\pmod4$ and none otherwise. In \texttt{real.cjs} compute $R_{K_n}$ by (1) and set $q=-x$. For a polynomial $p$ of degree $d$ with more than one sign variation, check $p(1)\ne0$ and replace it by $p(1+x)$ and $(1+x)^dp(x/(1+x))$. These substitutions cover the two open subintervals of the positive axis with multiplicities preserved. At each final node Descartes' rule of signs gives the exact count, since there are zero or one sign variations. A second computation through order 26 uses weighted set partitions to generate the polynomials.
+
+The common-parameter component recurrence goes back to
+\href{https://doi.org/10.1214/aoms/1177706098}{Gilbert}.
+\href{https://arxiv.org/html/2604.07541v1}{Buys, Section 2}, uses it to obtain local uniform convergence to one in the unit disc.
+\href{https://arxiv.org/abs/1906.02359}{Brown and DeGagn\'e} determine the smallest univariate root modulus at fixed vertex count across connected graphs.
+\href{https://arxiv.org/abs/math/0301199}{Royle and Sokal} study the multivariate Brown--Colbourn property, including failure on $K_4$.
+The \href{https://evidencepress.org/releases/complete-graph-reliability-zeros/}{Evidence Press manuscript, Theorem 7}, reports the negative-axis count for sufficiently large orders and exact tests through 24. The finite tests here do not bridge an unspecified asymptotic cutoff. Neither sharp polydisc relies on that manuscript.
+\end{document}

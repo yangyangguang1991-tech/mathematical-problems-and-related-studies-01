@@ -1,0 +1,3 @@
+Outside primes and edges 8406 115677
+Floor of union lower bound times 10^9 18374101
+Ceiling of improved bound times 10^12 108658141011

@@ -1,0 +1,4 @@
+coefficient checks 100000
+quotient ranks 105
+decimal determinant -2048
+Fibonacci zero indices 7500 15000

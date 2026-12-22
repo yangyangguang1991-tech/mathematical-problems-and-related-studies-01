@@ -1,0 +1,35 @@
+{
+  "id": "PC-NTC-01-134",
+  "title": "When do finitely many zeros force an infinite progression?",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Exponential sums and recurrence zeros"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "A finite algebraic criterion tests whether a prescribed set of integer zeros forces every admissible sequence to vanish on an infinite arithmetic progression.",
+  "sources": [
+    {
+      "name": "journals.msp.org",
+      "identifier": "379",
+      "url": "https://journals.msp.org/mscand/article/download/348/347/379#page=18"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "1302.1298",
+      "url": "https://arxiv.org/pdf/1302.1298#page=13"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

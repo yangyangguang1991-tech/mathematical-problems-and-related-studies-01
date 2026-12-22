@@ -1,0 +1,169 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={An equivalence between higher-order counts and lower bounds for prime weights},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-017}{PC-NTC-01-017}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright An equivalence between higher-order counts and lower bounds for prime weights\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We express a normalized remainder in the count of Carmichael numbers as an extremum over sets of primes, to additive error tending to zero after truncation below any fixed negative multiple of $\log\log\log X$. The lower comparison uses an external Dirichlet zero theorem. We also prove an equivalent formulation by averaged cumulative counts. The formula identifies the prime estimate needed for a given constant term but leaves its value open.\par\medskip
+
+\section*{Notation}
+Write $C(X)$ for the number of Carmichael numbers at most $X$.
+All logarithms are natural. Throughout $X$ tends to infinity. Write
+\[
+ L=\log X,\quad \ell=\log L,\quad a=\log\ell,\quad b=\log a,\quad
+ P=L/\ell^2,\quad I(v)=\int_0^v\frac{e^u-1}{u}\,du,\quad I(s_0)=\ell .
+\]
+The solution $s_0>0$ is unique by monotonicity. Put $\mu=I'(s_0)$ and let $\gamma$ be Euler's constant. Two integrations by parts on $[1,v]$ give
+\[
+ I(v)=\frac{e^v}{v}(1+1/v+O(v^{-2})),\quad
+ s_0=a+b+(b-1)/a+O(b^2/a^2),\quad
+ \ell/\mu=1+1/s_0+O(s_0^{-2}).
+\]
+For the middle estimate substitute the indicated expression into $s_0-\log s_0+1/s_0+O(s_0^{-2})=a$. The derivative of the explicit left side tends to one.
+
+Define
+\[
+ I(s_*)=\ell-a,\qquad \mu_*=I'(s_*),\quad
+ T=Ls_0/\ell+P(2a^2+ab-b^2+2b),\quad
+ R=\frac{\log C(X)-L+T}{P}.
+\]
+For $1\le h\le a^2$, put $z=hP$, $t=\log z$ and $\Phi(h)=h-s_0-s_0\log(h/s_0)\ge0$. Uniformly,
+\[
+ \frac{(s_*/t)L+z-T}{P}=-3+\Phi(h)+o(1),\qquad
+ \frac{\ell^2}{\mu_*t}=1+\frac1a+O((1+b)/a^2). \tag{E}
+\]
+Indeed $s_*-s_0=O(a/\ell)$ by the mean value theorem using $I'(s_0-1)\asymp\ell$. Taylor expansion gives $\ell(s_*-s_0)=-a\ell/\mu+o(1)=-a-1+o(1)$. Use $t=\ell-2a+\log h$ and
+\[
+ 2as_0+s_0-s_0\log s_0
+ =2a^2+ab-b^2+2b+a-2+o(1)
+\]
+to get the first identity. For the second, $\mu_*=\mu+O(a)$ and $s_0=a+b+o(1)$. In particular $\Phi(a)=O(b^2/a)=o(1)$.
+
+Let $S$ range over sets of at most $\pi(z)$ primes. Say $p\sim S$ if all prime factors of $p-1$ belong to $S$. Put
+\[
+ W=[\mu_*-a\sqrt\ell,\mu_*+a\sqrt\ell],\qquad
+ m_t=\mu_*t/\ell^2,\qquad \tau_*=s_*/t .
+\]
+Let
+\[
+ J(h,S)=\frac1L\sum_{\substack{p\sim S\\\log p/t\in W}}
+ (\log p)p^{-1+\tau_*},\quad J_h=\sup_S J(h,S),\quad
+ F_X=\sup_{1\le h\le a^2}\left(\frac{\log J_h}{m_t}-\Phi(h)\right)
+\]
+where $p$ is prime and $\log0=-\infty$. For each $h$ only primes up to $\exp(2\ell^2)$ matter for $S$, so $J_h$ is attained.
+
+\section*{The comparison}
+\textbf{Theorem.} For each fixed $D>0$,
+\[
+ \max(R,-Da)=\max(4+F_X,-Da)+o(1). \tag{1}
+\]
+The upper inequality uses the local counting and sieve arguments, with no prime-supply assumption. The lower inequality uses the zero-free statement (Z) in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-023}{PC-NTC-01-023}. Precisely, every primitive nonprincipal Dirichlet $L$-function must be nonzero for $\Re s>23/24$. We invoke the \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean\#L166-L185}{primitive Dirichlet zero theorem in the solution by OpenAI}. It states that every zero of a primitive character's $L$-function outside the specified nonpositive integers has real part $1/2$. Thus it supplies (Z) for every primitive nonprincipal character, with no restriction on conductor. See \href{https://math.mit.edu/~drew/erh/}{Sutherland's independent check report}. The formal result is an external input. We have not repeated its verification. The analytic source and a derivation of the needed prime sum are included in the local completion proof.
+
+In particular,
+\[
+ e^R=e^4\sup_{1\le h\le a^2,\ S} J(h,S)e^{-\Phi(h)}+o(1). \tag{2}
+\]
+This last identity is additive. If the supremum tends to zero it does not give a relative asymptotic. Conversely, if the supremum in (2) converges to $d>0$, then $R\to4+\log d$. No positivity assertion for the limit is implicit in (1).
+
+\section*{Bounding the prime weights}
+The local proofs from \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-050}{PC-NTC-01-050} and \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-036}{PC-NTC-01-036} supply the smooth Euler product estimate (S1) and the weighted prime estimate. At $s_*$, (S1) gives $B_z(1-\tau_*)=(e^\gamma+o(1))L$, since $I(s_*)=\ell-a$ and $\log t=a+o(1)$. For the primes in the window we may replace the support condition by $p-1\mid H$, taking each $q\in S$ to exponent $\lfloor 2\ell^2/\log q\rfloor$ in $H$. The weighted prime estimate permits arbitrary such $H$ with $\omega(H)\le\pi(z)$. Its parameter $s_*=s_0-(a+1+o(1))/\ell$ is in range. Since $\log p\sim\ell^2$ uniformly,
+\[
+ J_h\le (16/5)e^\gamma+o(1). \tag{3}
+\]
+For (1) an absolute constant in (3) suffices.
+\paragraph{Tail estimate.}
+At $\tau=\tau_*+c/\ell^2$ with $|c|\ll a$, the sum of $p^{-1+\tau}$ outside $W$ for $p\sim S$ is $O_A(L\ell^{-A})$ for every fixed $A$. This is also true with the factor $\log p$. Indeed set $\theta=\delta a/\sqrt\ell$ for a sufficiently small constant $\delta>0$. For $u=\log p/t$ above $u_+=\mu_*+a\sqrt\ell$, multiply by $\exp(\theta(u-u_+))$. The resulting sum without the logarithm is at most
+\[
+ e^{-\theta u_+} B_z(1-\tau-\theta/t)
+ \le L\exp(-\delta a^2+O(\delta^2a^2+a)).
+\]
+We used $p^{-1+\tau+\theta/t}\le(p-1)^{-1+\tau+\theta/t}$, rearrangement, (S1) and $I''(s_*+o(1))=O(\ell)$. For a logarithmic weight use that $u e^{-\theta u}$ decreases for $u\ge u_+$. This costs $O(\ell^2)$. Below $u_-=\mu_*-a\sqrt\ell$ reverse the sign of $\theta$ and use $u e^{\theta u}\le u_- e^{\theta u_-}$. The same estimates follow. This applies also for $P\le z\le2L$, because $t=\ell+O(a)$ throughout.
+
+Thus for $\tau=\tau_*+c/\ell^2$ with $|c|=O(a)$, and any integer $H$ with prime support $S$,
+\[
+ A_H(\tau)=\sum_{\substack{p>2\\p-1\mid H}}p^{-1+\tau}
+ \le P\left((1+o(1))e^{cm_t}J_h/m_t+o(1)\right). \tag{4}
+\]
+Indeed $\log p/\ell^2=m_t+O(a/\sqrt\ell)$ throughout $W$, so the change in the exponent introduces relative error $O(a^2/\sqrt\ell)$ after factoring out $e^{cm_t}$. The relative and additive errors in (4) are separate.
+
+\section*{Upper comparison}
+From the counting lemma (C1) of \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-045}{PC-NTC-01-045} with unit weight, take a nonempty class $K=\omega(\lambda(d))$ with $d$ the selected maximal divisor. Put $z=\max(P,p_K)$, where $p_K$ is the $K$th prime and $p_0=1$. The prime number theorem gives $z\le2L$. For $t=\log z$ and the preceding values of $\tau$ we have
+\[
+ \log C_K\le L-\tau L-K\log K+O(aK)+\max_H A_H(\tau)+o(P), \tag{5}
+\]
+with $0\log0=0$ and the maximum over moduli in the class. For clarity about uniformity, (S1) gives $B_H\le B_z(1-\tau)=L\exp(O(a))\le L^2$ by rearrangement. In the proof of (C1) replace the bound $C_1L$ in the sum for primes above $L^4$ by $2L^2$. The resulting tail is $O(L^{-2+16\tau})=o(1)$, so (5) holds over this larger range of tilts.
+
+Write $h=z/P$. For $p_K>P$, $K\log K-O(aK)\ge\eta z$ with $\eta=1-O(a/\ell)$. Use the expansion in (E) before replacing $z$ by $\eta z$ in the cost. This is valid up to $h\le2\ell^2$ since the denominator expansion has error $O(a^3/\ell)$ after division by $P$. If $h>a^2$, take $c=0$. The argument for (3) remains uniform and $A_H=O(P)$. The penalty
+$\eta h-s_0-s_0\log(h/s_0)$ increases there and is $\gg a^2$. If $p_K\le P$, the cost $K\log K-O(aK)$ is at least $-o(P)$. Taking $c=0$ the penalty is then at least $\Phi(1)-1-o(1)$, which grows faster than $a$. Both ranges contribute below the truncation in (1).
+
+For $P<p_K\le a^2P$, the cost is $z+o(P)$ uniformly. Set
+\[
+ J'_h=\max(J_h,e^{-(D+2)a}),\qquad c=-(\log J'_h)/m_t .
+\]
+By (3), $|c|=O_D(a)$. The same $c$ serves every modulus of this class. Equation (4) gives $\max_H A_H\le(1+o(1))P$ since $m_t\to1$. Equations (5) and (E) now give
+\[
+ \frac{\log C_K-L+T}P\le4+\frac{\log J'_h}{m_t}-\Phi(h)+o(1).
+\]
+If the auxiliary lower cutoff on $J_h$ is active, the right side is below $-Da$ eventually. Otherwise it is at most $4+F_X+o(1)$. Summing $O(1+L)$ classes costs $o(P)$ on taking logarithms. This proves the upper comparison.
+
+\section*{Lower comparison}
+If $4+F_X\le-Da$, the lower comparison is automatic. Otherwise choose $h,S$ within $1/a$ of the supremum defining $F_X$. By (3), $\Phi\ge0$ and $m_t\to1$, we have $|\nu|=O_D(a)$ for $\nu=\log J(h,S)$. The construction lemma (L) of \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-025}{PC-NTC-01-025}, included locally, applies to this support. It truncates the allowed primes and their exponents, for a loss $o(e^\nu)$ in $J$, to produce a modulus of logarithm at most $z+o(P)$. The proof counts both main and completing products, retaining the normalizing factor for the main product distribution. From (L) and (E),
+\[
+ R\ge4+\nu/m_t-\Phi(h)+o(1)=4+F_X+o(1).
+\]
+This proves (1). For (2) take $D=1$ and exponentiate, using (3) and the fact that the discarded terms are $O(e^{-a})$. On every bounded interval $[0,B]$, $v^{1/m_t}\to v$ uniformly, which permits replacing $J^{1/m_t}$ by $J$ even near zero.
+
+\section*{The original equivalence}
+Along any unbounded sequence, $\log C(X)=L-T+O(P)$ is therefore equivalent to the existence at every sufficiently large $X$ of some $w=P(a+O(\sqrt a))$ and positive integer $H_0$ with $\log H_0\le w+O(P)$ such that
+\[
+ \sum_{\substack{p-1\mid H_0\\\ell^2/2\le\log p\le2\ell^2}}
+ (\log p)p^{-1+s_*/\log w}\gg L. \tag{6}
+\]
+Indeed if $R$ is bounded then the upper comparison and (3) give $J(h,S)\gg1$ and $\Phi(h)=O(1)$, hence $h=s_0+O(\sqrt{s_0})$ by convexity and Taylor expansion near the minimum. Apply the truncation in (L) with $w=hP$. This direction uses no (Z).
+
+Conversely, with (6) enlarge $w$ to $z=w+CP$ with a sufficiently large fixed $C$ so that $\omega(H_0)\le\pi(z)$. This follows from $\vartheta(z)=z+o(P)$ and the lower bound by the product of the first $\omega(H_0)$ primes. The change in $s_*/\log w$ is $O(\ell^{-2})$, costing at most a bounded factor on the given window. Discard the tails by the preceding estimate with $S$ the prime support of $H_0$. Then $J(h,S)\gg1$ and $\Phi(h)=O(1)$ at $h=z/P$. Now (1) and (3) give the equivalence.
+
+\section*{A formulation using cumulative counts}
+For each allowed support write $\Pi_S(x)=\#\{p\le x:p\sim S\}$ and put
+\[
+     J^\circ(h,S)=\frac1L\int_{tW}\Pi_S(e^v)e^{-(1-\tau_*)v}
+                                  ((1-\tau_*)v-1)\,dv .
+\]
+Replacing $J$ by $J^\circ$ in both (1) and (2), including in the definitions of $J_h$ and $F_X$, preserves the error $o(1)$. Indeed partial summation bounds their difference by the two endpoint terms and a possible boundary atom, divided by $L$. At $v=t(\mu_*-a\sqrt\ell)$ use the lower tail estimate with half the given half-width, since $v e^{-(1-\tau_*)v}$ is decreasing beyond 2. At the other endpoint, contributions from $\log p\ge t(\mu_*+a\sqrt\ell/2)$ are bounded by the corresponding upper tail. The remaining term before division by $L$ is bounded by
+\[
+            O(\ell^2)\exp(-ta\sqrt\ell/2+s_*(\mu_*+a\sqrt\ell)).
+\]
+Thus $|J-J^\circ|\ll_A\ell^{-A}$ for every fixed $A$. The tail proof allows either half-width by reducing the fixed tilt constant. In the logarithmic comparison take $A>D+3$ and apply this bound after truncating $J$ and $J^\circ$ below at $e^{-(D+2)a}$ as in the upper comparison. This proves the claimed equivalence, including at the cutoff. It allows cumulative prime counts averaged over the window in place of individual prime weights.
+
+\paragraph{Scope.}
+\href{https://arxiv.org/pdf/2612.25606v1\#page=1}{Granville with Claude, Theorems 1.1--1.3} give the counting limit and conditional refinements. Here the extra problem is to evaluate a supremum in a growing range. A lower bound for the initial segment of primes alone would give just one direction of that evaluation.
+\end{document}

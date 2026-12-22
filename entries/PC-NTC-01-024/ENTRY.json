@@ -1,0 +1,62 @@
+{
+  "id": "PC-NTC-01-024",
+  "title": "Composite solutions to two Euler conditions and the Fermat and Lucas tests",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Carmichael numbers and pseudoprimes"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "We count the parameter classes satisfying the two Euler conditions and the Fermat and Lucas equations for every Carmichael number coprime to thirty. The formula detects an obstruction from unequal two-adic valuations.",
+  "sources": [
+    {
+      "name": "t5k.org",
+      "identifier": "page.php",
+      "url": "https://t5k.org/bios/page.php?id=181"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2504.09056v2",
+      "url": "https://arxiv.org/pdf/2504.09056v2#page=6"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2504.09056",
+      "url": "https://arxiv.org/abs/2504.09056"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "1212.5850",
+      "url": "https://arxiv.org/pdf/1212.5850#page=5"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2006.14425",
+      "url": "https://arxiv.org/pdf/2006.14425#page=18"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A002997",
+      "url": "https://oeis.org/A002997/internal"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "1706.01265",
+      "url": "https://arxiv.org/pdf/1706.01265"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

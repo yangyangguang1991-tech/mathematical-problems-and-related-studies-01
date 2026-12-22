@@ -1,0 +1,35 @@
+{
+  "id": "PC-NTC-01-084",
+  "title": "Indices and prime factors of Bernoulli denominators",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Divisibility and power sums"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "For each positive even index n, multiples of n with the same Bernoulli denominator have density n^(-1+o(1)). The supplement bounds all fixed moments of prime-factor counts, uniformly in nonzero shifts of size O(x).",
+  "sources": [
+    {
+      "name": "math.dartmouth.edu",
+      "identifier": "pw2.pdf",
+      "url": "https://math.dartmouth.edu/~carlp/pw2.pdf#page=13"
+    },
+    {
+      "name": "math.dartmouth.edu",
+      "identifier": "pw2.pdf",
+      "url": "https://math.dartmouth.edu/~carlp/pw2.pdf#page=11"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

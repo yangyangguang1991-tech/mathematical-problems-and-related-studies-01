@@ -1,0 +1,32 @@
+{
+  "id": "PC-NTC-01-202",
+  "title": "Bijections for Sections 9.1 and 9.2 of Keith and Sagan",
+  "type": "Exposition",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Partitions and combinatorial identities"
+  ],
+  "status": "Prior work",
+  "verification": [
+    "Expository argument",
+    "Computational checks"
+  ],
+  "summary": "Alternating paths give the requested partition pairs in Section 9.1. Binary words give two maps for Section 9.2, with inverse operations and both statistics explicit.",
+  "sources": [
+    {
+      "name": "pages.mtu.edu",
+      "identifier": "Sagan-Keith-Sep2026.pdf",
+      "url": "https://pages.mtu.edu/~wjkeith/PartitionsSpecialtySeminar/Sagan-Keith-Sep2026.pdf#page=19"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

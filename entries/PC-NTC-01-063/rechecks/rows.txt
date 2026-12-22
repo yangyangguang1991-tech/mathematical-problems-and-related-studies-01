@@ -1,0 +1,3 @@
+period sum, early blocks, stable blocks, correction 8097 [6, 29, 216, 177, 708] [756, 529, 216, 177, 708] -1501/2000
+numerator divided by p and scaled modulo p [7538, 2643, 7266, 1651, 6508, 1171, 2610, 6936, 7442, 781]
+critical liminf 288000000000000000000/62095236974623566451

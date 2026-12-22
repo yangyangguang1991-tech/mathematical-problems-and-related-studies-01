@@ -1,0 +1,35 @@
+{
+  "id": "PC-NTC-01-057",
+  "title": "The covering slope of A309095",
+  "type": "Correction",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Covering sequences and network reliability"
+  ],
+  "status": "Correction proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "The limiting slope of A309095 is computable and exceeds 2.7284078. Its reciprocal equals Sanna's first covering constant.",
+  "sources": [
+    {
+      "name": "OEIS",
+      "identifier": "A309095",
+      "url": "https://oeis.org/A309095/internal"
+    },
+    {
+      "name": "sites.math.rutgers.edu",
+      "identifier": "NeilS19.pdf",
+      "url": "https://sites.math.rutgers.edu/~zeilberg/expmath/NeilS19.pdf#page=42"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

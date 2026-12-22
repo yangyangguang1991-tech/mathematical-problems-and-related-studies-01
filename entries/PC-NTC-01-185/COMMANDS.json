@@ -1,0 +1,14 @@
+[
+  {
+    "path": "ide_joint/check_roots.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "ide_joint/cyclotomic_products.py",
+    "args": [
+      "--check"
+    ],
+    "optional": false
+  }
+]

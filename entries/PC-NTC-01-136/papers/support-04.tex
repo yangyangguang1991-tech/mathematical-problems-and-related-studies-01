@@ -1,0 +1,760 @@
+\documentclass[10pt,a4paper]{article}\usepackage{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,xcolor,hyperref,fancyhdr}
+\definecolor{inkblue}{HTML}{12625F}
+
+\renewcommand{\headrulewidth}{0.25pt}
+
+\newcommand{\topic}[1]{{\LARGE\bfseries #1}\par}
+\newcommand{\secname}[1]{\par\smallskip{\large\bfseries #1}\par}
+\newcommand{\src}[2]{\href{#1}{#2}\quad}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\M}{\mathcal M}\newcommand{\F}{\mathcal F}\newcommand{\T}{\mathbb T}
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\den}{\operatorname{den}}
+\newcommand{\PP}{\mathbb P}\newcommand{\E}{\mathbb E}
+
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\R}{\mathcal R}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\tagline}[1]{{\small\color{inkblue}#1}\par}
+
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\newcommand{\Eul}{e^{\gamma_{\!E}}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Mert}{\mathcal B}
+\newcommand{\Pplus}{P^+}
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{ntc}{HTML}{195955}
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\hypersetup{pdftitle={Positive deviations of multiplicative means},pdfauthor={Yang-Guang Yang},colorlinks=true,urlcolor=ntc,linkcolor=ntc}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Positive deviations of multiplicative means},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-225}{PC-NTC-01-225} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-227}{PC-NTC-01-227} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-230}{PC-NTC-01-230} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-232}{PC-NTC-01-232} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-236}{PC-NTC-01-236}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Positive deviations of multiplicative means\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For multiplicative functions with values in the unit interval we study the positive deviation of the mean from its Euler product approximation. We express the extremal normalized deviation as a variational problem in two measurable functions. A single completely multiplicative function taking values zero and one realizes the limiting values on suitable subsequences.\par\medskip
+
+Let $0\le f\le1$ be multiplicative with $f(1)=1$. Allow $f$ to vary with $x$ and its prime-power values to vary independently. With natural logarithms put
+\[
+ \begin{gathered}
+ L=\log x,\qquad y=\sqrt x,\qquad w_p=(\log p)/p,\qquad a_p=1-f(p),\\
+ V_z=\prod_{p\le z}\left((1-1/p)\sum_{j\ge0}f(p^j)p^{-j}\right),
+ \qquad D=\frac{\sum_{n\le x}f(n)}{xV_x}-1,\\
+ B=\sum_{p\le y}a_pw_p,\qquad U=\sum_{y<p\le x}a_pw_p,\qquad A=B+U.
+ \end{gathered}
+\]
+For $0\le\lambda\le1$ let $P(\lambda)$ be the supremum of $\limsup LD/A$ over sequences such that $A\to\infty$, $A=o(L)$ and $U/A\to\lambda$. Without the last restriction write $C_+$ for the supremum. By passing to subsequences $C_+=\sup_\lambda P(\lambda)$.
+
+\secname{Main conclusions}
+The variational formula in Section 2 determines $P(\lambda)$ as a supremum over two measurable functions. A single completely multiplicative function with values in $\{0,1\}$ attains the limiting values for every $\lambda$ on suitable subsequences. We show
+\[
+ \begin{aligned}
+ P(\lambda)&=\lambda &&(0\le\lambda\le1/2),\\
+ P(\lambda)&<\lambda &&(1/2<\lambda\le1),\qquad P(1)=0,
+ \end{aligned}
+ \qquad \boxed{1/2\le C_+\le0.558}.
+\]
+If the mass at zero is at least the small-prime deficit in the Poisson model, the sharp upper bound is $1/2$ even for disconnected supports. An independent small-jump argument covers an atomless class with a gap. At the critical ratio we characterize equality in the continuous model by closure under truncated addition up to null sets. For small-prime deficits concentrated on an initial interval, with an error of lower order in the weighted sum, Sections 12--13 give the exact function in terms of Buchstab's function. In this restricted problem the maximum is $1/2$ and the maximizing ratio is unique.
+
+\href{https://doi.org/10.4064/aa-48-3-209-260}{Hildebrand, p.~259}, asked about estimates using the logarithmic prime deficit. The optimization by sign and proportion is a further question. The absolute constant $e^\gamma$ is attained on the negative side, as proved in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-237}{the study of absolute error}. We include the arithmetic estimates needed here in the appendix.
+
+\topic{1. Arithmetic input}
+Define $f_z$ by retaining the prime-power values for $p\le z$ and setting the rest to one. Put
+\[
+ g_y(u)=\frac{\sum_{m\le e^u}f_y(m)}{e^u V_y},\qquad
+ u_p=\log(x/p),\qquad Z=\sum_{y<p\le x}a_p w_p g_y(u_p).
+\]
+Thus $g_y(u)=0$ for $u<0$. Formula (A7) in the appendix gives uniformly
+\[
+       LD=U-Z+O((1+A)^2/L),\qquad
+       |g_y(u)-1|\ll (1+B)/(1+u)\quad (0\le u\le L/2).           \tag{1}
+\]
+The error is $o(A)$ and $Z\ge0$. For a subset $I$ of the primes in $(y,x]$ put
+\[
+ U_I=\sum_{p\in I}a_pw_p,\qquad
+ K(t)=\sum_{p\in I,\ u_p\ge t}a_pw_p e^{t-u_p}\quad(t\ge0).
+\]
+Then $K(t+s)\le e^sK(t)$ for $s\ge0$ and $0\le K\le1+\eta_L$ for some $\eta_L=O(L^{-2})$ by the prime number theorem. Direct integration and (A6) give
+\[
+ \int_0^\infty K(t+d)\,dt=U_I-\sum_{p\in I,\ u_p<d}a_pw_p-K(d),\qquad
+ \sum_{p\in I} a_p w_p g_y(u_p-d)\ll1+B+U_I\quad(d\ge0).         \tag{2}
+\]
+The two deductions from $U_I$ in the first formula sum to at most $d+O(1)$ by the weighted prime sum.
+
+\topic{2. The continuous problem}
+Take $T>0$ and measurable $\chi,h:(0,T]\to[0,1]$. The function $\chi$ represents retained small primes and $h$ represents the selected large-prime deficit. Write
+\[
+    b=1-\chi,\quad b_0=\int_0^T b,\quad H=\int_0^T h,\quad \beta=1-\lambda .
+\]
+Extend $h$ by zero elsewhere, including the origin. Let $S$ be the sum of the positions of a Poisson random measure of intensity $\chi(s)\,ds/s$ on $(0,T]$. Its expectation is $\int_0^T\chi\le T$. With $\nu$ its law define
+\[
+       \mu=e^\gamma T\nu,\qquad F(t)=\mu([0,t]),\qquad
+       J=H-\int h\,d\mu .
+\]
+Then
+\[
+             \boxed{P(\lambda)=\sup_{T,\chi,h}\{J:b_0\le\beta,\ H\le\lambda\}} .       \tag{3}
+\]
+The controls may be chosen as indicators of finite unions of intervals away from zero when $\lambda<1$. Scaling all lengths by $q>0$ scales $S,b_0,H,J$ by $q$. The value $h(0)=0$ permits avoiding an atom at zero.
+
+To prove the approximation assertion, condition on at least one point above a positive cutoff. The conditional law of the sum is absolutely continuous by the density of that point and independence of the lower part. Letting the cutoff decrease shows that $\mu=e^\gamma T\nu$ has a density $g$ on $(0,\infty)$. Remove $h$ on $(0,\epsilon]$, losing at most $\epsilon$ in the objective. On a fine partition replace $h$ on each cell by the indicator of an initial segment with the same integral. Against any $L^1$ test this converges by approximation by continuous functions. Fix the resulting indicator. Next remove $\chi$ near zero and use the same cell construction. The Laplace transform
+\[
+ \E e^{-vS}=\exp\left(-\int_0^T(1-e^{-vs})\chi(s)\frac{ds}s\right),\qquad v\ge0,       \tag{4}
+\]
+gives weak convergence because the integrand multiplying $\chi$ extends continuously to zero. The fixed indicator vanishes near zero and its positive discontinuities have no mass. The loss in the budget for $b$ is at most $\epsilon$ if the removed interval has length $\epsilon$. Scale by $\beta/(\beta+\epsilon)$ when $\beta>0$.
+
+\topic{3. Passing from primes to Poisson points}
+Suppose $0<\lambda<1$. Let $r=A$, fix $T>2$ and put $z=e^{Tr}\le y$ for large $x$. Retain only $I=\{p>y:0\le u_p\le Tr\}$ in $U-Z$. By (1) the omitted net contribution is $O(r/T)$. Write $Z_I$ for the retained part of $Z$. For $p\le z$ let $J_p$ be independent with probabilities proportional to $f(p^j)p^{-j}$. Since $K$ vanishes above $Tr$, the expansion in (A6) gives, with $\Mert(z)=\prod_{p\le z}(1-1/p)^{-1}$,
+\[
+ Z_I=\frac{V_z}{V_y}\Mert(z)\E K\Big(\sum_{p\le z} J_p\log p\Big)
+      \ge\Mert(z)\E K\Big(\sum_{p\le z} J_p\log p\Big).
+\]
+Split the sum at $e^{\delta r}$ as $D_0+Y$ for fixed $0<\delta<1$, with $D_0$ the lower part. We have $\E D_0\le\sum_{p\le e^{\delta r}}p\log p/(p-1)^2=\delta r+O(1)$. By Markov's inequality and independence, averaging over $D_0\le\sqrt\delta\,r$ gives some $d$ in this range such that
+\[
+              \E K(D_0+Y)\ge \E K(d+Y)-O(\sqrt\delta)-o(1).
+\]
+
+For $R(t)=\sum_{e^{\delta r}<p\le e^t} w_p$ take $\epsilon_r=o(1)$ bounding both $|R(t)-(t-\delta r)|$ and the individual weights throughout $[\delta r,Tr]$. This follows from the prime number theorem. Place adjacent intervals
+\[
+      I_p=(\delta r+R(\log p)-w_p+2\epsilon_r,\ \delta r+R(\log p)+2\epsilon_r]
+           \subseteq[\log p,\log p+3\epsilon_r].
+\]
+Set $T'=T+3\epsilon_r/r$, put $\chi=f(p)$ on $I_p/r$ and set $\chi=0$ elsewhere in $(0,T']$. Thus $\int_0^{T'}(1-\chi)\le B/r+\delta+o(1)$. Put Poisson points of intensity $f(p)\,dt/t$ on $I_p$. The mean count is $f(p)/p+O(\epsilon_r/(p\log p))$. Meanwhile $\Pr(J_p=1)=f(p)/p+O(p^{-2})$ and $\Pr(J_p\ge2)=O(p^{-2})$.
+
+\topic{4. Coupling and the reverse construction}
+For each prime couple the two counts by their common mass, independently across primes. The probability of any disagreement is at most
+\[
+     O\left(\sum_{p>e^{\delta r}}p^{-2}+\epsilon_r\sum_{p>e^{\delta r}}\frac1{p\log p}\right)=o(1).
+\]
+The total count $N$ has expectation $O_{\delta,T}(1)$. On agreement the sum $rS$ of the unscaled positions satisfies $0\le rS-Y\le3\epsilon_r N$. Hence $\E K(d+Y)\ge\E K(d+rS)-o_{\delta,T}(1)$ by the one-sided growth of $K$ and its uniform bound. This rightward shift accommodates downward jumps of $K$.
+
+Take $h(s)=K(d+rs)/(1+\eta_L)$ on $(0,T']$. Discarding the origin retains a lower bound for $Z_I$. Equation (2) gives $H\le U/r$ and $U_I/r\le H+\sqrt\delta+o_T(1)$. Since $\Mert(z)/r=e^\gamma T+o_T(1)$,
+\[
+            LD/A\le J(T',\chi,h)+O(1/T)+O_T(\sqrt\delta)+o_{\delta,T}(1).
+\]
+The two budgets are exceeded by at most $\delta+o(1)$ and $o(1)$ respectively. Scale both by the smaller required contraction factor, losing at most $O_{T,\lambda}(\delta)+o(1)$. In order let $x\to\infty$, $\delta\downarrow0$, $T\to\infty$. This proves the upper bound without a regularity assumption on the varying prime values.
+
+Conversely fix two finite unions as in Section 2, take $r\to\infty$, $L=r^2$, $x=e^L$ and $z=e^{Tr}$. Choose $M>T+2$. Retain the old assignments through $x_{\rm old}$, where $\log x_{\rm old}=o(r)$. On new primes through $x$ use one except for these rules, and extend completely multiplicatively.
+\begin{itemize}
+\item For $x_{\rm old}<p\le z$ use $\chi((\log p)/r)$. Use zero also on $Mr<\log p\le(M+\beta-b_0)r$.
+\item For $y<p\le x$ use zero if $h(u_p/r)=1$ or $(M+2)r<u_p\le(M+2+\lambda-H)r$.
+\end{itemize}
+For fixed data $B/r\to\beta$, $U/r\to\lambda$ and $A/r\to1$. The second large-prime interval contributes $O(1/M)$ to the net deviation divided by $r$, by (1).
+
+\topic{5. Realization and endpoints}
+Use only the large primes selected by $h$ to form $K$. Away from arbitrarily small neighborhoods of the finitely many positive endpoints, $K(rs)\to h(s)$ uniformly for $s\ge0$. Indeed, inside a selected interval the prime number theorem gives the full leading term and truncation at the distant end is exponentially small in $r$. Outside the intervals the nearest contributing range is also exponentially suppressed. This includes $s=0$ since $h$ vanishes nearby.
+
+For $S_r=r^{-1}\sum_{p\le z}J_p\log p$ the old primes contribute $o(1)$ in expectation. New allowed primes have normalized logarithm bounded away from zero. Hence
+\[
+ \log \E e^{-v S_r}
+ =-\sum_{\substack{x_{\rm old}<p\le z\\ f(p)=1}}
+       \frac{1-e^{-v\log p/r}}p+o(1)
+ \longrightarrow-\int_0^T\frac{1-e^{-vs}}s\chi(s)\,ds.
+\]
+This is partial summation over finitely many intervals. By (4), $S_r$ converges in law to $S$. Shrinking the endpoint neighborhoods gives $\E K(rS_r)\to\int h\,d\nu$. The extra small-prime interval lies above $e^{Mr}$, so $1\le V_z/V_y\le\exp(O(1/M))$. It follows that $LD/A$ differs from $J$ by $O_T(1/M)+o_{T,M,\chi,h}(1)$. Choose controls first, then $M$ and finally $r$ sufficiently large at each stage. No old prime values need to change.
+
+At $\lambda=0$, (1) gives the upper bound zero, attained by setting only the new primes up to $e^r$ to zero. At $\lambda=1$ use $B=o(A)$ and $R=\sqrt{A(1+B)}$. The range $u_p\le R$ has weight $O(1+R)$ and contributes $O(1+B+R)$ to $Z$ by (2). Elsewhere the net deviation is $O(U(1+B)/R)$ by (1). Thus $LD/A\to0$. Setting the new primes in $(xe^{-r},x]$ to zero realizes this endpoint. In the continuous model the corresponding controls have $h=0$ or $\chi=1$ almost everywhere, respectively. The latter has $g=1$ on $(0,T)$ by Section 6.
+
+For interior ratios the scaling argument gives
+\[
+ P(\lambda')\ge P(\lambda)\min(1,\lambda'/\lambda,(1-\lambda')/(1-\lambda)).
+\]
+By symmetry this proves interior continuity. Repeating rational ratios and the endpoints with errors tending to zero, then selecting a diagonal subsequence for each real ratio, produces one fixed binary function for all ratios.
+
+\topic{6. Identities for the Poisson sum}
+Differentiating (4) and comparing transforms gives $t\,d\mu(t)=(\chi(s)\,ds)*\mu$, extending $\chi$ by zero outside $(0,T]$. For almost every $0<t\le T$ write $z(t)=tg(t)$. Then
+\[
+ z(t)=\int_{[0,t)}\chi(t-u)\,d\mu(u),\qquad
+ F(t)-z(t)=\int_{[0,t)} b(t-u)\,d\mu(u).                              \tag{5}
+\]
+Both formulas retain the mass at zero. We shall use
+\[
+           d=3.562145>2e^\gamma,\qquad \kappa=0.58,\qquad c=d-\kappa .
+\]
+
+Let $S_s$ be the sum of points up to $s$ in this process. Differentiating $s\Pr(S_s\in E)$ for a Borel set $E$ gives after integration
+\[
+ T\Pr(S_T\in E)
+ =\int_0^T b(s)\Pr(S_s\in E)\,ds+\int_0^T\chi(s)\Pr(s+S_s\in E)\,ds .
+\]
+Indeed on $[\epsilon,T]$ the increment rate is finite. Conditional on the sum at $\epsilon$, apply the product rule to the absolutely convergent Poisson series of the increments. The initial term is at most $\epsilon$. Let $\epsilon\downarrow0$. Each path $s+S_s$ increases by at least the increase of $s$, so the second integral is at most $|E|$ by covering with intervals. Consequently
+\[
+              \mu(E)\le e^\gamma(b_0+|E|).
+\]
+Writing $B_t=\int_0^t b$, integration over the level sets of $b(t-u)$ gives $F(t)-z(t)\le e^\gamma(b_0+B_t)\le d b_0$.
+
+For $\chi=1$, (5) gives $F'=F/t$ on $(0,T)$, hence $F(t)=kt$. There is no atom at zero since the intensity is infinite. To see $k=1$, take independent geometric exponents with probabilities $(1-1/p)p^{-j}$ for $p\le e^{Tr}$. The sum of their logarithms weighted by these exponents, divided by $r$, converges to $S$ by the Laplace calculation in Section 5. The part with $\log p\le\epsilon r$ has normalized expectation $O(\epsilon+1/r)$. For $0<a<a'<T$ the probability of the interval $(a,a']$ equals
+\[
+        \frac1{\Mert(e^{Tr})}\sum_{e^{ar}<m\le e^{a'r}}\frac1m
+                 \ \longrightarrow\ \frac{a'-a}{e^\gamma T}.
+\]
+This gives the desired constant. For any $\chi$, removing points from the full process only decreases $S$, so $F(t)\ge t$ on $(0,T]$.
+
+\topic{7. A lower bound for cumulative mass}
+We prove, for all $0<t\le T$ in the first inequality and almost everywhere in the second,
+\[
+                F(t)\ge t+\kappa B_t,\qquad t-z(t)\le c b_0.             \tag{6}
+\]
+The second follows from the first and $F(t)-z(t)\le e^\gamma(b_0+B_t)$. For the first we can stop the process at $t$ and use normalization $e^\gamma t$, since the original measure restricted to $[0,t]$ is multiplied relative to this one by
+\[
+              \frac Tt\exp\left(-\int_t^T\frac{\chi(s)}s\,ds\right)
+                    =\exp\left(\int_t^T\frac{b(s)}s\,ds\right)\ge1 .
+\]
+This follows by requiring no jump above $t$. Work on $(0,t]$ and put $r=B_t/t$. We can assume $r>0$ and first take $b$ vanishing near zero.
+
+For $0\le\theta\le1$ use $\chi_\theta=1-\theta b$ and denote its quantities by $F_\theta,g_\theta,\mu_\theta$. Write $f_*(\theta)=F_\theta(t)/t$. The derivative with respect to $\theta$ is
+\[
+           f_*'(\theta)=\frac1t\int_0^t\frac{b(u)}u
+                  \{F_\theta(t)-F_\theta(t-u)\}\,du .                    \tag{7}
+\]
+Indeed the change in intensity is finite. In passing from $\theta+\Delta$ back to $\theta$ add independent points with intensity $\Delta b(u)\,du/u$. Expand using zero or one added point, with the probability of more points $O_b(\Delta^2)$. The laws vary continuously in total variation under this coupling.
+
+\secname{Two lower estimates for the same derivative}
+First $s g_\theta(s)\ge(1-\theta)F_\theta(s)$ by (5). Integrating the logarithmic derivative gives $F_\theta(t-u)\le F_\theta(t)(1-u/t)^{1-\theta}$ for $0<u<t$. Use
+\[
+           1-(1-x)^{1-\theta}\ge(1-\theta)(x+\theta x^2/2),
+              \quad 0\le x\le1,\quad 0\le\theta<1,
+\]
+by Taylor expansion with nonnegative remainder. Since $0\le b\le1$, $\int_0^t u b(u)\,du\ge B_t^2/2$ by filling the leftmost interval. Thus
+\[
+ f_*'(\theta)\ge r(1-\theta)(1+\theta r/4) f_*(\theta).                \tag{8}
+\]
+In particular $f_*(0)=1$ and $f_*(\theta)\ge\exp(r a)$ where $a=\theta-\theta^2/2$.
+
+Second, the concentration estimate of Section 6 applied to $\mu_\theta$ uses total deficit $\theta B_t$. Applying (5) to $\theta b$ therefore gives
+\[
+      F_\theta(s)-s g_\theta(s)\le e^\gamma \theta(1+\theta)B_t
+                   \qquad(0<s<t\text{ a.e.}).
+\]
+The first factor $\theta$ multiplies both contributions from the level sets. Integrate $(F_\theta(s)/s)'$ from $t-u$ to $t$ and rearrange to get
+\[
+ F_\theta(t)-F_\theta(t-u)
+ \ge\frac ut\{F_\theta(t)-e^\gamma\theta(1+\theta)B_t\}.
+\]
+It follows from (7) that
+\[
+ f_*'(\theta)\ge r\{f_*(\theta)-1.782\,r\theta(1+\theta)\}.            \tag{9}
+\]
+
+\secname{Integration with rational coefficients}
+Put $W=1+ra+r^2a^2/2\le f_*(\theta)$. Use (9) up to $\theta=0.42$ and (8) from that point to one. This gives
+\[
+ \frac{f_*(1)-1}{r}
+ \ge\int_0^{0.42}\{W-1.782\,r\theta(1+\theta)\}\,d\theta
+   +\int_{0.42}^1 (1-\theta)(1+\theta r/4)W\,d\theta
+ \ge0.5882-0.030r+0.034r^2>0.58 .
+\]
+The exact linear and quadratic coefficients are $-22187719/750000000$ and $25897662071/750000000000$, respectively. The cubic coefficient is positive. The final strict inequality follows from $4\cdot0.0082\cdot0.034>0.030^2$. For general $b$ use $b\mathbf1_{[\epsilon,t]}$ and let $\epsilon\downarrow0$. Equation (4) gives convergence in law and no mass occurs at the positive boundary $t$. This proves (6).
+
+\topic{8. Proportions and a convex integral bound}
+\secname{The proportional bound}
+Assume $b_0>0$ and write $m=cb_0$. From (6), $1-g(t)\le m/(m+z(t))$. For $0\le h_1\le h$ let $a=\int h_1$. Integrating (5) in the opposite order gives
+\[
+ \int_0^T h_1(t)z(t)\,dt\ge
+ \int_{[0,T]}(a-u-b_0)_+\,d\mu(u)
+ =\int_0^{(a-b_0)_+} F(u)\,du\ge\tfrac12(a-b_0)_+^2.
+\]
+Indeed, from the integral of $h_1$ discard at most $u$ before $u$ and at most $b_0$ due to the missing weight. Use $h_1=h\mathbf1_{\{z<K\}}$ and maximize over $0\le a\le H$ to get
+\[
+ \int h(K-z)_+\le\sup_{0\le a\le H}\{Ka-\tfrac12(a-b_0)_+^2\}
+                   =\int_0^H(K-(u-b_0)_+)_+\,du .
+\]
+Integrate in $K\ge0$ against $2m/(m+K)^3$. The integral of $(K-z)_+$ against this density is $m/(m+z)$. Hence
+\[
+       J\le\min(H,b_0)+m\log(1+(H-b_0)_+/m).
+\]
+The right side is nondecreasing in each budget, as seen from the integral before evaluation. For $b_0=0$ we have $J=0$. It follows for $1/2<\lambda<1$ that
+\[
+          P(\lambda)\le\beta+c\beta\log(1+(2\lambda-1)/(c\beta))<\lambda.
+\]
+For $0\le\lambda\le1/2$ take $T=\beta$, $\chi=0$ and $h=\mathbf1_{(0,\lambda]}$. Then $\mu$ is supported at zero and $J=\lambda$. This proves the proportional assertions.
+
+\secname{An integral inequality with the deficit used once}
+For $K\ge0$ let $\mu_K$ consist of the first $K$ units of $\mu$ from the left, taking a fraction of an atom if needed, or all the measure if its mass is smaller. For $t>0$ we have $\mu_K([0,t))=\min(K,F(t))$. By (5),
+\[
+ \int_0^T h(t)(\min(K,F(t))-z(t))_+\,dt
+ \le\int d\mu_K(u)\int_u^T h(t)b(t-u)\,dt\le K b_0.
+\]
+A nonnegative decreasing convex function $\phi$ on $[0,\infty)$ that is continuous and eventually zero is a nonnegative mixture of $(K-v)_+$, by integrating the increments of its right derivative. For $z\le F$ the difference $(K-z)_+-(K-F)_+$ is precisely $(\min(K,F)-z)_+$. Hence
+\[
+       \int_0^T h(t)\{\phi(z(t))-\phi(F(t))\}\,dt\le b_0\phi(0).         \tag{10}
+\]
+
+\secname{Free proportions}
+By scaling, $C_+$ is the supremum of $J/(b_0+H)$ over positive total budgets. For one direction scale to $b_0+H=1$ and use $\lambda=H$. For the other use $b_0+H\le1$ and discard negative returns. By optimizing over $h$ pointwise, for $\alpha\ge0$ this gives
+\[
+ C_+\le\alpha\quad\Longleftrightarrow\quad
+ \int_0^T(1-\alpha-g(t))_+\,dt\le\alpha b_0
+                \quad\text{for all }T,\chi .                            \tag{11}
+\]
+\topic{9. Localizing the integral bound}
+Suppose $b_0>0$. By rescaling we may take $b_0=1$. Put $v=F(t)$ and $z=tg(t)$. Then $0<t\le v$, $0\le z\le v$, $v-z\le d$ and $t-z\le c$. We use
+\[
+ \alpha=0.565,\qquad M=0.2094,\qquad
+ \ell=c(1-\alpha)/\alpha,\qquad U_*=\frac{c}{c+\kappa\alpha}.
+\]
+Here $M$ is an auxiliary coefficient, unrelated to the arithmetic cutoffs.
+
+\secname{A local consequence of the Poisson model}
+We first show that
+\[
+    t/F(t)\le U_*\qquad\text{almost everywhere on }
+    E=\{t\in(0,T]:g(t)<1-\alpha\}.
+\]
+For any $s\in(0,T]$, truncate the process at $s$, retaining the same $\chi$ up to that point. On $[0,s]$ its measure, normalized by $e^\gamma s$, is the original measure divided by
+\[
+ A_s=\frac Ts\exp\left(-\int_s^T\frac{\chi(u)}u\,du\right)
+     =\exp\left(\int_s^T\frac{b(u)}u\,du\right)\ge1.
+\]
+Indeed, the sum is at most $s$ only if there is no point above $s$, independently of the sum of the smaller points. Hence the original density dominates the truncated density there. Equation (6) for the truncated process gives $t-z(t)\le c B_s$ almost everywhere on $(0,s)$. Use all rational $s<T$ simultaneously and let $s\downarrow t$. We obtain $t-z(t)\le c B_t$ almost everywhere. On $E$ this forces $B_t\ge\alpha t/c$. Now $F(t)\ge t+\kappa B_t$ gives the claimed bound on $t/F(t)$.
+
+\secname{Pointwise majorant}
+Define
+\[
+ \phi(z)=\left(\frac c{c+z}-\alpha-\frac{Md}{(d+z)^2}\right)_+ .
+\]
+This function is convex, nonincreasing, zero for $z\ge\ell$, and has slopes bounded below by $-1/c$. Indeed, for $k=2,3$ we have $Md/(d+z)^{k+1}\le M/(c+z)^k$ and $c>3M$. We claim that almost everywhere on $E$,
+\[
+  1-\alpha-g(t)\le\phi(z)-\phi(v)+\frac Mv(1-z/v).
+\]
+Here $z/v\le g(t)<1-\alpha<1/2$.
+
+If $\phi(v)=0$, then $t\le z+c$ gives
+\[
+ 1-\alpha-g(t)\le\frac c{c+z}-\alpha\le\phi(z)+\frac{Md}{(d+z)^2}.
+\]
+As $2z<v\le z+d$, the decreasing function $(u-z)/u^2$ on $u>2z$ gives $(v-z)/v^2\ge d/(d+z)^2$.
+
+If $\phi(v)>0$, replace $g(t)$ on the left by $z/v$. For $v\le2M$, the last term on the right is at least $(1-z/v)/2$, which suffices. For $2M\le v<\ell$, the concavity check in Section 10 gives $v(1-v/c)\ge M$. At fixed $v$ the left side minus the right side has derivative at most $-1/v+1/c+M/v^2\le0$ with respect to $z$. It remains to check $z=0$, or
+\[
+ M\ge v\left(\frac c{c+v}-\alpha+\frac M d-\frac{Md}{(d+v)^2}\right).
+\]
+
+\secname{Integration}
+The ratio $u(t)=t/F(t)$ is locally absolutely continuous on $(0,T]$ with $u'(t)=(1-z/v)/v\ge0$ almost everywhere. Its increase on $\{u\le U_*\}$ is at most $U_*$, first on intervals bounded away from zero and then by monotone convergence. Consequently $\int_E u'(t)\,dt\le U_*$ by the claimed bound on $t/F(t)$. The other term $\phi(z)-\phi(v)$ is nonnegative, so we may apply (10) on the whole interval with $h=1$. We conclude, restoring the scale,
+\[
+ J-\alpha H\le\int_0^T(1-\alpha-g(t))_+dt
+ \le\{\phi(0)+M U_*\} b_0
+ =\{1-\alpha+M(U_*-1/d)\} b_0\le\alpha b_0.
+\]
+When $b_0=0$ the conclusion follows from the unrestricted process. Thus (11) gives $C_+\le0.565$. The derivative term is integrated only on $E$.
+
+\topic{10. Rational verification}
+All displayed finite decimals are exact rationals. Direct substitution gives
+\[
+ 1-2\alpha+M(U_*-1/d)<0,\qquad
+ 0<2M<\ell,\qquad u(1-u/c)>M\quad(u=2M,\ell).
+\]
+The last inequality extends to the full interval by concavity. Multiplying the difference in the polynomial comparison in Section 9 by $(c+v)(d+v)^2$ gives the polynomial
+\[
+ Q(v)=\big(M-v(M/d-\alpha)\big)(c+v)(d+v)^2
+       -vc(d+v)^2+vMd(c+v).
+\]
+Write $x_0=1.14$ and $Q(v)=\sum_{j=0}^4 q_j(v-x_0)^j$. Expansion gives
+\[
+ q_0>0.019,\qquad |q_1|<0.04,\qquad q_2-x_0q_3>5,\qquad q_3,q_4>0 .
+\]
+For $w=v-x_0\ge-x_0$ we have $Q(v)\ge0.019-0.04|w|+5w^2>0$. This is a certificate for every real $v\ge0$.
+
+\secname{An enclosure for Euler's constant}
+Let $H_n=\sum_{k=1}^n1/k$. By comparing the differences of $n$ and $n+1$ term by term and taking the limit at infinity, we obtain\[
+ H_n-\log n-\gamma=\int_0^\infty e^{-nu}\left(\frac1u-\frac1{e^u-1}\right)\,du.
+\]
+For the difference use $(1-e^{-u})/u=\int_0^1 e^{-tu}dt$. The expression in parentheses lies between $1/2-u/12$ and $1/2$. With $x=u/2$ these inequalities reduce to $1/x<\coth x<1/x+x/3$. Multiply by $x\sinh x$ and compare power-series coefficients. Thus for $n=64$,\[
+ H_n-6\log2-\frac1{2n}<\gamma<
+ H_n-6\log2-\frac1{2n}+\frac1{12n^2}.
+\]
+Let $R=2\sum_{i=0}^{17}3^{-(2i+1)}/(2i+1)$. Then $R<\log2<R+2/(37\cdot3^{37}(1-1/9))$. Substituting gives the rational upper and lower bounds of $\gamma$. For the upper endpoint $w$, add $\sum_{j=0}^{18}w^j/j!$ to $w^{19}/(19!(1-w/20))$ to bound the exponential. At the lower endpoint use just the partial sum. Thus, we obtain\[
+                 1.78<e^\gamma<1.7810725=d/2.
+\]
+These bounds use rational arithmetic only.
+
+
+\topic{10A. A sharper bound by a piecewise linear comparison}
+We now prove $C_+\le0.558$. The calculation in Sections 9--10 used one constant to multiply the derivative of $t/F(t)$. Here we let the coefficient depend on the ratio itself. All terminating decimals in this section are exact. Set
+\[
+ \alpha=0.558,\qquad a=1-\alpha,\qquad U=0.868,\qquad m=0.1803 .
+\]
+Assume again that $b_0=1$. As before put $v=F(t)$, $u=t/v$, $z=tg(t)$ and consider only $E=\{t\in(0,T]:g(t)<a\}$. We have $u'=(v-z)/v^2$ almost everywhere.
+
+\secname{A shorter range of integration}
+Write $r=B_t/t$. Integrating (9) all the way to one, using $f_*(\theta)\ge 1+r(\theta-\theta^2/2)$, gives for the process stopped at $t$
+\[
+ f_*(1)\ge 1+r-(1.782\cdot5/6-1/3)r^2\ge 1+r-1.152r^2 .
+\]
+The approximation at zero from Section 7 applies. The inequality also holds at $r=0$. The full measure on $[0,t]$ is $A_t$ times the stopped measure as in Section 9. In (5) the integral against $b(t-\cdot)$ for the stopped measure is at most $dB_t$ by the concentration estimate in Section 6. This uses the total deficit $B_t$ of that process. Thus for almost every $t$,
+\[
+ 1/u\ge\max(1+0.58r,1+r-1.152r^2),\qquad
+ g(t)\ge A_t(1+r-1.152r^2-dr).
+\]
+If $r\le0.199$, the bracket exceeds $a$ and $A_t\ge1$. For $0.199\le r\le0.27$ the second bound for $1/u$ exceeds $1/U$ by concavity and substitution at both endpoints. For $r\ge0.27$ use the first bound. Consequently $u\le U$ almost everywhere on $E$.
+
+\secname{Choice of functions}
+Define $\phi(x)=\sum_{i=1}^3 w_i(1-x/k_i)_+$ using the first two rows of this table. The third row gives points of tangency used below.
+\[
+ \begin{array}{c|rrr}
+ i&1&2&3\\\hline
+ k_i&0.9&1.17&1.94\\
+ w_i&0.0834&0.058&0.25\\
+ p_i&0.805&0.855&0.853
+ \end{array}
+\]
+Let $M$ linearly interpolate the successive values
+\[
+ (0,m),\quad(0.767,m),\quad(0.845,0.316),\quad(0.868,0.365).
+\]
+We claim on $E$, up to a null set, that
+\[
+ a-g(t)\ \le\ \phi(z)-\phi(v)+M(u)\frac{v-z}{v^2}.                   \tag{11a}
+\]
+Here $0\le z<v$ because $z/v=ug(t)<1$. Also $v-z\le d$ by Section 6.
+
+\secname{Small cumulative mass}
+For $v\le m$ use $\phi(z)\ge\phi(v)$ and $a-g(t)\le1-z/v$. For $m\le v\le k_3$ the function $\phi$ is Lipschitz with constant $L_0=0.272$. We have
+\[
+ vL_0+m/v\le 1/U,\qquad v(a+\phi(v)-\phi(0))\le m.
+\]
+The first follows by convexity and the two endpoints. For the second, on each successive linear piece starting at $x$ with slope $-l$, put $C=a+\phi(x)-\phi(0)+lx$. The maximum of $v(C-lv)$ occurs at $C/(2l)$ clipped to that interval. The three maxima on $[0,k_1],[k_1,k_2],[k_2,k_3]$ are less than $0.18016,0.18017,0.17530$, respectively. Thus
+\[
+ v\{a-g(t)+\phi(v)-\phi(z)\}
+ \le m+z(vL_0-1/u)\le m(1-z/v).
+\]
+This proves (11a) in this range.
+
+\secname{Large cumulative mass}
+For $v\ge k_3$, put $q=a-\phi(z)>0$. The required lower bound on $M(u)$ is
+\[
+ \frac{qv^2-vz/u}{v-z}
+ =qv+(q-1/u)z+\frac{(q-1/u)z^2}{v-z}.
+\]
+This increases in $v$ since $q<1/u$. We can use $v=z+d$, so it suffices to bound
+\[
+ R_u(z)=\frac{(a-\phi(z))(d+z)^2-z(d+z)/u}{d}\le M(u).
+\]
+This expression is nondecreasing in $u$, and $M$ is constant up to $0.767$. It is enough to consider $0.76\le u\le U$. On each linear piece ending at or before $k_3$ with left endpoint $x$ and slope $-l$ for $\phi$, we have
+\[
+ d R_u''(z)/2=a-\phi(z)+2l(d+z)-1/u
+ \ge a-\phi(x)+2l(d+x)-1/0.76>0
+\]
+by substitution. For $z\ge k_3$ the function decreases since $2a<1/U$. Hence only $0,k_1,k_2,k_3$ need be checked. At zero the value is $d(a-\phi(0))<m$. For $z=k_i$ write $R_u(k_i)=A_i-B_i/u$ with
+\[
+ A_i=(a-\phi(k_i))(d+k_i)^2/d,\qquad B_i=k_i(d+k_i)/d.
+\]
+The tangent line at $p_i$ gives the upper bound $A_i-2B_i/p_i+B_i u/p_i^2$. For each of the three lines the values at $0,0.767,0.845,0.868$ are at most $m,m,0.316,0.365$, respectively, by rational substitution. Linear interpolation now proves (11a).
+
+\secname{Integration}
+The first difference on the right of (11a) is nonnegative and integrates to at most $\phi(0)$ by (10). The nondecreasing ratio $u$ is locally absolutely continuous. Integrating the derivative of a primitive of $M$ composed with $u$ bounds the second integral over $E$ by the area under $M$ on $[0,U]$. Use intervals bounded away from zero and then take a limit. Consequently
+\[
+ \int_0^T(a-g(t))_+\,dt\le
+ 0.3914+0.767m+0.078(m+0.316)/2+0.023(0.316+0.365)/2
+ =0.5568773<\alpha.
+\]
+For arbitrary $b_0>0$ the right side scales by $b_0$, and $b_0=0$ gives zero. Equation (11) proves the asserted upper bound. The file \texttt{sharpen.py} checks the rational inequalities, including the endpoints of all the polynomial pieces.
+
+\topic{10B. The sharp inequality for a class of noninterval controls}
+In the model of Section 2 let $B=b_0>0$ and put
+\[
+ A_0=\mu(\{0\})=e^\gamma T\exp\left(-\int_0^T\chi(s)\frac{ds}s\right),
+ \qquad \delta=\min(1,A_0/B).
+\]
+The formula follows by requiring the absence of points above a positive cutoff and then decreasing that cutoff to zero. For almost every $0<t\le T$ we claim
+\[
+                  2g(t)\ge\delta\chi(t).                             \tag{11b}
+\]
+When $A_0\ge B$, the inequality is strict almost everywhere on $\{\chi>0\}$. In particular
+\[
+  J\le H-\tfrac{\delta}{2}(H-B)_+,\qquad
+  \boxed{\,2J\le B+H\quad\text{if }A_0\ge B\,}.
+\]
+This proves the sharp constant $1/2$ in this class, including arbitrary measurable supports satisfying the mass condition. It is enough, for instance, that $\chi$ vanish on $(0,e^{-\gamma}B)$. No restriction on the number of components above that interval is needed. The choice $\chi=0$, $h=1$ on $(0,T)$ gives equality.
+
+\secname{One, two and three points}
+Rescale to $B=1$, using that $A_0$ scales in the same way and the density rescales by composition with the inverse dilation. We may assume $A_0>0$. The intensity is then finite. The terms with exactly one, two and three points in the Poisson series give nonnegative contributions to $g$. The first is $A_0\chi(t)/t$, sufficient for $t\le2$. For $2<t\le6$ we have
+\[
+ \begin{split}
+  \int_0^t\chi(s)\chi(t-s)\,ds &\ge t-2,\\
+  \int_0^t\frac{\chi(s)\chi(t-s)}{s(t-s)}\,ds
+      &\ge\int_1^{t-1}\frac{ds}{s(t-s)}
+       =\frac2t\log(t-1).
+ \end{split}
+\]
+The first inequality uses $\chi(s)\chi(t-s)\ge1-b(s)-b(t-s)$. For the second, the weight is smallest on the central interval of length $t-2$. Subtracting the weight at 1 shows that replacing the integrand's numerator by the indicator of that interval can only decrease the integral.
+
+The unweighted triple convolution at $t$ is at least
+\[
+    \int_0^{(t-2)_+}\chi(s)(t-2-s)\,ds\ \ge\ \tfrac12(t-3)_+^2 .
+\]
+Indeed at most one unit of length is deleted and the weight decreases, so deleting it at the left gives the smallest value. The reciprocal product of three positive summands of $t$ is at least $27/t^3$. After the factorials in the Poisson series are included, we get
+\[
+   g(t)\ge\frac{A_0}t
+      \left(\chi(t)+\log(t-1)+\frac94(1-3/t)_+^2\right)
+       \qquad(2<t\le6).
+\]
+For $2<t\le4$, concavity and $\log 3>1$ give $\log(t-1)>(t-2)/2$. For $4\le t\le6$, use $\log 3>1$, $\log 5>3/2$ and concavity to get $\log(t-1)>1+(t-4)/4$. Thus
+\[
+    1+\log(t-1)+\tfrac94(1-3/t)^2-t/2
+       >1-t/4+(t-3)^2/16=(t-5)^2/16.
+\]
+The two logarithmic estimates follow, for example, from $e<11/4$. Since $0\le\chi(t)\le1$, this proves (11b) in the intermediate range. For $t>6$, (6) gives $g(t)\ge1-c/t>1/2$ since $c<3$. This proves the claim including strictness.
+
+\secname{Consequences and limitations}
+Multiply (11b) by $h$ and use $\int h\chi\ge(H-B)_+$. When $A_0\ge B$, equality in $2J\le B+H$ forces $h=0$ almost everywhere on $\{\chi>0\}$ by strictness and forces $h=1$ where $b>0$ by $\int hb=B$. Thus $h=b$ is an indicator. After rescaling, Section 11 gives the additional closure condition and its converse. The same upper bound on the limiting ratio holds if $A_0/B$ approaches one from below, since the extra error in $2J/(B+H)$ is at most $1-\delta$. This approach loses its strength when the intensity is infinite. It does not prove the sharp constant for all controls.
+
+\secname{Adding small jumps, including an atomless case}
+There is a way to transfer the sharp bound through an independent small component. For the given horizon $T$, set
+\[
+   \mathcal D(\chi)=\int_0^T(1-2g(t))_+\,dt .
+\]
+Fix $s\in(0,T)$ and let $\chi_1$ coincide with $\chi$ above $s$ and be zero below $s$. Put $m_s=\int_0^s\chi(t)\,dt$. Then
+\[
+ \mathcal D(\chi)\le \mathcal D(\chi_1)+m_s
+                       -\int_0^s\min(1,2g(t))\,dt.                  \tag{11c}
+\]
+Indeed, write $\eta$ for the probability law of the sum of the jumps up to $s$. Its mean is $m_s$. Let $g_1$ be the density for the control $\chi_1$ with the same normalization and extend $k_1=\min(1,2g_1)$ by zero off $(0,T)$. The full measure is the convolution of the large-jump measure with $\eta$. The atom of the large-jump measure contributes a nonnegative measure, so $2g\ge k_1*\eta$ almost everywhere. The latter function is at most one and vanishes on $(0,s)$. Its integral over $(0,T)$ is at least $\int_0^T k_1-m_s$, since a translation to the right by $u$ loses at most $u$. Adding the full integral of $\min(1,2g)$ over $(0,s)$ proves (11c).
+
+As $\int_0^T(1-\chi_1)=B+m_s$, a sufficient test for $\mathcal D(\chi)\le B$ is
+\[
+ \mathcal D(\chi_1)\le B+m_s,
+ \qquad \int_0^s\min(1,2g(t))\,dt\ge 2m_s .
+\]
+The first test can itself use (11b) or (11c). The bound on $\mathcal D$ implies $2J\le B+H$ by integrating $h(1-2g)$.
+
+For example let $0<r\le s/2$, retain all of $(0,r)$, delete $(r,s)$ and allow any control above $s$ with
+\[
+   \int_s^T b(t)\,dt\le(e^\gamma-1)s .
+\]
+The large-jump atom $A_1$ is at least $e^\gamma s$ and hence at least $B+m_s$. Thus (11b) applies to $\chi_1$. For the small component with normalization $e^\gamma r$, Section 6 gives density one on $(0,r)$ and no atom. On $(r,2r)$ its density $f$ satisfies
+$t f(t)=\int_{t-r}^t f(u)\,du$ by (5) with the control extended by zero. Differentiation gives $t f'(t)=-1$ and continuity at $r$ follows from the integral, so $f(t)=1-\log(t/r)$ there. On $(0,2r)$ the full density is $A_1 f(t)/(e^\gamma r)$, at least $2(1-\log 2)>1/2$. This supplies the second test with $m_s=r$. The full process has no atom. Its support above the gap need not be an interval.
+
+\topic{11. Equality at the critical proportion}
+Fix $T$ and suppose $b_0,H\le1/2$. Then $J=1/2$ if and only if there is a measurable $E\subset(0,T)$ of length $1/2$ with $h=b=\mathbf1_E$ almost everywhere, and $P=(0,T)\setminus E$ satisfies
+\[
+                 x,y\in P,\quad x+y<T\quad\Longrightarrow\quad x+y\in P
+                 \quad\text{for almost every pair}.
+\]
+There is no equality when $T<1/2$. For $T=1/2$ we can take $P$ empty. At $T=1$ one example is $P=(1/3,1/2)\cup(2/3,1)$.
+
+\secname{Necessity}
+Equality forces $H=1/2$ and $\int h\,d\mu=0$. Zero belongs to the support of $\mu$. Indeed the event of no point above $\epsilon/2$ has positive probability, and the independent sum of the smaller points has expectation at most $\epsilon/2$. Let
+\[
+ K_0=h,\qquad K_{j+1}(t)=\int_0^T\chi(s)K_j(t+s)\,ds\quad (j=0,1).
+\]
+The functions $K_1,K_2$ are continuous by $L^1$ translation continuity. The measure identity in Section 6 gives $\int K_{j+1}\,d\mu=\int tK_j(t)\,d\mu(t)$. Applying this twice and using nonnegativity gives $K_1(0)=K_2(0)=0$. Thus $h\chi=0$ almost everywhere, so $h\le b$. Since $H\ge b_0$ we get $h=b$ almost everywhere and both are indicators. The second identity gives $\iint\chi(x)\chi(y)h(x+y)\,dx\,dy=0$, as desired.
+
+\secname{Sufficiency}
+Let $D_1$ be the density-one points of $P$ in $(0,T)$ and $O$ the open set of points in $(0,T)$ having a neighborhood with null intersection with $E$. For $x,y\in D_1$ and $x+y<T$, the convolution $\mathbf1_P*\mathbf1_P$ is positive at $x+y$. Indeed $P$ and $x+y-P$ each occupy more than half a sufficiently small interval about $x$. This continuous convolution vanishes almost everywhere on $E$, so $x+y\in O\subset D_1$.
+
+If $D_1$ accumulated at zero, taking $x=y$ small would give intervals $(a,b')\subset O$ with arbitrarily small $a>0$. Pick $s\in D_1$ smaller than $b'-a$. Shifting this interval repeatedly by $s$ and truncating at $T$ gives overlapping intervals in $O$ covering $(a,T)$. This contradicts $|E|=1/2$. Thus $\chi$ vanishes almost everywhere near zero and its logarithmic integral is finite. Almost surely all jumps belong to $D_1$, and every positive sum below $T$ remains there. As $\mu$ is absolutely continuous away from zero, $|D_1\cap E|=0$ and $h(0)=0$ give $\int h\,d\mu=0$.
+
+\topic{12. An initial interval of missing primes}
+In addition to the original conditions, assume there is $r\to\infty$, $r=o(L)$ such that
+\[
+       \sum_{p\le e^r} f(p)w_p+\sum_{e^r<p\le y}(1-f(p))w_p=o(r).       \tag{12}
+\]
+Then $B\sim r$. Denote the restricted supremum by $P_{\rm init}$. Write $\omega$ for Buchstab's function, zero on $(0,1)$, equal to $1/t$ on $[1,2]$ and given by $t\omega(t)=1+\int_1^{t-1}\omega(u)\,du$ thereafter. Put
+\[
+ H_*(l)=\sup_{E\subset(1,\infty),\ |E|\le l}\int_E(1-e^\gamma\omega(t))_+\,dt,\qquad l\ge0,
+\]
+where $E$ is measurable. Then
+\[
+ P_{\rm init}(\lambda)=
+ \begin{cases}
+  \lambda,&0\le\lambda\le1/2,\\
+  \beta(1+H_*(\lambda/\beta-1)),&1/2<\lambda<1,\\
+  0,&\lambda=1.
+ \end{cases}                                                         \tag{13}
+\]
+
+For an interior ratio put $\rho=\lambda/\beta$. Then $U/r\to\rho$. Apply Sections 3--4 at this scale $r$. The discarded net deviation divided by $r$ is $O_\rho(1/T)$ by (1). For fixed $0<\delta<1<T$, condition (12) implies that the constructed $\chi$ differs from $\chi_*=\mathbf1_{(1,T']}$ by $o(1)$ in $L^1$. Indeed each interval has length $w_p/r$, and the errors from the endpoints and the single crossing of one tend to zero. Both intensities vanish below $\delta$. Their total variation distance as intensity measures is bounded by the $L^1$ error divided by $\delta$. Coupling through the common intensity makes the chance of any unmatched point $o(1)$. Thus even for varying $h$ the change in the integral against $\mu$ is $o(1)$.
+
+For $\chi_*$ the atom at zero has mass $e^\gamma T'\exp(-\log T')=e^\gamma$. Equation (5) gives the density $e^\gamma\omega(t)$ on $(0,T')$ successively on unit intervals. With $H\le\rho+o(1)$ choose $(0,1)$ first, as far as the budget permits, then use positive returns above one. Layer integration, or selecting the largest values of the return with a fractional level set if needed, gives the stated supremum. Let the approximation errors tend to zero as in Section 4 and multiply by $r/A\to\beta$. This proves the upper bound.
+
+\topic{13. Attainment and the transition at one half}
+For the reverse bound take $\chi_*=\mathbf1_{(1,T]}$. Remove a short interval at zero from the selection $(0,\min(\rho,1))$. For $\rho>1$ approximate $H_*(\rho-1)$ by a finite union of bounded intervals of total length at most $\rho-1$ on which the return is positive. This follows by truncation, continuity on $(1,\infty)$ and regularity of Lebesgue measure, trimming the total length if necessary. Take $T$ large enough to contain them. In Sections 4--5 use the scale $r$, with no extra small-prime interval, and add an outer interval $M<u_p/r\le M+\rho-H$ with $M>T+2$. Old prime assignments have weight $o(r)$. We obtain (12) and realize (13) by sequential approximation with one fixed binary function for each prescribed ratio. Use the $\lambda=0$ construction of Section 5 at that endpoint. For $\lambda=1$ take $r=L^{1/4}$, delete new primes through $e^r$ and also those with $0\le u_p\le\sqrt L$, keeping $\log x_{\rm old}=o(r)$. The endpoint argument of Section 5 applies.
+
+The recursion gives $\omega\ge1/2$ throughout $[1,\infty)$ by induction on unit intervals. Consequently $H_*(l)\le (1-e^\gamma/2)l<l/2$ for $l>0$. Thus $P_{\rm init}$ has unique maximum $1/2$ at $\lambda=1/2$.
+
+\secname{An exact interval and its expansion}
+For $1/2<\lambda\le5/9$ put $l=\rho-1$, so $0<l\le1/4$. The unique maximizing set up to null sets is $(a,a+l)$, where
+\[
+                     2-l<a<2,\qquad a\log(a+l-1)=l .
+\]
+In particular
+\[
+ \begin{aligned}
+ H_*(l)&=l-e^\gamma\left(\log(2/a)+\int_2^{a+l}\frac{1+\log(t-1)}t\,dt\right)\\
+       &=(1-e^\gamma/2)l-e^\gamma l^2/16+O(l^3).
+ \end{aligned}
+\]
+Indeed $\omega$ decreases on $[1,2]$. On $[2,3]$ its formula is $(1+\log(t-1))/t$ with derivative of the sign of $1/(t-1)-\log(t-1)$. Hence it increases on $[2,9/4]$ and its minimum on $[9/4,3]$ is at an endpoint, both values exceeding $8/15$. For $3\le t\le4$ the recursion gives $\omega(t)\ge1/2+(\log2-1/2)/t>8/15$. The lower bound persists thereafter by the recursion. On the other hand $\omega\le8/15<e^{-\gamma}$ on $[2-l/2,2+l/2]$, by $\log(1+u)\le u$ on the right half. Thus the best interval straddles two and has equal endpoint levels. Equating them gives the equation for $a$, whose left side increases between the indicated endpoints and crosses $l$. Expanding gives $a=2-l/2+O(l^2)$. Integrating $\omega(2+t)=1/2+|t|/4+O(t^2)$ proves the quadratic term.
+
+\topic{14. Precedents and remaining question}
+\href{https://doi.org/10.4064/aa-48-3-209-260}{Hildebrand, pp.~210--211 and 259}, gives estimates with a cutoff and proposes the logarithmic weighting. The conjectural value $C_+=1/2$ is a further optimization considered here. \href{https://publi.math.unideb.hu/paper/1389/download/10_5486_PMD_2009_4421.pdf\#page=3}{K.-H. Indlekofer, Theorem 1, equation (5)}, includes this prime weight together with an integral of the absolute error. \href{https://arxiv.org/pdf/1709.01315v13\#page=6}{G. Tenenbaum, Corollary 2.2}, assumes convergence of the reciprocal prime deficit in this specialization. See also the \href{https://doi.org/10.1007/s11139-020-00297-4}{published correction}. Our transfer uses the signed term in (A7).
+
+\href{https://arxiv.org/pdf/math/9909190\#page=7}{Granville and Soundararajan, equation (1.5), Proposition 1 and its converse}, connect multiplicative means with an integral equation and realize controls using prime values. Their initial control is one. Here (5) allows an atom at zero and (3) incorporates two budgets. The same authors' \href{https://arxiv.org/pdf/math/0308009\#page=1}{work on unsieved integers} optimizes an ordinary mean at fixed Euler product. We normalize by the product and vary the proportions of a logarithmic deficit in a range where $A=o(\log x)$.
+
+By (11) and scaling, the remaining conjecture is equivalent to
+\[
+              \int_0^1\min(1,2g(t))\,dt\ \ge\ \int_0^1\chi(t)\,dt
+\]
+for all measurable controls with $T=1$. The density here excludes the atom at zero. The unrestricted inequality and a closed formula for $P(\lambda)$ when $1/2<\lambda<1$ are left open. The accompanying \texttt{majorant.py} checks the rational integrations and inequalities of Sections 7, 9 and 10. The sharper estimate is in Section 10A. The appendix supplies the signed arithmetic estimates independently of any other entry.
+
+\clearpage
+{\small\color{ntc}\sffamily Appendix}\par\medskip
+\topic{Arithmetic estimates used in the signed problem}
+We give the argument for general multiplicative $f$ with $f(1)=1$ and $0\le f\le1$, including choices that depend on $x$. Use the notation
+\[
+ \begin{gathered}
+ a_p=1-f(p),\quad w_p=(\log p)/p,\quad A_z=\sum_{p\le z}a_pw_p,\quad
+ \Mert(z)=\prod_{p\le z}(1-1/p)^{-1},\\
+ v_p=(1-1/p)\sum_{j\ge0} f(p^j)p^{-j},\quad V_z=\prod_{p\le z}v_p,\qquad
+ f_z(n)=\prod_{p^j\parallel n,\ p\le z}f(p^j),\\
+ F_z(t)=\sum_{n\le t}f_z(n),\qquad D_z(t)=\frac{F_z(t)}{tV_z}-1\quad(t>0).
+ \end{gathered}
+\]
+In particular $D_z(t)=-1$ for $t<1$. A subscript $p-$ includes only primes below $p$. As usual $L=\log x$, $y=\sqrt x$, $A=A_x$, $U=A-A_y$, $D=D_x(x)$ and $\gamma$ denotes Euler's constant. The classical prime number theorem with its usual strong remainder gives, for $z\ge2$,
+\[
+ \sum_{p\le z}w_p=\log z+c_0+O((\log z)^{-2}),\qquad
+ \Mert(z)=e^\gamma\log z+O((\log z)^{-2}).
+\]
+All implied constants in the arithmetic estimates below are absolute.
+
+\secname{A1. Truncation}
+For $c_{p,j}=f(p^j)-f(p^{j-1})$ we have $|c_{p,j}|\le1$, $c_{p,1}=-a_p$ and
+\[
+ \begin{aligned}
+ F_p(t)&=F_{p-}(t)+\sum_{j\ge1}c_{p,j}F_{p-}(t/p^j),\qquad
+ v_p=1+\sum_{j\ge1}c_{p,j}/p^j,\\
+ D_p(t)-D_{p-}(t)&=
+ v_p^{-1}\sum_{j\ge1}\frac{c_{p,j}}{p^j}
+             \{D_{p-}(t/p^j)-D_{p-}(t)\}.                         
+ \end{aligned}\tag{A1}
+\]
+The first identity telescopes at the exact valuation of $n$ because $f_{p-}(pm)=f_{p-}(m)$. The product formula retains all powers, even beyond $t$. We use $1-1/p\le v_p\le1$ throughout.
+
+For $t\ge2$ and $1\le z\le t$ we have $|D_z(t)|\ll1$. Indeed, writing $g=f_z$ and separating each exact prime power in $\log n$ gives
+\[
+ \sum_{n\le t}g(n)\log n\le
+ \sum_{m\le t}g(m)\sum_{p^j\le t/m}j\log p
+ \ll t\sum_{m\le t}g(m)/m\le t\Mert(t)V_z .
+\]
+Apply Chebyshev's bound to the primes in the inner sum and estimate the higher prime powers separately. Add $\sum_{n\le t}g(n)\log(t/n)\le t\sum_{n\le t}g(n)/n$ and divide by $\log t$. We also have $|D_z(t)|\le1+\Mert(z)$ for all $t>0$. For $z\le z_0$ fixed, $b=f_z*\mu_{\rm Mob}$, with $\mu_{\rm Mob}$ the M\"obius function, has $\sum |b(d)|/\sqrt d\ll_{z_0}1$. This follows from the finite set of Euler factors, since $b(p^j)$ is $c_{p,j}$ or zero for $j\ge1$. Replacing $\lfloor t/d\rfloor/t$ by $1/d$ costs at most $\min(1/t,1/d)$ per coefficient and $\sum b(d)/d=V_z$. Hence $|D_z(t)|\ll_{z_0}t^{-1/2}$.
+
+\secname{A2. Two bounds for small primes}
+For $t\ge2$ and $1\le z\le t$ we claim
+\[
+             |D_z(t)|\le C_0\left(\frac{\log(2z)}{\log t}\right)^4.       \tag{A2}
+\]
+Induct on the number of primes included, simultaneously for all such $t$. Use the finite starting estimate up to a sufficiently large absolute $z_0$. The rough bound settles $z>t^{1/50}$ by increasing $C_0$. Otherwise sum (A1) from $z_0$. For $j=1$ the induction hypothesis applies at $t,t/p$ and gives at most
+\[
+ \frac{C_0(1+(50/49)^4)}{(\log t)^4}
+                  \sum_{z_0<p\le z}\frac{(\log(2p))^4}{p-1}.
+\]
+By partial summation the sum is at most $\frac14\log^4(2z)+O(\log^3(2z))$, making this contribution at most $0.6$ times the proposed bound for large $z_0$. For $j\ge2$, $p^j\le\sqrt t$, the bound is at most
+\[
+            \frac{34C_0}{(\log t)^4}
+                  \sum_{p>z_0}\frac{(\log(2p))^4}{p(p-1)},
+\]
+which costs at most another $0.1$ of the bound. For $p^j>\sqrt t$, $j\ge2$, the sum of $p^{-j}$ is $O(t^{-1/4})$ by splitting at $p=t^{1/4}$ and summing geometric series. Use the unrestricted rough bound for $D_{p-}$ to get $O(t^{-1/4}\log(2t))$. After fixing $z_0$ choose $C_0$ to absorb this and the starting estimate.
+
+For $z\le\sqrt t$ sum (A1) again from the empty product. Keep $a_p$ at $j=1$ and use (A2) at $t,t/p$. The higher powers give $O((\log t)^{-4})$ as above, now summing over all primes. Since $\log^4(2p)\ll(\log p)\log^3(2z)$ this gives
+\[
+             |D_z(t)|\ll\frac{1+A_z\log^3(2z)}{(\log t)^4}.              \tag{A3}
+\]
+
+\secname{A3. Concentration for the harmonic measure}
+Let $\nu_z$ assign mass $f(m)/(m\Mert(z)V_z)$ to $\log m$ for all $m$ with no prime factor greater than $z$, including $m=1$. It is a probability measure. Suppose $K$ is nonnegative, measurable, bounded by $M$ and integrable on $[0,\infty)$, and $K(t+s)\le e^sK(t)$ for $t,s\ge0$. We prove
+\[
+        \Mert(z)\nu_z(K)\le e^\gamma\left(M A_z+\int_0^\infty K(t)\,dt\right)
+                                   +O(M).                               \tag{A4}
+\]
+Take independent exponents $J_p$ with probabilities proportional to $f(p^j)p^{-j}$ and write $S_{p-}=\sum_{q<p}J_q\log q$. Then $S_{p-}$ has law $\nu_{p-}$. Including $p$ gives
+\[
+ \Mert(p)\nu_p(K)-\Mert(p-)\nu_{p-}(K)
+ =\frac{\Mert(p-)}{p-1}
+     \{a_p\,\E K(S_{p-})+ f(p)\,\E K(S_{p-}+\log p)\}
+         +O\!\left(\frac{M\log(2p)}{p^2}\right).
+\]
+Indeed expand $v_p^{-1}\sum_{j\ge0} f(p^j)p^{-j}\E K(S_{p-}+j\log p)$ through first order and subtract $\E K(S_{p-})$ before multiplying by $\Mert(p-)$. The difference $\Mert(p-)/(p-1)-e^\gamma w_p$ is $O(1/(p\log^2 p))$. The initial term is $K(0)$. All errors sum to $O(M)$ and the $a_p$ terms cost at most $e^\gamma M A_z$ after this replacement.
+
+For the other terms fix a nondecreasing path $S_{p-}$. Write $T_p=\sum_{q\le p}w_q$, $\epsilon_p=\sup_{q\ge p}|T_q-\log q-c_0|\ll(\log p)^{-2}$, where both indices range over primes. Put
+\[
+        t_p=\log p+S_{p-},\quad
+        d_p=T_p-c_0-\epsilon_p+S_{p-},\quad I_p=(d_p-w_p,d_p].
+\]
+These intervals are disjoint since $-\epsilon_p+S_{p-}$ is nondecreasing. Also $t_p-2\epsilon_p\le d_p\le t_p$. Apart from finitely many initial primes they lie in the nonnegative half-line. For $u\in I_p$ we have $K(u)\ge e^{-w_p-2\epsilon_p}K(t_p)$, hence
+\[
+            w_p K(t_p)\le\int_{I_p}K(u)\,du+M w_p(w_p+2\epsilon_p).
+\]
+Summing proves (A4). Downward jumps of the kernel are allowed.
+
+\secname{A4. Removing the large primes}
+At most one prime above $y$ divides any $n\le x$, with multiplicity one. Therefore
+\[
+ (V_x/V_y)(1+D)=1+D_y(x)-
+             \sum_{y<p\le x}\frac{a_p}{p}\{1+D_y(x/p)\}.                \tag{A5}
+\]
+For any subset $I$ of these primes write $u_p=\log(x/p)$, $U_I=\sum_{p\in I}a_pw_p$ and
+\[
+ K_I(t)=\sum_{p\in I,\ u_p\ge t}a_pw_p e^{t-u_p}.
+\]
+The prime number theorem gives $\sup K_I\le1+O(L^{-2})$, since $xe^{-t}\ge y$ whenever the sum is nonempty. Also $\int K_I\le U_I$ and the growth hypothesis of (A4) holds. For $d\ge0$, expanding the measure gives
+\[
+ \sum_{p\in I}a_pw_p\{1+D_y(e^{u_p-d})\}=
+             \Mert(y)\nu_y(K_I(\,\cdot+d))\le e^\gamma(A_y+U_I)+O(1).    \tag{A6}
+\]
+All integers counted satisfy $m\le e^{u_p-d}<y$. Here the outer coefficients may be kept fixed while the small-prime function varies. For all large primes together at $d=0$ denote the sum by $Z$. Then $0\le Z\le e^\gamma A+O(1)$.
+
+Put $w=(1+A)/L$, $Q=V_x/V_y$. Using $-\log v_p=a_p/p+O(p^{-2})$ we have $Q^{-1}\ll1$ and
+\[
+                  Q=1-\sum_{y<p\le x}a_p/p+O(w^2).
+\]
+In (A5) the subtracted quantity is between zero and $2Z/L$. By (A3) this gives $|D|\ll w$. The bound holds also for any truncated function at its own scale.
+
+\secname{A5. The signed first-order term}
+In fact $D_y(x)=O(w^2)$. Sum (A1) through $y$. The higher powers cost $O(L^{-4})$ by Section A2. For $p\le x^{1/3}$ use (A3) at $x,x/p$ to bound the first powers by
+\[
+       \ll L^{-4}\sum_{p\le x^{1/3}}\frac{a_p}p
+                              (1+A\log^3(2p))\ll w^2 .
+\]
+For $x^{1/3}<p\le y$ use the preceding linear bound for $f_{p-}$ at both arguments, costing $O(w)$ per deviation. The remaining weights sum to at most $3A/L$.
+
+For $1\le t\le y$ put $H=1+\log t$, $r_0=(1+A_y)/H$. If $r_0\le1$ then $\log(V_t/V_y)\ll r_0$ by summing the local logarithms over $t<p\le y$. If $r_0>1$, split at $\exp(H+1+A_y)$. On the first part bound by the ratio of complete Mertens products, $O(1+r_0)$, and on the second use the logarithm bound $O(1)$. Thus $1\le V_t/V_y\le1+O(r_0)$. Combining $1+D_y(t)=(1+D_t(t))V_t/V_y$ with both the rough and the linear bound gives $|D_y(t)|\ll r_0$, including $t<2$. Consequently
+\[
+ \left|\sum_{y<p\le x}\frac{a_p}p
+        \left(1-\frac{\log p}{L}\right)D_y(x/p)\right|
+       \ll\frac{1+A_y}{L}\sum_{y<p\le x}\frac{a_p}p\ll w^2 .
+\]
+Substitute into (A5) and use $Z\ll1+A$ to absorb the error from $Q^{-1}$. We have proved
+\[
+  \boxed{D=(U-Z)/L+O(w^2)},\qquad
+  |D_y(e^u)|\ll(1+A_y)/(1+u)\quad(0\le u\le L/2).                    \tag{A7}
+\]
+\end{document}

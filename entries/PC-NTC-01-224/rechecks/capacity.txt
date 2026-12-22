@@ -1,0 +1,8 @@
+Exact overlap and capacity checks: 18 121
+Odd records below 2^18, with first and last indices: [(45, 9, 9)]
+Odd records dividing H_12, first and last indices, preceding maximizer:
+45 9 9 40
+212837625 17690396 17736465 212284800
+638512875 52835324 53209402 634023936
+Prime and integer pairs: 66000
+Witness at four: 720, 30, 15

@@ -1,0 +1,1 @@
+241: labelled permutation recurrence verified the three exact constants and all endpoint comparisons through 550

@@ -1,0 +1,3 @@
+translation gcds 16200
+full and odd exponent gcds 20088
+centered residue checks 672

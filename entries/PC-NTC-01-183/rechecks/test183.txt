@@ -1,0 +1,11 @@
+three-power sums 2500
+single powers 6000
+pairs of roots 9000
+period, inputs, quotient rank 10 1 1
+period, inputs, quotient rank 20 2 2
+period, inputs, quotient rank 50 2 2
+period, inputs, quotient rank 100 4 3
+period, inputs, quotient rank 120 6 6
+period, inputs, quotient rank 200 6 4
+period, inputs, quotient rank 300 8 6
+period, inputs, quotient rank 600 12 8

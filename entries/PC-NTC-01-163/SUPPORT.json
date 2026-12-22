@@ -1,0 +1,20 @@
+[
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-01/cold4.py"
+  },
+  {
+    "engine": "node",
+    "args": [],
+    "requires": "",
+    "path": "support/set-02/tri.js"
+  },
+  {
+    "engine": "node",
+    "args": [],
+    "requires": "",
+    "path": "support/set-02/tri_more.js"
+  }
+]

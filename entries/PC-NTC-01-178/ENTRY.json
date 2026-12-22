@@ -1,0 +1,42 @@
+{
+  "id": "PC-NTC-01-178",
+  "title": "Unboundedness in Ruget's second problem",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Integer dynamics and coalescence"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For every length there is an arithmetic progression of starts of constant-height intervals. The height may vary from one interval to another. For all sufficiently large N, the first N beads contain such an interval of length at least floor(N^(1/16)).",
+  "sources": [
+    {
+      "name": "hal.science",
+      "identifier": "document",
+      "url": "https://hal.science/hal-05886944v1/document#page=11"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A358838",
+      "url": "https://oeis.org/A358838/internal"
+    },
+    {
+      "name": "janestreet.com",
+      "identifier": "numberphile",
+      "url": "https://www.janestreet.com/numberphile/"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

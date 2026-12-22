@@ -1,0 +1,21 @@
+Two classes through time 5m-4 for each m from 5 through 48.
+Exact first layer 33 19 126844
+Exact first layer 65 23 1031420
+Exact first layer 129 27 8319484
+Exact first layer 257 31 66831356
+Tests for the two pairs of weight-four lists passed through exponent 15.
+Direct comparison through 11 steps for common odd counts at most four passed.
+Odd count 1 total 8
+Nonempty multipliers and numbers of classes [(3, 1), (7, 1), (15, 1), (31, 1), (63, 1), (127, 1), (255, 1), (511, 1)]
+Odd count 2 total 20
+Nonempty multipliers and numbers of classes [(3, 2), (7, 2), (15, 2), (21, 2), (31, 2), (51, 1), (63, 2), (91, 1), (127, 2), (255, 2), (511, 2)]
+Odd count 3 total 47
+Nonempty multipliers and numbers of classes [(3, 5), (7, 6), (9, 1), (15, 5), (21, 2), (31, 5), (35, 1), (45, 1), (51, 1), (63, 5), (127, 5), (255, 5), (511, 5)]
+Odd count 4 total 228
+Nonempty multipliers and numbers of classes [(3, 17), (5, 2), (7, 24), (9, 8), (15, 20), (17, 4), (21, 9), (23, 1), (31, 21), (33, 2), (35, 1), (39, 1), (45, 1), (51, 2), (63, 23), (65, 2), (89, 1), (91, 1), (127, 25), (129, 2), (153, 1), (255, 27), (257, 2), (511, 29), (513, 2)]
+Odd count 5 total 1036
+Nonempty multipliers and numbers of classes [(3, 68), (5, 14), (7, 99), (9, 39), (11, 3), (15, 88), (17, 19), (21, 21), (23, 3), (31, 92), (33, 11), (35, 3), (39, 5), (43, 3), (45, 1), (51, 9), (63, 105), (65, 12), (85, 3), (89, 1), (127, 118), (129, 13), (155, 1), (255, 131), (257, 14), (451, 1), (511, 144), (513, 15)]
+Multiplier 59 order 58 required count at least 12 time at least 70
+Multiplier 67 order 66 required count at least 13 time at least 79
+Multiplier 83 order 82 required count at least 16 time at least 98
+Multiplier 87 order 28 required count at least 5 time at least 33

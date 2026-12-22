@@ -1,0 +1,14 @@
+[
+  {
+    "engine": "node",
+    "args": [],
+    "requires": "",
+    "path": "support/set-01/bands.js"
+  },
+  {
+    "engine": "python",
+    "args": [],
+    "requires": "",
+    "path": "support/set-02/bands.py"
+  }
+]

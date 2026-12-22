@@ -1,0 +1,7 @@
+Y, N, candidates, strict rises, optimizers 5 60 8 6 [60]
+Y, N, candidates, strict rises, optimizers 7 420 16 9 [420]
+Y, N, candidates, strict rises, optimizers 9 2520 36 14 [2520]
+Y, N, candidates, strict rises, optimizers 11 27720 72 23 [27720]
+Y, N, candidates, strict rises, optimizers 13 360360 144 29 [120120]
+Valid layers through 10000 [(1, 13), (2, 494), (3, 570), (4, 156), (5, 4)]
+Three overlapping slots, coefficient modulo 101 89

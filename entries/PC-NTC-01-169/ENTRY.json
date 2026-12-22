@@ -1,0 +1,35 @@
+{
+  "id": "PC-NTC-01-169",
+  "title": "Problem 14.2 of Petojević and Tamura",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Integer dynamics and coalescence"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "For admissible signed remainders under negative drift and finite absorption, the limit in Problem 14.2 is expressed by the expected number of departures from equal counts. A truncation bound and relative asymptotics for subexponential offsets are included.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "2611.39424v1",
+      "url": "https://arxiv.org/pdf/2611.39424v1#page=113"
+    },
+    {
+      "name": "DOI",
+      "identifier": "10.5281/zenodo.25026969",
+      "url": "https://doi.org/10.5281/zenodo.25026969"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

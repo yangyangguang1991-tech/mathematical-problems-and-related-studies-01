@@ -1,0 +1,60 @@
+A direct rational separation bound in radix three
+=================================================
+
+Yang-Guang Yang
+ORCID https://orcid.org/0000-0001-9236-7544
+
+This note accompanies the paper on irrationality exponents for last
+nonzero digits. The paper proves the exact exponent two. The point of
+the estimate below is its explicit constant for every fraction.
+
+Let h be a nonnegative even integer and let a(n) be the last nonzero
+ternary digit of n^(hn+1). Write n = 3^v u with 3 not dividing u.
+The exponent is odd, so a(n) is the representative of u modulo 3 in
+{1,2}. In particular a(3n) = a(n) for positive n, and a(3n+1) = 1,
+a(3n+2) = 2 for n >= 0. Put C = sum over n >= 1 of a(n) / 3^n.
+
+For all integers p and positive integers q,
+
+    |C - p/q| >= 1/(128 q^4).
+
+1. Periodic fractions
+
+Take N = 3^m, B = 3^N, and let A(m) be the integer with ternary digits
+a(1), ..., a(N). Repeating this block gives R(m) = A(m)/(B-1). At
+positions tN+j with 0 < j < N, the valuation at 3 and the last nonzero
+digit are those of j. At positions tN with t >= 1 the correct digit is
+a(t) and the repeated digit is one. The first discrepancy is at 2N,
+and the discrepancies are zero or one. Hence
+
+    B^(-2) <= C - R(m) <= 1/[B(B-1)].
+
+For m >= 1 put X = 3^(N/3) and H = 1+X+X^2. In three copies of the
+previous block only the last digit of the second copy changes, from
+one to two. Therefore A(m) = H A(m-1)+X and B-1 = (X-1)H. Since
+gcd(X,H) = 1, the reduced denominator is a multiple of H. In particular
+it is at least B^(2/3).
+
+2. Separation
+
+Take the first m >= 0 with B > 4q. Then m >= 1 and B <= (4q)^3.
+If p/q differs from R(m), spacing minus the upper error bound gives
+
+    |C - p/q| >= 1/[q(B-1)] - 1/[B(B-1)]
+              >= 1/[2q(B-1)] >= 1/(128 q^4).
+
+At equality with R(m), the denominator q is at least B^(2/3), even
+when the representation is unreduced. The lower error bound gives
+B^(-2) >= q^(-3). This proves the assertion, including irrationality.
+
+3. Character notation
+
+The sequence 3-2a(n) is the completely multiplicative sign obtained
+from the nonzero residues modulo three and the value one at three.
+For the earlier character construction see Borwein, Choi and Coons,
+https://www.cecm.sfu.ca/~pborwein/PAPERS/P225.pdf
+and Borwein and Coons, https://arxiv.org/abs/0806.1694 .
+The exact exponent in Section 6 of the accompanying paper uses
+Bugeaud, Han, Wen and Yao, Theorem 2.1,
+https://arxiv.org/pdf/1503.02797#page=6 .
+The separation argument above is independent of their theorem.

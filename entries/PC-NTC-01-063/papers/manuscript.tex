@@ -1,0 +1,155 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Arbitrary decimal block widths for sums of three powers},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-063}{PC-NTC-01-063}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Arbitrary decimal block widths for sums of three powers\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} After stripping trailing zeros from $n^n+(n+1)^n+(n+2)^n$, concatenate the final $k$ decimal digits for each $n\ge1$. At every fixed width the resulting number has irrationality exponent five. We identify all sufficiently good approximants and give a finite algorithm for the positive rational critical constant.\par\medskip
+
+\section*{Statement}
+Put $S(n)=n^n+(n+1)^n+(n+2)^n$, $Q=10^k$, $k\ge1$, and
+\[
+ L_k(s)=(s/10^{v_{10}(s)})\bmod Q,\qquad
+ X_k=\sum_{n\ge1}L_k(S(n))Q^{-n}.
+\]
+Here $v_{10}(s)$ counts trailing zeros, remainders are least nonnegative and blocks are padded on the left. For instance the first three blocks of width two are $06,29,16$. For irrational $x$ write $\mu(x)$ for the supremum of the exponents $\eta$ for which infinitely many reduced fractions satisfy $|x-p/q|<q^{-\eta}$.
+
+\textbf{Theorem.} For each $k$ we have $\mu(X_k)=5$. For $7/2<\eta<5$ the solutions of this inequality at sufficiently large denominators are exactly the reduced fractions in the construction below, up to finitely many initial terms. Moreover
+\[
+ \Lambda_k=\liminf_{\substack{q\to\infty\\(p,q)=1}}q^5|X_k-p/q|
+\]
+is a computable positive rational number. The first three values are
+\[
+ \Lambda_1=90,\qquad \Lambda_2=28800,\qquad
+ \Lambda_3=9000(2000/9091)^5.
+\]
+In particular all $X_k$ are transcendental by Roth's theorem.
+
+\section*{A rational translation}
+For $n$ even, $S(n)$ is odd. For odd $n\ge3$, set $t=n+1$ and expand
+\[
+ S(n)=2tW,\qquad
+ W=n+\sum_{\substack{3\le j\le n\\ j\ {\rm odd}}}\binom nj t^{j-1}
+       +t^{n-1}/2 .
+\]
+Here $W$ is odd. If $5\mid t$ then $W\equiv-1\bmod5$. Otherwise $S(n)$ is $3t$ or $3t(t^2+2)$ modulo five according as $n$ is 1 or 3 modulo four, by Fermat's theorem. Neither vanishes because 3 is a nonsquare modulo five. Thus for odd $n$ the number of trailing zeros is $v_{10}(2t)$, also at $n=1$ by inspection.
+
+For $n\ge2k$ the residue $S(n)\bmod Q^2$ depends only on $n\bmod Q^2$. Nonunits raised to the $n$th power vanish modulo the corresponding prime power $2^{2k}$ or $5^{2k}$, and the unit periods divide $Q^2$. If $5Q\nmid t$, at most $k$ zeros are removed, so the residue determines the block. If $n=Qj-1$, we have $W\equiv-1\bmod Q$, since $Q\mid t$ and $t^{n-1}/2$ is divisible by $Q$. Thus
+\[
+ L_k(S(Qj-1))=Q-L_k(2j),\qquad
+ L_k(S(5Qj-1))=Q-L_k(j).
+\]
+
+Replace the blocks at $n=5Qj-1$ by the integer $Q$ and denote the resulting series by $U_0$. The coefficients are periodic of period $Q^2$ from $n=2k$ onward because $5Q\mid Q^2$. Keeping the actual initial coefficients gives a rational $U_0$. Therefore
+\[
+ X_k=U_0-QF(1/a),\qquad a=Q^{5Q},\qquad F(z)=\sum_{s\ge1}L_k(s)z^s.
+\]
+Allowing $Q$ as an auxiliary coefficient is legitimate in this series identity.
+
+\section*{An approximation for ordinary blocks}
+For this part allow input radix $r\ge7$, evaluation base $a\ge2$ and fixed width $k\ge1$. Replace 10 by $r$ in the block definition. Write $e=r^{k-1}$ and $R=r^k$. The coefficient at $rs$ equals the one at $s$, while the remaining positions are periodic. Thus
+\[
+ F(z)=F(z^r)+\frac{\sum_{1\le j<R,\ r\nmid j}jz^j}{1-z^R}.
+\]
+For $m\ge0$ let $Y=a^{r^m}$, $Z=Y^e$, $V=Y^e-1$. Iteration gives $F(1/a)=A_m/V+F(1/Y)$ with integral $A_m$, $A_0=0$. On passing to the next level,
+\[
+ Y'=Y^r,\qquad A_{m+1}=A_m\sum_{j=0}^{r-1}Y^{ej}
+                         +\sum_{1\le j<R,\ r\nmid j}jY^{R-j}.
+\]
+Set
+\[
+ U(w)=\frac{w}{(1-w)^2},\quad
+ H(w)=U(w)-(r-1)\sum_{j=1}^{k-1}U(w^{r^j}),\quad
+ J_m=A_m/V+H(1/Y).
+\]
+The coefficient of $w^s$ in $H$ is $s/r^{\min(v_r(s),k-1)}$ by telescoping. It agrees with the stripped block for $s<R$. At $s=R$ the coefficients are $r$ and 1. Hence
+\[
+ E_m=J_m-F(1/a)=(r-1)Y^{-R}+O_{r,k}(Y^{-R-1})\asymp Z^{-r}.
+\]
+The polynomial $N(Y)=V^2H(1/Y)$ has integral coefficients and is coprime to $V$ over $\mathbb Q$. Indeed a summand $U(Y^{-l})$ with $\zeta^l=1$ has leading double-pole coefficient $\zeta^2/l^2$. At $\zeta=1$ the weighted sum is at least $1-(r-1)/(r^2-1)>0$. At any other root of $V$ only negatively weighted terms have poles, including the last summand, so the common factor $\zeta^2$ cannot cancel.
+
+Let $P_m=A_mV+N(Y)$ and $C=|\operatorname{Res}(V,N)|\ge1$. Since an integral polynomial combination of $V,N$ is their resultant, $\gcd(P_m,V)\mid C$. Thus $g_m=\gcd(P_m,V^2)\mid C^2$ by prime valuations. The reduced denominator of $J_m=P_m/V^2$ is $q_m=V^2/g_m\asymp Z^2$. The nonzero errors satisfy $q_m E_m\to0$, which is impossible for a rational limit by fraction spacing. They give the lower bound $\mu(F(1/a))\ge r/2$.
+
+\section*{All remaining fractions}
+For a large $q$, choose the least $m$ beyond a fixed initial segment such that $qq_mE_m\le1/2$. The preceding level fails, so $q\gg Z^{(r-2)/r}$. For every reduced $p/q$ different from all $J_j$ we obtain
+\[
+ |F(1/a)-p/q|\ge (qq_m)^{-1}-E_m
+ \ge (2qq_m)^{-1}\gg q^{-(1+2r/(r-2))}.
+\]
+The exponent is strictly less than $r/2$ for $r\ge8$, and equals $7/2$ at ten.
+
+For completeness, at $r=7$ and $k\ge2$ replace $U(w^e)$ in the final term of $H$ by $w^e/(1-w^e)$, keeping its multiplier. The resulting fraction $T_m$ has denominator dividing $(Z-1)(Y^{e/r}-1)$ because the previous denominators divide $(Y^{e/r}-1)^2$. Its error has order $Z^{-2}$, since the change is $(r-1)w^{2e}/(1-w^e)^2$ at $w=1/Y$. For $k=1$ use $T_m=(A_m+1)/(Y-1)$, again with absolute error of order $Z^{-2}$. If $q\le c_0Z^{1-1/r}$ for a sufficiently small constant $c_0>0$, spacing from $T_m$ gives an error $\gg(qZ^{1+1/r})^{-1}$, or $\gg Z^{-2}$ at $T_m$ itself. Otherwise use spacing from $J_m$. These three exponents are bounded by
+\[
+ \max\{1+(r+1)/(r-2),\ 2r/(r-2),\ 1+2r/(r-1)\}=10/3<7/2
+ \quad(r=7).
+\]
+Thus $\mu(F(1/a))=r/2$ for all $r\ge7$.
+
+\section*{Computing the critical constant}
+For $x=u/v-cF(1/a)$ with $(u,v)=1$ and positive integers $v,c$, use $u/v-cJ_m$. Clearing denominators gives
+\[
+ M_m=uV^2-cvP_m,\qquad vV^2 .
+\]
+Their gcd $h_m$ divides $H_0=v^2cC^2$. Indeed after removing $g_m$, a reduced fraction $p/q$ has $\gcd(uq-vcp,vq)\mid v^2c$, since the common divisor with $q$ divides $vc$. We may thus compute $h_m$ by taking the gcd with $H_0$ as well. The pair $(Y,A_m)$ modulo $H_0$ has a deterministic finite update, so enumerating until repetition gives all recurring values of $h_m$. The reduced denominators are $vV^2/h_m$. The finite accumulation points of the normalized errors are precisely
+\[
+                  c(r-1)(v/h)^{r/2}
+\]
+for recurring $h$. Indeed any fraction outside this family maps back to a fraction outside the $J_m$, with denominator between fixed multiples of the original one by applying the affine map and its inverse. The spacing estimates force its normalized error to diverge. For the original $X_k$ take $r=10$, $u/v=U_0$, $c=Q$. The largest recurring $h$ gives the asserted rational liminf, and the spacing estimates prove the characterization for every indicated $\eta$.
+
+\section*{The first three widths}
+Write $L=Q^{Q^2}-1$. Extending the periodic part to $n=1$ gives a pure series $U_*/L$, where $U_*$ is obtained by reading one complete period in base $Q$ with the auxiliary coefficients. For $m\ge1$, $L\mid V$, because the exponent of 10 in $V+1$ divided by that in $L+1$ is $10^m/2$. If $U_0=U_*/L+w/d$ in these examples, a numerator over $dV^2$ is
+\[
+             dU_*(V/L)V+wV^2-dQ(A_mV+N(Y)).
+\]
+For $k=1$ there is no correction and $N(Y)=Y$ is coprime to $V$. Since $Q$ is coprime to $V$, the denominator is $V^2$ and the limit is $10\cdot9$.
+
+For $k=2$ the actual initial blocks $06,29,16$ replace $56,29,16$, giving $w/d=-1/2$. Here $Y=10^{1000\cdot10^m}$ and
+\[
+                 N(Y)=Y(1+Y+\cdots+Y^9)^2-9Y^{10}.
+\]
+A prime dividing $V$ at which $Y\ne1$ gives residue $-9$ for $N$. But $Y=1$ modulo 3. When $Y=1$ the residue is 91. The orders of 10 modulo 7 and 13 are both six, which does not divide $1000\cdot10^m$. Thus the numerator is coprime to $V$ and is odd. The denominator is $2V^2$, giving $900\cdot2^5$.
+
+For $k=3$ the initial blocks $006,029,216,177,708$ replace $756,529,216,177,708$, giving $w/d=-1501/2000$. The numerator is coprime to 2000. For primes dividing $V$ the three cases according as $Y,Y^{10},Y^{100}$ first becomes one give residues $9091,-909,-9$ for $N$. Since $Y=10^{15000\cdot10^m}$ is one modulo 3 and 101, the only possible cancellation is at the prime $p=9091$. Trial division through 95 suffices. The order of 10 is ten modulo $p$, and $v_p(10^{10}-1)=1$, so $v_p(V)=1$. Reciprocity $Y^{200}N(1/Y)=N(Y)$ gives $N'(1)=100p$, whence $N(Y)\equiv p\bmod p^2$.
+
+The included modular calculations give $U_*\equiv8097\bmod p$. For $s=10^m\bmod p$, the recurrence gives $A_m\equiv50000(s-1)$ since each increment at $Y=1$ is $450000$. Binomial expansion gives $V/p\equiv33s$ and $V/L\equiv s/2$. Divide the numerator by $p$ and multiply by the inverse of 2000 modulo $p$. Its residue is
+\[
+ (8097s/2-1000\cdot50000(s-1))33s-1000 .
+\]
+For $m=1,\ldots,10$ the residues are
+\[
+ 7538,\ 2643,\ 7266,\ 1651,\ 6508,\ 1171,\ 2610,\ 6936,\ 7442,\ 781 .
+\]
+They recur and none vanishes. The denominator is therefore $2000V^2/9091$, proving the third value.
+
+\paragraph{Context.}
+\href{https://www.researchgate.net/publication/401857730_A_New_Transcendental_Number_Arising_from_the_Last_Non-Zero_Digits_of_nnn1nn2n}{Sagar Mandal's public abstract} reports transcendence for a number built from the last nonzero digit of the same sum. Its full text was unavailable for comparison. The result here uses the specified grouping into blocks and makes no priority claim. For general Mahler approximation methods see \href{https://arxiv.org/abs/1503.02797}{Bugeaud, Han, Wen and Yao} and \href{https://arxiv.org/abs/2411.10733}{Rajchert}. For the corresponding counting problem see \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-069}{PC-NTC-01-069}.
+\end{document}

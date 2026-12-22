@@ -1,0 +1,30 @@
+{
+  "id": "PC-NTC-01-196",
+  "title": "Ordinary differences and sums modulo powers of two",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Modular geometry and special integrals"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "For inverse pairs modulo 2^e, the ratio of counts of directed differences and ordinary sums lies strictly between four and five precisely from e equal to ten onward.",
+  "sources": [
+    {
+      "name": "math.colgate.edu",
+      "identifier": "j3proc.pdf",
+      "url": "https://math.colgate.edu/~integers/j3proc/j3proc.pdf#page=6"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

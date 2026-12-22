@@ -1,0 +1,55 @@
+{
+  "id": "PC-NTC-01-120",
+  "title": "Parity and positions of zeros with repeated characteristic roots",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Exponential sums and recurrence zeros"
+  ],
+  "status": "Partially resolved",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "The main paper gives parity bounds for real roots of distinct moduli and proposes a classification through order four. For a fixed negative quotient distinct from -1 and conjugate to its reciprocal, the extension classifies parity counts for multiplicities m + 1 and m with prescribed leading signs. The sharp total is 2m. For real quotients of infinite multiplicative order with some positive integer power in the rationals, the sharp maximum is five for each of the patterns 4 + 1 and 3 + 2.",
+  "sources": [
+    {
+      "name": "mathreports.ca",
+      "identifier": "zeros-of-a-real-linear-recurrence-of-degree-ngeq-4",
+      "url": "https://mathreports.ca/article/zeros-of-a-real-linear-recurrence-of-degree-ngeq-4/"
+    },
+    {
+      "name": "annals.math.princeton.edu",
+      "identifier": "p03",
+      "url": "https://annals.math.princeton.edu/1971/93-2/p03"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2202.05305",
+      "url": "https://arxiv.org/pdf/2202.05305#page=2"
+    },
+    {
+      "name": "staff.math.su.se",
+      "identifier": "Vandermonde.pdf",
+      "url": "https://staff.math.su.se/shapiro/Articles/Vandermonde.pdf#page=7"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py",
+  "extension": {
+    "title": "Integer zeros for two characteristic roots of unequal multiplicities",
+    "article": "extension/Note.pdf",
+    "proof": "extension/Note.tex",
+    "text": "extension/Note.md",
+    "program": "extension/verify120.py",
+    "expected": "extension/expected.txt"
+  }
+}

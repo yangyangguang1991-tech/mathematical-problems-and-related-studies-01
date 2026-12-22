@@ -1,0 +1,2 @@
+Progression and form cases 968
+Joint truncation caps at 2, 3, 5, 7 are 4, 2, 1, 1

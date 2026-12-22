@@ -1,0 +1,3 @@
+Root sums checked: 4104
+Ordered tuples grouped by gcd: 72048
+Progression averages checked: 1024

@@ -1,0 +1,40 @@
+{
+  "id": "PC-NTC-01-161",
+  "title": "First witnesses for two candidates in Question 7.3",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Integer dynamics and coalescence"
+  ],
+  "status": "Partially resolved",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For q = 2^m + 1 with m at least 5 there are exactly two first balanced meeting classes through time 5m - 4. They occur at 4m - 1 and 4m + 1. The total meeting probability is asymptotic to 5 / (2(q - 1)^4). We also determine the minimum times for all 49 odd multipliers from 3 to 99, including 37 steps for q = 25 and 47 for q = 29.",
+  "sources": [
+    {
+      "name": "Zenodo 25061681",
+      "identifier": "said-duran-2026-qxr-balanced-merging.pdf",
+      "url": "https://zenodo.org/records/25061681/files/said-duran-2026-qxr-balanced-merging.pdf#page=8"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py",
+  "extension": {
+    "title": "The first balanced meeting for multipliers one above a power of two",
+    "article": "extension/Note.pdf",
+    "proof": "extension/Note.tex",
+    "text": "extension/Note.md",
+    "program": "extension/verify161.py",
+    "expected": "extension/expected.txt"
+  }
+}

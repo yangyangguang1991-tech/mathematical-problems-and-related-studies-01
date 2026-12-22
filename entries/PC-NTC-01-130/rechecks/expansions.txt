@@ -1,0 +1,3 @@
+Factor expansions checked, orders 5 through 104
+Largest tuple length from the centered count 60
+Squarefree branch counts and forbidden smaller moduli 114

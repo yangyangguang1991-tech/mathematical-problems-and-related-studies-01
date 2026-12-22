@@ -1,0 +1,6 @@
+Boundary cases and seed intervals 27 3214
+L m h, tuples, retained, proxy uses 503 504 2 60 60 60
+L m h, tuples, retained, proxy uses 503 505 2 60 50 0
+L m h, tuples, retained, proxy uses 509 510 3 360 250 360
+L m h, tuples, retained, proxy uses 509 512 3 360 300 0
+L m h, tuples, retained, proxy uses 521 525 3 360 300 0

@@ -1,0 +1,5 @@
+Restricted Selberg forms 27
+Exponent cap and parity checks 48
+Checks of exponent maxima and optional primes 1360
+Observed maxima through 30000 in the order lambda, F, phi, sigma [356, 469, 128, 98]
+Carmichael numbers through 300000, ties and occupied triples 25 20 9

@@ -1,0 +1,102 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Power signs at the odd part for several bases},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-040}{PC-NTC-01-040}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Power signs at the odd part for several bases\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For simultaneous prescribed signs at the odd part of the predecessor of a Carmichael number, we give a criterion without restricting the prime factors modulo four. The only obstruction is a multiplicative relation among the signed bases. We also give a finite test when the power of two in every prime predecessor is prescribed, and a count at each sufficiently large length.\par\medskip
+
+\section*{Results}
+Let $b_1,\ldots,b_t$ be nonzero integers and $\epsilon_i\in\{1,-1\}$. Write
+\[
+ c_i=\epsilon_i b_i,\qquad \Gamma=\langle c_1,\ldots,c_t\rangle\subseteq\mathbb Q^\times,\qquad
+ u_N=(N-1)/2^{v_2(N-1)} .
+\]
+The problem is to find Carmichael numbers $N$ such that
+\[
+ b_i^{u_N}\equiv\epsilon_i\bmod N\qquad (1\le i\le t). \tag{1}
+\]
+\textbf{Theorem.} A solution exists if and only if $-1\notin\Gamma$. In that case, for every fixed $b>0$ and every sufficiently large $R$ there are at least $R^{bR}$ solutions of length $R=\omega(N)$ with
+\[
+ N\le\exp(CR\log R\log\log R)
+\]
+for a constant $C$ depending on the signed bases and $b$. The solutions may even be required to have $v_2(p-1)=s$ at every $p\mid N$, for any sufficiently large fixed $s$, with the constants and thresholds then allowed to depend on $s$.
+
+For a prescribed $s\ge1$, put $n=2^s$, $F=\mathbb Q(\zeta_n)$ with $\zeta_j$ a primitive $j$th root of unity. With this additional requirement there is a solution if and only if
+\[
+ -1\notin\Gamma(F^\times)^n . \tag{2}
+\]
+When (2) holds, the same counting conclusion holds. Thus a given $s$ either fails at every length or works for every sufficiently large length. For the unrestricted statement no assumption is made that all prime divisors have the same residue modulo four. The proof of sufficiency constructs examples with one common $s$. A separate construction of products with both odd residues modulo four appears in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-039}{PC-NTC-01-039}.
+
+\section*{Reduction to one Frobenius class}
+A solution is odd and squarefree and is coprime to every $b_i$. For $p\mid N$, Korselt's criterion implies that the odd part of $p-1$ divides $u_N$. Since $u_N$ is odd, (1) holds exactly when each $c_i$ has odd order modulo every $p\mid N$. If $-1\in\Gamma$ this is impossible, since the subgroup of odd order elements in the cyclic unit group cannot contain minus one.
+
+Suppose $v_2(p-1)=s$. An element of $\mathbb F_p^\times$ has odd order precisely when it is an $n$th power. Define the fields
+\[
+ K=F(c_1^{1/n},\ldots,c_t^{1/n}),\qquad E=K(\zeta_{2n}).
+\]
+Both are Galois over $\mathbb Q$, being splitting fields. Away from primes dividing $2\prod_i b_i$, the primes with this $s$ and the required orders are exactly the primes that split completely in $K$ but do not split completely in $E$. Indeed $p\equiv1\bmod n$ gives all $n$th roots of unity, so one root of each binomial gives all roots. The extra congruence $p\equiv1\bmod 2n$ is precisely the one to exclude. The exceptional primes are already excluded by (1) and oddness. When $E\ne K$ the extension $E/K$ is quadratic. Its nonidentity automorphism is central in $\operatorname{Gal}(E/\mathbb Q)$ because the subgroup of order two is normal. Hence the desired primes form one Frobenius class with a finite exclusion.
+
+By Kummer theory $E=K$ exactly when $-1\in\Gamma(F^\times)^n$. Here is a direct verification. Any expression $-1=a^n\prod_i c_i^{e_i}$ with $a\in F^\times$ produces an $n$th root of minus one in $K$, necessarily primitive of order $2n$. Conversely, write $r_i=c_i^{1/n}$. The group $\operatorname{Gal}(K/F)$ embeds in $\mu_n^t$ by $\sigma\mapsto(\sigma(r_i)/r_i)_i$, where $\mu_n$ denotes the $n$th roots of unity. If $z^n=-1$ in $K$, the character $\sigma\mapsto\sigma(z)/z$ extends to the whole product. Indeed a character of a subgroup of a finite abelian group extends one generator at a time by taking a root of the character value at the first power lying in the subgroup. All extended values are still $n$th roots by the exponent bound. Every character of the product is a monomial, so $z/\prod_i r_i^{e_i}$ is fixed by the Galois group and lies in $F$. Taking $n$th powers proves the equivalence.
+
+This proves (2) upon applying Theorem B of \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-027}{PC-NTC-01-027}, included locally, to the central class. For the corresponding infinitude theorem without a length restriction see \href{https://doi.org/10.4153/CMB-2012-034-x}{Banks, G\"ulo\u{g}lu and Yeager, Theorem 1.1}. For density results on the order of a subgroup after reduction see \href{https://arxiv.org/pdf/1312.6620v2\#page=3}{Debry and Perucca, Theorem 3 and Section 5} and \href{https://arxiv.org/pdf/2110.08911\#page=2}{Sgobba, Theorem 1}. These concern the set of primes. The product theorem supplies the prescribed number of factors.
+
+\section*{A rational test and an eventual threshold}
+For $s=1$ the rational elements of $(F^\times)^n$ are the nonzero rational squares. For $s=2$ they are the rational fourth powers and $-4$ times those powers. Indeed a Gaussian rational number with real fourth power lies on a coordinate axis or a diagonal, and $(1+i)^4=-4$.
+
+For $s\ge3$ a rational $x\ne0$ is an $n$th power in $F$ exactly when
+\[
+ x>0,\qquad n\mid v_q(x)\ \ (q\text{ odd prime}),\qquad (n/2)\mid v_2(x). \tag{3}
+\]
+To prove necessity, if $z^n=x$ in $F$, the positive real root $r=|x|^{1/n}$ belongs to the abelian field $\mathbb Q(\zeta_{2n})$. Complex conjugation commutes with the Galois group, so every conjugate of $r$ is real and hence equals $\pm r$. Thus $r^2\in\mathbb Q$, giving $(n/2)\mid v_q(x)$ at every prime. Odd primes are unramified in $F$, so $n\mid v_q(x)$ there by taking ideal valuations of $z^n$. Consequently $r$ is a rational number times an integral power of $\sqrt2\in F$. Negative $x$ would imply $z/r$ is a primitive $2n$th root in $F$, contrary to $[\mathbb Q(\zeta_{2n}):F]=2$. The converse follows by constructing $r$ the same way.
+
+These rules give a finite decision procedure for (2). Test $-\prod_i c_i^{e_i}$ for membership using $0\le e_i<n$, since changing exponents by $n$ leaves membership invariant. To decide $-1\in\Gamma$ directly, take the integer kernel of the valuation matrix of the $c_i$ at the primes of the bases. Test the signs on a lattice basis of that kernel. A negative sign there is exactly a relation producing minus one.
+
+Finally suppose $-1\notin\Gamma$. Valuations identify $\Gamma$ injectively with a lattice $\Lambda\subseteq\mathbb Z^d$, since a rational unit with all valuations zero is $\pm1$. Let $e$ be the maximum two-adic valuation of the nonzero Smith invariants of this lattice, taking $e=0$ at rank zero. Then
+\[
+ \Lambda\cap 2^{e+1}\mathbb Z^d\ \subseteq\ 2\Lambda .
+\]
+Indeed after unimodular changes of basis this holds at each nonzero diagonal entry. If $s\ge\max(3,e+2)$ and $-1=\gamma z^n$ with $\gamma\in\Gamma$, (3) implies $\gamma<0$ and its valuation vector lies in $2\Lambda$. Injectivity makes $\gamma$ a square in $\Gamma$, a contradiction. This proves the unrestricted theorem including the rank-zero case.
+
+\section*{The residue three modulo four}
+For $s=1$ the test has a useful linear form. Set $b_0=\epsilon_0=-1$. Then (2) is equivalent to
+\[
+ \prod_{i=0}^t b_i^{f_i}\in(\mathbb Q^\times)^2
+ \quad\Longrightarrow\quad\prod_{i=0}^t\epsilon_i^{f_i}=1
+ \qquad (f_i\in\{0,1\}).
+\]
+Indeed a violating relation gives a product of the $c_i$ equal to minus a square. Conversely such a product yields a violating relation by choosing the exponent of $b_0$ to cancel the sign in the square class. The criterion says exactly that $[b_i]\mapsto\epsilon_i$ defines a homomorphism on their rational square classes with $[-1]\mapsto-1$. If their span, including $[-1]$, has dimension $d_0$, there are $2^{d_0-1}$ admissible sign vectors.
+
+The signs are realized in a reduced progression modulo $8\prod_{q\in S}q$, where $S$ is the set of odd prime factors of the bases. Extend the homomorphism to the classes of $-1,2$ and the primes in $S$. For image $-1$ or $1$ of $2$, choose respectively $3$ or $7$ modulo eight. For an odd prime $q$ with image $\eta_q$, choose a nonzero residue $a$ with $(a/q)=(-1)^{(q-1)/2}\eta_q$. Quadratic reciprocity and the Chinese remainder theorem give the required Legendre symbols. Each full extension has the same number of residue representatives, so the fraction of all units satisfying the signs and $p\equiv3\bmod4$ is $2^{-d_0}$. Theorem A of the product note now gives the explicit size bound for solutions of (1).
+
+For example, with bases $2,3,6,-2$ and $s=1$, the first two signs are arbitrary, the third is their product and the fourth is the negative of the first. In contrast, the single signed base $-4$ fails at $s=1$ but works at $s=2$ by the fourth-power test. This illustrates why the unrestricted criterion uses the actual multiplicative subgroup. For the sequences specifying the prime-factor restriction and minima see \href{https://oeis.org/A329468}{A329468} and \href{https://oeis.org/A394179}{A394179}. The companion \href{https://oeis.org/A329759}{A329759} addresses the number of bases at a given integer.
+\end{document}

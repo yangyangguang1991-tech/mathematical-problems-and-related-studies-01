@@ -1,0 +1,12161 @@
+{
+  "group": 4,
+  "start": 0,
+  "stop": 3440,
+  "bound": -57,
+  "projected_fibers": 12449,
+  "stats": {
+    "all_roots_zero_or_collapsed": 3397,
+    "patterns": 12353,
+    "gap_excluded": 11404,
+    "constant_specialization": 150,
+    "no_positive_real_pair": 218,
+    "earlier_factor": 606
+  },
+  "above_bound": [
+    {
+      "first": 5,
+      "x": [
+        -1,
+        -1,
+        1
+      ],
+      "extra": [
+        348,
+        369,
+        438,
+        2016,
+        2094,
+        2694,
+        2711,
+        3134
+      ],
+      "sums": 94,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "-2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 7,
+      "x": [
+        -1,
+        1,
+        0,
+        1
+      ],
+      "extra": [
+        198,
+        206,
+        439,
+        584,
+        697,
+        1400,
+        1722,
+        2125
+      ],
+      "sums": 93,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 11,
+      "x": [
+        -1,
+        0,
+        -1,
+        1
+      ],
+      "extra": [
+        132,
+        208,
+        239,
+        431,
+        457,
+        883,
+        1620,
+        1686,
+        1758,
+        1821,
+        1835,
+        2229,
+        2343,
+        2365,
+        2424
+      ],
+      "sums": 86,
+      "differences": 131,
+      "y_over_x": [
+        [
+          "-1/3",
+          "-2/3",
+          "1/3"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 12,
+      "x": [
+        -1,
+        0,
+        2
+      ],
+      "extra": [
+        24,
+        96,
+        658,
+        2662,
+        2827,
+        2832,
+        3359
+      ],
+      "sums": 95,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "-1/2",
+          "-1/2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 12,
+      "x": [
+        -1,
+        1,
+        0,
+        1
+      ],
+      "extra": [
+        34,
+        132,
+        807,
+        823,
+        1363,
+        1835,
+        2229,
+        2365
+      ],
+      "sums": 93,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "-1/3",
+          "-1/3",
+          "-2/3"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 12,
+      "x": [
+        1,
+        -2,
+        -1,
+        1
+      ],
+      "extra": [
+        34,
+        132,
+        292,
+        330,
+        356,
+        371,
+        391,
+        605,
+        666,
+        807,
+        1182,
+        1241,
+        1374
+      ],
+      "sums": 89,
+      "differences": 137,
+      "y_over_x": [
+        [
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 12,
+      "x": [
+        -1,
+        0,
+        1,
+        1
+      ],
+      "extra": [
+        134,
+        1265,
+        1686,
+        2120,
+        2238,
+        3197
+      ],
+      "sums": 95,
+      "differences": 147,
+      "y_over_x": [
+        [
+          "-1/5",
+          "-2/5",
+          "-3/5"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 14,
+      "x": [
+        1,
+        -1,
+        -2,
+        1
+      ],
+      "extra": [
+        39,
+        168,
+        345,
+        570,
+        695,
+        697,
+        1455,
+        1783
+      ],
+      "sums": 93,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 14,
+      "x": [
+        -1,
+        0,
+        -1,
+        1
+      ],
+      "extra": [
+        39,
+        168,
+        278,
+        330,
+        691,
+        697,
+        847,
+        1362,
+        1425,
+        1722,
+        1766,
+        2125,
+        3050
+      ],
+      "sums": 88,
+      "differences": 135,
+      "y_over_x": [
+        [
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 15,
+      "x": [
+        -2,
+        0,
+        1
+      ],
+      "extra": [
+        130,
+        293,
+        355,
+        447,
+        803,
+        819,
+        981
+      ],
+      "sums": 95,
+      "differences": 151,
+      "y_over_x": [
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 22,
+      "x": [
+        -2,
+        0,
+        1
+      ],
+      "extra": [
+        128,
+        130,
+        350,
+        795,
+        810,
+        902,
+        1586
+      ],
+      "sums": 94,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 25,
+      "x": [
+        -2,
+        0,
+        1
+      ],
+      "extra": [
+        96,
+        117,
+        453,
+        797,
+        1822,
+        1901,
+        1944,
+        2370
+      ],
+      "sums": 95,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "-2",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 26,
+      "x": [
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      "extra": [
+        514,
+        729,
+        737,
+        845,
+        854,
+        1122,
+        1141,
+        1445,
+        1941
+      ],
+      "sums": 94,
+      "differences": 147,
+      "y_over_x": [
+        [
+          "1/2",
+          "0",
+          "-1/2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 27,
+      "x": [
+        -1,
+        1,
+        0,
+        1
+      ],
+      "extra": [
+        118,
+        121,
+        354,
+        587,
+        679,
+        1266,
+        1274,
+        1748,
+        2012,
+        2018,
+        2111,
+        2123,
+        2717
+      ],
+      "sums": 89,
+      "differences": 139,
+      "y_over_x": [
+        [
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 31,
+      "x": [
+        -1,
+        2,
+        -2,
+        2
+      ],
+      "extra": [
+        416,
+        498,
+        879,
+        1016,
+        1021,
+        1122,
+        1547,
+        1771,
+        1930,
+        1968
+      ],
+      "sums": 93,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "-1",
+          "2",
+          "-2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 33,
+      "x": [
+        -1,
+        -1,
+        -1,
+        0,
+        1,
+        1
+      ],
+      "extra": [
+        582,
+        675,
+        1166,
+        1457,
+        1649,
+        1784,
+        1798,
+        1830,
+        2294
+      ],
+      "sums": 94,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 36,
+      "x": [
+        -1,
+        -2,
+        -2,
+        1,
+        2,
+        1
+      ],
+      "extra": [
+        220,
+        630,
+        827,
+        904,
+        1657,
+        1731
+      ],
+      "sums": 97,
+      "differences": 153,
+      "y_over_x": [
+        [
+          "0",
+          "-2",
+          "-1",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 36,
+      "x": [
+        -1,
+        1,
+        1,
+        -1,
+        1
+      ],
+      "extra": [
+        348,
+        952,
+        1008,
+        1014,
+        1657,
+        1852,
+        2200
+      ],
+      "sums": 96,
+      "differences": 151,
+      "y_over_x": [
+        [
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 43,
+      "x": [
+        -1,
+        0,
+        -2,
+        2,
+        0,
+        2
+      ],
+      "extra": [
+        498,
+        563,
+        569,
+        764,
+        877,
+        1022,
+        1037,
+        1539,
+        3116
+      ],
+      "sums": 97,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "-1",
+          "2",
+          "-2",
+          "2",
+          "-2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 48,
+      "x": [
+        -1,
+        -2,
+        -1,
+        2,
+        2,
+        1
+      ],
+      "extra": [
+        69,
+        170,
+        449,
+        590
+      ],
+      "sums": 98,
+      "differences": 151,
+      "y_over_x": [
+        [
+          "-2",
+          "-2",
+          "1",
+          "2",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 48,
+      "x": [
+        -2,
+        0,
+        2,
+        1
+      ],
+      "extra": [
+        181,
+        332,
+        634,
+        658,
+        708,
+        1392,
+        1424,
+        2739,
+        2842
+      ],
+      "sums": 94,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "-2",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 48,
+      "x": [
+        -1,
+        1,
+        -1,
+        1,
+        0,
+        1
+      ],
+      "extra": [
+        439,
+        1679,
+        2214,
+        2479,
+        2689,
+        2734
+      ],
+      "sums": 98,
+      "differences": 153,
+      "y_over_x": [
+        [
+          "0",
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 48,
+      "x": [
+        -1,
+        1,
+        1,
+        -1,
+        0,
+        1
+      ],
+      "extra": [
+        255,
+        583,
+        934,
+        1051,
+        2126,
+        2363,
+        2733
+      ],
+      "sums": 97,
+      "differences": 151,
+      "y_over_x": [
+        [
+          "-1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 48,
+      "x": [
+        -1,
+        0,
+        -1,
+        2,
+        0,
+        1
+      ],
+      "extra": [
+        285,
+        877,
+        1259,
+        1912,
+        1945,
+        2266,
+        2323
+      ],
+      "sums": 97,
+      "differences": 147,
+      "y_over_x": [
+        [
+          "-1",
+          "-1",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 50,
+      "x": [
+        -1,
+        1,
+        -1,
+        1,
+        -2,
+        1
+      ],
+      "extra": [
+        953,
+        1022,
+        1044,
+        1402,
+        1445,
+        1766,
+        2515
+      ],
+      "sums": 97,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 50,
+      "x": [
+        -1,
+        2,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "extra": [
+        295,
+        467,
+        483,
+        649,
+        817,
+        1418,
+        1436,
+        1709,
+        3159,
+        3190
+      ],
+      "sums": 94,
+      "differences": 145,
+      "y_over_x": [
+        [
+          "-1",
+          "0",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 63,
+      "x": [
+        -1,
+        0,
+        0,
+        -1,
+        1
+      ],
+      "extra": [
+        330,
+        670,
+        1015,
+        1355,
+        1769,
+        1860,
+        2099,
+        2154,
+        3017
+      ],
+      "sums": 94,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 64,
+      "x": [
+        -2,
+        -1,
+        1,
+        1
+      ],
+      "extra": [
+        122,
+        330,
+        634,
+        786,
+        827,
+        839,
+        1180,
+        1350,
+        1584,
+        2217,
+        2259
+      ],
+      "sums": 92,
+      "differences": 143,
+      "y_over_x": [
+        [
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 64,
+      "x": [
+        -1,
+        2,
+        -1,
+        0,
+        1,
+        -1,
+        1
+      ],
+      "extra": [
+        351,
+        786,
+        954,
+        1200,
+        1349,
+        1363,
+        2630,
+        3254
+      ],
+      "sums": 96,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "-1",
+          "1",
+          "-1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 70,
+      "x": [
+        -1,
+        2,
+        0,
+        -1,
+        1
+      ],
+      "extra": [
+        204,
+        283,
+        322,
+        465,
+        583,
+        674,
+        810,
+        824,
+        922,
+        991,
+        1183,
+        1235,
+        1810,
+        2006,
+        2209,
+        2257
+      ],
+      "sums": 88,
+      "differences": 131,
+      "y_over_x": [
+        [
+          "-1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 73,
+      "x": [
+        -1,
+        1,
+        0,
+        -2,
+        1
+      ],
+      "extra": [
+        164,
+        185,
+        228,
+        502,
+        506,
+        531,
+        846,
+        850,
+        1084,
+        1763
+      ],
+      "sums": 90,
+      "differences": 143,
+      "y_over_x": [
+        [
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 89,
+      "x": [
+        -1,
+        -2,
+        1,
+        1
+      ],
+      "extra": [
+        139,
+        281,
+        330,
+        504,
+        606,
+        651,
+        654,
+        808,
+        838,
+        1630,
+        1743
+      ],
+      "sums": 93,
+      "differences": 141,
+      "y_over_x": [
+        [
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 91,
+      "x": [
+        -1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "extra": [
+        130,
+        509,
+        1345,
+        1690,
+        2112,
+        2690,
+        3255
+      ],
+      "sums": 95,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "0",
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 92,
+      "x": [
+        -1,
+        1,
+        0,
+        -2,
+        1
+      ],
+      "extra": [
+        127,
+        292,
+        526,
+        662,
+        2018,
+        2842,
+        3072
+      ],
+      "sums": 95,
+      "differences": 151,
+      "y_over_x": [
+        [
+          "-1",
+          "1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 92,
+      "x": [
+        -1,
+        1,
+        1,
+        -1,
+        0,
+        1
+      ],
+      "extra": [
+        744,
+        1432,
+        1623,
+        1755,
+        1888,
+        1893,
+        2245,
+        2447,
+        3241
+      ],
+      "sums": 96,
+      "differences": 143,
+      "y_over_x": [
+        [
+          "-1",
+          "0",
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 93,
+      "x": [
+        -1,
+        -2,
+        -1,
+        2,
+        4,
+        2,
+        2,
+        2,
+        1
+      ],
+      "extra": [
+        138,
+        230,
+        1005,
+        1030,
+        1657,
+        2227
+      ],
+      "sums": 97,
+      "differences": 151,
+      "y_over_x": [
+        [
+          "-3/5",
+          "-1",
+          "2/5",
+          "-3/5",
+          "-2/5",
+          "0",
+          "1/5",
+          "-1/5"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 93,
+      "x": [
+        -1,
+        -1,
+        0,
+        2,
+        1
+      ],
+      "extra": [
+        141,
+        1240,
+        1376,
+        1383,
+        1992,
+        2756,
+        2842,
+        2902,
+        2935,
+        3102
+      ],
+      "sums": 92,
+      "differences": 143,
+      "y_over_x": [
+        [
+          "-1",
+          "-1",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 93,
+      "x": [
+        -1,
+        -1,
+        0,
+        2,
+        1
+      ],
+      "extra": [
+        369,
+        370,
+        658,
+        857,
+        1300,
+        1396,
+        1401,
+        1675,
+        2015,
+        2575,
+        2684,
+        2696,
+        2950,
+        3387
+      ],
+      "sums": 91,
+      "differences": 141,
+      "y_over_x": [
+        [
+          "0",
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 93,
+      "x": [
+        -1,
+        -2,
+        -1,
+        2,
+        2,
+        1
+      ],
+      "extra": [
+        156,
+        173,
+        356,
+        435,
+        468,
+        704,
+        864,
+        1493,
+        2024,
+        2307
+      ],
+      "sums": 94,
+      "differences": 137,
+      "y_over_x": [
+        [
+          "-1",
+          "-2",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 93,
+      "x": [
+        -1,
+        0,
+        2,
+        -1,
+        0,
+        1
+      ],
+      "extra": [
+        163,
+        164,
+        206,
+        479,
+        583,
+        1709,
+        1873,
+        2004,
+        2214,
+        2226,
+        3176
+      ],
+      "sums": 92,
+      "differences": 139,
+      "y_over_x": [
+        [
+          "-1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 93,
+      "x": [
+        -1,
+        -2,
+        -2,
+        -1,
+        2,
+        4,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "extra": [
+        219,
+        239,
+        258,
+        573,
+        1920,
+        2430,
+        3246
+      ],
+      "sums": 95,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "-7/11",
+          "-1",
+          "8/11",
+          "-1/11",
+          "-6/11",
+          "-4/11",
+          "0",
+          "3/11",
+          "-3/11",
+          "-2/11"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 95,
+      "x": [
+        1,
+        0,
+        -2,
+        -1,
+        0,
+        1
+      ],
+      "extra": [
+        202,
+        475,
+        582,
+        636,
+        1886,
+        2004,
+        3178
+      ],
+      "sums": 96,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 97,
+      "x": [
+        -1,
+        2,
+        -1,
+        2,
+        -1,
+        1
+      ],
+      "extra": [
+        198,
+        510,
+        879,
+        906,
+        1430,
+        1536,
+        1696,
+        1787,
+        2153,
+        3227
+      ],
+      "sums": 93,
+      "differences": 145,
+      "y_over_x": [
+        [
+          "0",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 97,
+      "x": [
+        -1,
+        1,
+        -1,
+        2,
+        -1,
+        1
+      ],
+      "extra": [
+        235,
+        279,
+        527,
+        563,
+        628,
+        1486,
+        1493,
+        2363,
+        3279
+      ],
+      "sums": 93,
+      "differences": 143,
+      "y_over_x": [
+        [
+          "0",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 97,
+      "x": [
+        -1,
+        1,
+        -2,
+        1
+      ],
+      "extra": [
+        262,
+        331,
+        361,
+        441,
+        1270,
+        1757,
+        1801,
+        2723,
+        2919
+      ],
+      "sums": 93,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": [
+        5,
+        -2
+      ],
+      "products": 35,
+      "quotients": 35,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 97,
+      "x": [
+        -1,
+        0,
+        0,
+        -1,
+        1
+      ],
+      "extra": [
+        297,
+        784,
+        1193,
+        1398,
+        2067,
+        2120,
+        2257,
+        3322
+      ],
+      "sums": 96,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "0",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 97,
+      "x": [
+        -1,
+        1,
+        1,
+        -1,
+        1
+      ],
+      "extra": [
+        371,
+        471,
+        538,
+        875,
+        1060,
+        1623,
+        1898,
+        2144,
+        2228,
+        2406
+      ],
+      "sums": 93,
+      "differences": 143,
+      "y_over_x": [
+        [
+          "0",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 97,
+      "x": [
+        -1,
+        0,
+        -1,
+        1
+      ],
+      "extra": [
+        775,
+        851,
+        1167,
+        1240,
+        1274,
+        1344,
+        1382,
+        1394,
+        1559,
+        2005,
+        2091
+      ],
+      "sums": 92,
+      "differences": 145,
+      "y_over_x": [
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 98,
+      "x": [
+        -1,
+        -1,
+        0,
+        2,
+        1
+      ],
+      "extra": [
+        133,
+        285,
+        510,
+        674,
+        1132,
+        1470,
+        1498,
+        2162,
+        2324,
+        3412
+      ],
+      "sums": 94,
+      "differences": 141,
+      "y_over_x": [
+        [
+          "0",
+          "1",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 98,
+      "x": [
+        -1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "extra": [
+        432,
+        1383,
+        1410,
+        2360,
+        2848,
+        3320
+      ],
+      "sums": 97,
+      "differences": 153,
+      "y_over_x": [
+        [
+          "0",
+          "1",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 100,
+      "x": [
+        -1,
+        1,
+        -2,
+        1,
+        -2,
+        1
+      ],
+      "extra": [
+        186,
+        208,
+        357,
+        878,
+        1394,
+        2098,
+        2743,
+        2869
+      ],
+      "sums": 94,
+      "differences": 147,
+      "y_over_x": [
+        [
+          "1",
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 100,
+      "x": [
+        -1,
+        1,
+        -2,
+        1,
+        -1,
+        1
+      ],
+      "extra": [
+        202,
+        612,
+        976,
+        1257,
+        1426,
+        2430
+      ],
+      "sums": 96,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 100,
+      "x": [
+        -1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "extra": [
+        243,
+        356,
+        448,
+        449,
+        660,
+        1204,
+        1692,
+        2236,
+        2263
+      ],
+      "sums": 94,
+      "differences": 143,
+      "y_over_x": [
+        [
+          "0",
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 102,
+      "x": [
+        -1,
+        2,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "extra": [
+        886,
+        1278,
+        1507,
+        1696,
+        1749,
+        2097,
+        3390
+      ],
+      "sums": 97,
+      "differences": 153,
+      "y_over_x": [
+        [
+          "-1",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 106,
+      "x": [
+        -1,
+        -1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "extra": [
+        377,
+        432,
+        617,
+        1412,
+        1599,
+        2052,
+        2066,
+        2262,
+        2488,
+        2689,
+        2897,
+        3050
+      ],
+      "sums": 91,
+      "differences": 143,
+      "y_over_x": [
+        [
+          "-1",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 112,
+      "x": [
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      "extra": [
+        590,
+        620,
+        655,
+        698,
+        1245,
+        1265,
+        1346,
+        1383,
+        1546,
+        1743,
+        2852,
+        2892
+      ],
+      "sums": 92,
+      "differences": 139,
+      "y_over_x": [
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 114,
+      "x": [
+        -1,
+        1,
+        0,
+        1
+      ],
+      "extra": [
+        389,
+        533,
+        620,
+        1183,
+        1836,
+        1852,
+        1895,
+        2097,
+        3309
+      ],
+      "sums": 94,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "-2/3",
+          "1/3",
+          "-1/3"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 120,
+      "x": [
+        -1,
+        1,
+        -2,
+        1,
+        -1,
+        1
+      ],
+      "extra": [
+        301,
+        589,
+        677,
+        822,
+        823,
+        1270,
+        1274,
+        1306,
+        2326,
+        2419,
+        2570,
+        3342
+      ],
+      "sums": 91,
+      "differences": 141,
+      "y_over_x": [
+        [
+          "-1",
+          "1",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 121,
+      "x": [
+        -1,
+        1,
+        2,
+        -1,
+        -1,
+        1
+      ],
+      "extra": [
+        283,
+        302,
+        536,
+        589,
+        685,
+        706,
+        817,
+        824,
+        1235,
+        1242,
+        1319,
+        1486
+      ],
+      "sums": 92,
+      "differences": 141,
+      "y_over_x": [
+        [
+          "-1",
+          "-1",
+          "1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 128,
+      "x": [
+        -2,
+        0,
+        2,
+        1
+      ],
+      "extra": [
+        337,
+        354,
+        444,
+        466,
+        523,
+        950,
+        1331,
+        1341,
+        1498
+      ],
+      "sums": 95,
+      "differences": 151,
+      "y_over_x": [
+        [
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 129,
+      "x": [
+        -1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "extra": [
+        247,
+        304,
+        330,
+        642,
+        825,
+        1427,
+        1510,
+        1744,
+        2082,
+        2289
+      ],
+      "sums": 92,
+      "differences": 143,
+      "y_over_x": [
+        [
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 130,
+      "x": [
+        -1,
+        1,
+        0,
+        -2,
+        2,
+        -2,
+        1
+      ],
+      "extra": [
+        475,
+        814,
+        1398,
+        1727,
+        2313,
+        2501,
+        3176
+      ],
+      "sums": 97,
+      "differences": 151,
+      "y_over_x": [
+        [
+          "0",
+          "1",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 134,
+      "x": [
+        -1,
+        1,
+        -2,
+        1,
+        -1,
+        1
+      ],
+      "extra": [
+        186,
+        237,
+        375,
+        463,
+        582,
+        699,
+        927,
+        2076
+      ],
+      "sums": 93,
+      "differences": 145,
+      "y_over_x": [
+        [
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 134,
+      "x": [
+        -1,
+        2,
+        -2,
+        3,
+        -2,
+        1
+      ],
+      "extra": [
+        348,
+        816,
+        922,
+        1061,
+        1084,
+        1891,
+        1894,
+        2427
+      ],
+      "sums": 96,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 137,
+      "x": [
+        -1,
+        -1,
+        -1,
+        1,
+        1
+      ],
+      "extra": [
+        649,
+        796,
+        1268,
+        1657,
+        1801,
+        2039,
+        3177,
+        3231,
+        3234,
+        3367
+      ],
+      "sums": 93,
+      "differences": 143,
+      "y_over_x": [
+        [
+          "-1",
+          "-1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 138,
+      "x": [
+        -1,
+        0,
+        1,
+        -2,
+        0,
+        1
+      ],
+      "extra": [
+        239,
+        245,
+        330,
+        392,
+        846,
+        922,
+        1943,
+        2266
+      ],
+      "sums": 93,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 138,
+      "x": [
+        -1,
+        -3,
+        -3,
+        -1,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "extra": [
+        460,
+        617,
+        742,
+        801,
+        1006,
+        1585,
+        1659,
+        2476,
+        3228
+      ],
+      "sums": 96,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "1",
+          "2",
+          "1",
+          "-1",
+          "1",
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 141,
+      "x": [
+        -1,
+        0,
+        -1,
+        1
+      ],
+      "extra": [
+        185,
+        348,
+        666,
+        679,
+        1202,
+        1383,
+        1724,
+        1744,
+        1992,
+        2006,
+        2681
+      ],
+      "sums": 91,
+      "differences": 143,
+      "y_over_x": [
+        [
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 156,
+      "x": [
+        -1,
+        -1,
+        -1,
+        1,
+        2,
+        1
+      ],
+      "extra": [
+        354,
+        386,
+        538,
+        690,
+        827,
+        1092,
+        1445,
+        1871
+      ],
+      "sums": 95,
+      "differences": 151,
+      "y_over_x": [
+        [
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 161,
+      "x": [
+        -1,
+        -2,
+        0,
+        1,
+        1
+      ],
+      "extra": [
+        301,
+        357,
+        370,
+        533,
+        684,
+        783,
+        839,
+        1854,
+        1998,
+        2403
+      ],
+      "sums": 94,
+      "differences": 143,
+      "y_over_x": [
+        [
+          "1",
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 163,
+      "x": [
+        1,
+        0,
+        -2,
+        -2,
+        0,
+        1,
+        1
+      ],
+      "extra": [
+        797,
+        860,
+        1623,
+        1764,
+        1812,
+        2384
+      ],
+      "sums": 98,
+      "differences": 153,
+      "y_over_x": [
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 186,
+      "x": [
+        -1,
+        1,
+        -1,
+        2,
+        -1,
+        1
+      ],
+      "extra": [
+        209,
+        431,
+        664,
+        674,
+        1190,
+        1274,
+        1424,
+        1657,
+        2695
+      ],
+      "sums": 95,
+      "differences": 145,
+      "y_over_x": [
+        [
+          "0",
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 186,
+      "x": [
+        -1,
+        1,
+        -1,
+        1,
+        -2,
+        1
+      ],
+      "extra": [
+        879,
+        1043,
+        1237,
+        1349,
+        1446,
+        1714,
+        2152,
+        2626,
+        2749,
+        2963
+      ],
+      "sums": 93,
+      "differences": 147,
+      "y_over_x": [
+        [
+          "0",
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 190,
+      "x": [
+        -1,
+        -1,
+        0,
+        1
+      ],
+      "extra": [
+        295,
+        803,
+        1240,
+        1779,
+        1871,
+        1909,
+        3424
+      ],
+      "sums": 97,
+      "differences": 151,
+      "y_over_x": [
+        [
+          "0",
+          "-1"
+        ],
+        [
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 190,
+      "x": [
+        -1,
+        0,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "extra": [
+        209,
+        284,
+        330,
+        462,
+        500,
+        561,
+        733,
+        1046,
+        1393,
+        1397,
+        2096
+      ],
+      "sums": 92,
+      "differences": 141,
+      "y_over_x": [
+        [
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 198,
+      "x": [
+        -1,
+        0,
+        1,
+        1
+      ],
+      "extra": [
+        331,
+        584,
+        850,
+        1362,
+        1407,
+        1735,
+        2111,
+        2557,
+        2899
+      ],
+      "sums": 93,
+      "differences": 147,
+      "y_over_x": [
+        [
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 199,
+      "x": [
+        -2,
+        -1,
+        1,
+        2,
+        1
+      ],
+      "extra": [
+        354,
+        900,
+        1020,
+        1156,
+        1843,
+        1880,
+        2394
+      ],
+      "sums": 97,
+      "differences": 153,
+      "y_over_x": [
+        [
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 200,
+      "x": [
+        -1,
+        1,
+        -3,
+        3,
+        -2,
+        1
+      ],
+      "extra": [
+        348,
+        380,
+        413,
+        597,
+        876,
+        879,
+        996,
+        1022,
+        1258,
+        1846
+      ],
+      "sums": 94,
+      "differences": 147,
+      "y_over_x": [
+        [
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 205,
+      "x": [
+        -1,
+        1,
+        -1,
+        2,
+        -1,
+        1
+      ],
+      "extra": [
+        267,
+        299,
+        331,
+        628,
+        757,
+        1272,
+        1402,
+        1709,
+        1839,
+        2430
+      ],
+      "sums": 92,
+      "differences": 143,
+      "y_over_x": [
+        [
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 207,
+      "x": [
+        -1,
+        -2,
+        0,
+        1,
+        1
+      ],
+      "extra": [
+        319,
+        384,
+        470,
+        478,
+        582,
+        819,
+        827,
+        1305,
+        1748,
+        2209,
+        2271
+      ],
+      "sums": 94,
+      "differences": 143,
+      "y_over_x": [
+        [
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 212,
+      "x": [
+        -1,
+        0,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "extra": [
+        249,
+        331,
+        785,
+        1380,
+        1394,
+        1397,
+        2055,
+        2279,
+        2902,
+        2996
+      ],
+      "sums": 95,
+      "differences": 145,
+      "y_over_x": [
+        [
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 214,
+      "x": [
+        -1,
+        0,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "extra": [
+        279,
+        528,
+        629,
+        653,
+        1320,
+        1324,
+        1391,
+        1692,
+        1756,
+        2268,
+        2311
+      ],
+      "sums": 93,
+      "differences": 141,
+      "y_over_x": [
+        [
+          "0",
+          "0",
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 233,
+      "x": [
+        -1,
+        -1,
+        0,
+        2,
+        1
+      ],
+      "extra": [
+        457,
+        497,
+        506,
+        535,
+        866,
+        871,
+        1389,
+        1901
+      ],
+      "sums": 95,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 237,
+      "x": [
+        -1,
+        0,
+        0,
+        -2,
+        1
+      ],
+      "extra": [
+        325,
+        498,
+        517,
+        559,
+        846,
+        857,
+        1100,
+        1125
+      ],
+      "sums": 95,
+      "differences": 151,
+      "y_over_x": [
+        [
+          "1/2",
+          "1/2",
+          "1/2",
+          "-1/2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 243,
+      "x": [
+        -1,
+        1,
+        1,
+        -1,
+        1
+      ],
+      "extra": [
+        277,
+        344,
+        431,
+        583,
+        1615,
+        2080,
+        2231,
+        2627,
+        2635
+      ],
+      "sums": 94,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "-1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 247,
+      "x": [
+        -1,
+        1,
+        1,
+        -1,
+        1
+      ],
+      "extra": [
+        462,
+        546,
+        743,
+        956,
+        1056,
+        1060,
+        1176,
+        1657,
+        1840,
+        2430,
+        2894
+      ],
+      "sums": 92,
+      "differences": 147,
+      "y_over_x": [
+        [
+          "-1",
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 249,
+      "x": [
+        -1,
+        1,
+        -1,
+        2,
+        -1,
+        1
+      ],
+      "extra": [
+        279,
+        674,
+        1974,
+        2143,
+        2909,
+        3149,
+        3294,
+        3297
+      ],
+      "sums": 97,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "-1",
+          "1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 255,
+      "x": [
+        -1,
+        0,
+        0,
+        -1,
+        1
+      ],
+      "extra": [
+        331,
+        670,
+        672,
+        1358,
+        2062,
+        2069,
+        2118,
+        2559,
+        3019
+      ],
+      "sums": 95,
+      "differences": 151,
+      "y_over_x": [
+        [
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 255,
+      "x": [
+        -1,
+        2,
+        0,
+        -1,
+        1
+      ],
+      "extra": [
+        375,
+        507,
+        996,
+        1021,
+        1745,
+        1925,
+        1934,
+        1992,
+        2368
+      ],
+      "sums": 94,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "-1",
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 257,
+      "x": [
+        -1,
+        -2,
+        0,
+        1,
+        1
+      ],
+      "extra": [
+        510,
+        822,
+        1058,
+        1347,
+        1934,
+        1996,
+        3207,
+        3238
+      ],
+      "sums": 95,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "-1",
+          "-1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 266,
+      "x": [
+        -1,
+        0,
+        0,
+        -1,
+        1
+      ],
+      "extra": [
+        348,
+        859,
+        1185,
+        2083,
+        2695,
+        3320,
+        3338
+      ],
+      "sums": 97,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 274,
+      "x": [
+        -1,
+        -1,
+        0,
+        2,
+        1
+      ],
+      "extra": [
+        354,
+        357,
+        506,
+        628,
+        860,
+        1300,
+        1319,
+        1480,
+        1534,
+        1728,
+        1949,
+        2058,
+        2308,
+        2858,
+        2961
+      ],
+      "sums": 90,
+      "differences": 141,
+      "y_over_x": [
+        [
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 278,
+      "x": [
+        -1,
+        1,
+        1,
+        1
+      ],
+      "extra": [
+        303,
+        354,
+        368,
+        585,
+        648,
+        698,
+        798,
+        1243,
+        1265,
+        1267
+      ],
+      "sums": 93,
+      "differences": 147,
+      "y_over_x": [
+        [
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 278,
+      "x": [
+        -1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "extra": [
+        658,
+        671,
+        1623,
+        1653,
+        1657,
+        1682,
+        1687,
+        2039,
+        2388,
+        2582,
+        3191
+      ],
+      "sums": 94,
+      "differences": 147,
+      "y_over_x": [
+        [
+          "0",
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 279,
+      "x": [
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      "extra": [
+        380,
+        405,
+        422,
+        633,
+        698,
+        709,
+        853,
+        1291,
+        1330,
+        2123
+      ],
+      "sums": 93,
+      "differences": 145,
+      "y_over_x": [
+        [
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 299,
+      "x": [
+        -1,
+        0,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "extra": [
+        441,
+        846,
+        899,
+        959,
+        960,
+        1355,
+        1754,
+        2305,
+        2382,
+        2430,
+        3274
+      ],
+      "sums": 93,
+      "differences": 147,
+      "y_over_x": [
+        [
+          "0",
+          "0",
+          "-1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 301,
+      "x": [
+        -1,
+        -2,
+        -1,
+        2,
+        2,
+        1
+      ],
+      "extra": [
+        304,
+        369,
+        569,
+        871,
+        890,
+        1059,
+        1830
+      ],
+      "sums": 97,
+      "differences": 153,
+      "y_over_x": [
+        [
+          "0",
+          "1",
+          "-1",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 301,
+      "x": [
+        -1,
+        1,
+        -2,
+        1,
+        -1,
+        1
+      ],
+      "extra": [
+        368,
+        439,
+        458,
+        742,
+        783,
+        1456,
+        1696,
+        1760,
+        1817,
+        1854,
+        1873,
+        1950,
+        2319,
+        3266
+      ],
+      "sums": 92,
+      "differences": 137,
+      "y_over_x": [
+        [
+          "1",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 304,
+      "x": [
+        -1,
+        -1,
+        -2,
+        0,
+        1,
+        1,
+        1
+      ],
+      "extra": [
+        679,
+        790,
+        872,
+        877,
+        1381,
+        1786,
+        2257
+      ],
+      "sums": 98,
+      "differences": 153,
+      "y_over_x": [
+        [
+          "-1",
+          "1",
+          "0",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 305,
+      "x": [
+        -2,
+        2,
+        -2,
+        1
+      ],
+      "extra": [
+        348,
+        371,
+        446,
+        472,
+        798,
+        1182,
+        1189,
+        1253,
+        1595,
+        1653
+      ],
+      "sums": 94,
+      "differences": 147,
+      "y_over_x": [
+        [
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 319,
+      "x": [
+        -1,
+        0,
+        -2,
+        1,
+        0,
+        1
+      ],
+      "extra": [
+        582,
+        840,
+        1239,
+        1474,
+        1728,
+        1748,
+        1996,
+        2214,
+        3181
+      ],
+      "sums": 95,
+      "differences": 151,
+      "y_over_x": [
+        [
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 320,
+      "x": [
+        -1,
+        2,
+        -2,
+        3,
+        -2,
+        1
+      ],
+      "extra": [
+        365,
+        508,
+        618,
+        648,
+        848,
+        1251,
+        2630
+      ],
+      "sums": 98,
+      "differences": 153,
+      "y_over_x": [
+        [
+          "-1",
+          "1",
+          "-2",
+          "2",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 329,
+      "x": [
+        -1,
+        1,
+        1,
+        1
+      ],
+      "extra": [
+        528,
+        737,
+        815,
+        889,
+        938,
+        1144,
+        1866,
+        2429,
+        2451
+      ],
+      "sums": 94,
+      "differences": 147,
+      "y_over_x": [
+        [
+          "-1/2",
+          "0",
+          "-1/2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 330,
+      "x": [
+        -1,
+        -1,
+        -1,
+        1,
+        1
+      ],
+      "extra": [
+        470,
+        829,
+        921,
+        1222,
+        1467,
+        1532,
+        1698,
+        2299
+      ],
+      "sums": 96,
+      "differences": 151,
+      "y_over_x": [
+        [
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 344,
+      "x": [
+        -1,
+        -1,
+        1,
+        1,
+        1
+      ],
+      "extra": [
+        432,
+        585,
+        745,
+        1349,
+        1609,
+        2016,
+        2081,
+        2627,
+        2635,
+        2735
+      ],
+      "sums": 95,
+      "differences": 147,
+      "y_over_x": [
+        [
+          "-1",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 348,
+      "x": [
+        -1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "extra": [
+        632,
+        1689,
+        2120,
+        2263,
+        2409,
+        2687,
+        3254,
+        3335
+      ],
+      "sums": 97,
+      "differences": 151,
+      "y_over_x": [
+        [
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 352,
+      "x": [
+        -1,
+        1,
+        1,
+        -1,
+        0,
+        1
+      ],
+      "extra": [
+        368,
+        433,
+        476,
+        958,
+        1060,
+        1269,
+        1323,
+        1391,
+        1817,
+        1854,
+        2222,
+        2243
+      ],
+      "sums": 93,
+      "differences": 141,
+      "y_over_x": [
+        [
+          "0",
+          "-1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 354,
+      "x": [
+        -1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "extra": [
+        431,
+        442,
+        836,
+        916,
+        1665,
+        1691,
+        1709,
+        1987,
+        3161
+      ],
+      "sums": 96,
+      "differences": 147,
+      "y_over_x": [
+        [
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 375,
+      "x": [
+        -1,
+        2,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "extra": [
+        472,
+        682,
+        796,
+        1061,
+        1657,
+        1846,
+        2189,
+        2722,
+        2731,
+        3265
+      ],
+      "sums": 94,
+      "differences": 147,
+      "y_over_x": [
+        [
+          "-1",
+          "1",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 412,
+      "x": [
+        -1,
+        -2,
+        -1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "extra": [
+        510,
+        617,
+        1266,
+        1533,
+        2249,
+        2404,
+        3061
+      ],
+      "sums": 99,
+      "differences": 153,
+      "y_over_x": [
+        [
+          "1",
+          "1",
+          "0",
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 438,
+      "x": [
+        -1,
+        -2,
+        -2,
+        -1,
+        0,
+        1
+      ],
+      "extra": [
+        527,
+        597,
+        617,
+        679,
+        710,
+        1610,
+        1914,
+        2018,
+        2083,
+        2893
+      ],
+      "sums": 95,
+      "differences": 145,
+      "y_over_x": [
+        [
+          "-1",
+          "-1",
+          "-1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 441,
+      "x": [
+        -1,
+        0,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "extra": [
+        845,
+        1358,
+        1592,
+        1599,
+        1711,
+        2009,
+        2066,
+        2678,
+        2861,
+        3304
+      ],
+      "sums": 94,
+      "differences": 147,
+      "y_over_x": [
+        [
+          "0",
+          "0",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 442,
+      "x": [
+        -1,
+        -1,
+        -1,
+        1,
+        1
+      ],
+      "extra": [
+        483,
+        649,
+        675,
+        785,
+        817,
+        1025,
+        1212,
+        1700,
+        1703,
+        1709,
+        2274,
+        2584
+      ],
+      "sums": 91,
+      "differences": 143,
+      "y_over_x": [
+        [
+          "0",
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 449,
+      "x": [
+        -1,
+        -1,
+        -1,
+        1,
+        2,
+        1
+      ],
+      "extra": [
+        524,
+        752,
+        1403,
+        1534,
+        1599,
+        1959,
+        2070
+      ],
+      "sums": 98,
+      "differences": 153,
+      "y_over_x": [
+        [
+          "1",
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 466,
+      "x": [
+        -1,
+        -1,
+        1,
+        1,
+        1
+      ],
+      "extra": [
+        547,
+        857,
+        937,
+        1052,
+        1081,
+        1638,
+        1904,
+        2160,
+        2469,
+        3346
+      ],
+      "sums": 94,
+      "differences": 145,
+      "y_over_x": [
+        [
+          "0",
+          "-1",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 474,
+      "x": [
+        -1,
+        2,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "extra": [
+        910,
+        941,
+        979,
+        1267,
+        1363,
+        1695,
+        1818,
+        2208
+      ],
+      "sums": 96,
+      "differences": 151,
+      "y_over_x": [
+        [
+          "-1",
+          "1",
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 476,
+      "x": [
+        -1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "extra": [
+        540,
+        813,
+        826,
+        951,
+        997,
+        1355,
+        1679,
+        1801,
+        2200,
+        2363,
+        2436
+      ],
+      "sums": 93,
+      "differences": 147,
+      "y_over_x": [
+        [
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 532,
+      "x": [
+        -1,
+        1,
+        1,
+        -1,
+        1
+      ],
+      "extra": [
+        546,
+        859,
+        1176,
+        1279,
+        1358,
+        1366,
+        2745,
+        2924
+      ],
+      "sums": 97,
+      "differences": 153,
+      "y_over_x": [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 532,
+      "x": [
+        -1,
+        -1,
+        -1,
+        1,
+        2,
+        1
+      ],
+      "extra": [
+        658,
+        737,
+        864,
+        1338,
+        1445,
+        2085,
+        2525,
+        2749,
+        2987
+      ],
+      "sums": 96,
+      "differences": 147,
+      "y_over_x": [
+        [
+          "0",
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 532,
+      "x": [
+        -1,
+        -1,
+        1,
+        1,
+        1
+      ],
+      "extra": [
+        690,
+        857,
+        860,
+        1035,
+        1176,
+        1418,
+        2769,
+        3050,
+        3326
+      ],
+      "sums": 96,
+      "differences": 147,
+      "y_over_x": [
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 649,
+      "x": [
+        -1,
+        0,
+        -2,
+        1,
+        0,
+        1
+      ],
+      "extra": [
+        702,
+        1239,
+        1244,
+        1675,
+        2226,
+        2651,
+        2662,
+        3289
+      ],
+      "sums": 97,
+      "differences": 153,
+      "y_over_x": [
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 655,
+      "x": [
+        -1,
+        0,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "extra": [
+        811,
+        1645,
+        1771,
+        2256,
+        2313,
+        2752,
+        2985,
+        3082
+      ],
+      "sums": 97,
+      "differences": 149,
+      "y_over_x": [
+        [
+          "-1",
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 655,
+      "x": [
+        -1,
+        1,
+        -1,
+        2,
+        -1,
+        1
+      ],
+      "extra": [
+        847,
+        1026,
+        1182,
+        1193,
+        1358,
+        1760,
+        1854,
+        2630,
+        2869,
+        2919,
+        2985,
+        3218
+      ],
+      "sums": 93,
+      "differences": 143,
+      "y_over_x": [
+        [
+          "0",
+          "0",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 658,
+      "x": [
+        -1,
+        0,
+        -1,
+        0,
+        1
+      ],
+      "extra": [
+        678,
+        877,
+        1369,
+        1658,
+        2002,
+        2848,
+        3169,
+        3297
+      ],
+      "sums": 97,
+      "differences": 151,
+      "y_over_x": [
+        [
+          "0",
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    },
+    {
+      "first": 719,
+      "x": [
+        -1,
+        -2,
+        -1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "extra": [
+        1185,
+        1243,
+        1768,
+        1907,
+        1969,
+        1995,
+        2252
+      ],
+      "sums": 98,
+      "differences": 153,
+      "y_over_x": [
+        [
+          "-1",
+          "-1",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "product_direction": null,
+      "products": 68,
+      "quotients": 67,
+      "positive_real_pairs": 1
+    }
+  ],
+  "real_root_tests": [
+    [
+      [
+        2,
+        -2,
+        1
+      ],
+      [
+        [
+          "2",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -2,
+        2
+      ],
+      [
+        [
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        1,
+        0,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -2,
+        -2,
+        0,
+        1
+      ],
+      [
+        [
+          "2",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        2,
+        2
+      ],
+      [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1/3",
+          "-2/3",
+          "1/3"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        0,
+        2
+      ],
+      [
+        [
+          "-1/2",
+          "-1/2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        1,
+        0,
+        1
+      ],
+      [
+        [
+          "-1/3",
+          "-1/3",
+          "-2/3"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        -2,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        0,
+        1,
+        1
+      ],
+      [
+        [
+          "-1/5",
+          "-2/5",
+          "-3/5"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        -1,
+        -2,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        0,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -2,
+        0,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        2,
+        -2,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -2,
+        0,
+        1
+      ],
+      [
+        [
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        2,
+        -2,
+        1
+      ],
+      [
+        [
+          "-2",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -2,
+        0,
+        1
+      ],
+      [
+        [
+          "-2",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        [
+          "1/2",
+          "0",
+          "-1/2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        1,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        -2,
+        2
+      ],
+      [
+        [
+          "1",
+          "-2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        2,
+        -2,
+        2
+      ],
+      [
+        [
+          "1",
+          "-2",
+          "2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        2,
+        -2,
+        2
+      ],
+      [
+        [
+          "-1",
+          "2",
+          "-2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        0,
+        2,
+        2
+      ],
+      [
+        [
+          "1",
+          "0",
+          "-2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -2,
+        2
+      ],
+      [
+        [
+          "-1",
+          "2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        -1,
+        1,
+        1
+      ],
+      [
+        [
+          "1",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -1,
+        -1,
+        0,
+        1,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -3,
+        -2,
+        0,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -1,
+        0,
+        0,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1/2",
+          "1/2",
+          "0",
+          "-1/2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        0,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -2,
+        -2,
+        1,
+        2,
+        1
+      ],
+      [
+        [
+          "0",
+          "-2",
+          "-1",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        -2,
+        3,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "2",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        -2,
+        2,
+        0,
+        2
+      ],
+      [
+        [
+          "-1",
+          "2",
+          "-2",
+          "2",
+          "-2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        2,
+        -2,
+        1
+      ],
+      [
+        [
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -2,
+        -1,
+        2,
+        2,
+        1
+      ],
+      [
+        [
+          "-2",
+          "-2",
+          "1",
+          "2",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -2,
+        0,
+        2,
+        1
+      ],
+      [
+        [
+          "-2",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        1,
+        -1,
+        1,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        1,
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        0,
+        -1,
+        2,
+        0,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-1",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        2,
+        -1,
+        2,
+        0,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        -1,
+        1,
+        -2,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        -1,
+        1,
+        -2,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        0,
+        2,
+        -1,
+        2,
+        0,
+        1
+      ],
+      [
+        [
+          "1",
+          "-2",
+          "2",
+          "-2",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        2,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        0,
+        0,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -2,
+        -2,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "-1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -2,
+        -1,
+        1,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        2,
+        -1,
+        0,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "-1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -2,
+        -2,
+        0,
+        1
+      ],
+      [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        -1,
+        -2,
+        0,
+        0,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "-1",
+          "-1",
+          "1",
+          "-1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        2,
+        -1,
+        2,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1/2",
+          "1/2",
+          "-1",
+          "1/2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        0,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        1,
+        -1,
+        1,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        2,
+        0,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        2,
+        -1,
+        0,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "-1",
+          "1",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        0,
+        -2,
+        1
+      ],
+      [
+        [
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        -1,
+        3,
+        -2,
+        1
+      ],
+      [
+        [
+          "1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        -2,
+        -2,
+        1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        1,
+        -1,
+        2,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "0",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -2,
+        2,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -2,
+        2
+      ],
+      [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        1,
+        1
+      ],
+      [
+        [
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        2,
+        -1,
+        2,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        1,
+        2,
+        1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -2,
+        1,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        0,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        -2,
+        2,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        2,
+        1
+      ],
+      [
+        [
+          "-1",
+          "2",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        0,
+        -2,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -2,
+        -1,
+        -2,
+        -2,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "0",
+          "-1",
+          "0",
+          "0",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        1,
+        -1,
+        -1,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      [
+        [
+          "-1",
+          "3/2",
+          "1/2",
+          "-1/2",
+          "1/2",
+          "1/2",
+          "0",
+          "1/2",
+          "1/2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -2,
+        -2,
+        -1,
+        -2,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "0",
+          "-1",
+          "0",
+          "0",
+          "0",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        1,
+        -2,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-2",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        1,
+        -2,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -2,
+        -1,
+        2,
+        4,
+        2,
+        2,
+        2,
+        1
+      ],
+      [
+        [
+          "-3/5",
+          "-1",
+          "2/5",
+          "-3/5",
+          "-2/5",
+          "0",
+          "1/5",
+          "-1/5"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -1,
+        0,
+        2,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-1",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -1,
+        0,
+        2,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -2,
+        -1,
+        2,
+        2,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-2",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        0,
+        2,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -2,
+        -2,
+        -1,
+        2,
+        4,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      [
+        [
+          "-7/11",
+          "-1",
+          "8/11",
+          "-1/11",
+          "-6/11",
+          "-4/11",
+          "0",
+          "3/11",
+          "-3/11",
+          "-2/11"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        1,
+        -1,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "-1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -2,
+        -1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -2,
+        -2,
+        1
+      ],
+      [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -3,
+        -2,
+        0,
+        1
+      ],
+      [
+        [
+          "2",
+          "2",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -2,
+        3,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "-2",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        -2,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -1,
+        -1,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "-1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        1,
+        2,
+        2,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        0,
+        -2,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -2,
+        -2,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        2,
+        -1,
+        2,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        1,
+        -1,
+        2,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        1,
+        -2,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        0,
+        0,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        0,
+        1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -1,
+        0,
+        2,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        0,
+        -1,
+        0,
+        2,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "-2",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -2,
+        3,
+        -2,
+        1,
+        0,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "-1",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        -2,
+        1,
+        -2,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "1",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        -2,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        -1,
+        2,
+        -1,
+        1,
+        0,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "-1",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -2,
+        2,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "-2",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        [
+          "1",
+          "-1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -2,
+        -2,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        2,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        1,
+        0,
+        1
+      ],
+      [
+        [
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -1,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        1,
+        -1,
+        0,
+        1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        0,
+        1
+      ],
+      [
+        [
+          "-2/3",
+          "1/3",
+          "-1/3"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        -2,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        0,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        2,
+        -1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-1",
+          "1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        -1,
+        -2,
+        0,
+        2,
+        2,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "-2",
+          "-2",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        1,
+        0,
+        -1,
+        1,
+        1
+      ],
+      [
+        [
+          "1",
+          "1",
+          "-1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        2,
+        0,
+        2,
+        0,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "2",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -2,
+        0,
+        2,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        1,
+        2,
+        0,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "0",
+          "-2",
+          "2",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        2,
+        -2,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "-2",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -1,
+        -1,
+        1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        1,
+        -1,
+        1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        0,
+        -2,
+        2,
+        -2,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -1,
+        0,
+        2,
+        2,
+        2,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        2,
+        -2,
+        3,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "1",
+          "-2",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        -1,
+        1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        -1,
+        2,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        -2,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        2,
+        -2,
+        3,
+        -2,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        1,
+        0,
+        1,
+        2,
+        0,
+        1,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        2,
+        1,
+        -1,
+        0,
+        1,
+        1
+      ],
+      [
+        [
+          "-2",
+          "-3",
+          "1",
+          "1",
+          "-1",
+          "-2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        0,
+        0,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -1,
+        -1,
+        1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        0,
+        1,
+        -2,
+        0,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -3,
+        -3,
+        -1,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        [
+          "1",
+          "2",
+          "1",
+          "-1",
+          "1",
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        2,
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        0,
+        -3,
+        0,
+        -2,
+        1
+      ],
+      [
+        [
+          "1",
+          "-2",
+          "2",
+          "-3",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -1,
+        -1,
+        1,
+        2,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        0,
+        -2,
+        1,
+        -2,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "2",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -2,
+        0,
+        1,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        -1,
+        3,
+        -2,
+        2,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "-2",
+          "2",
+          "-2",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -1,
+        -1,
+        -2,
+        -3,
+        -1,
+        1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "0",
+          "-1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        -2,
+        -2,
+        0,
+        1,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -1,
+        2,
+        2,
+        1
+      ],
+      [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        1,
+        1
+      ],
+      [
+        [
+          "1",
+          "2",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -1,
+        1,
+        3,
+        1
+      ],
+      [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        -1,
+        2,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        1,
+        -1,
+        1,
+        -2,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1"
+        ],
+        [
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        0,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        0,
+        -1,
+        -1,
+        1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -2,
+        -1,
+        1,
+        2,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        1,
+        -3,
+        3,
+        -2,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        0,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        -1,
+        2,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        0,
+        -1,
+        -1,
+        1,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        2,
+        2,
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-1",
+          "1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -2,
+        0,
+        1,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        0,
+        -2,
+        1,
+        -2,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "1",
+          "-2",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        2,
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "2",
+          "1",
+          "-1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        1,
+        -1,
+        2,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        1,
+        0,
+        -1,
+        1,
+        2,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "1",
+          "1",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -2,
+        2,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        2,
+        0,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "2",
+          "-2",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        1,
+        0,
+        1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -1,
+        0,
+        2,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        0,
+        1,
+        -2,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "-1",
+          "0",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        1,
+        -1,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        0,
+        -2,
+        1
+      ],
+      [
+        [
+          "1/2",
+          "1/2",
+          "1/2",
+          "-1/2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        2,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "2",
+          "0",
+          "-2",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        1,
+        -1,
+        2,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        2,
+        -2,
+        2,
+        -2,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        2,
+        -2,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        -1,
+        1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        -1,
+        -1,
+        1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        1,
+        -1,
+        2,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        0,
+        0,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        2,
+        0,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        1,
+        -1,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "-1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        -1,
+        2,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -2,
+        0,
+        1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        -1,
+        0,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        0,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        -1,
+        -1,
+        1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        2,
+        3,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "2",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -1,
+        0,
+        2,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        2,
+        -2,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -2,
+        2,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        -1,
+        1,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        0,
+        -1,
+        2,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "1",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        -1,
+        2,
+        -1,
+        1,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        2,
+        -2,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        2,
+        0,
+        -1,
+        0,
+        0,
+        1
+      ],
+      [
+        [
+          "2",
+          "1",
+          "-1",
+          "0",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        1,
+        1
+      ],
+      [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "-1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -2,
+        -1,
+        2,
+        2,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "-1",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        1,
+        -2,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        [
+          "1",
+          "-1",
+          "0",
+          "1",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -1,
+        -2,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "0",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -2,
+        2,
+        -2,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        0,
+        1,
+        2,
+        1,
+        1
+      ],
+      [
+        [
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        -2,
+        1,
+        0,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        2,
+        -2,
+        3,
+        -2,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "-2",
+          "2",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        1,
+        1,
+        1
+      ],
+      [
+        [
+          "-1/2",
+          "0",
+          "-1/2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -1,
+        -1,
+        1,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -1,
+        1,
+        1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        0,
+        0,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -3,
+        -2,
+        0,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        -2,
+        1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        0,
+        1,
+        -1,
+        1,
+        0,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        1,
+        2,
+        2,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "1",
+          "2",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        2,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -2,
+        -2,
+        1,
+        1
+      ],
+      [
+        [
+          "1",
+          "2",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        -1,
+        0,
+        2,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "1",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        0,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -2,
+        -1,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        [
+          "1",
+          "1",
+          "0",
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        1,
+        -2,
+        3,
+        -2,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "0",
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        1,
+        -1,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -2,
+        -2,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-1",
+          "-1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        2,
+        -1,
+        1,
+        0,
+        1
+      ],
+      [
+        [
+          "1",
+          "-1",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        -1,
+        -1,
+        1,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "-1",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -1,
+        -1,
+        1,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -1,
+        -1,
+        1,
+        2,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        0,
+        2,
+        1
+      ],
+      [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -1,
+        1,
+        1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -1,
+        -2,
+        -2,
+        0,
+        -2,
+        0,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "0",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        2,
+        -1,
+        1,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "0",
+          "-1",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        2,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -2,
+        0,
+        1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        2,
+        1,
+        0,
+        1
+      ],
+      [
+        [
+          "1",
+          "-1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        -1,
+        -1,
+        1,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        2,
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "1",
+          "1",
+          "0",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        1,
+        -1,
+        1,
+        1
+      ],
+      [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -1,
+        -1,
+        1,
+        2,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        -1,
+        1,
+        1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        -1,
+        0,
+        0,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "1/2",
+          "0",
+          "1/2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        -1,
+        3,
+        0,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "-2",
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        1,
+        -1,
+        0,
+        1,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        -2,
+        1,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        0,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "0",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        1,
+        -1,
+        2,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "-1",
+          "1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        -1,
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "-1",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        0,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "1/2",
+          "-1/2",
+          "1",
+          "-1/2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        0,
+        0,
+        2,
+        2,
+        1
+      ],
+      [
+        [
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -1,
+        0,
+        2,
+        2,
+        2,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -2,
+        -1,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "-1",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      1
+    ],
+    [
+      [
+        1,
+        0,
+        0,
+        2,
+        -2,
+        1
+      ],
+      [
+        [
+          "1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        0,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        0,
+        2,
+        -1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "-1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        2,
+        1,
+        -1,
+        0,
+        1,
+        1
+      ],
+      [
+        [
+          "2",
+          "2",
+          "-1",
+          "-1",
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        0,
+        1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        2,
+        1,
+        -1,
+        0,
+        1,
+        1
+      ],
+      [
+        [
+          "1",
+          "2",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -1,
+        -1,
+        -2,
+        -3,
+        -1,
+        1,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "-1",
+          "-1",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "1",
+          "-1",
+          "0",
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "1",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        -1,
+        -2,
+        -2,
+        -1,
+        0,
+        1
+      ],
+      [
+        [
+          "0",
+          "-1",
+          "0",
+          "-1",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "1"
+        ],
+        [],
+        [
+          "1"
+        ]
+      ],
+      0
+    ],
+    [
+      [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      0
+    ]
+  ]
+}

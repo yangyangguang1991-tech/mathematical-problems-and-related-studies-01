@@ -1,0 +1,37 @@
+{
+  "id": "PC-NTC-01-204",
+  "title": "Conjecture 12 of Du and Tang and a sharp lifting bound",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Partitions and combinatorial identities"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For 4-regular partitions we determine the largest starting modulus, give a scalar at every even exponent and characterize sharpness of the vanishing congruence in individual residue classes.",
+  "sources": [
+    {
+      "name": "combinatorics.org",
+      "identifier": "pdf",
+      "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v31i3p32/pdf/#page=15"
+    },
+    {
+      "name": "cdm.ucalgary.ca",
+      "identifier": "271796",
+      "url": "https://cdm.ucalgary.ca/article/download/77692/58513/271796#page=22"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

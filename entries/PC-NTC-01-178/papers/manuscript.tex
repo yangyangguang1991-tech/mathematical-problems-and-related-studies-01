@@ -1,0 +1,329 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{lmodern}
+
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,hyperref,fancyhdr}
+\definecolor{inkblue}{HTML}{12625F}
+
+\renewcommand{\headrulewidth}{0.25pt}
+
+\newcommand{\topic}[1]{{\LARGE\bfseries #1}\par}
+\newcommand{\secname}[1]{\par\smallskip{\large\bfseries #1}\par}
+\newcommand{\src}[2]{\href{#1}{#2}\quad}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\M}{\mathcal M}\newcommand{\F}{\mathcal F}\newcommand{\T}{\mathbb T}
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\den}{\operatorname{den}}
+\newcommand{\PP}{\mathbb P}\newcommand{\E}{\mathbb E}
+
+\raggedbottom
+
+\usepackage{booktabs}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\card}{\#}
+\newcommand{\vv}{\operatorname{Var}}
+\newcommand{\dd}{\mathrm d}
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{ntc}{HTML}{195955}
+
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\providecommand{\R}{\mathbb R}\providecommand{\C}{\mathbb C}
+\hypersetup{pdftitle={Constant intervals on Jane's rosary},pdfauthor={Yang-Guang Yang},colorlinks=true,urlcolor=ntc,linkcolor=ntc}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Constant intervals on Jane's rosary},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-178}{PC-NTC-01-178} \quad \href{https://oeis.org/A358838}{OEIS A358838}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Constant intervals on Jane's rosary\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We study intervals of constant height for the shortest-path problem on Jane's rosary. For every positive length, a residue class modulo a power of three supplies intervals of that length. We also bound the frequency of such intervals as a function of the endpoint range and the prescribed length.\par\medskip
+
+From 1 a step may go from $x$ to $U(x)=\lceil3x/2\rceil$, or, for $x>1$, to $D(x)=\lfloor x/2\rfloor$. Write $h(x)$ for the least number of steps to reach $x$. The term of index $n$ in A358838 is $h(n+1)$.
+
+\secname{Constant intervals}
+Write $R(N)$ for the greatest length of a constant interval of $h$ in $[1,N]$. Write $B(N,L)$ for the number of $x\in[1,N]$ for which $h$ is nonconstant on $[x,x+L-1]$. The latter interval may extend past $N$. We use natural logarithms.
+
+\textbf{Theorem.} For every positive integer $L$ there are integers $k\ge1$ and $0\le r<3^k$ such that
+\[
+ h(r+3^kt)=\dots=h(r+3^kt+L-1)\qquad(t=1,2,\ldots).
+\]
+The common height may depend on $t$. Moreover, for $N\ge2$,
+\[
+ B(N,L)\ll N\min\{1,\log(2L)/\sqrt{\log N}\}.
+\]
+For all sufficiently large $N$,
+\[
+                         \boxed{R(N)\ge\lfloor N^{1/16}\rfloor.}
+\]
+
+The problem is \href{https://hal.science/hal-05886944v1/document\#page=11}{Question 2 of F. Ruget}. Sections 1--3 give a finite construction for any $L$. Sections 4 and 5 control a typical starting point, even if $\log(2L)=o(\sqrt{\log N})$. Sections 6--9 select an initial segment of ternary digits quickly enough to prove the power bound. They keep a path of maximal extra cost white while the other paths catch up. The conjectural square-root scale remains undecided.
+
+\topic{1. Shortest paths and the canonical predecessor}
+Call $x$ black if $x\equiv1\pmod3$, and white otherwise. The white beads are the images of $U$, with unique preimage $\lambda(x)=\lfloor2x/3\rfloor$. We use the following rules from \href{https://hal.science/hal-05886944v1/document\#page=6}{Ruget, Lemma 3 and Theorem 1(3)}, including the proof for clarity.
+\[
+ \begin{aligned}
+ h(x)&=1+h(\lambda(x)) &&(x\text{ white}),\\
+ h(x)&\ge\max\{h(x-1),h(x+1)\} &&(x>1\text{ black}).
+ \end{aligned} \tag{1}
+\]
+First, every point is reachable. A white point has a smaller preimage. For black $x\ge7$ both $2x$ and $2x+1$ are white, and their white predecessors are consecutive. At least one of those is white, with its own predecessor at most $(8x+4)/9<x$. For $x=4$ use $1,2,3,5,8,4$.
+
+\secname{White points}
+Induct on $h(x)$. An upward last step proves the assertion directly. Otherwise the final step comes from $z=2x$ or $2x+1$. If $z$ is white, induction and $D(\lambda(z))=\lambda(x)$ give $h(\lambda(x))\le h(z)$. If $z$ is black, its predecessor is $y=2z$ or $2z+1$, both white. Induction and $D^2(\lambda(y))=\lambda(x)$ give $h(\lambda(x))\le h(y)+1=h(z)$. Both identities follow by substituting the two possible white residues of $x$ and keeping the specified color of $z$. The upward step from $\lambda(x)$ then attains the minimum.
+
+\secname{Black points}
+Induct on the height of a black point. For $x=4$, direct enumeration gives heights $2,5,3$ at $3,4,5$. For $x>4$ write $2x+1=3^s u$ with $3\nmid u$. Put $b=2^s u$, $a=b-1$, $d=b/2$, $c=d-1$. Starting with $2x,2x+1$ and following white predecessors $s$ times gives $a,b$, since before each step the larger point is divisible by three and the smaller one is congruent to two. The same number of white steps from $x-1,x+1$ gives $c,d$, as follows by substituting $x=(3^su-1)/2$. Thus
+\[
+ h(x)=1+s+\min(h(a),h(b)),\qquad
+ (h(x-1),h(x+1))=s(1,1)+(h(c),h(d)).
+\]
+Exactly one of $a,b$ is white. It attains the minimum, since otherwise induction on its strictly lower black neighbor gives a contradiction. Applying $D$ to this white point gives the black member $y$ of $c,d$ and $y>1$ (the case $c=1$ would require $x=4$ here). Hence $h(y)\le h(x)-s<h(x)$. Induction gives $h(c),h(d)\le h(x)-s$, proving (1).
+
+\topic{2. One ternary digit per round}
+In a reverse search let the state $P=0$ represent a single position and $P=1$ two consecutive positions with upper endpoint $A$. The remaining distances are
+\[
+ H_0(A)=h(A),\qquad H_1(A)=\min(h(A-1),h(A)).
+\]
+For positions above the root each row of the table gives $H_P(A)=1+\eta+H_{P'}(A')$. Write $D_j$ for the sum of the extra costs $\eta$ after $j$ rounds, with $D_0=0$. The unsubscripted $D$ denotes the down move.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$P$ & $A\bmod3$ & $P'$ & $A'$ & $\eta$\\\midrule
+0&0&0&$2A/3$&0\\
+0&1&1&$(4A+2)/3$&1\\
+0&2&0&$(2A-1)/3$&0\\
+1&0&1&$2A/3$&0\\
+1&1&0&$(2A-2)/3$&0\\
+1&2&0&$(2A-1)/3$&0\\\bottomrule
+\end{tabular}
+\end{center}
+
+For a black singleton both candidates $2A,2A+1$ are white. Their white predecessors are adjacent. Two white positions move backwards together. In a pair of different colors choose the white one by (1). A round with $\eta=1$ cannot immediately follow another such round.
+
+\secname{Several starting points}
+Start at $n+i$ for $0\le i<L$ and reveal the ternary digits of $n$ from right to left. After $j$ digits write $n=r_j+3^jt$ with $0\le r_j<3^j$. On each path
+\[
+          A=a_0+2^{j+D_j}t,\quad a_0\in\Z_{\ge0},\qquad
+          h(n+i)=j+D_j+H_P(A).                                         \tag{2}
+\]
+Initially $a_0=i$. Writing $t=s+3t'$ selects the next row, and substitution gives the new affine expression. The coefficient of $t$ is a unit modulo three, so each single path can be assigned any desired residue. Each path forbids one digit if we want $P'=0$. Two paths thus have at least one common allowable digit.
+
+The affine recursion can be used formally even when a distance identity would encounter the root. For a construction with $k$ prescribed digits, take the free tail after the digits to be at least one. Then $A\ge2^{j+D_j}3^{k-j}$ at each $0\le j\le k$. For $k\ge1$ singletons are at least two and pairs have upper endpoint at least four, since pairs have incurred at least one extra step. Thus all uses of (2) are legal. If two paths have the same $D_j,P,a_0$ at the same time, they have merged and will agree thereafter.
+
+\topic{3. Merging two paths}
+Let $G(r)=(2/3)^r2^{\lceil r/2\rceil}$. Every product of $r$ consecutive slopes is at most $G(r)$. A single rounding error is at most $2/3$ and $\sum_{r\ge0}G(r)=21$. Consequently
+\[
+                 |A-2^{D_j}(2/3)^j(n+i)|\le14.
+\]
+For $L\ge2$ prescribe $K=2\lceil\log L/\log(9/8)\rceil$ ternary digits. At any depth $j\ge K$, two paths with equal $D_j$ have a difference independent of the free tail and of absolute value at most $28+4/3<30$. Thus only a bounded number of states are possible at each count and at most $O(K)$ groups remain after $K$ rounds.
+
+\secname{Equalizing the extra costs}
+One digit suffices to put any two paths in singleton states with no added extra cost, by Section 2. Label them so that $d=D_B-D_A\ge0$. By (2) their endpoints satisfy $B=2^d A+e$ with $e$ an integer independent of the free tail. For $d>0$ and $2^d+e\not\equiv1\pmod3$, prescribe $A$ black. Then $B$ is white. With one more digit both become singletons without another extra cost, reducing $d$ by one.
+
+Otherwise the two black residues coincide in the free digit. Put $z=e$ for even $d$ and $z=e+1$ for odd $d$. Then $3\mid z$. Taking $A\equiv0$ or $2$ modulo three makes both white. The new values of $z$ are
+\[
+                   2z/3,\qquad (2z+2^d-(-1)^d)/3
+\]
+respectively. Since $v_3(2^d-(-1)^d)=1+v_3(d)$ by lifting the exponent, at least one has valuation at most $v_3(d)$. Thereafter use the first choice while the residues still coincide, decreasing the valuation by one per step. At most $1+v_3(d)$ rounds break the coincidence. Repetition yields $d=0$.
+
+\secname{Equalizing the positions}
+With both paths singletons of equal cost, choose both white. Their absolute difference $E$ becomes at most $(2E+1)/3$, so within nine rounds it is at most one. If adjacent, prescribe the smaller endpoint to be $15\bmod27$. For the least representatives the next three rounds give
+\[
+ \begin{array}{llll}
+ (15,0)&\to(10,0)&\to(14,1)&\to(9,0)\\
+ (16,0)&\to(22,1)&\to(14,0)&\to(9,0).
+ \end{array}
+\]
+Both incur one extra step. Adding $27t$ to both starts adds $16t$ to the common endpoint. Thus at equal count at most 13 rounds suffice, including a possible initial return to singleton states. Already merged paths stay merged. Repeating with representatives of remaining groups gives a finite ternary prefix for any fixed length $L$. Every positive free tail gives a constant interval by (2).
+
+\topic{4. A uniform bound for the time to merge}
+Now choose fresh ternary digits independently and uniformly. The same digit acts on both paths. After any history of depth at least $K$ let $\tau$ be the number of further rounds to merge. We show, for $k\ge1$,
+\[
+             \Prob(\tau>k)\ll\min\{1,(1+|D_B-D_A|)/\sqrt k\}.            \tag{3}
+\]
+Set $Z=3(D_B-D_A)-P_B+P_A$. For each path the increment of $3D-P$ is two with probability $1/3$ from a singleton, or one with probability $2/3$ from a pair, and zero otherwise. Thus $Z$ is an integer martingale with jumps of size at most two. At $Z=1$ we have $d=0,P_A=1,P_B=0$, and the decrease cannot exceed one. By symmetry $Z$ cannot cross zero without visiting it.
+
+\secname{Holding times}
+Interchange the labels so $Z=z>0$. If the states differ, the two marginal increment laws force a probability at least $1/3$ of leaving $z$ in the next round. If the states agree, $z=3d$ with $d>0$. Call the digit producing a pair the trigger. Different triggers give departure probability $2/3$. Equal triggers in the two pair states give two singleton states with probability $2/3$. It remains to handle singleton states with equal triggers.
+
+Put $v=v_3(d)$. Use the successive residues of $A$ as independent uniform inputs, by the invertible coefficient in (2). Couple two continuations, one taking residue zero and one residue two in the first round, with identical subsequent $A$ residues. Section 3 shows the resulting difference of the two $e$ values has valuation exactly $v$. While both histories retain equal triggers in each pair of paths, their state changes are identical across histories. Indeed equal triggers fix $e\bmod3$ for fixed $d$ and common state, determining the residue of $B$ from that of $A$. Thus the difference of the $e$ values is multiplied by $2/3$ or $4/3$ each round. Its valuation decreases by one. At the latest after $v$ further aligned rounds, the difference is a unit, so at least one history must have different triggers before the next round.
+
+Each of the two initial alternatives has probability $1/3$. Hence the first trigger mismatch is reached with probability at least $1/3$ by that time. Its occurrence is known before the next digit is drawn, so departure then has probability $2/3$. Including a possible first return from pairs, departure within $v+3$ rounds has probability at least $4/27$. Reapplying the conditional estimate gives mean holding time at most $C b(z)$, where $b(z)=1$ if $3\nmid z$ and $b(z)=1+v_3(z/3)$ otherwise.
+
+\topic{5. From holding times to intervals}
+Start at $0<z_0<R$ and stop when $Z=0$ or $Z\ge R$. For each $1\le s<R$, the process $\min(Z,s)$ before stopping is a supermartingale by concavity. When $Z=s$ its conditional expected decrease equals half the expected absolute increment, at least half the departure probability. Stop first at a bounded time and pass to the limit. The expected number of departures from $s$ is at most $2\min(z_0,s)$. Each visit ends almost surely, so the mean stopping time is at most
+\[
+              2C\sum_{1\le s<R}\min(z_0,s)b(s)\ll z_0R ,
+\]
+since $\sum_{s<R}b(s)=O(R)$ by summation over powers of three. The stopped process is bounded, so the probability of exit at the upper boundary is at most $z_0/R$.
+
+At zero, unless already merged, allow a trial of 13 rounds. Section 3 gives conditional success probability at least $3^{-13}$. Failure leaves $|Z|\le26$. Take $R>26$ and repeat on returns to zero unless the outer boundary is reached first. The expected number of trials is at most $3^{13}$ without an independence assumption. The expected time to merger or $|Z|\ge R$ is $O((1+|Z_0|)R)$ and the probability of reaching the outer boundary is $O((1+|Z_0|)/R)$, also valid for starts outside. Take $R=27+\lceil\sqrt k\rceil$ and apply Markov's inequality to get (3).
+
+\secname{Merging a whole interval}
+After $K$ rounds sort the $O(K)$ groups by $D$. The successive differences sum to at most $K$. Summing (3) after $k$ further rounds gives $O(K/\sqrt k)$ expected unmerged consecutive pairs. The number of groups is at most one plus this number of pairs, pointwise. Take $m=\lfloor\frac12\log_3 N\rfloor$. If $K>m/2$ use the trivial estimate below. Otherwise set $k=m-K$. The proportion of bad residues modulo $3^m$ is $O(\log(2L)/\sqrt{\log N})$. Discarding the initial block with zero free tail and the last incomplete block costs at most $2\cdot3^m$ starts. Thus for $N\ge2$,
+\[
+ \frac1N\card\{1\le x\le N:h(x),\ldots,h(x+L-1)\text{ are not all equal}\}
+             \ll\min\{1,\log(2L)/\sqrt{\log N}\}.                      \tag{4}
+\]
+For $L=1$ the set is empty.
+
+\topic{6. Reducing the number and spread of the counts}
+We seek a prefix with $O(\log L)$ digits for which all paths merge. Let $X=\log L\to\infty$ and put
+\[
+ a=\frac{\log(3/2)}{\log2},\quad b=\frac1{\log(3/2)},\quad p=\frac29,\quad
+ C=\frac{661}{100},\quad J=\lceil CX\rceil,\quad \rho=(a-p)(C-b).
+\]
+On each path let $T_j=a(j-bX)$ and $F_j=L(2/3)^j2^{D_j}=2^{D_j-T_j}$. We first take $J$ independent uniform digits. For any one path, Section 2 gives
+\[
+ \E x^{D_J}=(1,0)
+ \begin{pmatrix}2/3&x/3\\2/3&1/3\end{pmatrix}^{J}\binom11.
+\]
+At $x=9$ this is $O(\lambda^J)$ for $\lambda=(3+\sqrt{73})/6$, by the two distinct eigenvalues. The probability that any $F_J>1$ is at most $O(L\lambda^J9^{-T_J})=o(1)$, since
+\[
+               a(C-b)\log 9-1-C\log\lambda>0.00024.                    \tag{5}
+\]
+No independence across paths is needed.
+
+Group the paths by the first time $j\le J$ at which $F_j\le1$. At that time $j\ge bX$ and $T_j-a<D_j\le T_j$, so $D_j$ is uniquely determined by $j$. For a fixed history these paths give at most 60 states. Indeed Section 3 bounds their endpoint differences by $28+F_j\le29$, and only two values of $P$ are possible. After that time, paths in a common state agree.
+
+For each of these representatives, conditionally on the first $j$ digits, we have
+\[
+ D_J-D_j\ge p(J-j)-X^{2/3}
+\]
+except with probability $O(\exp(-cX^{1/3}))$ for some absolute $c>0$. In fact $3D-P$ has conditional mean increment $2/3$, and the centered increments $Y$ are bounded by two. Convexity gives $\E(e^{tY}\mid\mathcal F)\le\cosh(2t)\le\exp(2t^2)$ for the history $\mathcal F$. Iterate with a negative $t$ of magnitude a sufficiently small constant times $X^{-1/3}$. The effect of the final and initial states is bounded by one.
+
+Sum this conditional failure bound over the representatives and then over $j$. Together with (5) this gives a fixed prefix with
+\[
+  p(J-bX)-o(X)\le T_j-a+p(J-j)-X^{2/3}\le D_J\le T_J
+\]
+on all paths, since $a>p$. Their count spread is at most $(\rho+o(1))X$.
+
+For any continuation, $F_{J+s}\le F_J G(s)\le4/3$. Hence equal counts imply endpoint differences below 30 at every subsequent time. This is the only use of the depth threshold $K$ in the merging estimates of Sections 3 and 4. We may apply them from time $J$. In particular there are $O(X)$ distinct groups. Sort them by count, use $r=\lceil(\log X)^4\rceil$ fresh uniform digits, and sum (3) over consecutive pairs. The expected number of groups remaining is at most $1+O(X/\sqrt r)$. Choose one continuation leaving $m=O(X/\log^2 X)$ groups. Their spread still has the bound $(\rho+o(1))X$ because $r=o(X)$.
+
+\topic{7. Following a path of maximum count}
+Use a path $B$ of highest count in a singleton state. At each round choose one of the two white residues of $B$ with equal probability independently of past choices. This keeps $B$ a singleton and fixes its count. For another path $A$ with $d=D_B-D_A>0$ we use a potential to count the rounds before equality. If $A$ incurs an extra cost, $d$ falls by one and $A$ becomes a pair. Otherwise $d$ stays fixed.
+
+\textbf{Lemma.} For each $d\ge0$ there is a nonnegative function $U_d(P,e)$, where $P$ is the state of $A$ and $e=B-2^d A$, with $U_0=0$. For $d>0$ it satisfies the one-round inequality
+\[
+  U_d(P,e)\ \ge\ 1+\tfrac12\sum_{i\in\{0,2\}} U_{d_i}(P_i,e_i),           \tag{6}
+\]
+where $i$ is the chosen residue of $B$ and subscripts indicate the new data. Uniformly in the states,
+\[
+ U_d(P,e)=c_*d+O(\log(2+d)),\qquad c_*<5.204.
+\]
+
+\secname{An elementary first bound}
+We describe the construction inductively. Let $S_0=0$ and $S_d=\sup_e U_d(1,e)$, the value charged for a new pair in the worst position. At level $d$, subtract $S_{d-1}$ from both sides of (6). After a drop the normalized continuation value is $U_{d-1}(1,e')-S_{d-1}\le0$. Write $v=v_3(d)$, $z=e+(d\bmod2)$, $s=v_3(z)$, allowing $s=\infty$. Initial normalized upper bounds satisfying (6) are
+\[
+ F(1,e)=8+2v,\qquad
+ F(0,e)=4+v+
+ \begin{cases}s,&s\le v,\\ v+2,&s>v.\end{cases}                         \tag{7}
+\]
+Indeed, a pair becomes a singleton with probability at least a half, since the two digits give distinct residues for $A$. The largest singleton value is $6+2v$. At $s=0$ one of the two white choices for $B$ makes a singleton $A$ black, so the required bound is at most $1+(6+2v)/2$. For $s\ge1$ both paths are white and the two possibilities of Section 3 occur equiprobably. If $1\le s\le v$ both give valuation $s-1$. For $s\ge v+1$ both numerators in Section 3 are divisible by $3^{v+1}$ and their difference has exactly this valuation. Thus at least one choice gives new valuation $v$. These estimates establish (7), including the initial wait before the first opportunity to decrease $d$. They already give an entirely analytic version of (6) with $c_*=9$ by summing $8+2v_3(d)$.
+
+\topic{8. Finite improvement of the drift bound}
+Take $M=243$, $H=486$, $Q=16384$. Use (7) unchanged whenever $M\mid d$. In particular the normalized pair values, after subtracting their maximum, are then all zero. At each other level $v<5$, so (7) depends only on the state and $e\bmod M$. Let $V$ denote these $2M$ values multiplied by $Q$. Let $L(r)=Q(U_{d-1}(1,r)-S_{d-1})$ be the previous pair values, also integral. The local symbol $L(r)$ is unrelated to the length of the interval.
+
+For each state and $r\bmod M$, take the three lifts $e=r,r+M,r+2M$. For each lift and $i=0,2$ choose $A\in\{0,1,2\}$ so $B=2^d A+e\equiv i\bmod3$. Apply the formal table of Section 2. Write $e_i=B'-2^{d_i}A'$ and
+\[
+ C_i(e)=\begin{cases}
+ V(P_i,e_i\bmod M),&d_i=d,\\
+ L(e_i\bmod M),&d_i=d-1.
+ \end{cases}
+\]
+An increase of $A$ by three increases $B$ by $3\cdot2^d$ and cancels in $e_i$, even at a drop. Changing the lift by $3M$ has no effect modulo $M$. Thus the three lifts cover every history. The lift is chosen before the white residue, so the maximum is taken \emph{outside} the two-term sum.
+
+Replace all coordinates simultaneously by
+\[
+            V_{\rm new}(P,r)=Q+
+       \left\lceil\tfrac12\max_{e\equiv r\bmod M}
+                          \big(C_0(e)+C_2(e)\big)\right\rceil.          \tag{8}
+\]
+By (7) the first update is coordinatewise nonincreasing. The operator is monotone, so every subsequent iterate is also an upper bound for its own update. Stop after 56 steps. Put $U_d=S_{d-1}+V/Q$ at this level. Inequality (6) follows even without convergence of the iteration. Nonnegativity follows inductively because the actual values before subtracting the offset are nonnegative at initialization and at every update.
+
+\secname{Checking the finite arithmetic}
+The increments $S_d-S_{d-1}$ repeat with period $H$ except for the additional term $2(v_3(d)-5)$ at multiples of $M$. Indeed the pair offsets reset there, $2^H\equiv1\bmod 3M$, and the division by two in $2^{d-1}$ is invertible modulo $M$. Thus the transition records repeat, including the parity of $d$. The sum of the additional terms up to $D$ is
+$2\sum_{j\ge6}\lfloor D/3^j\rfloor=D/M+O(\log(2+D))$.
+At the end of a period all pair offsets again vanish. The difference $U_d-S_d$ is uniformly bounded by a constant times $1+v_3(d)$ by finiteness at the other levels and by (7) at multiples of $M$.
+
+The integer totals $QS_d$ at $d=81,162,\ldots,486$ in the first period are
+\[
+                 6867917,\quad13718457,\quad20700763,\quad27568680,\quad34419220,\quad41401526.
+\]
+Consequently $c_*=S_H/H+1/M<5.204$. The program \texttt{potential.py} checks (6) using all lifts before and after iteration and prints these six sums. For (5) and the bound in Section 9 it uses
+\[
+ 0\le\log x-2\sum_{j=0}^{47}\frac{u^{2j+1}}{2j+1}
+ \le\frac{2u^{97}}{97(1-u^2)},\qquad u=(x-1)/(x+1),\quad x\ge1,
+\]
+and rounds $\sqrt{73}$ upwards on the mesh $10^{-20}$.
+\topic{9. Charging the total time}
+Give each of the $m$ groups one label and retain all labels at mergers. If two groups of highest count are tied, merge two of them in at most 13 digits by Section 3. Otherwise let the unique leader be $B$. If it is a pair, first turn it into a singleton in one digit, keeping its count fixed, and check for ties again. Now use the random rounds of Section 7 until a tie occurs. Repeat until one group remains. Coincident groups may keep separate labels and group identities until a prescribed merger. There are at most $14m$ deterministic rounds, since the preparation of a leader is needed at most once between prescribed mergers.
+
+For any label put $d=\max D-D_{\rm label}$. A random round keeps $d$ fixed or decreases it by one. A deterministic round changes it by at most one. Thus $d\le(\rho+o(1))X$ throughout. At each random round use the potential in (6) relative to the current leader, taking zero for the leader itself. At the end of a round that produces a tie keep the same reference path for that endpoint. Outside random phases one may use $c_*d$ and change reference at the start of a new phase. Every deterministic step or change of reference changes the potential by $O(\log X)$, even though $e$ can change substantially. The total error from them is $O(m\log X)=o(X)$. At $d=0$ each convention gives zero.
+
+Stop after $\lceil100X\rceil$ random rounds if still unfinished. For each label count random rounds on which it starts below the leader. Also form a second count of just those rounds of this kind after the label has first attained the maximum, ties included. Test for that visit at the initial instant and after each round. In either count the decision to include a round is known before its digit is read.
+
+For any included round let $Y$ be one plus the change of potential and take $Y=0$ for excluded rounds. Its conditional mean is nonpositive by (6) and $|Y|=O(\log X)$. Padding with zeros up to the cutoff, the centered exponential estimate of Section 6, rescaled, gives
+\[
+ \Pr\left(\sum Y>X^{3/4}\right)
+                 \le\exp(-c\sqrt X/\log^2 X).
+\]
+The union bound over the $2m$ counts gives a realization for which they all satisfy the complementary inequality. Excluded rounds while leading have zero change of potential. Telescoping, using nonnegativity and the deterministic error, shows that each first count is at most $(c_*\rho+o(1))X$. Each second count is $o(X)$ because the potential starts at zero on the first visit to the maximum.
+
+If a label has never attained the maximum, its first count includes every random round. Otherwise choose a label whose first visit was last. All random rounds through that visit are included in its first count. For the remaining rounds choose two labels still in different groups at the cutoff, or immediately before the last prescribed merger if the process finished. They were always in different groups, so at every such random round at least one was below the unique leader. These rounds are covered by the two second counts. If $m=1$ there is nothing to do. Thus at most $(c_*\rho+o(1))X$ random rounds occurred. This excludes stopping unfinished at the cutoff for sufficiently large $X$.
+
+\secname{Returning to integers}
+The resulting prefix has length $k\le(C+c_*\rho+o(1))X$. Take the least nonnegative residue of this prefix and add $3^k$. By (2) a constant interval of length $L$ starts there. Its right endpoint is below $3^{k+1}$ since $3^k\ge L$. The rational bounds give
+\[
+          \rho<1.5031,\qquad (C+5.204\rho)\log3<15.856<16.
+\]
+Thus for sufficiently large $L$ the endpoint is at most $L^{16}$. Taking $L=\lfloor N^{1/16}\rfloor$ proves the theorem. The same proof works for every fixed denominator above $15.856$. Even using (7) alone gives a denominator of 23.
+
+\topic{10. Numerical checks and sources}
+For $1\le n\le4$ the heights are $0,1,2,5$. Use (1) for a white bead. For a black bead $n\ge7$ write $(4n+2)/3=3u+r$, $0\le r<3$. The table of Section 2 gives
+\[
+ h(n)=3+\begin{cases}\min(h(2u-1),h(2u)),&r=0,\\
+ h(2u),&r=1,\\ h(2u+1),&r=2.\end{cases}
+\]
+All subscripts are smaller than $n$. The last eight record runs up to $10^7$, listed once per run, are
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+First bead & Length & Height\\\midrule
+940\,908 &735&68\\
+1\,370\,528 &829&74\\
+1\,827\,470 &944&72\\
+2\,055\,869 &1\,097&75\\
+2\,741\,285 &1\,336&73\\
+3\,083\,885 &1\,564&76\\
+6\,196\,094 &1\,653&75\\
+8\,039\,643 &1\,953&76\\\bottomrule
+\end{tabular}
+\end{center}
+The program \texttt{streaks.py} finds $1\,764\,382$ height changes between adjacent beads in that range. It verifies the first 1,000 heights by breadth-first search on the full graph. The program \texttt{interval.py} uses the deterministic pair construction of Section 3. It prints a length-1,024 example with 278 rounds, 62 extra steps and height 1,484, and verifies every height independently by the white-predecessor and black-choice rules.
+
+\secname{Provenance}
+The moves come from \href{https://www.janestreet.com/numberphile/}{Jane Street's rosary problem}. The sequence is \href{https://oeis.org/A358838}{OEIS A358838}. For the predecessor identities and the question about constant intervals see F. Ruget, \href{https://hal.science/hal-05886944v1}{Shortest recitations on Jane's rosary, and the tree of its black beads}, and his \href{https://github.com/douzebis/blog.atlant.is/blob/ee0b1ff82d8c44cc9883922029b83c178c2103d4/content/posts/2022-12-02-jane-s-infinite-rosary/index.md\#L1458}{Question H}. The probabilistic estimates use random digits chosen for the construction. They impose no random model on a prescribed orbit.
+\end{document}

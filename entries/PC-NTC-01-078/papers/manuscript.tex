@@ -1,0 +1,150 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\hypersetup{pdfauthor={Yang-Guang Yang}}
+\allowdisplaybreaks
+
+\raggedbottom
+\usepackage{amsthm}
+\newtheorem*{theorem}{Theorem}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Three power tower congruences for A324017},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-078}{PC-NTC-01-078}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Three power tower congruences for A324017\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We prove the first two congruences, refute the third for every $m,n>1$, and count all starting residues by the first time they reach the unique fixed point.\par\medskip
+The three assertions come from \href{https://oeis.org/A324017/internal}{OEIS A324017}. A counterexample to their conjunction appears in \href{https://github.com/lefttosolve2/open-math-agents/pull/27963/files}{Open Math Agents, contribution 27963}. We consider each assertion separately. Write $b=2n\ge4$, $a=b-1$, and
+\[
+T_0=1,\qquad T_{m+1}=a^{T_m},\qquad A(m,n)=T_m\bmod b^m.
+\]
+Residues used in equalities are the least nonnegative residues. The entry asks whether a residue of $T_m$ modulo $b^m$ is a fixed point of exponentiation, whether $\lfloor T_m/b\rfloor\equiv b-2\pmod b$ for $m\ge2$, and whether $T_m\equiv T_{m+1}\pmod{b^{m+1}}$ for $m>1$.
+
+\begin{theorem}
+Put $D_m=T_{m+1}-T_m$ and let $v_p$ denote the exponent of the prime $p$ in a positive integer. For every $m\ge0$,
+\[
+v_p(D_m)=m v_p(b)\quad(p\mid b,\ p\text{ odd}),
+\]
+and, writing $u=v_2(b-2)$, $v=v_2(b)$,
+\[
+v_2(D_m)=u+m(u+v-1).
+\]
+Consequently, for every $m\ge1$,
+\[
+\boxed{b^m\mid T_{m+1}-T_m,\qquad b^{m+1}\nmid T_{m+1}-T_m.}
+\]
+\end{theorem}
+\begin{proof}
+$D_0=b-2$ is positive and even, and all the $T_m$ are odd. For $m\ge1$,
+\[
+D_m=a^{T_{m-1}}(a^{D_{m-1}}-1).
+\]
+If $p$ is an odd prime dividing $b$, then $p\nmid a(b-2)$, $p\mid a+1$, and the even-exponent lifting-the-exponent identity gives
+\[
+v_p(a^d-1)=v_p(a+1)+v_p(d)=v_p(b)+v_p(d)
+\quad(d>0\text{ even}).
+\]
+The factor $a^{T_{m-1}}$ contributes zero valuation. Starting from $v_p(D_0)=0$ proves the odd-prime formula. The corresponding identity for odd $a$ and even $d$ is
+\[
+v_2(a^d-1)=v_2(a-1)+v_2(a+1)+v_2(d)-1.
+\]
+Its iteration from $v_2(D_0)=u$ gives the stated formula.
+
+Since $u\ge1$, the second formula is at least $mv$. Thus all prime-power factors of $b^m$ divide $D_m$. If $b$ has an odd prime divisor, its exact valuation prevents divisibility by $b^{m+1}$. Otherwise $b=2^s$ with $s\ge2$, so $u=1$, $v=s$, and
+\[
+v_2(D_m)=ms+1<(m+1)s.
+\]
+This also prevents divisibility by $b^{m+1}$.
+\end{proof}
+
+\paragraph{The fixed point congruence.}
+For $m\ge1$, the same valuation identities with $d=b^m$ imply
+\[
+a^{b^m}\equiv1\pmod{b^m}.
+\]
+For an odd prime dividing $b$, the valuation is $(m+1)v_p(b)$; for $2$, it is $u+(m+1)v-1\ge mv$. Therefore exponents may be reduced modulo $b^m$. If $k>1$ and $k\equiv T_m\pmod{b^m}$, then
+\[
+a^k\equiv a^{T_m}=T_{m+1}\equiv T_m\equiv k\pmod{b^m}.
+\]
+This covers, in particular, the original domain $m,n,k>1$.
+
+\paragraph{All starting residues.}
+There is a stronger finite statement. Let $M=b^m$, $m\ge1$, and let $F$ act on the residue classes modulo $M$ by $F(x)=a^x$. This is well-defined on nonnegative representatives by the period established above. There is a unique fixed class $f=T_m\bmod M$. Write $b=2^vc$ with $c$ odd. For each $0\le j\le m$, the exact number of classes reaching $f$ in at most $j$ iterations, including $f$ itself, is
+\[
+ \frac{M}{M_j},\qquad
+ M_j=2^{\max\{1,mv-j(u+v-1)\}}c^{m-j}.
+\]
+The remaining $M/2$ classes are the even classes, all of which first reach $f$ at iteration $m+1$.
+
+\begin{proof}
+The class $f$ is fixed by the first congruence and is odd. For odd representatives $x,y$, the difference of their powers is, up to sign, $a^{\min(x,y)}(a^{|x-y|}-1)$. The identities above add $v_p(b)$ to the valuation of their difference at each odd $p\mid b$, and $u+v-1$ at $2$. When using residues one caps each valuation at $m v_p(b)$, with equal residues attaining the cap. Reduction modulo $M$ preserves all these capped valuations. Each iterate remains odd. Comparing with $f$ and iterating therefore gives, for odd $x$,
+\[
+ F^j(x)=f\quad\Longleftrightarrow\quad x\equiv f\pmod{M_j}.
+\]
+The lower bound one in the exponent of $2$ incorporates oddness. At $j=m$ this exhausts the odd classes and proves uniqueness, since a fixed class must be odd.
+
+For even $x$ we have $F(x)\equiv1\bmod b$. Both $F(x)$ and $1$ are odd. Each further iteration increases their agreement by at least one power of $b$, so $F^m(x)=F^{m-1}(1)=T_{m-1}\bmod M$. This differs from $f$ because $b^m\nmid D_{m-1}$, using $D_0=b-2$ when $m=1$. The next step reaches $f$. Counting the classes modulo $M_j$ proves the formula.
+\end{proof}
+
+The independent graph enumeration described in the reproduction guide checks every initial residue for 143 pairs of base and precision. It tests the entire distribution of first arrival times.
+
+\paragraph{Every fiber of every iterate.}
+In fact, for $0\le j\le m$ and all residue classes $x,y$, we have
+\[
+              F^j(x)=F^j(y)\quad\Longleftrightarrow\quad
+              x\equiv y\pmod{M_j}.
+\]
+For $j=0$ this is the definition of equality. If $x,y$ have the same parity, their difference is even and the valuation increments in the preceding proof apply already at the first step, including the case that both are even. All subsequent values are odd. If their parities differ, then $F(x)-F(y)$ is, up to sign and a unit factor, $a^d-1$ with $d$ odd. Thus the first difference has valuation zero at every odd prime dividing $b$, because $a\equiv-1$ there. At 2 it has valuation $u$, since the geometric quotient by $a-1$ is odd. Subsequent valuations grow as before. At $j=m$ any odd prime of $b$ therefore still separates the iterates. For $b$ a power of two their valuation at that step is $1+(m-1)v<mv$. Thus different parities cannot meet by step $m$.
+
+In particular the image at step $j\le m$ has exactly $M_j$ elements, each with $M/M_j$ preimages. At step $m+1$ the image consists only of $f$. These formulas determine the distribution after any number of iterations from a uniform random initial residue.
+
+\paragraph{The second digit.}
+For $m\ge2$, the theorem and telescoping imply $T_m\equiv T_2\pmod{b^2}$. The binomial theorem gives
+\[
+T_2=(b-1)^{b-1}\equiv -1+b(b-1)=b^2-b-1\pmod{b^2}.
+\]
+The least residue is $b(b-2)+(b-1)$, hence
+\[
+\left\lfloor T_m/b\right\rfloor\equiv b-2=2(n-1)\pmod b.
+\]
+
+\paragraph{Failure of the extra digit.}
+The theorem shows its congruence fails for every $n\ge2$, $m\ge2$. For instance,
+\[
+n=m=2:\qquad 3^{3}\equiv27\pmod{64},\qquad
+3^{27}\equiv59\pmod{64}.
+\]
+For $n=1$ the tower base $a$ is $1$ and all towers equal $1$, a degenerate exception. If the conjecture were interpreted with arbitrary representatives $j$, the literal equality would additionally require a convention on $j$; the counterexample already uses the least representative.
+
+\paragraph{Corrections to the example and context.}
+The distinction between row and column indices matters here. Writing $T_h(c)$ for the height-$h$ tower with base $c$, we have
+\[
+T_3(11)\bmod12^4=19571,
+\quad
+T_4(11)\bmod12^4=16115.
+\]
+The proposed extra digit differs for these two residues. General valuation increments of tetration are already studied in Marco Rip\`a's work, in particular Lemma 3.2 of \url{https://arxiv.org/abs/2611.10018}. The valuation argument is an elementary specialization. We use it at every height and for arbitrary starting residues, without claiming priority.
+\end{document}

@@ -1,0 +1,32 @@
+{
+  "id": "PC-NTC-01-055",
+  "title": "Nearest reliability zeros for networks supported on cacti",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Covering sequences and network reliability"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "We determine the closest attainable reliability zeros under a lower bound on edge connectivity for networks whose simple support is a cactus. The independent and common parameter problems differ at every odd connectivity above one.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "2604.07541",
+      "url": "https://arxiv.org/abs/2604.07541"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

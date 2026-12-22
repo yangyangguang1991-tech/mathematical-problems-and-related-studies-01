@@ -1,0 +1,19 @@
+Finite certificate for the preperiod at 43
+Yang-Guang Yang
+
+Write E_n for the coefficients of sec(x)+tan(x) in exponential generating function notation. The preperiod s(m) is the first index from which a period holds modulo m. The proof and the statement for general odd primes are in manuscript.pdf. The following certificate uses only the recurrence for the generating function and the signed divisibility criterion proved there.
+
+The equation 2y'=1+y^2 with y(0)=1 gives
+
+  E_0=1,
+  2 E_(n+1) = [n=0] + sum_(i=0)^n binomial(n,i) E_i E_(n-i).
+
+Here [n=0] is 1 at n=0 and zero elsewhere. Modulo an odd prime power, division by 2 is unambiguous. For comparison the original program uses the Entringer triangle and a separate frequency expansion.
+
+With modulus 1849 the recurrence gives E_12=1376 and E_54=774 as least residues. Among E_1 through E_42 only indices 12, 13 and 27 are zero modulo 43. Thus the longest run has length two. A drop of one or more requires r congruent to 13, 14 or 28 modulo 42. A drop of two requires r=14+42j and E_(12+42j) divisible by 1849.
+
+The signed sequence (-1)^j E_(12+42j) has second difference zero modulo 1849. This follows from squaring the difference of each signed unit multiplier from 1 in the frequency expansion. The first two terms divided by 43 are 32 and -18 modulo 43. Thus the test is 32+36j=0 modulo 43. Its sole solution is j=23 modulo 43, giving r=980 modulo 1806.
+
+For every positive r, subtract 2 from r in this last class. In the remaining classes subtract 1 whenever r is 13, 14 or 28 modulo 42, and subtract zero otherwise. This gives s(43^r). Any eventual period of the drop must preserve the unique class of double drops, hence must be divisible by 1806.
+
+The example s(43^980)=978 was already obtained by Berke Gulec. See Section 6 of https://arxiv.org/pdf/2608.27058 and the comparison in the paper. The full family is the question of interest here.

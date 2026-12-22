@@ -1,0 +1,109 @@
+{
+  "n_max": 48,
+  "sha256_exact_rows": "ba74a2f9d4e09173ecedda29b4e5205c9be83d463cdd1e72fb04e3b8d0fc16fc",
+  "row_encoding": "n,numerator,denominator,denominator((4n)!c_n),denominator((4n+5)!c_n) with one LF per row",
+  "first_eight": [
+    "7/15",
+    "57/175",
+    "47953/482625",
+    "28647821/1206079875",
+    "21064211/3897196875",
+    "140089261833377/118706391513084375",
+    "7572730553099/30813510149296875",
+    "7162997611208195563/144310550800696358203125"
+  ],
+  "last_index_mod16": 15,
+  "first_nonintegral_examples_after_full_factorial": [
+    [
+      18,
+      "13"
+    ],
+    [
+      21,
+      "13"
+    ],
+    [
+      24,
+      "221"
+    ],
+    [
+      27,
+      "13"
+    ],
+    [
+      28,
+      "17"
+    ],
+    [
+      30,
+      "13"
+    ],
+    [
+      32,
+      "17"
+    ],
+    [
+      33,
+      "13"
+    ],
+    [
+      36,
+      "17"
+    ],
+    [
+      39,
+      "13"
+    ],
+    [
+      40,
+      "17"
+    ],
+    [
+      42,
+      "29"
+    ]
+  ],
+  "n_with_4n_plus_1_prime": [
+    1,
+    3,
+    4,
+    7,
+    9,
+    10,
+    13,
+    15,
+    18,
+    22,
+    24,
+    25,
+    27,
+    28,
+    34,
+    37,
+    39,
+    43,
+    45,
+    48
+  ],
+  "exact_denominator_formula_checked_for_every_n": true,
+  "all_checks": true,
+  "ramanujan_terms": 48,
+  "diagonal_terms": 24,
+  "reversion_terms": 0,
+  "differences": 1128,
+  "initial_difference_valuations": [
+    0,
+    5,
+    3,
+    4,
+    5,
+    8,
+    8,
+    8,
+    9,
+    13,
+    12,
+    13
+  ],
+  "split_prime_residues": 960
+}

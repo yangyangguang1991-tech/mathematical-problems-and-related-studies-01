@@ -1,0 +1,168 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Bias in partitions with no part equal to one},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-201}{PC-NTC-01-201}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Bias in partitions with no part equal to one\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For partitions without ones, twice the number with an even majority exceeds three times the number with an odd majority at every weight above nine. A finite polynomial certificate proves strictness. We classify weak dominance between residue classes at every weight and give a joint limit law after any fixed initial omissions in each class.\par\medskip
+
+\section*{1. Questions and answers}
+In a partition with no ones count parts with multiplicity. Let $q_e(n)$ and $q_o(n)$ count strict even and odd majorities at weight $n$, so ties count toward neither. We address items (1)--(3) of \href{https://arxiv.org/html/2301.09845v2\#S5}{Mahanta, Saikia and Sarma, Section 5}, using that version for the questions. See the \href{https://doi.org/10.1007/s40590-026-00855-8}{journal publication} and the \href{https://manjilsaikia.in/publ/papers/bisa_new.pdf}{authors' manuscript}. The comparison of partitions whose parts are separated by parity in \href{https://arxiv.org/abs/2611.38934}{Alanazi et al.} concerns a different restriction.
+
+\paragraph{Theorem 1.}
+The difference $D_n=2q_e(n)-3q_o(n)$ is positive for $n=2,4,6,8$ and all $n\ge10$, zero at $0,1,9$, and negative at $3,5,7$.
+
+\paragraph{Theorem 2.}
+Fix $m\ge2$. Order any two distinct residue classes by their first allowed parts $C<D$ in $\{2,\ldots,m+1\}$. At every weight the number of partitions with more parts of the first class than of the second is at least the number with the opposite inequality if and only if $D-C\ge2$. In that case the inequality is strict at $C+jm$ for each $j\ge0$. For $D=C+1$ there are opposite strict inequalities at $C$ and $D$.
+
+\paragraph{Theorem 3.}
+More generally, in each residue $r\in\{1,\ldots,m\}$ retain precisely $A_r+jm$, $j\ge0$, where $A_r=r+m h_r$ for fixed integers $h_r\ge0$. Write $N_r$ for the number of parts in that class in a uniformly random allowed partition of $n$ and $t=\pi/\sqrt{6n}$. For independent unit-rate gamma variables $G_r$ of shapes $A_r/m$ we have joint convergence
+\[
+   \big(mt(N_r-N_m)\big)_{1\le r<m}
+     \ \Longrightarrow\ \big(\log G_m-\log G_r\big)_{1\le r<m}.
+\]
+Thus all strict orderings have limiting probabilities given by the reversed order of the $G_r$. In particular
+\[
+ \Pr(N_r>N_s)\longrightarrow I_{1/2}(A_r/m,A_s/m)\qquad (r\ne s),
+\]
+where $I_x(a,b)$ is the distribution function of the beta law of shapes $a,b$. With only the part 1 removed, $q_e(n)/q_o(n)\to 2\sqrt2-1$.
+
+\section*{2. A positive polynomial certificate}
+Put $Q=q^2$, $z=q^3$, $b_s=\prod_{i=1}^s(1-Q^i)$ and $(z;Q)_\infty=\prod_{i\ge0}(1-zQ^i)$. An empty product is one. We first recover the series in item (1) of the cited question. Exactly $s$ odd parts have generating function $z^s/b_s$, by removing three from each. At most $s$ even parts have series $1/b_s$. Thus the two majority series are
+\[
+ P_o=z\sum_{s\ge0}\frac{z^s}{b_s b_{s+1}},\qquad
+ P_e=\frac{1}{(z;Q)_\infty b_\infty}-\sum_{s\ge0}\frac{z^s}{b_s^2}.
+\]
+The subtracted term counts partitions with at most as many even as odd parts. For $h=0,1$, take the largest rectangle of width $j$ and height $j+h$ in a partition with at most $s+h$ rows. To its right there are at most $j+h$ rows. By maximality, the rows below it fit in a rectangle of width $j$ and height $s-j$. Hence
+\[
+ \frac1{b_{s+h}}=\sum_{j=0}^s\frac{Q^{j(j+h)}}{b_{j+h}}
+                    \frac{b_s}{b_j b_{s-j}} .
+\]
+Here $j=0$ allows at most $h$ rows. Multiply by $z^s/b_s$, sum over $s$, and use $\sum_{v\ge0}z^v/b_v=1/(z;Q)_\infty$, from the product recursion. This gives
+\[
+ (z;Q)_\infty\sum_{s\ge0}\frac{z^s}{b_s b_{s+h}}
+       =\sum_{j\ge0}\frac{z^j Q^{j(j+h)}}{b_jb_{j+h}} .
+\]
+Use also $1/b_\infty=\sum Q^{j^2}/b_j^2$ by the ordinary square decomposition. Reindexing the odd sum from $j-1$ to $j$ gives factors $1-q^{3j}$ and $q^j(1-q^{2j})$ for $P_e$ and $P_o$ respectively, after extraction of the common term. Consequently
+\[
+  2P_e-3P_o=\frac1{(q^3;q^2)_\infty}\sum_{j\ge1} E_j,\qquad
+  E_j=\frac{q^{2j^2}(2-3q^j+q^{3j})}{b_j^2}.                          \tag{1}
+\]
+For another interpretation of $q_o(n)$, subtract two from each of $s+1$ odd parts, pad the even parts with zeros to length $s$ and increase each by two. This is reversible by subtracting two from each even part, deleting zeros and increasing the odd parts by two. The weight drops by two and the resulting ordinary partition has one more odd than even part. See \href{https://oeis.org/A240010}{A240010} at $n-2$ and \href{https://oeis.org/A239832}{A239832} at $n-1$ for $n\ge3$.
+
+Write $\succeq$ for coefficientwise comparison. In (1) the last factor in the numerator is $(1-q^j)^2(2+q^j)$. When $j$ is even, cancel the two factors $1-q^j$ against $b_j^2$. For odd $j\ge5$ cancel one against the outer product and combine the other with the parts $2,j-2$ using
+\[
+ \frac{1-q^j}{(1-q^2)(1-q^{j-2})}
+     =\frac1{1-q^2}+\frac{q^{j-2}}{1-q^{j-2}}\succeq0 .
+\]
+In particular $2P_e-3P_o\succeq FT$ for
+\begin{align*}
+ F&=(E_1+E_2+E_3)/((1-q^3)(1-q^5)),\qquad
+ T=\prod_{h\ge7,\ h\ {\rm odd}}(1-q^h)^{-1},\\
+ N&=3q^3+3q^5+q^7+2q^9+q^{11}+q^{13},\qquad
+ H=(1-q^{20})^2(1-q^{30})^4.
+\end{align*}
+The finite certificate is
+\[
+ W=H\left(F+N-\frac{Nq^7}{1-q^2}-\frac{q^{16}}{1-q}\right)
+               \in\mathbb Z_{\ge0}[q].                                \tag{2}
+\]
+Here are full recomputation instructions. Start at $HN$, add three quotients with numerator $Hq^{2j^2}(2-3q^j+q^{3j})$ and divisor $(1-q^3)(1-q^5)b_j^2$ for $j=1,2,3$, then subtract the two remaining quotients in (2) including $H$. For numerator $P$ and divisor $B$ with $B(0)=1$, for $i=0,\ldots,\deg P-\deg B$ in order take $c_i=[q^i]P$ and replace $P$ by $P-c_i q^i B$, using the initial degrees as bounds. All five remainders vanish. The resulting $W$ has degree 178, 166 positive coefficients and $W(1)=253125$. For blocks starting at the displayed degrees and ending just before the next, the minimum and maximum coefficients are
+\[
+\begin{array}{c|rrrrrrrrr}
+ &0&20&40&60&80&100&120&140&160\\\hline
+ \min &0&9&155&702&1818&947&79&0&0\\
+ \max &7&452&3295&7397&7837&6047&1618&55&12
+\end{array}
+\]
+The accompanying \texttt{support/set-01/verify.py} checks the products exactly and compares the coefficients with \texttt{certificate.json}. The additional program \texttt{positive.py} checks the certificate by series expansion through degree 213. After multiplication by $(1-q)(1-q^2)(1-q^3)(1-q^5)b_3^2$ of degree 35, both sides of (2) are polynomials of degree at most 213. Agreement through that degree suffices.
+
+Removing the largest part of a nonempty partition counted by $T$ gives an injection proving $T-1\preceq Tq^7/(1-q^2)$. Multiplication of (2) by $T/H\succeq0$ therefore gives
+\[
+ FT\succeq\frac{q^{16}T}{1-q}+N\left(\frac{q^7T}{1-q^2}-T\right)
+       \succeq\frac{q^{16}T}{1-q}-N .
+\]
+Since $T(0)=1$ and $\deg N=13$, this proves strict positivity from 16 onward. Direct expansion at weights zero through fifteen gives
+\[
+          0,\ 0,\ 2,\ -3,\ 4,\ -3,\ 3,\ -1,\ 4,\ 0,\ 2,\ 5,\ 3,\ 8,\ 3,\ 13 ,
+\]
+proving Theorem 1.
+
+\section*{3. Comparing two classes}
+Suppose $d=D-C\ge2$. In a partition with $h>0$ more parts of class $D$ than of class $C$, swap $C+jm$ and $D+jm$ for each $j$. Add $h$ parts of size $d$ to recover the lost weight. Since $2\le d<m$ and $d<D$, the added parts are either in neither class or have size $C$. The final excess of class $C$ is respectively $h$ or $2h$. Thus $h$ is recoverable, and removing $h$ copies of $d$ before swapping back proves injectivity. The singleton $(C+jm)$ is outside the image, by absence of the added part or by its odd excess. When $d=1$, at weight $C$ only the singleton $(C)$ contributes to either strict count. At $D$ the singleton $(D)$ gives the opposite bias since a part $C$ would leave one. This proves Theorem 2.
+
+In the original order $1\le a<b\le m$, the proposed reverse inequality holds at every weight exactly when $a=1$ and $b<m$. The case $a=2,b=5,m=5$ contradicts general reversal even along the unbounded progression $5j+2$. For $a=1,b=m$ the original authors' Theorem 3.2 supplies eventual strictness. The exchange method has a precedent in \href{https://shanechern.github.io/publications/070.\%20Biases\%20in\%20integer\%20partitions.pdf}{Chern, Theorem 1.3} for ordinary partitions. See also \href{https://arxiv.org/html/2408.14365v2\#S2}{Schlosser and Zhou, Theorem 2.4} for a related positivity result.
+
+\section*{4. A joint contrast limit}
+For ordinary partitions the residue ordering problem and the gamma limits have a substantial literature. See \href{https://doi.org/10.7169/facm/1229618742}{Dartyge and Szalay}, their \href{https://publi.math.unideb.hu/paper/1607/download/10_5486_PMD_2011_5111.pdf}{subsequent work}, and \href{https://arxiv.org/pdf/2610.30700\#page=3}{Li and Zhao, Theorem 1.1} for the two-progression limit. \href{https://doi.org/10.1007/s11139-023-00775-5}{Kim and Kim} address restrictions on the multiplicity of one. The following proof treats all the omitted parts in the sampling measure itself. Its purpose is to give a direct joint argument, with no priority assertion.
+
+Let $\mathcal F$ denote the finite set of omitted positive integers, and $K=\pi^2/6$. Choose real $u_r$ with $\sum_r u_r=0$. Write $r(k)$ for the residue of $k$ in $\{1,\ldots,m\}$ and
+\[
+ P_u(q)=\prod_{k\notin\mathcal F,\ k\ge1}
+      (1-e^{i m t u_{r(k)}}q^k)^{-1},\qquad q=e^{-t+i\theta}.
+\]
+Then $[q^n]P_u/[q^n]P_0$ is the joint characteristic function evaluated at the first $m-1$ components of $u$. For $|\theta|\le t^{3/2}\log(1/t)$ put $\epsilon=\theta/t$. Expansion of the logarithm gives
+\[
+ \log(P_u(q)/P_0(q))=t\sum_{\ell\ge1} f_\epsilon(\ell t),\qquad
+ f_\epsilon(x)=\frac{\sum_r(e^{imu_r x}-1)e^{-A_r(1-i\epsilon)x}}
+                    {x(1-e^{-m(1-i\epsilon)x})}.
+\]
+The linear terms cancel, so $f_\epsilon$ is bounded near zero uniformly for $|\epsilon|\le1$ and decays exponentially at infinity. Since $\epsilon=o(1)$ on this arc, the sums converge uniformly there to $\int_0^\infty f_0(x)\,dx$, by truncation at both ends. Expand the geometric denominator, grouping the $m$ terms at each index. The sum of the absolute values of the grouped integrands is integrable by the same cancellation. Applying Frullani's integral to each difference, then the gamma product with $\alpha_r=A_r/m$, gives uniformly
+\[
+ \frac{P_u(q)}{P_0(q)}
+ \longrightarrow \prod_{j\ge0}\prod_r\frac{j+\alpha_r}{j+\alpha_r-iu_r}
+ =\prod_r\frac{\Gamma(\alpha_r-iu_r)}{\Gamma(\alpha_r)} .
+\]
+The powers of the upper cutoff cancel because $\sum u_r=0$.
+
+For completeness set $s=t-i\theta$. The eta transformation yields on this arc
+\[
+ P_0(e^{-s})=\prod_{d\in\mathcal F}(1-e^{-ds})
+             \sqrt{\frac{s}{2\pi}}e^{K/s-s/24}(1+O(e^{-c/t})).
+\]
+Since $n=K/t^2$, $P_0(q)e^{-in\theta}/P_0(e^{-t})$ equals
+$e^{-K\theta^2/t^3}(1+o(1))$ uniformly, the cubic error being $O(t^{1/2}\log^3(1/t))$.
+
+For the other angles $|\theta|\le\pi$, the consecutive block $1/t\le k\le2/t$ contains no omissions for small $t$. The squared modulus of each denominator is $(1-v)^2+2v(1-\cos w)$ with $v=e^{-kt}$ and $w=k\theta+mtu_{r(k)}$. Thus
+\[
+ \frac{|P_u(q)|}{P_0(e^{-t})}
+ \le\exp\left(-c\sum_{1/t\le k\le2/t}(1-\cos(k\theta+mtu_{r(k)}))\right).
+\]
+By $1-\cos(x+y)\ge(1-\cos x)/2-y^2/2$, the perturbation costs $O_u(t)$ in the exponent. The unperturbed sum is $\gg\min(\theta^2/t^3,1/t)$. Use a quadratic estimate for $|\theta|\le t/4$, and the geometric sum bound $\pi/|\theta|$ for $|\theta|\ge8\pi t$. In between, multiplication by $t$ gives a Riemann sum for $\int_1^2(1-\cos(vx))\,dx$ uniformly at $v=|\theta|/t\in[1/4,8\pi]$. Its minimum is positive. Thus the outer integral is $o(t^{3/2}P_0(e^{-t}))$.
+
+Cauchy inversion and the Gaussian integral give
+\[
+ [q^n]P_0\sim \left(\prod_{d\in\mathcal F}(d\,t)\right)
+                 \frac{e^{\pi\sqrt{2n/3}}}{4\sqrt3\,n}.
+\]
+The limiting coefficient ratio is the characteristic function of $-\sum_r u_r\log G_r$ evaluated at frequency one. This proves the joint law. Ties have limiting probability zero. The ratio $G_r/(G_r+G_s)$ is beta distributed, proving the stated formula. Reflection about $1/2$ in the beta integral shows that the smaller shape is favored. For $m=2$ and $\mathcal F=\{1\}$ the odd majority has limiting probability $I_{1/2}(3/2,1)=2^{-3/2}$, as required.
+\end{document}

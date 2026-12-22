@@ -1,0 +1,188 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={An exact small-intensity distance for Dickman mixtures and a proof of Daly's inequality},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-240}{PC-NTC-01-240}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright An exact small-intensity distance for Dickman mixtures and a proof of Daly's inequality\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For every sample size and every intensity up to $1/4$, the singleton event at one realizes the total variation distance between two mixed Poisson laws. We also give a direct justification of Daly's inequality (3.6) with its original Stein factor at all positive intensities. The proof uses a conditional expectation and a density obtained from the variance gap.\par\medskip
+
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\M}{\mathcal M}\newcommand{\F}{\mathcal F}\newcommand{\T}{\mathbb T}
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\den}{\operatorname{den}}
+\newcommand{\PP}{\mathbb P}\newcommand{\E}{\mathbb E}
+\newcommand{\Bper}{\mathcal B}
+\newcommand{\osc}{\mathcal R}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\section*{1 \quad The two mixing laws}
+For an integer $n\ge1$ take independent indicators $Z_j$ with $\PP(Z_j=1)=1/j$, and put $X=T_n/n=n^{-1}\sum_{j=1}^n jZ_j$. Let $D_*$ have the standard Dickman law with density $c\rho$, $c=e^{-\gamma}$, where $\rho=1$ on $[0,1]$, is zero on the negative axis and satisfies $u\rho'(u)=-\rho(u-1)$ above one with continuous matching at one. Write $Q_\lambda(Y)$ for a mixed Poisson law with random mean $\lambda Y$. Use $\TV$ for total variation, the supremum over events, and $W_1$ for the distance defined by 1-Lipschitz functions.
+
+\textbf{Theorem.} Write $d_n(\lambda)=\TV(Q_\lambda(X),Q_\lambda(D_*))$. For all $\lambda>0$,
+\[
+ d_n(\lambda)\le\frac{\lambda^2(1+e^{-\lambda})}{4n}.
+\]
+For $0<\lambda\le1/4$ the count one is the only site where the first law assigns strictly more mass than the second. In particular
+\begin{align*}
+ d_n(\lambda)&=\lambda\E[Xe^{-\lambda X}]-\lambda\E[D_*e^{-\lambda D_*}]\\
+ &=\frac{\lambda^2}{2n}
+ -\left(\frac54-\frac1{3n}\right)\frac{\lambda^3}{n}
+ +O(\lambda^4/n)
+\end{align*}
+with an absolute implied constant. For the corresponding formula retaining the Stein factor see Section 3. The proof uses Sections 2--4 for the upper bound, and Sections 4--5 for the exact distance.
+
+In [D, equation (3.6)] the argument invokes a theorem requiring infinite divisibility of both mixing laws. The finite Bernoulli sum does not satisfy that condition for $n\ge2$. Our argument proves the inequality and identifies a maximizing event at small intensities.
+
+\section*{2 \quad A projection for arbitrary partitions}
+Let $\Pi$ have endpoints $0=x_0<x_1<\cdots<x_N=1$, lengths $\Delta_i=x_i-x_{i-1}$ and $s(\Pi)=\sum_i\Delta_i^2$. Take a Poisson process with intensity $dt/t$ on $(0,1]$. The sum of its points is finite almost surely by its mean 1, and has the law of $D_*$. Indeed its Laplace transform is
+\[
+ \phi(s)=\exp\int_0^1 (e^{-st}-1)\,dt/t.
+\]
+For completeness, the transform tends to zero as $s\to\infty$. Differentiation and uniqueness of Laplace transforms give $x\mu(dx)=(\mu*\mathbf1_{[0,1]}dt)(dx)$ for this law $\mu$. Hence it has no atom at zero and has a continuous density on the positive half-line, constant up to one. Integration by parts gives $\int_0^s(1-e^{-u})\,du/u=\log s+\gamma+o(1)$ using $\Gamma'(1)=-\gamma$, so $s\phi(s)\to c$ and the constant is $c$. The density then follows by $u\rho(u)=\int_{u-1}^u\rho$ for $u>0$, which gives $s\phi'=(e^{-s}-1)\phi$, $\phi(0)=1$.
+
+\subsection*{Keeping only occupancy}
+For the regular grid this coupling is exactly the occupancy construction in [ABT, (6.2)--(6.3)] after rescaling. Let $I_i$ indicate that $(x_{i-1},x_i]$ is occupied and $R_i$ be the sum of its points. Then the indicators are independent with probabilities $\Delta_i/x_i$, including certainty in the first cell. Since $\E R_i=\Delta_i$ and $R_i=0$ on an empty cell,
+\[
+ X_\Pi:=\sum_i x_i I_i=\E[D_*\mid I_1,\ldots,I_N],\qquad
+ \E(D_*-X_\Pi)^2=\tfrac12s(\Pi).
+\]
+The latter follows by subtracting $\sum_i\Delta_i x_{i-1}$ from $\int_0^1t\,dt$. Refining the partition enlarges the information. In particular $X_\Pi\le_{\rm cx}X_{\Pi'}\le_{\rm cx}D_*$ for every refinement $\Pi'$ by conditional Jensen.
+
+Taylor's formula with Lipschitz derivative cancels the linear term by conditioning. The supremum over $\operatorname{Lip}(f')\le1$ of the absolute expectation difference is exactly $s(\Pi)/4$, attained by $f(x)=x^2/2$. Between the two nested grids it is $(s(\Pi)-s(\Pi'))/4$ by the same argument. The regular grid uniquely minimizes the first error for fixed $N$ by Cauchy--Schwarz. There $X_\Pi$ has law $T_N/N$.
+
+For any event $E$ on the counts, $f(x)=\PP(\mathrm{Pois}(\lambda x)\in E)$ satisfies $|f''|\le 2\lambda^2$ by the second forward difference of its indicator. Hence the mixed total variation is at most $\lambda^2 s(\Pi)/2$. For $E=\{1\}$, expand $\lambda x e^{-\lambda x}$ through order two. The difference is $\lambda^2s(\Pi)/2+O_\Pi(\lambda^3)$ as $\lambda\downarrow0$, proving sharpness. Sections 3--4 give the improved regular-grid bound of Section 1.
+
+\section*{3 \quad Recovering the Stein-factor inequality}
+We give a separate verification of \href{https://alea.impa.br/articles/v23/23-26.pdf}{Daly (2026), p. 672, (3.6)} including the Stein factor. The direct proof in Section 2 already gives a factor-five improvement on the numerical coefficient in Proposition 3.4. Keep $X=T_n/n$, let $Z$ have distribution $Q_\lambda(D_*)$, and take a uniform index $I$ independent of the Bernoulli variables $Z_j$. Let $U$ be uniform on $[0,1]$. With $M$ as defined below we prove
+\[
+ \TV(Q_\lambda(X),\mathcal L(Z))
+ \le \frac{\lambda^2(1+e^{-\lambda})}{4n}\le \frac{\lambda^2 M}{2n}
+ \le\lambda^2 M\,W_1((1-Z_I)I/n,U).
+\]
+The last step is the difference of means. In the published deduction the cited Theorem 3.2 requires infinitely divisible mixing variables. For $n>1$, $\lambda X$ has positive variance and bounded support. In a sum of $m$ iid summands each support would have diameter $O(1/m)$, forcing total variance $O(1/m)$. Hence an independent justification is needed.
+
+\subsection*{A lower bound on the Stein factor}
+Put $\Phi(t)=\E t^Z$, $p_j=\PP(Z=j)$, and $Y'\sim Q_\lambda(U)$. Then $\Phi'/\Phi=\lambda\E t^{Y'}$. The Stein equation for an event indicator $g$ is
+\[
+ \lambda\E f_g(k+1+Y')-k f_g(k)=g(k)-\E g(Z),\qquad f_g(0)=0.
+\]
+Use the bounded solutions and $M=\sup_g\sup_{k\ge0}|f_g(k+1)-f_g(k)|$ as in Daly, (2.4) and Lemma 3.1. For $k\ge1$ write $Tf(k)=(\lambda/k)\E f(k+1+Y')$ and $a(k)=(\E g(Z)-g(k))/k$. The unique bounded solution there is $\sum_{j\ge0}T^j a$, since $\|T^j\|_\infty\le\lambda^j/j!$. Averaging at $Z$ using the identity for $\Phi'$ forces the equation at zero as $p_0>0$. For $g=\mathbf1_{\{1\}}$ one has for $k\ge1$
+\[
+ f_g(k)=p_1\int_0^1t^{k-1}/\Phi(t)\,dt-\mathbf1_{\{k=1\}}.
+\]
+This bounded solution follows by integrating the derivative of $t^k/\Phi(t)$, using $p_1/p_0=\lambda\PP(Y'=0)=1-e^{-\lambda}$ at $k=0$. Therefore
+\[
+ M\ge f_g(2)-f_g(1)\ge1-p_1/(2p_0)=(1+e^{-\lambda})/2.
+\]
+
+\section*{4 \quad A density from the convex order gap}
+Let $C(t)=\E(t-D_*)_+-\E(t-X)_+\ge0$. It also equals the difference of the expectations of $(D_*-t)_+$ and $(X-t)_+$, so its integral on $[0,\infty)$ is $1/(4n)$. Give $V$ density $4nC$. Twice integrating the derivative of the Poisson transform of an event gives
+\[
+ \TV(Q_\lambda(X),\mathcal L(Z))\le\frac{\lambda^2}{2n}\E R(\lambda V),\qquad
+ R(y)=\tfrac14\|\Delta^2\mathrm{Pois}(y)\|_1.
+\]
+Here the mass vector is extended by zero and differenced on $\Z$. Indeed the supremum over events of a signed measure of mass zero is half its absolute mass. For $y\le1$, $R(y)\le\|\Delta\mathrm{Pois}(y)\|_1/2=e^{-y}$ by monotonicity from site zero. For $y\ge1$ convolution contracts, so $R(y)\le R(1)=3/(4e)<0.3$ by summing the negative entries at 1 and 2. With $a_*=7/10$, convexity on $[0,1]$ and monotonicity of the exponential give
+\[
+ R(\lambda t)\le1-(1-e^{-\lambda})\min(t,a_*).
+\]
+It remains to show $\E\min(V,a_*)\ge1/2$.
+
+\subsection*{A uniform truncated moment}
+Use the regular partition in Section 2 and put $X_i=x_i I_i$. Define $C_i$ just as $C$ for $R_i,X_i$ and give $V_i$ density $4n^2 C_i$. These are probability densities by the cell variance gaps. Replacing $X_i$ by $R_i$ successively shows that $V$ is the uniform mixture of
+$\sum_{j<i} R_j+\sum_{j>i}X_j+V_i$, with $V_i$ independent of the sums. Drop $V_i$, use conditional Jensen for the increasing concave truncation, and then restore $R_i$ at cost at most $\E R_i=1/n$. Thus for $n\ge17$,
+\[
+ \E\min(V,a_*)\ge a_*-ca_*^2/2-1/n\ge27383/54400>1/2
+\]
+using $c<9/16$. For $1\le n\le16$ write $a=a_*$. Since $C(t)=ct^2/2-\sum_{j=1}^n b_j(t-j/n)_+/n$ on $[0,a]$ with $b_j=n\PP(nX=j)$ and $b_1=1$,
+\[
+ \E\min(V,a)=a-4n\int_0^a(a-t)C(t)\,dt
+ \ge a-\frac{9na^4}{96}+\frac23(a-1/n)_+^3.
+\]
+For $n\le8$ the first two terms exceed $0.519$. For $9\le n\le16$ the bound decreases since $2a^2/81<9a^4/96$, and exceeds $0.512$ at 16. This proves the inequality. An elementary bound for $c$ and a rational check of the small cases are given in the supplement.
+
+
+\section*{5 \quad The maximizing event for small intensities}
+Write $M_j=\E V^j$. We prove the bound
+\[
+ M_{j+1}\le 2(j+1) M_j\qquad(j\ge0).
+\]
+Every moment is finite by the exponential moments of the point sum. Integrating the call functions in Section 4 gives
+\[
+ M_j=\frac{4n}{(j+1)(j+2)}\left(\E D_*^{j+2}-\E X^{j+2}\right).
+\]
+In particular $M_0=1$ and $M_1=5/3-4/(9n)$. Indeed the third cumulants of $D_*,X$ are respectively $1/3$ and $\sum_{i=1}^n(i-1)(i-2)/n^3=(n-1)(n-2)/(3n^2)$, and the variance difference is $1/(2n)$.
+
+For $j\ge1$ work within one mixture component $S=W+V_i$, with $W=\sum_{l<i} R_l+\sum_{l>i}X_l$. For any nonnegative increasing test function $g$,
+\[
+ \E[Wg(S)]\le (1-1/n)\E g(S+1).
+\]
+An indicator contribution $X_l$ has expectation $1/n$ and conditioning it to be active increases the sum by at most one. A point sum contribution $R_l$ gives $\int_{x_{l-1}}^{x_l}\E g(S+y)\,dy$ by the Poisson integration identity. This identity follows first for exponentials $g(s)=e^{-ts}$ by differentiating the cell transform, and then for all nonnegative measurable functions by uniqueness of finite measures.
+
+Let $v_i$ be the density of $V_i$. For $t>2$ we have
+\[
+ t v_i(t)\le n^{-1} v_i(t-1).
+\]
+In fact for $t>1$ the bounded variable $X_i$ contributes nothing to the call at $t$. Moreover
+\[
+ t\E(R_i-t)_+\le \E[R_i(R_i-t)_+]
+ =\int_{x_{i-1}}^{x_i}\E(R_i+y-t)_+\,dy
+ \le n^{-1}\E(R_i-(t-1))_+.
+\]
+Multiplication by $4n^2$ proves the density estimate. Integrate it against $\E g(W+t)$ and use the elementary bound $t\le2$ on the remaining interval. Together with the previous inequality this gives
+\[
+ \E[Sg(S)]\le 2\E g(S)+\E g(S+1).
+\]
+Take $g(s)=s^j\mathbf1_{\{s>j+1\}}$. The last term is bounded by $(1+1/j)^j\E S^j$ since the shifted argument requires $S>j$. On $S\le j+1$ use $S^{j+1}\le(j+1)S^j$. Hence
+\[
+ \E S^{j+1}\le\big(j+1+(1+1/j)^j\big)\E S^j\le 2(j+1)\E S^j,
+\]
+using equality in the numerical bound at $j=1$ and $e<3$ thereafter. Average over the components to prove the moment bound.
+
+\subsection*{Tilting and the signs at every count}
+Put $L_j=\E[V^j e^{-\lambda V}]$. For each $j$, $L_{j+1}/L_j$ is nonincreasing in $\lambda$ since its derivative is minus a variance. Thus $L_{j+1}\le2(j+1)L_j$. Write $p_k(t)=e^{-t}t^k/k!$ with $p_k=0$ at negative indices. The mass of the second law minus that of the first at $k$ equals
+\[
+ \frac{\lambda^2}{4n}\E\left[p_k(\lambda V)-2p_{k-1}(\lambda V)+p_{k-2}(\lambda V)\right]
+\]
+by the integral Taylor formula used in Section 4. This is positive at zero and negative at one since $\lambda L_1<2L_0$. At $k\ge2$ the sign is that of
+\[
+ k(k-1)L_{k-2}-2k\lambda L_{k-1}+\lambda^2 L_k
+ \ \ge\ k(k-1)(1-4\lambda)L_{k-2}+\lambda^2 L_k>0.
+\]
+The strict inequality includes $\lambda=1/4$. The excess at one therefore equals $d_n(\lambda)$. Expand $(2-y)e^{-y}=2-3y+O(y^2)$ uniformly for $y\ge0$ and use $M_2\le4M_1$ to obtain the stated cubic correction.
+
+\section*{References and scope}
+[D] F. Daly, \href{https://alea.impa.br/articles/v23/23-26.pdf\#page=10}{ALEA 23 (2026), 663--682}, Theorem 3.2 and equations (3.5)--(3.6). The notation $\lambda$ here replaces the intensity denoted by $c$ in that paper.
+
+[ABT] R. Arratia, A. Barbour and S. Tavaré, \href{https://www.columbia.edu/cu/simontavare/STpapers-pdf/ABT06.pdf\#page=14}{A tale of three couplings}, pp. 44--45.
+
+For related lattice estimates see \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-242}{PC-NTC-01-242}. The transition scales for growing intensities are treated in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-248}{PC-NTC-01-248}. Neither paper is needed for this proof. The bound $1/4$ is sufficient. Its optimality is not asserted.
+\end{document}

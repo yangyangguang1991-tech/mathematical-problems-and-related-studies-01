@@ -1,0 +1,5 @@
+Original JSON equals fresh self-test.
+Physical trajectory counts through all depths [4095, 3280, 3280, 5461, 9331, 3280] 28727
+Weak drift k and sample size 32 364
+Horizon cap and synthetic zero-width stop passed.
+1000 scaled comparisons and root enclosures passed.

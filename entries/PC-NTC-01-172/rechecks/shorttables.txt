@@ -1,0 +1,3 @@
+Exceptional alternating words 78
+Full signed tables 3 through 14 [('adjacent', 139076), ('both zero', 23634), ('outside positivity', 67818), ('tables', 139116)]
+First witness found by input order [(1, 118830), (2, 12929), (3, 3931), (4, 1435), (5, 1951)]

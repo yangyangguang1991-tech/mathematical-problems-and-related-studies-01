@@ -1,0 +1,33 @@
+m=1 rank-counts=1 feasibility-calls=0
+  n=1 tests=2 max=0 balanced=2 asymmetric=0
+  n=2 tests=1 max=0 balanced=1 asymmetric=0
+m=2 rank-counts=1 feasibility-calls=0
+  n=2 tests=4 max=0 balanced=4 asymmetric=0
+  n=3 tests=4 max=-1 balanced=0 asymmetric=0
+  n=4 tests=1 max=0 balanced=1 asymmetric=0
+m=3 rank-counts=1,1 feasibility-calls=1
+  n=3 tests=16 max=0 balanced=4 asymmetric=0
+  n=4 tests=24 max=0 balanced=4 asymmetric=0
+  n=5 tests=12 max=0 balanced=2 asymmetric=0
+  n=6 tests=2 max=0 balanced=1 asymmetric=0
+m=4 rank-counts=1,5,3 feasibility-calls=11
+  n=4 tests=144 max=0 balanced=16 asymmetric=0
+  n=5 tests=288 max=-1 balanced=0 asymmetric=0
+  n=6 tests=216 max=0 balanced=16 asymmetric=0
+  n=7 tests=72 max=0 balanced=4 asymmetric=4
+m=5 rank-counts=1,15,44,20 feasibility-calls=132
+  n=5 tests=2560 max=0 balanced=32 asymmetric=8
+  n=6 tests=6400 max=0 balanced=24 asymmetric=0
+  n=7 tests=6400 max=0 balanced=32 asymmetric=8
+m=6 rank-counts=1,35,306,697,266 feasibility-calls=2383
+  n=6 tests=83520 max=0 balanced=200 asymmetric=24
+  n=7 tests=250560 max=0 balanced=24 asymmetric=24
+m=7 rank-counts=1,70,1419,9632,18980,6417 feasibility-calls=73480
+  n=7 tests=4674432 max=0 balanced=496 asymmetric=144
+torsion n=1 subspaces=1 weighted-types=1 strictly-negative-bound=0 tested=1 max=0
+torsion n=2 subspaces=2 weighted-types=2 strictly-negative-bound=0 tested=3 max=0
+torsion n=3 subspaces=5 weighted-types=5 strictly-negative-bound=1 tested=12 max=0
+torsion n=4 subspaces=16 weighted-types=19 strictly-negative-bound=8 tested=117 max=0
+torsion n=5 subspaces=67 weighted-types=133 strictly-negative-bound=48 tested=4718 max=0
+torsion n=6 subspaces=374 weighted-types=1821 strictly-negative-bound=901 tested=306362 max=0
+torsion n=7 subspaces=2825 weighted-types=45766 strictly-negative-bound=32985 tested=32818869 max=0

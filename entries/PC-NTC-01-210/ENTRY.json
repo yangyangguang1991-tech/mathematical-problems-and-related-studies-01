@@ -1,0 +1,35 @@
+{
+  "id": "PC-NTC-01-210",
+  "title": "Parity bias at fixed perimeter in A182906",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Partitions and combinatorial identities"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "Reflection of weighted paths pairs opposite excesses of odd parts at fixed perimeter. The surviving partitions correspond to ordered excursions. The paper determines the size and location of the largest absolute bias across columns.",
+  "sources": [
+    {
+      "name": "OEIS",
+      "identifier": "A182906",
+      "url": "https://oeis.org/A182906/internal"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2609.17389v1",
+      "url": "https://arxiv.org/html/2609.17389v1#S4"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

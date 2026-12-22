@@ -1,0 +1,32 @@
+{
+  "id": "PC-NTC-01-234",
+  "title": "Luschny's ratio and A397607",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Primes and multiplicative functions"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "The limiting ratio in Luschny's question is below 0.769. Every reduced residue class contains arbitrarily long chains of Bernoulli-primitive primes whose predecessors divide one another.",
+  "sources": [
+    {
+      "name": "OEIS",
+      "identifier": "A397607",
+      "url": "https://oeis.org/A397607/internal"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

@@ -1,0 +1,3 @@
+Quartic remainder sequence checked modulo 17
+Class totals 11, 2 and 4
+All 390625 phase coefficients and the binary identity checked

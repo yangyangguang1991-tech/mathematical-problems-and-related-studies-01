@@ -1,0 +1,13 @@
+12 direct arrivals (58, 40, 18)
+Target 1 block totals and largest cell [(4095, 72), (1624, 33), (235, 14), (21, 7), (0, 0)]
+Target 2 block totals and largest cell [(4094, 72), (1624, 33), (235, 14), (21, 7), (0, 0)]
+Target 3 block totals and largest cell [(10, 1), (0, 0), (0, 0), (0, 0), (0, 0)]
+Target 4 block totals and largest cell [(4082, 72), (1623, 33), (235, 14), (21, 7), (0, 0)]
+Target 5 block totals and largest cell [(3827, 64), (1526, 32), (224, 14), (21, 7), (0, 0)]
+Target 7 block totals and largest cell [(730, 27), (272, 12), (26, 4), (0, 0), (0, 0)]
+Target 8 block totals and largest cell [(253, 12), (96, 8), (11, 2), (0, 0), (0, 0)]
+Target 11 block totals and largest cell [(994, 35), (418, 20), (102, 11), (20, 7), (0, 0)]
+Target 16 block totals and largest cell [(252, 12), (96, 8), (11, 2), (0, 0), (0, 0)]
+Target 17 block totals and largest cell [(89, 5), (31, 4), (2, 2), (0, 0), (0, 0)]
+Binary words 65534
+Positive compositions 26332

@@ -1,0 +1,16 @@
+{
+  "algorithm":"strict-multiple lcm propagation on m=(p-1)/2",
+  "limit":1000000000,
+  "seconds":103.779,
+  "lcm_changed":1417509633,
+  "official_bfile_rows_matched":10000,
+  "counts":[
+    {"x":1000,"prime_count":168,"A397607_count":61},
+    {"x":10000,"prime_count":1229,"A397607_count":527},
+    {"x":100000,"prime_count":9592,"A397607_count":4183},
+    {"x":1000000,"prime_count":78498,"A397607_count":34647},
+    {"x":10000000,"prime_count":664579,"A397607_count":293117},
+    {"x":100000000,"prime_count":5761455,"A397607_count":2526121},
+    {"x":1000000000,"prime_count":50847534,"A397607_count":22119959}
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "path": "records/bounds.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "records/check-crt.py",
+    "args": [],
+    "optional": true
+  },
+  {
+    "path": "records/check-local.py",
+    "args": [],
+    "optional": false
+  },
+  {
+    "path": "records/check.py",
+    "args": [],
+    "optional": false
+  }
+]

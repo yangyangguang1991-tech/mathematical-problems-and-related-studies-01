@@ -1,0 +1,52 @@
+{
+  "id": "PC-NTC-01-086",
+  "title": "Products of divisors and factorials in A265310",
+  "type": "Exposition",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Divisibility and power sums"
+  ],
+  "status": "Prior work",
+  "verification": [
+    "Expository argument",
+    "Computational checks"
+  ],
+  "summary": "The least factorial index equals n precisely for one, eight, nine, primes and twice primes.",
+  "sources": [
+    {
+      "name": "OEIS",
+      "identifier": "A265310",
+      "url": "https://oeis.org/A265310/internal"
+    },
+    {
+      "name": "thatnealpatel/proofs",
+      "identifier": "A265310ProdLeastPrime.lean, theorem a_eq_self_iff",
+      "url": "https://raw.githubusercontent.com/thatnealpatel/proofs/51d934b721fba2d07976d3a583de9c8cb71fd586/Proofs/NumberComplexity/A265310ProdLeastPrime.lean"
+    },
+    {
+      "name": "github.com",
+      "identifier": "files",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/6567/files"
+    },
+    {
+      "name": "github.com",
+      "identifier": "files",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/223303/files"
+    },
+    {
+      "name": "github.com",
+      "identifier": "A265310ProdLeastPrime.lean",
+      "url": "https://github.com/thatnealpatel/proofs/blob/ca5529056d56fe48c7c8065bd95cced24f7d8c73/Proofs/NumberComplexity/A265310ProdLeastPrime.lean"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

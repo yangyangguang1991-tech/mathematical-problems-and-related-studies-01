@@ -1,0 +1,19 @@
+odd crossing 1 17 equal False
+odd crossing 3 9 equal True
+odd crossing 5 7 equal False
+scale 1 period and increment (8, 3)
+scale 2 period and increment (8, 3)
+scale 3 period and increment (24, 9)
+scale 4 period and increment (16, 6)
+scale 5 period and increment (40, 15)
+scale 6 period and increment (24, 9)
+scale 7 period and increment (56, 21)
+scale 8 period and increment (32, 12)
+scale 9 period and increment (72, 27)
+scale 10 period and increment (40, 15)
+scale 11 period and increment (88, 33)
+scale 12 period and increment (48, 18)
+scale 13 period and increment (104, 39)
+scale 14 period and increment (56, 21)
+scale 15 period and increment (120, 45)
+scale 16 period and increment (64, 24)

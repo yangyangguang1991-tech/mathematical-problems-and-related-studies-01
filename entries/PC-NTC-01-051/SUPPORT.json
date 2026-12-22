@@ -1,0 +1,20 @@
+[
+  {
+    "engine": "node",
+    "args": [],
+    "requires": "",
+    "path": "support/set-01/k4.cjs"
+  },
+  {
+    "engine": "node",
+    "args": [],
+    "requires": "",
+    "path": "support/set-01/real.cjs"
+  },
+  {
+    "engine": "python",
+    "path": "support/case-01/verify.py",
+    "requires": "",
+    "args": []
+  }
+]

@@ -1,0 +1,328 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,hyperref,fancyhdr}
+\definecolor{inkblue}{HTML}{12625F}
+
+\renewcommand{\headrulewidth}{0.25pt}
+
+\newcommand{\topic}[1]{{\LARGE\bfseries #1}\par}
+\newcommand{\secname}[1]{\par\smallskip{\large\bfseries #1}\par}
+\newcommand{\src}[2]{\href{#1}{#2}\quad}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\M}{\mathcal M}\newcommand{\F}{\mathcal F}\newcommand{\T}{\mathbb T}
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\den}{\operatorname{den}}
+\newcommand{\PP}{\mathbb P}\newcommand{\E}{\mathbb E}
+
+\raggedbottom
+
+\usepackage{booktabs}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\g}{\gcd}
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{ntc}{HTML}{195955}
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\hypersetup{pdftitle={Simultaneous coalescence of a finite family of residue classes},pdfauthor={Yang-Guang Yang},colorlinks=true,urlcolor=ntc,linkcolor=ntc}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Simultaneous coalescence of a finite family of residue classes},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-172}{PC-NTC-01-172}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Simultaneous coalescence of a finite family of residue classes\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We characterize simultaneous counted coalescence for a finite family of starting points in prescribed congruence classes. A single divisibility test determines existence. Whenever the test holds, the starts can be arbitrarily large and occur in any prescribed order, with a fixed common terminal value.\par\medskip
+
+Take coprime integers $L,m\ge2$ and integers $r_0=0$, $r_j\equiv-mj\bmod L$ for $1\le j<L$. Define
+\[
+ F(x)=(m^{[j\ne0]}x+r_j)/L,\quad j=x\bmod L,\quad
+ d=\gcd((L-1)r_1,r_j-r_1:1\le j<L)_{\perp Lm}.
+\]
+The subscript retains the largest positive divisor coprime to the indicated integer. Paths coalesce when they have the same endpoint at the same time with equal counts of nonzero branches. An offset $c$ is attainable if some $X,X+c$ coalesce. Finite words for such an offset can always be realized by arbitrarily large positive starts.
+
+\secname{Theorem A. Choosing starts in given classes}
+Let $b\ge2$, $T\ge1$ and let $x_i$ be prescribed integers for $0\le i<b$. There are arbitrarily large positive integers $X_i\equiv x_i\bmod T$, in any prescribed strict order, that coalesce if and only if
+\[
+                 \gcd(T,d)\mid x_i-x_0\qquad (0\le i<b).
+\]
+One can keep their common terminal value fixed as all starts tend to infinity. Sections 3 and 4 give quantitative results with prescribed and variable terminal values. No drift or sign hypothesis is used for Theorem A.
+
+\secname{Theorem B. Prescribing the difference}
+Let $L\ge3$, $m^{L-1}<L^L$. Suppose $R=\max_j|r_j|<L$. Then the attainable offsets are exactly $d\Z$, even if the map does not preserve the positive integers. Section 8 also gives a rescaled version with unbounded $R$. For admissible systems, meaning $mj+r_j>1$ for every nonzero $j$, \href{https://arxiv.org/pdf/2611.39424v1\#page=102}{Petojevi\'c and Tamura, Theorem 13.38} then gives almost sure coalescence of a Haar root with every valid translate by countable intersection. Sections 9--10 give other tests for large remainders. We do not settle \href{https://arxiv.org/pdf/2611.39424v1\#page=113}{Problem 14.3} for unrestricted admissible tables.
+
+\topic{1. Branch words and coprime moduli}
+For a word $w$ of $n$ successive residues write $q$ for its number of nonzero letters and $q_{>i}$ for that number after position $i$. Following \href{https://arxiv.org/pdf/2611.39424v1\#page=106}{Petojevi\'c and Tamura, Proposition 13.43}, put
+\[
+ A(w)=\sum_{i=0}^{n-1}L^i m^{q_{>i}}r_{w_i},\qquad L^nF^n(X)=m^qX+A(w).
+\]
+Conversely, divisibility of the right side by $L^n$ forces the word. Modulo $L$ the first digit is specified, since $A(w)\equiv-m^q w_0$. Remove that step and induct. Each word gives one class modulo $L^n$ and
+$A(wv)=m^{q(v)}A(w)+L^{|w|}A(v)$. Modulo $d$, $L^i r_j\equiv r_1$ for $j\ne0$, so $A(w)\equiv r_1\sum_{j<q}m^j$. At equal counts and common endpoint the starting differences must be multiples of $d$. This proves necessity in both theorems. At any equal-count time valid differences stay valid, by the same congruence.
+
+Write $T=T_LT_mH$ by separating the prime powers supported on $L$, those on $m$ and the remaining ones. Congruences modulo one are vacuous. Choose $n_0$ with $T_L\mid L^{n_0}$. For each label take the word of its actual first $n_0$ steps from $x_i$ and append $n_0$ letters so the total count is $n_0$. At all later stages use extensions with common lengths and counts. If $n,q$ are the current length and count, and $A_i$ the constants, we have $m^q x_i+A_i\equiv0\bmod T_L$.
+
+Work next modulo $H$ with $D_i=(A_0-A_i)m^{-q}$. Choose $E>Q\ge1$ with $L^E=m^Q=1\bmod H$. Append to each label a block of length $E$ with first two letters $(1,0)$ and $Q-1$ further nonzero letters. For just one $i>0$ replace the initial pair by $(j,0)$ for $j\ne0$ or by $(0,1)$. Only $D_i$ changes, by
+\[
+               L^nm^{-q-1}(r_1-r_j)\quad\text{or}\quad
+               L^nm^{-q-1}(1-L)r_1 .
+\]
+The unit multiplier is constant over successive blocks. The increments generate exactly the multiples of $g=\gcd(T,d)=\gcd(H,d)$ modulo $H$. Forward repetitions suffice in a finite group. The current and target values lie in that subgroup, so arrange $D_i=x_i-x_0\bmod H$ for every label. Call the resulting constants $B_i$, retaining $n,q$ for the new common parameters.
+
+\topic{2. The multiplier part and a fixed endpoint}
+Take $C\ge1$ such that $L^C\equiv1\bmod H$ and modulo every prime $p\mid m$, strengthening to modulo four at $p=2$. Put $f_p=v_p(L^C-1)$, $e_p=v_p(r_1)$ and choose $k\ge1$ with $k v_p(m)\ge f_p+e_p$ for all such $p$. Append $k-1$ copies of the digit one, then one last such digit at position $u_i=n+k-1+Ch_i$ with $h_0=0$, $h_i\ge0$. Fill the remaining slots with zeros to a common length. With $M=m^{q+k}$ the new constants satisfy
+\[
+       A_0-A_i=m^k(B_0-B_i)+L^{n+k-1}r_1(1-L^{Ch_i}).                    \tag{1}
+\]
+Require this to be $M(x_i-x_0)\bmod MT_m$. For $p\mid m$ put $N_p=v_p(MT_m)$. After removing the factor of valuation $e_p$, the target for $(L^C)^{h_i}$ is congruent to one modulo $p^{f_p}$ and is specified modulo $p^{N_p-e_p}$. The binomial valuation identity
+\[
+                 v_p((L^C)^h-1)=f_p+v_p(h)\qquad(h\ge1)
+\]
+gives order $p^{N_p-e_p-f_p}$, the size of the required subgroup. The periods are pairwise coprime, so apply the Chinese remainder theorem. This preserves the congruence modulo $H$.
+
+Set $N_0=1+\max_i u_i$ and write $A_i=B_i'+r_1L^{u_i}$. All $A_i+Mx_i$ agree modulo $MT$ and vanish modulo $T_L$. Since $\gcd(L^{N_0},MT)=T_L$, choose arbitrarily large $Z$ satisfying
+\[
+      Z\equiv0\bmod L^{N_0},\qquad Z\equiv A_0+Mx_0\bmod MT .
+\]
+Fix such a $Z$ above $\max_i(|B_i'|+|r_1|L^{u_i})$. Take $P\ge1$ with $\lambda=L^{CP}\equiv1\bmod HMT_m$. For $0\le t_i\le s$ put
+\[
+             X_i=(Z\lambda^s-B_i'-r_1 L^{u_i}\lambda^{t_i})/M .
+\]
+These are integers in the required classes, since $T_L\mid L^{u_i}$ and all other congruences are preserved by $\lambda$. Move the last digit one to $u_i+CPt_i$ and pad to common length $N_0+CPs$. Section 1 gives common endpoint $Z/L^{N_0}$. The choice of $Z$ ensures all starts tend to positive infinity with $s$. Let the minimum $t_i$ and successive gaps in their chosen order tend to infinity. The sign of $r_1$ determines whether the order is preserved or reversed, allowing any strict order. This proves Theorem A.
+
+\topic{3. Prescribing the terminal integer}
+Choose $C_0\ge1$ with $L^{C_0}\equiv1$ modulo every prime dividing $m$ and modulo four if $m$ is even. Put
+\[
+ y_*=\frac{r_1}{L-m},\qquad b_p=v_p(r_1)+v_p(L^{C_0}-1),\qquad
+ \mathcal B=\{y\in\Z[1/L]: y\equiv y_*\bmod p^{b_p}\ (p\mid m)\}.
+\]
+All congruences use the local integers at $p\mid m$. For $h\mid H$ let $\Gamma_h$ be the group of permutations modulo $h$ generated by the affine maps
+$f_0(x)=x/L$ and $f_j(x)=(mx+r_j)/L$ for $j\ne0$.
+
+\secname{Theorem A$'$.}
+For any positive integer $Y\in\mathcal B$, common arrival at $Y$ with equal counts, allowing earlier coalescence, is possible precisely under the condition of Theorem A and the additional condition that $x_0,Y$ lie in the same orbit of $\Gamma_g$. Put
+\[
+ t_0=\lceil\log_L(2m+1)\rceil,\quad h=C_0m,\quad T_*=t_0+h-1,
+ \qquad \lambda^{-T_*}+\lambda^{-h}=1,\quad\lambda>1 .
+\]
+In any prescribed strict order the number of such tuples in $[1,X]^b$ satisfies
+\[
+             \mathcal N_Y(X)\gg X^{b\log_L\lambda}(\log X)^{-2(b-1)}.      \tag{2}
+\]
+
+Necessity follows by actual iteration. In $\Gamma_H$, the permutations $f_j f_1^{-1}$ for $j\ne0$ and $(f_0 f_1)(f_1 f_0)^{-1}$ translate by $(r_j-r_1)/L$ and $(1-L)r_1/L^2$. Thus all translations by multiples of $g$ occur. The orbit condition lifts from $g$ to $H$. Inverses are positive powers and a shortest path between orbit points has length at most $H-1$.
+
+Take the ordered starts from Section 2 with a common prefix length $K'$ and count $Q'$, meaning the different prefixes have these same two parameters. The common endpoint modulo $H$ lies in the required orbit. Extend all prefixes by sufficiently many copies of one to put the endpoint in $\mathcal B$, since $f_1(x)-y_*=(m/L)(x-y_*)$. This prescribed extension is possible by adding $L^{K'}(T/T_L)z$ to every initial point. The endpoint changes by $m^{Q'}(T/T_L)z$ with unit coefficient modulo $L$. The extension preserves the orbit modulo $H$. Call the new starts $U_i$, the terminal integer $U$ and the prefix parameters $K,Q$.
+
+\secname{Free inverse steps}
+From an integer $y\in\mathcal B$ go backwards by $t=1+C_0u$ positions, a digit one followed in forward order by zeros. The new point $z=(L^t y-r_1)/m$ belongs to $\mathcal B$ and is integral precisely when
+\[
+              (L^{C_0})^u y\equiv y_*\bmod p^{b_p+v_p(m)}
+                                      \qquad(p\mid m).
+\]
+This follows from $Ly_*=my_*+r_1$. Cancel the common valuation $v_p(r_1)$ and apply the order argument of Section 2. There is exactly one class of $u$ modulo $m$. Thus all allowed $t\ge t_0$ have the form $\tau(y)+kh$, $k\ge0$, with $t_0\le\tau(y)\le T_*$. For $y\ge|r_1|$ these steps satisfy $2y\le z\le L^t y$. First take a fixed sufficiently long inverse step from $Y$ to $Y_0>|r_1|$. Choose $Y_0$ nonperiodic. Indeed if $Y$ is nonperiodic then no preimage can be periodic. Otherwise take $Y_0$ larger than every point of its cycle. The inverse choices are unbounded since $Y>0$.
+
+\secname{Bounded correction}
+Choose a multiple $C$ of $C_0$ with $L^C=1\bmod H$. Take $D\ge1$ large enough that $m^QT_m\mid m^D$ and $Dv_p(m)\ge v_p(r_1)+v_p(L^C-1)$ for all $p\mid m$. Every sufficiently large integer $y\in\mathcal B$ in the orbit of $U$ modulo $H$ is reachable in bounded length from some integer $z_0\equiv U\bmod Hm^D$.
+
+Indeed trace $D$ more free inverse steps back from $y$, using the smallest allowed lengths, giving in forward order a bounded word $W$. The formal affine map $W$ sends any input in $\Z[1/L]$ to $y$ modulo $m^D$ by its slope. Modulo $H$ take a word from $U$ to $W^{-1}(y)$. After each letter append sufficiently many ones, a multiple of the order of $f_1$ modulo $H$, so each resulting block maps $\Z[1/L]$ into $\mathcal B$. Each block of $W$ preserves $\mathcal B$ by the congruences defining $C_0$. The concatenated formal orbit $x'_0=U,\ldots,x'_j$ at block boundaries therefore stays in $\mathcal B$ and ends at $x'_j\equiv y\bmod Hm^D$.
+
+Start backwards at $z_j=y$. For a block of length $t$, count $q$ and constant $A$ satisfying $L^t x'_i=m^q x'_{i-1}+A$, append $Cv$ zeros. Choose $0\le v<m^{D+q}$ with
+\[
+ (L^C)^v z_i\equiv x'_i\bmod m^{D+q},\qquad z_{i-1}=(L^{t+Cv}z_i-A)/m^q.
+\]
+Indeed $z_i\equiv x'_i\bmod Hm^D$ implies the required unit ratio is one modulo $p^{v_p(L^C-1)}$ after cancellation at each $p\mid m$. Section 2 gives the simultaneous exponent. The new $z_{i-1}$ is integral and congruent to $x'_{i-1}$ modulo $Hm^D$. Section 1 makes the resulting blocks actual branch words. There are finitely many correction maps, all of positive slope, so $z_0$ is positive for large $y$ and $z_0\asymp y$.
+
+\secname{Counting the branches}
+Give the inverse choice $k$ cost $T_*+kh$, an upper bound on its actual length. Encode it by $k$ letters of cost $h$ followed by a terminal letter of cost $T_*$. Use independent letters with probabilities $\lambda^{-h},\lambda^{-T_*}$. Stop upon first reaching total cost $N$, then append one terminal letter. This gives a prefix-free set of complete strings, of total costs between $N$ and $N+2T_*$. Before appending the terminal letter the stopping probabilities sum to one and each is at most $\lambda^{-N}$. Thus there are at least $\lambda^N$ strings.
+
+Every free inverse step stays in the required orbit modulo $H$. The resulting integers tend uniformly to infinity with $N$. Indeed each step at least doubles, and a bounded number of steps with unbounded cost contains a length tending to infinity. The upper bound is $O(L^N)$. Apply the bounded correction to each string and group the resulting $z_0$ by the total length and count of their paths to $Y$. There are $O(N^2)$ groups. Within a group distinct strings give distinct $z_0$. In fact the forward word is uniquely determined by the start and length. Read it backwards, stripping the fixed terminal block if used. Each run of zeros followed backwards by a one recovers $t$, and hence the choice $k$ from the current integer $y$. The stopping rule recovers the end of the free string unambiguously, independently of the correction.
+
+For each group select $b$ members with repetition and assign their sorted values $Z_i$ in the prescribed order. Take starts $U_i+L^K(Z_i-U)/m^Q$. The congruence modulo $Hm^D$ preserves each prefix and class modulo $T$. The ordering of the $U_i$ makes the resulting order strict even with repetitions. The starts are positive and at most $C'L^N$ for large $N$. Each group of size $s$ gives at least $s^b/b!$ tuples. There is no duplication across groups. The same $z_0$ would visit the nonperiodic $Y_0$ at both specified times before the fixed terminal block, forcing equal lengths and hence equal counts. Summing by the power mean inequality gives $\gg\lambda^{bN}/N^{2(b-1)}$ tuples. Taking the largest $N$ with $C'L^N\le X$ proves (2).
+
+\topic{4. Allowing the terminal value to vary}
+Under the hypotheses of Theorem A and $m^{L-1}<L^L$, let $\mathcal N(X)$ count ordered tuples in $[1,X]^b$ satisfying the given classes and prescribed strict order, with any common endpoint. Then
+\[
+ \mathcal N(X)\gg X^\eta(\log X)^{-(b-1)/2},\quad
+ \eta=b\log_L(1+(L-1)m^{-(1-1/b)})>1.
+\]
+In fact concavity of the logarithm gives $\eta\ge b-(b-1)(1-1/L)\log_L m>1$.
+
+Use an ordered tuple $U_i$ supplied by Section 2 with common length $K$ and count $Q$, extending after coalescence until $T_L\mid L^K$ and $TL^K>\max|U_i-U_j|$. Set
+\[
+       p=\frac{L-1}{m^{1-1/b}+L-1},\qquad |q-np|\le\sqrt n,\qquad
+                            p<\beta<\log_m L.
+\]
+For a uniform word of length $n$ with $q$ nonzero letters, let $V_j$ count such letters among the last $j$. The elementary symmetric mean inequality for $q$ copies of $e^t$ and $n-q$ ones gives
+$\E e^{tV_j}\le(1+(q/n)(e^t-1))^j$. For small fixed positive $t$ this implies $\Pr(V_j>\beta j)\le\rho^j$ for some $\rho<1$ uniformly at large $n$. Choosing fixed $J$ with $\sum_{j>J}\rho^j<1/2$, at least $W_q=\frac12\binom nq(L-1)^q$ words satisfy the bound for all $j>J$. The formula for $A$ then gives $|A|\le C L^n$ by summing backwards with ratio $m^\beta/L<1$.
+
+Group these words by $A\bmod Tm^{Q+q}$. Choose $b$ with repetition within a group, assigning their constants $A_i$ in decreasing order to the labels in increasing order of the required starts. There are at least $W_q^b/(b!(Tm^{Q+q})^{b-1})$ choices by the power mean inequality. Define
+\[
+ \Delta_i=U_i-U_0+L^K(A_0-A_i)/m^{Q+q}.
+\]
+Choose $X_0\equiv x_0\bmod T$ realizing its prefix followed by word zero, where word zero means the word assigned to label $0$. These requirements agree modulo $T_L$. Then $X_i=X_0+\Delta_i$ has the required class. The expanded constants give identical formal endpoints, so Section 1 verifies every word. Order is strict because a nonzero difference in the second term has size at least $TL^K$. Choose the least eligible $X_0$ making all starts positive. The period and all differences are $O(L^n)$, so the tuple lies in $[1,C'L^n]^b$. Distinct assigned words or $q$ give different tuples since the length is fixed. By Stirling's formula, uniformly in the window for $q$,
+\[
+            \binom nq((L-1)m^{-(1-1/b)})^q\asymp L^{n\eta/b}/\sqrt n .
+\]
+Summing over $\asymp\sqrt n$ choices of $q$ and taking the largest available $n$ proves the claim.
+
+\topic{5. Exact offsets for small signed representatives}
+For Theorem B assume $R<L$. Write $P=\{r_j:1\le j<L\}$. From a tie of positive distance $c$ with $L\nmid c$ choose one endpoint divisible by $L$. At gap one the endpoints in increasing count order are $x,mx+D$ with $D=F(c)$ or $F(-c)$. At gap one any nonzero digit $j$ on the lower path gives the following choices.
+\begin{itemize}
+\item If $D=r_j$, the next step merges. If $L\mid D-r_j$ more generally, the next step returns to a tie at signed difference $(D-r_j)/L$.
+\item If $L\nmid D-r_j$, both digits are nonzero and the new offset is $F(D-r_j)$.
+\end{itemize}
+These identities follow by substitution. At any stage each choice is possible because adding $L^n z$ to the start changes the lower endpoint by a unit times $z$. If $L\mid D$, two zero digits divide $D$ by $L$ without changing the gap.
+
+\secname{Descent including vanishing images}
+Suppose $c>R(L+1)/(L^2-m)$. For $L\mid c$ use joint zero digits. Otherwise, if one of the two values $F(\pm c)$ is nonzero, use it as $D$, remove powers of $L$ at gap one and return to a tie. The new absolute distance is at most
+\[
+                       (mc+(L+1)R)/L^2<c.
+\]
+If both values vanish, $mc\le R<L$, so $m<L$. For $c\ge3$ choose any pair of nonzero digits a distance $c$ apart modulo $L$. The absolute output difference is at most $(mc+2R)/L<3$. For $c=2$ we have $2m<L$, hence $L\ge5$. The pair $-1,1$ gives a distance at most one unless $F(1)=1$ and $F(-1)=-1$. In that exception use $1,3$, since $0\le F(3)\le2$. This covers $c\ge2$. Distance one is considered separately even when the cutoff is smaller than one.
+
+Negative drift implies $m<2L$ for $L\ge3$. For $L\ge4$ the cutoff is below two by $L^2-1<2(L^2-2L)$. At $L=3$ only $m=5$ can give cutoff two. Since all reductions preserve validity, it remains to treat $d=1,c=1$ and this small exception.
+
+\topic{6. Contraction without a positivity assumption}
+Let $m=L-a<L$. Suppose $d=1$ yet one is unattainable. First $F(1)\in\{0,1\}$ and $F(-1)\in\{0,-1\}$. If exactly one vanishes, reflect the map by $x\mapsto-x$ if needed to have $F(1)=0$, $F(-1)=-1$. If $-1\in P$ we merge through $D=-1$. Otherwise $L-1\in P$. From $D=0$ select this correction to get $F(1-L)=-m=r_1\in P$, again giving merger.
+
+For $1\le j<L$ put $\delta_j=F(j)-j$. The increments of $F$ between consecutive indices here belong to $\{-1,0,1,2\}$ since $|F(j)-mj/L|<1$. Zero would give an immediate merger. If no increment equals two, all $\delta_j$ have the same parity. When both values $F(\pm1)$ vanish, $\delta_1=-1$ and $\delta_{L-1}=1-a$. When neither vanishes, $\delta_1=0$ and $\delta_{L-1}=-a$. In both cases parity forces $a$ even. Thus $m,L$ are odd and all $r_j=L\delta_j+aj$ have the same parity, giving $2\mid d$, impossible.
+
+There is consequently a step from distance one to distance two using two nonzero branches. If both $F(\pm1)$ vanish, that distance merges at $-1,1$, a contradiction. Hence $F(1)=1$ and $F(-1)=-1$. There can be no equal outputs two indices apart among $1,\ldots,L-1$. No two successive increments are $-1$ since a two-index difference is greater than $-2$. It follows that the outputs strictly increase along each parity of index.
+
+A negative increment is necessary because $F(L-1)=m-1<L-1$. Before the first negative increment there can be no increment two, since $F(j)\le j$. If the first negative were preceded by a positive unit increment, two outputs two indices apart would agree. Thus $F(2)=0$ and $2m<L$. The same argument on the reflected map gives $F(L-2)=m$. By strict increase on each parity and the ceiling bound, $F(2i-1)=i$. Then $F(2i)=i-1$ by the same upper bound, exclusion of adjacent equality and increase from $F(2)=0$. The last increment is negative, so $L=2m+1$ and
+\[
+                       P=\{\pm(m+1),\ldots,\pm2m\}.
+\]
+Indeed for $L=2k+1$ the last even value is $k-1=m-1$. Starting at the reachable distance two, rise to $D=F(2)=0$. Choose corrections $-(2m-1)$ and $-(m+2)$ successively. This gives
+\[
+                 0\longmapsto F(2m-1)=m\longmapsto F(2m+2)=m+1\in P .
+\]
+The next fall merges. This exhausts the contracting case.
+
+\topic{7. Expansion and sign patterns}
+Suppose $m=L+a>L$. A positive sign at $1\le t<L$ means $t\in P$, and a negative sign means $t-L\in P$. Suppose $d=1$ but distance one is unattainable. A negative sign at $t$ followed by a positive one at $t+a<L$ would give two corrections differing by $m$. Their indices would be adjacent modulo $L$ and hence adjacent in $1,\ldots,L-1$, in the order giving equal outputs. Thus within each class modulo $a$ all positive signs precede all negative signs.
+
+Put $\delta_j=F(j)-j$ for $1\le j<L$. We have $|\delta_j-aj/L|<1$. The increments of $\delta$ are in $\{0,1,2\}$ since $-1$ would give adjacent merger and $0<a<L$. For $a=1$ all $\delta_j$ are zero or one. In the constant cases respectively $F(-1)=-2\in P$ or $F(1)=2\in P$. In the mixed case $F(1)=1=r_{L-1}$, again impossible.
+
+\secname{A unit increment}
+For now suppose $a\ge2$ and $L>\max(a^2,a(2a-3))$. If any increment is one, then for each $1\le c<a$ some $c$ consecutive edges have total increment one. To see this, a window of at most $2c-1$ edges has total increment less than $(2c-1)a/L+2<3$. If no other positive increment is within distance $c-1$ of the chosen edge, use any length-$c$ window containing it. Otherwise the neighbor must also be a unit increment, and no third positive edge can lie within $c-1$ of either, by the same window bound. Use $c$ edges ending at the left one or starting at the right one. At least one extension fits since there are $L-2\ge3c$ edges. This proves the claim also for $c=1$.
+
+A joint nonzero step now takes distance $c$ to $c+1$. All $1,\ldots,a$ are reachable from one. For these distances
+\[
+           F(c)=c+\delta_c,\qquad -F(-c)=c+a-\delta_{L-c}
+\]
+are strictly increasing and lie in $\{c,c+1\}$. Neither $F(c)$ nor $F(-c)$ may be in $P$. Thus at most one of $1,\ldots,a$ has a positive sign, and at most one of $L-a,\ldots,L-1$ has a negative sign. The sign ordering implies there is at most one class with a positive sign and at most one with a negative sign. Hence $a=2$ and each class has a constant sign, opposite to the other. Then $L,m$ are odd and all corrections have the same parity, giving $2\mid d$.
+
+\secname{All increments even}
+If $a$ is even, constancy of $\delta_j\bmod2$ and $r_j=L\delta_j-aj$ already give $2\mid d$. Otherwise $a\ge3$ and $\delta_{L-1}\ge a-1>\delta_1$, so some increment is two. For $c\le2a-3$, any $c$-edge window covering that increment has total increment two, since the increase is less than three. Hence every odd $c\le2a-3$ is reachable from one. In this range $\delta_c$ and $a-\delta_{L-c}$ belong to $\{0,1\}$, each of constant parity and therefore constant. The values $F(c)$ and $-F(-c)$ each run through $a-1$ integers with spacing two in $[1,2a-2]$. As $a$ is odd each list meets $a-1$ distinct classes modulo $a$. The first forces negative signs at the indicated positions, the second positive signs at $L+F(-c)$. The class sets intersect, giving a negative sign no later than $2a-2$ and a positive one no earlier than $L-2a+2$ in the same class. This contradicts the order since $L>a(2a-3)>4a-4$.
+
+\secname{Checking the parameter range}
+For $a\ge4$ and $3\le L\le2a^2$, the inequality $\log(1+x)>2x/(2+x)$ for $x>0$ gives
+\[
+ (L-1)\log(1+a/L)-\log L>g(L)=\frac{(L-1)a}{L+a/2}-\log L .
+\]
+The derivative of $g$ has the sign of $-L^2+a^2L/2-a^2/4$, positive at three and changing sign only once thereafter. Both endpoint values are positive. Indeed $g(3)=4a/(6+a)-\log3$ and $g(2a^2)=a-(a+2)/(4a+1)-\log(2a^2)$ increase for $a\ge4$ and are positive at four, using $\log2<.7$ and $\log3<1.1$. This contradicts negative drift. For $a=3$ the same argument works on $[3,9]$, with $g(9)=16/7-2\log3>0$. For $a=2,L\le4$ only $L=3$ survives coprimality.
+
+For $(L,m)=(3,5)$ the mixed tables $P=\{-1,1\},\{-2,2\}$ have respectively $d=2,4$ and cutoff $1,2$. There is no valid positive distance within the cutoff. For $P=\{1,2\}$ use $F(1)=2$ at distance one. From distance two rise to $D=4$, then fall using correction one to reach distance one. For $P=\{-2,-1\}$ use $F(-1)=-2$ at distance one. From distance two rise to $D=3$, divide by three at gap one, then fall with correction $-2$ to distance one. This completes Theorem B.
+
+\topic{8. Scaling and independent tests}
+Retain $L\ge3$ throughout this section. For $v\ne0$ coprime to $L$, form a table $r$ from $\hat r$ by $r_{vj\bmod L}=v\hat r_j$. The obstruction satisfies $d=|v|_{\perp m}\hat d$ since multiplication permutes the nonzero digits and the gcd is independent of its reference index. The identity $F_r(vx)=vF_{\hat r}(x)$ preserves branch types. If every valid offset for $\hat r$ is attainable, the same is true for $r$, including when $v$ shares factors with $m$. Indeed starting at valid difference $c$, take $n$ joint nonzero steps. At least $L-2$ choices are available each time. The resulting difference $u$ satisfies $L^n u\equiv m^n c\bmod |v|$. For sufficiently large $n$ we have $v\mid u$, and $\hat d\mid u/v$ since $\hat d$ is coprime to $m$ and $d\mid u$. The scaled merger word for $u/v$ can now be appended by the free-tail property. This extends the small-table result to any table with $R<L\gcd(P)$, writing $\gcd(P)$ for the positive gcd of all the nonzero corrections. This gcd is a unit modulo $L$ because $r_1$ is. Compare \href{https://arxiv.org/pdf/2611.39424v1\#page=104}{Petojevi\'c and Tamura, Corollary 13.40}, which gives the rescaled canonical case.
+
+\secname{Finite checks}
+For $a=2,3$ and $3\le L\le2a^2$ filter by coprimality and negative drift with $m=L+a$. The two files named \texttt{bands} independently check all valid positive differences up to the cutoff, across the following signed tables.
+\[
+\begin{array}{rrrrr}
+ L&m&\text{Tables}&\text{Differences}&\text{Maximum shortest length}\\\hline
+ 3&5&4&4&4\\
+ 5&7&16&13&2\\
+ 7&9&64&58&2\\
+ 13&16&4096&3840&3\\
+ 14&17&8192&7680&2\\
+ 16&19&32768&30720&3\\
+ 17&20&65536&61440&2
+\end{array}
+\]
+The Python program does breadth-first search on the count gap and affine offset, then reconstructs ordinary integer starts and replays the two paths. The JavaScript program tests short reductions. The separate \texttt{shorttables.py} checks all small signed tables through modulus 14 under negative drift, without a positivity filter. It works directly on integers, tests the zero-image descent separately and replays the alternating construction of Section 6. The proofs above do not use these sample ranges.
+
+\topic{9. A criterion allowing large differences}
+Continue with negative drift and $L\ge3$, dropping $R<L$. Suppose
+\[
+         g\{1,\ldots,L-1\}\subseteq P-P,\qquad g>0,\qquad G=g_{\perp m}.
+\]
+Then every valid offset is attainable if $m>L$, or if $m<L$ and $G=d$. Indeed $\gcd(g,L)=1$ since $P-P$ contains no nonzero multiple of $L$. Also $d\mid G$.
+
+From a tie of signed difference $u$ every integer $v$ satisfying
+\[
+                   Lv\equiv mu\bmod g,\qquad |v-(m/L)u|<g
+\]
+is attainable in one joint nonzero step. The integer $Lv-mu$ is an allowed difference $r_j-r_i$, including zero. The residue relation automatically gives $j-i\equiv u\bmod L$. When $\alpha=m/L<1$ and $G=d$, iterating such steps eventually gives a multiple of $g$, since $L^n u_n\equiv m^n c\bmod g$. From distance $gz$ use $g\lfloor\alpha z\rfloor$ repeatedly to reach zero.
+
+When $1<\alpha<2$ start at positive $c$ and first remove any powers of $L$ by joint zero steps. Retain $c$ for the resulting distance. Since $\alpha c$ is nonintegral, two consecutive lattice points of the required class straddle it. Choose real $0<A<B$ strictly between them. The next admissible open intervals of radius $g$ overlap for neighboring lattice points since their centers have spacing $\alpha g<2g$. Their new lattice class is common. At each end the nearest lattice point on the outer side of the scaled endpoint is included, counting equality as inclusion. Inductively the reachable lattice points bracket the scaled interval and include every
+\[
+          v\in[\alpha^{n-1}A,\alpha^{n-1}B],\qquad
+                      v\equiv(mL^{-1})^n c\bmod g.
+\]
+Take large $n$ divisible by the order of $mL^{-1}$ modulo $G$, using order one for modulus one. The class stabilizes at $r\equiv c\bmod G$, $r\equiv0\bmod(g/G)$. Since $d\mid G$, Theorem A gives a positive attainable difference $z\equiv r\bmod g$. For $h$ divisible by the order of $L$ modulo $g$, $zL^h$ is in the same class. The number $\log_L\alpha$ is irrational by coprimality. Density of an irrational rotation gives arbitrarily large such $n,h$ with
+\[
+             \log_L(A/z)<h-(n-1)\log_L\alpha<\log_L(B/z).
+\]
+Indeed reduce $(n-1)\log_L\alpha$ modulo the required period of $h$ along the allowed arithmetic progression for $n$. Reach $zL^h$, divide down by joint zero steps and append a word for $z$.
+
+\topic{10. Rational self-affine tiles}
+Choose $1\le s\le k$ with $M=m^s<N=L^k$. Let $E$ consist of the constants $A(w)$ of length $k$ and count $s$. If a complete set $D$ of representatives modulo $N$ satisfies
+\[
+            D-D\subseteq E-E,\qquad \gcd(D-D)_{\perp M}=d,
+\]
+then every valid offset is attainable.
+
+Translate $D$ to contain zero and put $\beta=N/M$. By B\'ezout's identity $\Z[\beta]=\Z[1/M]$. The ideal generated by $\beta$ in this ring has quotient $\Z/N\Z$, so $D$ is a standard digit set for $\beta$. The smallest additive group containing $D-D$ and stable under multiplication by $\beta$ is $\Gamma=d\Z[1/M]$. By \href{https://arxiv.org/pdf/1203.0758\#page=5}{Steiner and Thuswaldner, Theorems 1 and 2}, there is a compact set $K$ with nonempty interior in $\mathbb R\times\prod_{p\mid M}\Q_p$ whose translates by the diagonal image of $\Gamma$ tile with multiplicity one almost everywhere, and
+\[
+                   \beta^n K=K+D_n,\qquad D_n=\sum_{j=0}^{n-1}\beta^j D .
+\]
+For $\gamma\in\Gamma$, $\beta^{-n}\gamma$ tends to zero in every component. Thus for large $n$ the interiors of $K$ and $K+\beta^{-n}\gamma$ overlap. On dilating, some pair of pieces in the two finite unions $K+D_n$ and $K+D_n+\gamma$ must overlap in positive measure. Multiplicity one forces identical translations. Hence $\gamma\in D_n-D_n$.
+
+For valid $c$ write $-Mc=\sum_{i<n}\beta^i\Delta_i$ with $\Delta_i\in D-D$. Set $c_0=c$, $c_{i+1}=(Mc_i+\Delta_i)/N$. Then $-Mc_i=\sum_{j=i}^{n-1}\beta^{j-i}\Delta_j$. Inductively each $c_i$ is integral since $N\Z[1/M]\cap\Z=N\Z$. Write $\Delta_i=A(v)-A(w)$ with the specified length and count. If the first path uses $w$, the divisibility condition forces the second path to use $v$, with new difference $c_{i+1}$. Concatenate by the unit free-tail coefficient. The final difference is zero.
+
+\secname{Examples}
+For $L\ge9$, put $k=\lceil\sqrt{L-1}\rceil$ and
+\[
+ S=[0,k-1]\cup\{k,2k,\ldots,\lfloor(L-1)/k\rfloor k\}\cup\{L-1\},
+\]
+using integer intervals. Every $1\le t<L$ is the next listed multiple or endpoint at least $t$, minus an element of $[0,k-1]$. Since $|S|\le2\sqrt{L-1}+2<L$, translate by a positive integer so no residue is zero. Prescribe these corrections at their unique indices and fill other positions arbitrarily. Section 9 applies with $g=1$.
+
+For $L=2a\ge6$, $m<L$, $H=a+qL$, $q\ge1$, take
+\[
+ D=[0,a-1]\cup[H,H+a-1],\qquad P=(D\setminus\{1\})-1+L.
+\]
+The set $D$ represents every class. Removing one leaves both endpoints of the first interval, so differences across intervals still fill $[H-a+1,H+a-1]$. The second interval gives all within-interval differences. Hence $P-P=D-D$ and the tile test applies for $k=s=1$.
+
+For $L=4,m=5$, take $P=\lambda\{2,3,5\}$ for positive odd $\lambda$, ordered by the prescribed congruences. At $\lambda=1$, enumerating words with $k=4,s=3$ gives 108 constants with 1665 differences covering $[-255,255]$, as checked by \texttt{bands.py}. For any such $\lambda$ the constants scale by $\lambda$ since the digits are relabeled. Take $D=\lambda[0,255]$. Here $d=\lambda_{\perp 5}$.
+
+\secname{A count of distinct offsets}
+For any compatible pair of classes modulo $T$ in Theorem A, under negative drift there are $\gg X/\sqrt{\log X}$ attainable positive differences at most $X$ in the prescribed difference class. Use Section 4 with $q=\lfloor(1-1/L)n\rfloor$ and $\beta$ strictly between $1-1/L$ and $\log_m L$. At least half the words satisfy $|A|\le CL^n$. Distinct words have distinct constants by Section 1. A largest congruence class therefore contains $\gg L^n/(m^q\sqrt n)$ distinct constants. Pairing one extreme with each of the others gives distinct differences in the desired order of size $O(L^n/m^q)$. This scale grows exponentially with bounded ratios between consecutive terms, giving the assertion for all large $X$. Reversing the order treats negative differences.
+
+\topic{11. Scope and sources}
+\href{https://arxiv.org/abs/2611.39424v1}{Petojevi\'c and Tamura} provide the index, finite test, word expansion, rescaled canonical case and almost-sure criterion. In particular their Theorem 13.46 uses a nonzero shift coalescing almost surely. A single finite word gives positive probability. Existence of some attainable integer in each compatible congruence class does not fix the same integer at all moduli.
+
+For the binary shortcut map \href{https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf}{Kenneth M. Monks} proves sufficiency of arithmetic progressions for orbit intersection. See also \href{https://www.mathematicalgemstones.com/maria/papers/mmmm.pdf\#page=7}{Monks et al., Theorem 4.1} on backward paths into prescribed classes. Our starts can vary inside the classes and must agree at one time with equal counts. \href{https://hexagonmath.org/pdf/2612.04227v1}{David H. Millner, Theorem 1} treats protected mergers of many positive starts for the two binary signs, with all nonempty prefixes above their own starts. We impose no such prefix constraint. The tiling input in Section 10 is from \href{https://doi.org/10.1090/S0002-9947-2015-06264-3}{Steiner and Thuswaldner}, using the linked author preprint for the theorem statements.
+\end{document}

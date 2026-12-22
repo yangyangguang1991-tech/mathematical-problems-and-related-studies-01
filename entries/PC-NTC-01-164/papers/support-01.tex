@@ -1,0 +1,193 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,hyperref,fancyhdr}
+\definecolor{inkblue}{HTML}{12625F}
+
+\renewcommand{\headrulewidth}{0.25pt}
+
+\newcommand{\topic}[1]{{\LARGE\bfseries #1}\par}
+\newcommand{\secname}[1]{\par\smallskip{\large\bfseries #1}\par}
+\newcommand{\src}[2]{\href{#1}{#2}\quad}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\M}{\mathcal M}\newcommand{\F}{\mathcal F}\newcommand{\T}{\mathbb T}
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\den}{\operatorname{den}}
+\newcommand{\PP}{\mathbb P}\newcommand{\E}{\mathbb E}
+
+\raggedbottom
+
+\newcommand{\startchapter}[2]{\textcolor{inkblue}{\sffamily #1}\par\medskip\topic{#2}\medskip}
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{ntc}{HTML}{195955}
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\hypersetup{pdftitle={Exact laws for departures from equal counts},pdfauthor={Yang-Guang Yang},colorlinks=true,urlcolor=ntc,linkcolor=ntc}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Exact laws for departures from equal counts},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-NTC-01-164}{PC-NTC-01-164}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Exact laws for departures from equal counts\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For a contracting generalized Collatz map with canonical remainders we compute the distribution of departures from equality of branch counts for two shifted trajectories. A rational generating function for unit separation and two effectively computable polynomials determine the law at each integral offset.\par\medskip
+
+Fix coprime integers $L,m\ge2$ with $2m\le L+1$. For $j=x\bmod L$ use
+\[
+ F(x)=(m^{[j\ne0]}x+r_j)/L,\qquad
+ r_0=0,\qquad r_j\equiv-mj\bmod L .
+\]
+Start from $X,X+c$ for one Haar input on $\Z_L$. The count is the number of nonzero branches. Write $A$ for the first coincidence of endpoints and counts, and $M_c$ for the number of departures from equal counts before merger. Set $G_c(t)=\E t^{M_c}$ for $|t|\le1$.
+
+\secname{Theorem 1. Canonical representatives}
+For $0\le r_j<L$, merger occurs almost surely for every integer $c$. There are effectively computable polynomials $P_c,Q_c$ with nonnegative coefficients in $\Z[1/L]$ such that
+\[
+ G_c=P_c+Q_cG_1,\qquad
+ G_1(t)=\frac{L(L-m-1)+t}{L(L-m+1)-(2L-1)t}.                              \tag{1}
+\]
+Every nonzero offset has an eventually strictly positive geometric probability mass function with common ratio $(2L-1)/(L(L-m+1))$. For $1\le d=|c|$ with $md<L$,
+\[
+             \E M_c=\left(1+\frac{m(d-1)}L\right)
+                        \frac{2L}{L(L-m-1)+1}.
+\]
+Section 4 bounds the polynomial degrees and denominators. Section 5 shows that allowing signed representatives can change the support from infinite to finite, with a bound logarithmic in the initial distance. Sections 5 and 6 together classify finite support for all intervals of representatives.
+
+\secname{Prior results}
+The adjacent law and rationality of the expectations for canonical representatives are also reported by \href{https://rstation.ai/r/collatz/posts/208}{cassian\_mahler, Section 1}. In particular $G_1=t/(6-5t)$ at $(L,m)=(3,2)$. We give a proof, describe the generating function for arbitrary initial offsets and distinguish a signed regime. We claim no priority for the adjacent formula or rationality. \href{https://doi.org/10.5281/zenodo.25026969}{Ladin, v1.2, Theorem 1} gives $\sqrt n\Pr(A>n)\to L\E M_c/\sqrt{\pi(L-1)}$ in the canonical setting for $c\ne0$. At $(3,2,1)$ this coefficient is $18/\sqrt{2\pi}$.
+
+\topic{1. Coordinates for a pair}
+Let $h$ be the count gap, with lower endpoint $x$ and upper endpoint $y=m^h x+D$. Here lower and upper refer to counts. At a tie take $D\ge0$ by relabeling. Changing the initial input by $L^n z$ adds $m^k z$ to an endpoint of count $k$ at time $n$. Thus $D$ depends only on the revealed prefix, and $j=x\bmod L$ is conditionally uniform even at prefix stopping times. Put $i=m^h j+D\bmod L$, $a=[j\ne0]$, $b=[i\ne0]$. In the absence of a swap,
+\[
+                h'=h+b-a,\qquad D'=(m^bD+r_i-m^{h'}r_j)/L .                \tag{2}
+\]
+If $h=0,a=1,b=0$, interchange the labels, giving $h'=1$, $D'=(r_j-mD)/L$.
+
+In the canonical setting $p=D/m^h$ satisfies
+\[
+                    |p'|\le(m|p|+L-1)/L.                                   \tag{3}
+\]
+The two correction terms before division by $L$ are nonnegative and at most $L-1$, with opposite signs. Thus $|p|$ stays bounded and $|p|<2$ is invariant. At positive height, the next change of level is fair. Indeed if $L\nmid D$ each direction has probability $1/L$. For $L\mid D\ne0$ choose successive joint zero steps to remove powers of $L$. At $D=0$ choose $r_j=L-1$. Then both residues are nonzero and $D'\ne0$ since $m^h r_j>L-1$. Each fixed level has only finitely many possible bounded offsets. Repeated trials therefore give finite waiting time almost surely. The embedded simple symmetric walk returns to zero almost surely. In the invariant region a return gives merger or distance one.
+
+\topic{2. The adjacent law}
+At positive height, $D\le0$ implies $D'\le0$ by integrality in (2). On the final downward step $D'=(D-r_j)/L<0$, excluding merger at that return. From $h=1,D=1$ exactly one digit gives $i=0$, with $r_j=1$, causing immediate merger. With both digits nonzero the numerator in (2) is at most $L-1$. With $j=0$ the process moves to $(2,1)$. At $h\ge2,D=1$ a zero lower digit gives another rise with $D'=1$. The first nonzero lower digit gives $D'\le0$ at positive height, since $m^{h'}\ge m^b$. Thus the first return from $(1,1)$ merges with probability exactly $1/L$.
+
+At a tie of distance one, two digits give departures to $(1,1)$ and $(1,0)$. Among the remaining digits exactly $m-1$ retain distance one, by telescoping the adjacent differences of $\lceil mj/L\rceil$ over $1\le j<L-1$. The remaining $L-m-1$ cause immediate merger. Each successive trial has positive probability $(L-m-1)/L+1/L^2$ of merger. The return equation is
+\[
+ LG_1=L-m-1+(m-1)G_1+t\{1/L+(2-1/L)G_1\},
+\]
+giving (1). For $md<L$ the two departures still give offsets $1,0$. The differences $\lceil m(j+d)/L\rceil-\lceil mj/L\rceil$ are zero or one and sum to $md$ for $0\le j<L$ by periodic translation. Removing $j=0,L-d$ subtracts $1,0$ respectively. Hence $G_d=G_1+m(d-1)(G_1-1)/L$. Differentiate at one.
+
+\topic{3. Finite recursion for arbitrary distance}
+First expand all digit choices until first entry into $|p|<2$, multiplying by $t$ at each departure. Section 4 proves a deterministic depth bound. At height zero assign $1$ or $G_1$ according to distance. At positive height it suffices to find the probability of merger at the next return. There are no departures until that return.
+
+Offsets $D\le0$ cannot give merger at that return. Neither can $0<D<m^{h-1}$. In this case $h\ge2$. With $j=0$ we have $D'\le D$ and $h'\ge h$. With $j\ne0$, (2) gives $D'\le0$ at positive height, since $m^bD<m^{h'}$ and $r_j\ge1$. In the remaining states $D\ge m^{h-1}$, every positive successor has $D'\le\lceil mD/L\rceil\le D$. If $j\ne0$, subtracting $m^{h'}r_j\ge m^b$ gives $D'\le\lceil m^b(D-1)/L\rceil\le D-1$. A joint zero step also decreases positive $D$. Equality can therefore only accompany an increase of height, limited by $m^{h-1}\le D$ for unresolved states. This gives a finite second tree. Averaging with weights $1/L$ proves (1) for all offsets and the asserted coefficient ring.
+
+\topic{4. Depth and the geometric tail}
+Put $q=m/L$, $v=(|c|-2)_+$ and define
+\[
+ \begin{gathered}
+ n_0=\min\{n\ge0:vq^n<1\},\quad
+ n_1=\min\{n\ge n_0:vq^n<m^{-n_0}\},\\
+ N=n_0+n_1+1,\quad n_2=\min\{n\ge0:2m^Nq^n<1\}.
+ \end{gathered}
+\]
+By (3), $|p|\le2+vq^n$ after $n$ steps. From $n_0$ onward a zero lower digit gives $|p'|\le(|p|+L-1)/L<2$. At a tie with just one zero digit designate that path as lower for this estimate. Until entry, height therefore cannot increase after $n_0$. If entry has not happened by $n_1$, the spacing $m^{-n_0}$ forces $|p|=2$. A pair of nonzero digits now gives strict entry since both corrections are positive. Every other step either enters or decreases height. This proves the bound $N$.
+
+The second tree starts at $D<2m^N$ and satisfies $D'\le qD+(L-1)/L$. After $n_2$ steps the remaining positive $D$ are below three. The only unresolved possibilities are $(1,1),(1,2),(2,2)$, none repeatable. A common denominator for $P_c,Q_c$ is $L^{N+n_2+3}$. Since departures are never consecutive, their degrees can be bounded by $\lceil N/2\rceil$. All three depth parameters are $O_{L,m}(\log(2+|c|))$.
+
+For $c\ne0$ remove powers of $L$ by joint zero steps to obtain distance $e$ with $L\nmid e$. Take endpoints $Lz-e,Lz$. The resulting state has $h=1,D=-\lfloor me/L\rfloor\le0$. The return is almost sure and cannot give merger. Repeating this positive-probability construction at each new tie gives arbitrarily many departures with positive probability, so $Q_c\ne0$. Formula (1) now gives strictly positive mass and the stated ratio from $k\ge\lceil N/2\rceil+2$ for consecutive masses at $k-1,k$. At $c=0$, $G_0=1$.
+
+\secname{Examples}
+At $(3,2)$ a possible pair of polynomials is as follows.
+\[
+ \begin{array}{c|cc|r}
+ c&P_c(t)&Q_c(t)&\E M_c\\\hline
+ 1&0&1&6\\
+ 2&4t/27&(9+14t)/27&52/9\\
+ 3&8t/81&(45+28t)/81&158/27\\
+ 4&38t/243&(45+160t)/243&476/81\\
+ 5&20t/243&(45+178t)/243&512/81
+ \end{array}
+\]
+For instance from distance two the first-step states, up to relabeling a tie, are $(1,2),(1,-1),(0,1)$. From $(1,2)$ the return merges with probability $4/9$ by (2). This gives $P_2=4t/27$.
+
+\topic{5. Signed representatives and finite support}
+\secname{Theorem 2}
+Take one interval of $L$ consecutive integers containing zero as the full set of representatives. Assume $|r_j|\le L-m$ for every $j$. No positivity of the integer map is required. For any $c\ne0$ put
+\[
+ k=\min\{i\ge0:(|c|-1)(m/L)^i<1\}.
+\]
+Then $A$ is almost surely finite and $M_c\le k+1$ almost surely. The probability generating function is a polynomial over $\Q$. The bound on the maximum correction cannot be increased by one uniformly over the parameters.
+
+\secname{Proof}
+Write $H=m^h$, $R=L-m$ and let the representative interval be $[-b,L-1-b]$. Thus $m-1\le b\le R$. The region $|D|<H$ is invariant. For two nonzero digits the numerator of (2) is bounded above by
+\[
+       m(H-1)+L-1-b+Hb=LH-1-(R-b)(H-1)\le LH-1 .
+\]
+Negating the numerator gives the same estimate with $b$ replaced by $L-1-b$. For a rise the absolute numerator is at most $m(H-1)+R<LmH$. For a fall it is at most $H-1+RH/m=LH/m-1$. Two zero digits simply divide the offset by $L$. At height zero the region consists of the merged state. Accordingly, no more departures occur after entry. A positive gap returns almost surely by the visit estimate in Section 3 of the local main paper, valid for all signed choices.
+
+Outside the region $|D|\ge H$. For two nonzero digits the absolute numerator is at most $m|D|+L-1+R(H-1)\le L|D|+m-1$. Integrality gives $|D'|\le|D|$. The same holds for a fall or two zero digits. At a rise, including either orientation of a departure,
+\[
+                 |D'|-1\le(m/L)(|D|-1).
+\]
+Thus after $k$ departures, if still outside, $|D|=1$ and necessarily $h=0$. One further departure gives $|D'|\le1<m$, proving the support bound. At every nonzero tie there is a positive probability of a departure within a bounded number of steps by dividing out powers of $L$. The uniform bound $|D|\le|c|$ outside gives a positive lower bound for this probability at every trial. Hence almost surely the process merges or departs again. The support bound and positive-gap returns imply almost sure merger.
+
+The nonabsorbed states outside the region satisfy $m^h\le|D|\le|c|$, a finite set. Entry terminates the reward process. The reachable transition matrix is transient even at $t=1$. Weighting each departure by $t$ and solving the resulting finite linear equations gives a rational function over $\Q$ equal to a polynomial by the support bound. In particular its Taylor coefficients are rational.
+
+For $m=2$ and any odd $L\ge3$, the canonical interval has maximum absolute correction $L-1=L-m+1$. Theorem 1 gives infinite support there. In contrast the interval $[-1,L-2]$ satisfies the signed bound. At $L=3$ the signed law for adjacent inputs has mean $2/3$ because either of two first digits gives one departure followed by entry, and the remaining digit gives merger. The canonical mean is six. The physical merger time can still be unbounded.
+
+
+\topic{6. Classification for intervals}
+\secname{Theorem 3}
+For any interval $[-b,L-1-b]$ of representatives containing zero and every $c\ne0$, merger occurs almost surely. The law of $M_c$ has finite support if and only if
+\[
+                              m-1\le b\le L-m.
+\]
+Only necessity and absorption outside this range remain. Replacing $x$ by $-x$ sends $r_j$ to $-r_{-j\bmod L}$ and reflects the interval. By this symmetry and Theorem 1 we need only $1\le b\le m-2$. In particular $m\ge3$ and $L\ge5$.
+
+\secname{Reaching distance one}
+At any positive distance $d\ge2$ at a tie we can reach a smaller positive distance by a joint step. If $L\mid d$ divide by $L$. Otherwise extend the nonzero-branch formula to all integers temporarily as $C(x)=\lceil(mx-b)/L\rceil$. Among a full period of $x$ the differences $C(x+d)-C(x)$ are the floor and ceiling of $md/L$, with sum $md$. Exclude the two residues where either input is zero modulo $L$. If $md<L$, at least $md-2>0$ choices still give one. If $md>L$ and $(L-m)d\ge L$, both possible differences are suitable. Otherwise $d=2$, $2m=L+1$ and $L-1$ choices gave one before the exclusions. This proves the reduction. From distance one the first zero digit of the lower input gives a departure to $(1,1)$ since $r_1=L-m$. A fall using the digit with correction $1$ then gives merger.
+
+For these representatives (3) still holds since $r_i/m^{h'}$ and $r_j$ both lie in the same interval containing zero. At a swap use $r_j/m$ and zero. Thus every unmerged return to a tie has distance bounded by $\max(2,|c|)$. Positive excursions return by Section 3 of the main paper. From each of the finitely many possible tie distances there is a positive probability of merger in a bounded number of steps by the construction above. After an unsuccessful trial wait for another tie. The uniform positive lower bound on success proves almost sure absorption.
+
+\secname{A repeatable departure}
+From distance one let the larger endpoint be divisible by $L$. The next state is $(1,0)$ since $r_{L-1}=m$. At height one put $e=m+D$, initially $m$. While $e>m-b-1$ choose $j=1$. The other digit is $i=e$, and both are nonzero. Equation (2) becomes
+\[
+                     e'=(me+r_e)/L=\lceil(me-b)/L\rceil.
+\]
+For $2\le e\le m$ this lies between one and $e-1$, since $2m-b\le L$ and $m<L$. We finish with $1\le e\le m-b-1$, hence $-m<D\le-b-1$. Choose the downward digit with $r_j=L+D$, which is in the interval and congruent to $D$ modulo $L$. The return offset is $(D-r_j)/L=-1$. Relabeling gives distance one again. Each finite repetition has positive probability and adds a departure. Together with reachability of one this proves infinite support for every nonzero initial offset.
+
+\secname{Why the interval condition matters}
+For $m=2$ and any odd $L\ge9$, start with the canonical table. Replace its unique value $L-1$ by $-1$, and set
+\[
+      r_{L-2}=4-L,\qquad r_{L-1}=2-L.
+\]
+These changes are at different indices. We have $r_1=L-2$, $r_2=L-4$, $r_{L-3}=6$. The maximum absolute correction is $L-2=L-m$ and $2j+r_j>1$ at every nonzero digit. The adjacent pair at $1,2$ merges in one step. The obstruction is therefore trivial, and the finite cutoff $(L-2)(L+1)/(L^2-2)$ is below one. For the return-time conclusion one may apply \href{https://arxiv.org/pdf/2611.39424v1\#page=102}{Petojevi\'c and Tamura, Theorem 13.38}.
+
+From adjacent inputs the successive lower-path digits $0,L-2,L-1$ give
+\[
+            (0,1)\longrightarrow(1,1)\longrightarrow(1,2)
+                      \longrightarrow(0,1)
+\]
+by (2). Every repetition adds a departure. Thus even under admissibility and almost sure merger a bound on the maximum correction alone does not imply finite support.
+\end{document}
