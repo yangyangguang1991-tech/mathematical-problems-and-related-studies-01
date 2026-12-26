@@ -67,7 +67,7 @@ For a word $w$ of length $n$ with $q$ nonzero steps,
  L^n F^n(x)=m^q x+A(w),\qquad
  A(w)=\sum_{t=0}^{n-1}L^t m^{q_{>t}}r_{w_t},
 \]
-where $q_{>t}$ counts nonzero steps after $t$. Each $L^t r_{w_t}$ at a nonzero step is $r_1$ modulo $d$, so $A(w)\bmod d$ depends only on $q$. Thus at a tie the difference $D$ satisfies $L^nD\equiv m^qC\bmod d$. This preserves admissibility and proves necessity. Conversely, if equal-length words $w,v$ with the same count have $A(w)-A(v)=m^qC$, then $C$ admits a merger. Each word prescribes a unique class modulo $L^n$ and the identity puts these classes exactly $C$ apart. See \href{https://arxiv.org/pdf/2611.39424v1\#page=106}{PT, Propositions 13.37 and 13.43}.
+where $q_{>t}$ counts nonzero steps after $t$. Each $L^t r_{w_t}$ at a nonzero step is $r_1$ modulo $d$, so $A(w)\bmod d$ depends only on $q$. Thus at a tie the difference $D$ satisfies $L^nD\equiv m^qC\bmod d$. This preserves admissibility and proves necessity. Conversely, if equal-length words $w,v$ with the same count have $A(w)-A(v)=m^qC$, then $C$ admits a merger. Each word prescribes a unique class modulo $L^n$ and the identity puts these classes exactly $C$ apart. See \href{https://arxiv.org/pdf/2611.39424v1\#page=102}{PT, Propositions 13.37} and \href{https://arxiv.org/pdf/2611.39424v1\#page=106}{13.43}.
 
 At count gap $k\ge0$ let $y=m^k x+D$ be the upper path, with $x$ the lower path. After any length $n$ prefix, adding $L^nt$ to the starting value changes the current lower endpoint by $m^qt$ without changing the prefix. Hence its next residue can be prescribed freely, as can any finite word for that coordinate. With $p,r$ the two branch remainders, our transitions for $k=0,1$ are
 \[

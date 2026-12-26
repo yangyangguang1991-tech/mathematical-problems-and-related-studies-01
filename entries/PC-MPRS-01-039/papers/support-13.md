@@ -91,7 +91,7 @@ For each good $q$, a cyclic product either omits $q$ at cost $\gg\log P$, or omi
 
 ## Consequences for the unrestricted problem
 
-Now $m=1$. In the notation of [J. Webster and S. Webster, Corollary 3.8 and Conjecture 3.9](https://arxiv.org/pdf/2611.21013v1#page=8), the theorem gives $\beta^*=0$. If $q$ is the first endpoint for which $(q/2,q]$ contains $R$ primes and $U(R)$ is their product, then $q\sim2P$. The prime number theorem with classical error implies $R\log P-\vartheta(P)=(1+o(1))R$ by partial summation. Therefore
+Now $m=1$. In the notation of [J. Webster and S. Webster, Corollary 3.8](https://arxiv.org/pdf/2611.21013v1#page=7) and [Conjecture 3.9](https://arxiv.org/pdf/2611.21013v1#page=8), the theorem gives $\beta^*=0$. If $q$ is the first endpoint for which $(q/2,q]$ contains $R$ primes and $U(R)$ is their product, then $q\sim2P$. The prime number theorem with classical error implies $R\log P-\vartheta(P)=(1+o(1))R$ by partial summation. Therefore
 
 $$
 \log U(R)\ge R\log(q/2)=\vartheta(P)+(1+o(1))R.

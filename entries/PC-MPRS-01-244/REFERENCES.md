@@ -10,7 +10,7 @@
 
 ### Sources for the argument
 
-[Bhattacharjee and Schulte, Theorems 1.1 and 1.4](https://arxiv.org/pdf/2211.10171v1#page=3) give order estimates. The comparison count uses [Hwang and Tsai, Proposition 3, equation (6)](https://staff.stat.sinica.edu.tw/chonghi/Papers/Quickselect_and_Dickman_function.pdf#page=8).
+[Bhattacharjee and Schulte, Theorems 1.1](https://arxiv.org/pdf/2211.10171v1#page=3) and [1.4](https://arxiv.org/pdf/2211.10171v1#page=4) give order estimates. The comparison count uses [Hwang and Tsai, Proposition 3, equation (6)](https://staff.stat.sinica.edu.tw/chonghi/Papers/Quickselect_and_Dickman_function.pdf#page=8).
 
 For the gamma derivatives in the supplement see [DLMF 5.15.1](https://dlmf.nist.gov/5.15#E1) and [DLMF 5.4.14](https://dlmf.nist.gov/5.4#E14).
 

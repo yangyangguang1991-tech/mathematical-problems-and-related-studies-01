@@ -28,3 +28,7 @@ Links to other entries use the v1.0.0 tag. See the [local texts](README.md) for 
 - [PC-MPRS-01-202](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-202) · Bijections for Sections 9.1 and 9.2 of Keith and Sagan · Related study
 - [PC-MPRS-01-205](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-205) · Conjecture 13 of Du and Tang
 - [PC-MPRS-01-215](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-215) · Tang's Conjectures 5.1 and 5.2 from 2025
+
+## Archived copies
+
+- [D. Savitt, An elementary proof of Newman’s eta-quotient theorem](https://web.archive.org/web/20250815022910id_/https://math.jhu.edu/~savitt/papers/pdfs/newman.pdf)

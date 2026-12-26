@@ -10,7 +10,7 @@ Mathematical Problems and Related Studies, Volume I · [PC-MPRS-01-155](https://
 
 ## 1. A deterministic rule
 
-The moves are $U(x)=\lceil3x/2\rceil$ and $D(x)=\lfloor x/2\rfloor$. A black bead has the form $3m-2$ and is called onyx $m$. Every other positive bead is white with a unique upward predecessor $\lfloor2x/3\rfloor$. Repeatedly taking this predecessor ends at the black seed. We use the following description of the tree from [Ruget, Theorem 1 and Proposition 2](https://hal.science/hal-05886944v1/document#page=6).
+The moves are $U(x)=\lceil3x/2\rceil$ and $D(x)=\lfloor x/2\rfloor$. A black bead has the form $3m-2$ and is called onyx $m$. Every other positive bead is white with a unique upward predecessor $\lfloor2x/3\rfloor$. Repeatedly taking this predecessor ends at the black seed. We use the following description of the tree from [Ruget, Theorem 1](https://hal.science/hal-05886944v1/document#page=6) and [Proposition 2](https://hal.science/hal-05886944v1/document#page=8).
 
 For a black bead $x=3i-2>1$, take the two candidates $2x,2x+1$. Let $s$ be the exponent of $3$ in $2x+1$. Moving back $s$ times along each chain gives consecutive integers $b-1,b$ with
 $$

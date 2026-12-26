@@ -17,3 +17,7 @@
 ## Within the volume
 
 - [PC-MPRS-01-064](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-064) · Carries in ordinary powers and automorphic numbers
+
+## Archived copies
+
+- [B. Adamczewski and Y. Bugeaud, On the complexity of algebraic numbers I. Expansions in integer bases](https://web.archive.org/web/20260724004812id_/https://adamczewski.perso.math.cnrs.fr/ComplexityI.pdf)

@@ -18,7 +18,7 @@ The version links below identify the intended first release. The copies included
 
 ### Sources for the argument
 
-In [Daly, Theorem 3.2](https://alea.impa.br/articles/v23/23-26.pdf#page=8) the mixing distributions must be infinitely divisible. The application in [(3.5) and (3.6)](https://alea.impa.br/articles/v23/23-26.pdf#page=10) uses a bounded Bernoulli sum. For the occupancy coupling see [Arratia, Barbour and Tavaré, equations (6.2) and (6.3)](https://www.columbia.edu/cu/simontavare/STpapers-pdf/ABT06.pdf#page=14). For the convex-order metric identity see [Boutsikas and Vaggelatou](https://doi.org/10.1239/AAP/1025131222).
+In [Daly, Theorem 3.2](https://alea.impa.br/articles/v23/23-26.pdf#page=7) the mixing distributions must be infinitely divisible. The application in [(3.5)](https://alea.impa.br/articles/v23/23-26.pdf#page=9) and [(3.6)](https://alea.impa.br/articles/v23/23-26.pdf#page=10) uses a bounded Bernoulli sum. For the occupancy coupling see [Arratia, Barbour and Tavaré, equations (6.2)](https://www.columbia.edu/cu/simontavare/STpapers-pdf/ABT06.pdf#page=14) and [(6.3)](https://www.columbia.edu/cu/simontavare/STpapers-pdf/ABT06.pdf#page=15). For the convex-order metric identity see [Boutsikas and Vaggelatou](https://doi.org/10.1239/AAP/1025131222).
 
 ## Within the volume
 
@@ -27,3 +27,9 @@ Links to other entries use the v1.0.0 tag. See the [local texts](README.md) for 
 - [PC-MPRS-01-242](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-242) · Error estimates for Bernoulli, Poisson and Dickman laws · Related study
 - [PC-MPRS-01-245](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-245) · The leading term in a strong Dickman local limit theorem · Related study
 - [PC-MPRS-01-248](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-248) · Two transition scales for mixed Poisson laws · Related study
+
+## Archived copies
+
+- [I. Kortchemski, Asymptotic behavior of permutation records](https://web.archive.org/web/20260612105537id_/http://igor-kortchemski.perso.math.cnrs.fr/articles/records.pdf)
+- [P. Flajolet, E. Fusy, X. Gourdon, D. Panario and N. Pouyanne, A hybrid of Darboux’s method and singularity analysis in combinatorial asymptotics](https://web.archive.org/web/20230726030044id_/https://pouyanne.perso.math.cnrs.fr/hybridEjc.pdf)
+- [R. de la Bretèche and G. Tenenbaum, On strong and almost sure local limit theorems for a probabilistic model of the Dickman distribution](https://web.archive.org/web/20260609063648id_/https://tenenb.perso.math.cnrs.fr/PPP/Dickman-distr.pdf)

@@ -23,3 +23,9 @@ Links to other entries use the v1.0.0 tag. See the [local texts](README.md) for 
 - [PC-MPRS-01-242](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-242) · Error estimates for Bernoulli, Poisson and Dickman laws · Related study
 - [PC-MPRS-01-246](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-246) · The sign of the bias in A368246 · Related study
 - [PC-MPRS-01-248](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-248) · Two transition scales for mixed Poisson laws · Related study
+
+## Archived copies
+
+- [I. Kortchemski, Asymptotic behavior of permutation records](https://web.archive.org/web/20260612105537id_/http://igor-kortchemski.perso.math.cnrs.fr/articles/records.pdf)
+- [P. Flajolet, E. Fusy, X. Gourdon, D. Panario and N. Pouyanne, A hybrid of Darboux’s method and singularity analysis in combinatorial asymptotics](https://web.archive.org/web/20230726030044id_/https://pouyanne.perso.math.cnrs.fr/hybridEjc.pdf)
+- [R. de la Bretèche and G. Tenenbaum, On strong and almost sure local limit theorems for a probabilistic model of the Dickman distribution](https://web.archive.org/web/20260609063648id_/https://tenenb.perso.math.cnrs.fr/PPP/Dickman-distr.pdf)

@@ -30,9 +30,9 @@ See [the abstract by Chatterjee, Mandal and Manna](https://www.researchgate.net/
 
 For specialization see [Nishioka, Theorem 1](https://www.jstage.jst.go.jp/article/tmj1949/48/1/48_1_51/_pdf/-char/en). For rational differences and effective linear relations see [Arreche and Zhang](https://doi.org/10.1093/imrn/rnae238) and [Adamczewski and Faverjon, Algorithm 1.2](https://www.numdam.org/article/JTNB_2018__30_2_557_0.pdf).
 
-For specialization see [Adamczewski and Faverjon, Corollary 3.5, Theorems 3.8 and 5.10](https://adamczewski.perso.math.cnrs.fr/MahlerFiniteAutomata_Final.pdf) and [Lemmas A.3 and A.5](https://adamczewski.perso.math.cnrs.fr/MahlerFiniteAutomata_Addendum.pdf). The [preprint, Theorem 1.1](https://arxiv.org/pdf/2611.12396v1#page=3) gives a separate route across groups.
+For specialization see [Adamczewski and Faverjon, Corollary 3.5, Theorems 3.8 and 5.10](https://adamczewski.perso.math.cnrs.fr/MahlerFiniteAutomata_Final.pdf) and [Lemmas A.3](https://adamczewski.perso.math.cnrs.fr/MahlerFiniteAutomata_Addendum.pdf#page=2) and [A.5](https://adamczewski.perso.math.cnrs.fr/MahlerFiniteAutomata_Addendum.pdf#page=3). The [preprint, Theorem 1.1](https://arxiv.org/pdf/2611.12396v1#page=3) gives a separate route across groups.
 
-The approximation supplement uses [Bugeaud, Han, Wen and Yao, Theorems 2.1 and 6.1](https://arxiv.org/pdf/1503.02797#page=6). Public descriptions of the two preprints above permit a comparison of topics. The precise definitions, parameter ranges and any simultaneous results in the full papers remain unverified.
+The approximation supplement uses [Bugeaud, Han, Wen and Yao, Theorems 2.1](https://arxiv.org/pdf/1503.02797#page=6) and [6.1](https://arxiv.org/pdf/1503.02797#page=21). Public descriptions of the two preprints above permit a comparison of topics. The precise definitions, parameter ranges and any simultaneous results in the full papers remain unverified.
 
 ## Within the volume
 
@@ -41,3 +41,8 @@ Links to other entries use the v1.0.0 tag. See the [local texts](README.md) for 
 - [PC-MPRS-01-068](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-068) · Irrationality exponents for last nonzero digits · Related study
 - [PC-MPRS-01-067](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-067) · Dresden's self-power constant and a shifted exponent
 - [PC-MPRS-01-073](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-073) · Rationality across bases for sums of three powers
+
+## Archived copies
+
+- [B. Adamczewski and C. Faverjon, Mahler’s method in several variables and finite automata](https://web.archive.org/web/20250709041833id_/https://adamczewski.perso.math.cnrs.fr/MahlerFiniteAutomata_Final.pdf)
+- [B. Adamczewski and C. Faverjon, Addendum to Mahler’s method in several variables and finite automata, preprint, Lemmas A.3 and A.5](https://arxiv.org/pdf/2407.18578#page=2)

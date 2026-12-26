@@ -23,3 +23,7 @@ For the approximation method compare [Bugeaud, Han, Wen and Yao](https://arxiv.o
 Links to other entries use the v1.0.0 tag. See the [local texts](README.md) for this entry.
 
 - [PC-MPRS-01-062](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-062) · Approximation of Fibonacci and factorial constants · Related study
+
+## Archived copies
+
+- [B. Adamczewski and C. Faverjon, Mahler’s method in several variables and finite automata](https://web.archive.org/web/20250709041833id_/https://adamczewski.perso.math.cnrs.fr/MahlerFiniteAutomata_Final.pdf)

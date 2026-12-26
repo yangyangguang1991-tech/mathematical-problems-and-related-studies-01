@@ -51,3 +51,8 @@ Links to other entries use the v1.0.0 tag. See the [local texts](README.md) for 
 - [PC-MPRS-01-118](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-118) · Order-four recurrences with totally real algebraic root ratios · Related study
 - [PC-MPRS-01-120](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-120) · Parity and positions of zeros with repeated characteristic roots · Related study
 - [PC-MPRS-01-121](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-121) · Parity counts of zeros for simple real characteristic roots · Related study
+
+## Archived copies
+
+- [Abstracts of the Second Annual Upstate Number Theory Conference](https://web.archive.org/web/20240708003809id_/https://people.math.rochester.edu/faculty/ttucker/Upstate2012.dir/Abs.dir/Abstracts.pdf)
+- [H. W. Lenstra, Jr., Finding small degree factors of lacunary polynomials](https://web.archive.org/web/20260303181517id_/https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1999a/art.pdf)

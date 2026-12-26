@@ -18,7 +18,7 @@ The version links below identify the intended first release. The copies included
 
 ### Inputs for the height and depth estimates
 
-[Ruget, Lemma 3, Theorem 1 and Sections 4 and 5](https://hal.science/hal-05886944v1/document#page=6) supply the predecessor rules, the tree of black beads and the questions about typical and extreme heights. [Theorem E in the linked paper](https://arxiv.org/pdf/math/0511674#page=8) states the Subspace Theorem used at the three places in the sparse progression estimate. The maximum-height argument does not depend on the normal limit. The coincidence of definitions and the indexing of [A358838](https://oeis.org/A358838) are essential when comparing statements.
+[Ruget, Lemma 3](https://hal.science/hal-05886944v1/document#page=5), [Theorem 1](https://hal.science/hal-05886944v1/document#page=6), [Section 4](https://hal.science/hal-05886944v1/document#page=8) and [Section 5](https://hal.science/hal-05886944v1/document#page=11) supply the predecessor rules, the tree of black beads and the questions about typical and extreme heights. [Theorem E in the linked paper](https://arxiv.org/pdf/math/0511674#page=8) states the Subspace Theorem used at the three places in the sparse progression estimate. The maximum-height argument does not depend on the normal limit. The coincidence of definitions and the indexing of [A358838](https://oeis.org/A358838) are essential when comparing statements.
 
 ### Brownian limits and related synchronization results
 

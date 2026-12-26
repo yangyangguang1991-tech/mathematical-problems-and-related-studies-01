@@ -6,7 +6,7 @@ We use the notation of [the paper](manuscript.pdf). The first part gives details
 
 ## 1. Occupancy and the sign of the transport integral
 
-The cell $(0,x_1]$ contains infinitely many points almost surely. Their coordinate sum is finite almost surely, since its expectation is $x_1$. This is the reason the first occupancy indicator is constant. For each cell the variance removed by conditioning is $(x_i^2-x_{i-1}^2)/2-\Delta_i x_{i-1}=\Delta_i^2/2$. With the regular grid this is the coupling of [Arratia, Barbour and Tavaré, (6.2) and (6.3)](https://www.columbia.edu/cu/simontavare/STpapers-pdf/ABT06.pdf#page=14).
+The cell $(0,x_1]$ contains infinitely many points almost surely. Their coordinate sum is finite almost surely, since its expectation is $x_1$. This is the reason the first occupancy indicator is constant. For each cell the variance removed by conditioning is $(x_i^2-x_{i-1}^2)/2-\Delta_i x_{i-1}=\Delta_i^2/2$. With the regular grid this is the coupling of [Arratia, Barbour and Tavaré, (6.2)](https://www.columbia.edu/cu/simontavare/STpapers-pdf/ABT06.pdf#page=14) and [(6.3)](https://www.columbia.edu/cu/simontavare/STpapers-pdf/ABT06.pdf#page=15).
 
 Put $w(v)=1/v-1/2$ for $1\le v\le2$ and zero elsewhere. Extend $\rho$ by zero below zero. In differentiating $Q=-\ell\rho+w*\rho$ on the positive half-line we must include the jump of $w$ at 1. Since $w(2)=0$, we get
 

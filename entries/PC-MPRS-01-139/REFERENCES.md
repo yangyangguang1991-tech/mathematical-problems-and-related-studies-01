@@ -38,3 +38,7 @@ Links to other entries use the v1.0.0 tag. See the [local texts](README.md) for 
 - [PC-MPRS-01-236](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-236) · Optimal positive deviations for perturbations on an initial prime interval · Cited in the local documents
 - [PC-MPRS-01-146](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-146) · Two extremal families at a fixed upper endpoint
 - [PC-MPRS-01-237](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-237) · The absolute constant in Hildebrand's mean-value problem
+
+## Archived copies
+
+- [V. Gauthier Umaña, On some polynomial-time primality algorithms](https://web.archive.org/web/20221226083517id_/https://www.math.u-bordeaux.fr/~ybilu/algant/documents/theses/gauthier.pdf)

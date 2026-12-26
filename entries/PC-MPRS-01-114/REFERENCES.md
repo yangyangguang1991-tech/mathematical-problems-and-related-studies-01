@@ -11,7 +11,7 @@
 
 ### Prior work on the simple-root maximum
 
-[Rajaei, Theorems 9 and 10](https://arxiv.org/pdf/2612.23443#page=10) gives the sharpness statement for simple real nondegenerate recurrences of every degree at least two. [Hagedorn, journal abstract](https://mathreports.ca/article/zeros-of-a-real-linear-recurrence-of-degree-ngeq-4/) explicitly assumes simplicity. The coincidence concerns unrestricted attainment. The other sign and parity statements require separate comparisons.
+[Rajaei, Theorem 10](https://arxiv.org/pdf/2612.23443#page=10) gives the sharpness statement for simple real nondegenerate recurrences of every degree at least two. [Hagedorn, journal abstract](https://mathreports.ca/article/zeros-of-a-real-linear-recurrence-of-degree-ngeq-4/) explicitly assumes simplicity. The coincidence concerns unrestricted attainment. The other sign and parity statements require separate comparisons.
 
 ### Real zero bounds and orbit intersections
 
@@ -31,3 +31,7 @@ Links to other entries use the v1.0.0 tag. See the [local texts](README.md) for 
 - [PC-MPRS-01-123](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-123) · Real roots and total multiplicity on a fixed lattice support · Cited in the local documents
 - [PC-MPRS-01-126](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-126) · Reflection pairs with repeated roots beyond the parameter count · Related study
 - [PC-MPRS-01-100](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-100) · A sharp four-point bound for a triple root and a simple root
+
+## Archived copies
+
+- [Abstracts of the Second Annual Upstate Number Theory Conference](https://web.archive.org/web/20240708003809id_/https://people.math.rochester.edu/faculty/ttucker/Upstate2012.dir/Abs.dir/Abstracts.pdf)

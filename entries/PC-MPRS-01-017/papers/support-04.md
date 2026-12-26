@@ -60,7 +60,7 @@ These are absolute upper bounds. For example, if along some sequence $\log C(X)\
 
 ### Historical scope.
 
-[Pomerance, p. 590, (13)](https://math.dartmouth.edu/~carlp/PDF/paper32.pdf#page=4) already gives the first three displayed terms in the expansion of $s_0$ at the scale $L/\ell$. See also [Canfield, Erdős and Pomerance, Theorem 5.1](https://math.dartmouth.edu/~carlp/PDF/paper39.pdf#page=19) on the related Rankin method for factorizations. Truncating $s_0$ at those three terms would lose the precision of (1). For the lower-bound problem see [Granville with Claude, Theorems 1.1--1.3](https://arxiv.org/pdf/2612.25606v1#page=1). Their result $C(X)=X^{1-o(1)}$ and the separate conditional conclusions have different precision from (1).
+[Pomerance, p. 590, (13)](https://math.dartmouth.edu/~carlp/PDF/paper32.pdf#page=4) already gives the first three displayed terms in the expansion of $s_0$ at the scale $L/\ell$. See also [Canfield, Erdős and Pomerance, Theorem 5.1](https://math.dartmouth.edu/~carlp/PDF/paper39.pdf#page=19) on the related Rankin method for factorizations. Truncating $s_0$ at those three terms would lose the precision of (1). For the lower-bound problem see [Granville with Claude, Theorems 1.1](https://arxiv.org/pdf/2612.25606v1#page=1)--[1.3](https://arxiv.org/pdf/2612.25606v1#page=2). Their result $C(X)=X^{1-o(1)}$ and the separate conditional conclusions have different precision from (1).
 
 ## A stratification by maximal divisors
 

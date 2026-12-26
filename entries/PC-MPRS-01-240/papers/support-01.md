@@ -2,13 +2,13 @@
 
 **Yang-Guang Yang** · [ORCID](https://orcid.org/0000-0001-9236-7544) · [PC-MPRS-01-240](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-240) · [Main paper](manuscript.pdf) · [Sources](../REFERENCES.md)
 
-[Theorem 3.2 of Daly](https://alea.impa.br/articles/v23/23-26.pdf#page=8) assumes infinitely divisible mixing distributions. The mixing variable in [equation (3.5)](https://alea.impa.br/articles/v23/23-26.pdf#page=9) is bounded and has positive variance when $n\ge2$. A representation as the sum of $m$ independent identically distributed variables would give each support diameter at most the original diameter divided by $m$, making the total variance tend to zero. We give a direct argument for [(3.6), p. 672](https://alea.impa.br/articles/v23/23-26.pdf#page=10) that retains the Stein factor.
+[Theorem 3.2 of Daly](https://alea.impa.br/articles/v23/23-26.pdf#page=7) assumes infinitely divisible mixing distributions. The mixing variable in [equation (3.5)](https://alea.impa.br/articles/v23/23-26.pdf#page=9) is bounded and has positive variance when $n\ge2$. A representation as the sum of $m$ independent identically distributed variables would give each support diameter at most the original diameter divided by $m$, making the total variance tend to zero. We give a direct argument for [(3.6), p. 672](https://alea.impa.br/articles/v23/23-26.pdf#page=10) that retains the Stein factor.
 
 ## 1. Notation and result
 
 Write $\lambda>0$ for Daly's $c$. Let $B_i$ be independent Bernoulli indicators with means $1/i$, put $X=\sum_{i=1}^n i B_i/n$ and let $D$ have the standard Dickman law. Conditional on $X$ and $D$, respectively, let $W$ and $Z$ be Poisson with means $\lambda X$ and $\lambda D$. Let $I$ be independent of the indicators and uniform on $\{1,\ldots,n\}$. Write $R=(1-B_I)I/n$, take $U$ uniform on $[0,1]$ and put $V=\lambda U$.
 
-We use total variation defined by the supremum over events and the Wasserstein distance defined by 1-Lipschitz functions. In the notation of [Daly, equations (2.2) to (2.4)](https://alea.impa.br/articles/v23/23-26.pdf#page=3), let $M=M_1^{(Z)}(\mathcal H_{\rm TV})=\sup_A\|\Delta f_A\|_\infty$, where $\Delta f_A(k)=f_A(k+1)-f_A(k)$ and $f_A$ solves the Stein equation below for $h=\mathbf1_A$, with $f_A(0)=0$. We prove
+We use total variation defined by the supremum over events and the Wasserstein distance defined by 1-Lipschitz functions. In the notation of [Daly, equations (2.2)](https://alea.impa.br/articles/v23/23-26.pdf#page=3) to [(2.4)](https://alea.impa.br/articles/v23/23-26.pdf#page=4), let $M=M_1^{(Z)}(\mathcal H_{\rm TV})=\sup_A\|\Delta f_A\|_\infty$, where $\Delta f_A(k)=f_A(k+1)-f_A(k)$ and $f_A$ solves the Stein equation below for $h=\mathbf1_A$, with $f_A(0)=0$. We prove
 
 $$
 d_{\rm TV}(W,Z)
@@ -54,7 +54,7 @@ $$
 
 ## 3. The variance gap and Poisson smoothing
 
-Take a Poisson point process of intensity $dt/t$ on $(0,1]$ and let $D$ be the sum of its points. The preceding Laplace transform identifies its law. Let $S_i$ be the sum of the points in $((i-1)/n,i/n]$ and $B_i$ its occupancy indicator. Disjoint cells give independence and the probability of an empty cell is $(i-1)/i$, including zero for the first cell. This is the coupling of [Arratia, Barbour and Tavaré, equations (6.2) and (6.3)](https://www.columbia.edu/cu/simontavare/STpapers-pdf/ABT06.pdf). Since $ES_i=1/n$ and an empty cell contributes zero, $X_i=E[S_i\mid B_i]=iB_i/n$ and $X=E[D\mid B_1,\ldots,B_n]$. Also
+Take a Poisson point process of intensity $dt/t$ on $(0,1]$ and let $D$ be the sum of its points. The preceding Laplace transform identifies its law. Let $S_i$ be the sum of the points in $((i-1)/n,i/n]$ and $B_i$ its occupancy indicator. Disjoint cells give independence and the probability of an empty cell is $(i-1)/i$, including zero for the first cell. This is the coupling of [Arratia, Barbour and Tavaré, equations (6.2)](https://www.columbia.edu/cu/simontavare/STpapers-pdf/ABT06.pdf#page=14) and [(6.3)](https://www.columbia.edu/cu/simontavare/STpapers-pdf/ABT06.pdf#page=15). Since $ES_i=1/n$ and an empty cell contributes zero, $X_i=E[S_i\mid B_i]=iB_i/n$ and $X=E[D\mid B_1,\ldots,B_n]$. Also
 
 $$
 \operatorname{Var}(S_i)-\operatorname{Var}(X_i)

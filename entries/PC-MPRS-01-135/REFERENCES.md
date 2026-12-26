@@ -23,3 +23,7 @@ Links to other entries use the v1.0.0 tag. See the [local texts](README.md) for 
 - [PC-MPRS-01-140](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-140) · Sharp logarithmic measure bounds for finitely many intervals · Cited in the local documents
 - [PC-MPRS-01-141](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-141) · Sums of endpoint ratios and equality for finite interval families · Related study
 - [PC-MPRS-01-145](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-145) · Three intervals separating two extremal problems · Related study
+
+## Archived copies
+
+- [V. Gauthier Umaña, On some polynomial-time primality algorithms](https://web.archive.org/web/20221226083517id_/https://www.math.u-bordeaux.fr/~ybilu/algant/documents/theses/gauthier.pdf)

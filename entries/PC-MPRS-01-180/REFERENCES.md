@@ -26,3 +26,8 @@ Theorem 1 of [entry 182](https://github.com/yangyangguang1991-tech/mathematical-
 Links to other entries use the v1.0.0 tag. See the [local texts](README.md) for this entry.
 
 - [PC-MPRS-01-185](https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-185) · Question 1.4 of Bundschuh and Väänänen · Related study
+
+## Archived copies
+
+- [B. Adamczewski and C. Faverjon, Mahler’s method in several variables and finite automata](https://web.archive.org/web/20250709041833id_/https://adamczewski.perso.math.cnrs.fr/MahlerFiniteAutomata_Final.pdf)
+- [M. Amou and K. Väänänen, Algebraic independence of certain Mahler functions](https://web.archive.org/web/20241008233919id_/https://oulurepo.oulu.fi/bitstream/handle/10024/24950/nbnfi-fe2019032810296.pdf?sequence=1&isAllowed=y)

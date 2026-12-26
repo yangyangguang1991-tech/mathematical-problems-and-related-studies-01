@@ -18,7 +18,7 @@ The version links below identify the intended first release. The copies included
 
 ### Window length and arithmetic progressions
 
-See [Alweiss and Luo, Theorem 2.3](https://arxiv.org/pdf/1707.05437#page=8), the [construction in Section 5](https://arxiv.org/pdf/1707.05437#page=17) and [Kumchev, equations (1.7) to (1.10)](https://tigerweb.towson.edu/akumchev/a12.pdf#page=2). The [13/25 preprint by Ruqing Chen](https://zenodo.org/records/25251782) states a lower bound for an interval without a progression condition. Inferring the required distribution for many moduli from this total would need an additional theorem.
+See [Alweiss and Luo, Theorem 2.3](https://arxiv.org/pdf/1707.05437#page=8), the [construction in Section 5](https://arxiv.org/pdf/1707.05437#page=17) and [Kumchev, equations (1.7)](https://tigerweb.towson.edu/akumchev/a12.pdf#page=2) to [(1.10)](https://tigerweb.towson.edu/akumchev/a12.pdf#page=3). The [13/25 preprint by Ruqing Chen](https://zenodo.org/records/25251782) states a lower bound for an interval without a progression condition. Inferring the required distribution for many moduli from this total would need an additional theorem.
 
 ### Included distribution and sieve proofs
 

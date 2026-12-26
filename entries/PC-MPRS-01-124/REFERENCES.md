@@ -29,7 +29,7 @@ The version links below identify the intended first release. The copies included
 
 ### Recurrence comparison for the seven zeros
 
-[Hagedorn’s journal abstract](https://mathreports.ca/article/zeros-of-a-real-linear-recurrence-of-degree-ngeq-4/) expressly requires simple real nondegenerate characteristic roots. [Rajaei, Theorems 9 and 10](https://arxiv.org/pdf/2612.23443#page=10) treats sharpness for real roots. In the four-term example the characteristic roots are algebraic with distinct moduli. They need not be real. The seven-zero result includes an exclusion on the entire real axis and asserts no record for the broader class.
+[Hagedorn’s journal abstract](https://mathreports.ca/article/zeros-of-a-real-linear-recurrence-of-degree-ngeq-4/) expressly requires simple real nondegenerate characteristic roots. [Rajaei, Theorem 10](https://arxiv.org/pdf/2612.23443#page=10) treats sharpness for real roots. In the four-term example the characteristic roots are algebraic with distinct moduli. They need not be real. The seven-zero result includes an exclusion on the entire real axis and asserts no record for the broader class.
 
 ### Fixed imaginary frequencies
 

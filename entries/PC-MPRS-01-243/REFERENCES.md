@@ -10,7 +10,7 @@
 
 ### Sources for the argument
 
-[Bhattacharjee and Schulte, Theorems 1.1 and 1.4](https://arxiv.org/pdf/2211.10171v1#page=3) give order estimates. The comparison count uses [Hwang and Tsai, Proposition 3, equation (6)](https://staff.stat.sinica.edu.tw/chonghi/Papers/Quickselect_and_Dickman_function.pdf#page=8).
+[Bhattacharjee and Schulte, Theorems 1.1](https://arxiv.org/pdf/2211.10171v1#page=3) and [1.4](https://arxiv.org/pdf/2211.10171v1#page=4) give order estimates. The comparison count uses [Hwang and Tsai, Proposition 3, equation (6)](https://staff.stat.sinica.edu.tw/chonghi/Papers/Quickselect_and_Dickman_function.pdf#page=8).
 
 [Stark, Theorem 1](https://ajc.maths.uq.edu.au/pdf/86/ajc_v86_p414.pdf#page=2) proves the shorter independence range. See [Long, version 2, Proposition A.1](https://hexagonmath.org/pdf/2612.00084v2#page=27) for its extension and [Theorem 11.1](https://hexagonmath.org/pdf/2612.00084v2#page=17) for Poisson approximation beginning at twice the register length. The closure and entropy arguments adapt that preprint. Its [source](https://github.com/long-mathematics/nonuniform-random-permutations/tree/8574c25dc9eef525d698c5aeb029764166edd3ae/papers/08-thorp-cycle-universality) also records assistance during its preparation.
 
