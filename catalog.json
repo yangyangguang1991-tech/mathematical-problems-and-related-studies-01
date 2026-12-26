@@ -2789,9 +2789,9 @@
           "url": "https://arxiv.org/abs/1509.00864"
         },
         {
-          "name": "cecm.sfu.ca",
-          "identifier": "Pseudoprimes",
-          "url": "https://www.cecm.sfu.ca/Pseudoprimes/"
+          "name": "CECM, Simon Fraser University (archived)",
+          "identifier": "Feitsma and Galway",
+          "url": "https://web.archive.org/web/20250716032931/https://www.cecm.sfu.ca/Pseudoprimes/"
         },
         {
           "name": "ntheory.org",
@@ -4027,9 +4027,9 @@
       "summary": "For each odd prime p and r at least d+1, the condition that the preperiod is at most r minus d depends only on r modulo phi(p^d). The full drop is eventually periodic. For 43 its least eventual period is 1806.",
       "sources": [
         {
-          "name": "ideosphere.ai",
-          "identifier": "updown-preperiod-v1.pdf",
-          "url": "https://ideosphere.ai/papers/updown-preperiod-v1.pdf#page=7"
+          "name": "Korea Superintelligence Labs",
+          "identifier": "updown-preperiod-v1, Question 5.1",
+          "url": "https://lean.up.railway.app/papers/updown-preperiod-v1.pdf#page=7"
         },
         {
           "name": "arXiv",
@@ -9980,9 +9980,9 @@
           "url": "https://oeis.org/A001523/internal"
         },
         {
-          "name": "github.com",
-          "identifier": "A001523",
-          "url": "https://github.com/cdev9/oeis-proof-notes/blob/d0e04e788db5eb0a6154e00251dc7b33d2296794/A001523/README.md"
+          "name": "GitHub",
+          "identifier": "Issue 174492, item 1 (A001523)",
+          "url": "https://github.com/lefttosolve2/open-math-agents/issues/174492"
         }
       ],
       "path": "entries/PC-MPRS-01-209/README.md",
@@ -11277,9 +11277,9 @@
           "url": "https://theoremdb.org/statements/P2540/"
         },
         {
-          "name": "Zenodo 24808620",
-          "identifier": "24808620",
-          "url": "https://zenodo.org/records/24808620"
+          "name": "DataCite",
+          "identifier": "10.5281/zenodo.24808620 (registration history)",
+          "url": "https://api.datacite.org/dois/10.5281/zenodo.24808620/activities"
         }
       ],
       "path": "entries/PC-MPRS-01-241/README.md",

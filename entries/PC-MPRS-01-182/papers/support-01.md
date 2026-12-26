@@ -14,7 +14,7 @@ For specialization see [Adamczewski and Faverjon, Corollary 3.5, Theorems 3.8 an
 
 ## Constants and quantifiers
 
-[Väänänen, Theorem 4 and Corollary 2](https://arxiv.org/pdf/1507.02510#page=2) cover the Thue–Morse, paperfolding, reciprocal Fermat and Cantor families at one point. The paper adds the Fredholm and alternating Fredholm series. The calculation for arbitrary integer bases counts binary and ternary classes separately. For example the bases 2 and 8 give two binary classes and one ternary class.
+[Väänänen, Theorem 4](https://arxiv.org/pdf/1507.02510#page=2) and [Corollary 2](https://arxiv.org/pdf/1507.02510#page=3) cover the Thue–Morse, paperfolding, reciprocal Fermat and Cantor families at one point. The paper adds the Fredholm and alternating Fredholm series. The calculation for arbitrary integer bases counts binary and ternary classes separately. For example the bases 2 and 8 give two binary classes and one ternary class.
 
 For the distinction between multiplicative independence and a condition on logarithms compare [Mahler, Section 13](https://ems.press/content/book-chapter-files/27401?nt=1#page=16) and [the supplementary assertion on page 518](https://ems.press/content/book-chapter-files/27427#page=8). The examples use complex algebraic arguments and allow every branch of the logarithm.
 

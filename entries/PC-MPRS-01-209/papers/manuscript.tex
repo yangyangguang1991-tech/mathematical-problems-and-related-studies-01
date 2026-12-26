@@ -145,7 +145,7 @@ Let $s(n)$ count weakly unimodal compositions without a marked peak, and let $a(
 \]
 has existing proofs. For the distinction between marked and unmarked stacks see \href{https://arxiv.org/abs/1308.6813}{Bringmann and Mahlburg}. We include the argument to identify $E_0$ directly from $a$.
 
-For a nonempty unimodal composition $S$ let $H(S)$ be its maximum. The height decomposition in \href{https://github.com/cdev9/oeis-proof-notes/blob/d0e04e788db5eb0a6154e00251dc7b33d2296794/A001523/README.md}{cdev9's note} gives
+For a nonempty unimodal composition $S$ let $H(S)$ be its maximum. The \href{https://github.com/lefttosolve2/open-math-agents/issues/174492}{announcement by cdev9} reports a generating function proof and a bijection. Grouping by height gives
 \[
  \sum_S x^{|S|}y^{H(S)}
     =\frac{xy}{1-xy}\sum_c x^{|c|}y^{\lfloor\ell(c)/2\rfloor},          \tag{8}
@@ -184,5 +184,5 @@ For conventions at small indices see \href{https://arxiv.org/pdf/2009.10873}{Hop
 \]
 again yielding (7).
 
-A related machine-generated relation is in the \href{https://github.com/jonmaiga/sequence-machine-data/blob/f9d9deea0ab67e81865bbe0245cdafb67c799738/oeis/A342/A342528.programs.json}{Sequence Machine data}. In a \href{https://github.com/lefttosolve2/open-math-agents/issues/174492}{public note and subsequent comment}, cdev9 gives the first-difference identity (7) and reports a Lean proof of it. The formal statement concerns the two sequences in (7). The arguments for the poles and the local limit theorem for bargraphs are independent of that identity.
+A related machine-generated relation is in the \href{https://github.com/jonmaiga/sequence-machine-data/blob/f9d9deea0ab67e81865bbe0245cdafb67c799738/oeis/A342/A342528.programs.json}{Sequence Machine data}. In a \href{https://github.com/lefttosolve2/open-math-agents/issues/174492}{public notice}, cdev9 states the first-difference identity (7). A \href{https://api.github.com/repos/lefttosolve2/open-math-agents/issues/comments/7329866908}{later comment} reports a Lean proof. The formal statement concerns the two sequences in (7). The arguments for the poles and the local limit theorem for bargraphs are independent of that identity.
 \end{document}

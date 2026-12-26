@@ -52,6 +52,6 @@ The [independent implementation](../rechecks/starts.py) uses only the Python sta
 
 ## Sources and credit
 
-R. Hampel, Annales Polonici Mathematici 1, 360–366 (1955). The [archival scan](https://web.archive.org/web/20251011105346/http://matwbn.icm.edu.pl/ksiazki/apm/apm1/apm129.pdf#page=3), pp. 364–365, shows the distinction between (14), which gives a sufficient start, and (15), which gives the correct least period. The comparison at (14) loses the factor $1+v_p(k)$ in the valuation of $(kp)^{kp}$. Page 366 applies (14) to all moduli.
+R. Hampel, Annales Polonici Mathematici 1, 360–366 (1955). The [archival scan](https://web.archive.org/web/20251011105346id_/http://matwbn.icm.edu.pl/ksiazki/apm/apm1/apm129.pdf#page=3), pp. 364–365, shows the distinction between (14), which gives a sufficient start, and (15), which gives the correct least period. The comparison at (14) loses the factor $1+v_p(k)$ in the valuation of $(kp)^{kp}$. Page 366 applies (14) to all moduli.
 
 José María Grau Ribas introduced A185358 and G. C. Greubel supplied its 5000-term table. The replacement values were calculated from the formula above. The [table](https://oeis.org/A185358/b185358.txt) is credited to G. C. Greubel and the OEIS Foundation Inc. See the [OEIS licensing terms](https://oeis.org/wiki/The_OEIS_End-User_License_Agreement). The companion program can verify the original table and generate the corrected values locally.

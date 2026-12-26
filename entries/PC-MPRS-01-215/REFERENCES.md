@@ -17,7 +17,7 @@ The version links below identify the intended first release. The copies included
 
 ### Sources for the argument
 
-[Tang, Theorem 1.6 and Conjectures 5.1 and 5.2](https://cdm.ucalgary.ca/article/download/77692/58513/271796#page=22) and [Baruah, Das, Saikia and Sarma, Sections 4 to 6](https://arxiv.org/html/2609.37920v1#S4). For the earlier modulo-four congruences see [Ray, Theorems 1.1 and 1.2](https://arxiv.org/pdf/2303.05332v1#page=2).
+[Tang, Theorem 1.6](https://cdm.ucalgary.ca/article/download/77692/58513/271796#page=4) and [Conjectures 5.1 and 5.2](https://cdm.ucalgary.ca/article/download/77692/58513/271796#page=22) and [Baruah, Das, Saikia and Sarma, Sections 4 to 6](https://arxiv.org/html/2609.37920v1#S4). For the earlier modulo-four congruences see [Ray, Theorems 1.1 and 1.2](https://arxiv.org/pdf/2303.05332v1#page=2).
 
 [Wu, Theorem 1, Corollaries 1 and 2 and Remarks 1 and 2](https://zenodo.org/records/25368013/files/tang-distinct-partition-pairs.pdf) prove the initial polynomial identity for distinct-part pairs, give the minimum valuation of its coefficients and derive the three product congruences. See also the [record](https://doi.org/10.5281/zenodo.25368013). This work is a preprint. The first column for pairs and the product consequences overlap with that paper. The proofs here do not assume the preprint's conclusions.
 

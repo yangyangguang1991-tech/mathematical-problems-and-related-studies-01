@@ -12,7 +12,7 @@
 6. [C. Pomerance, J. L. Selfridge and S. S. Wagstaff, Jr. The pseudoprimes to 25 · 10⁹. Mathematics of Computation 35 (1980), 1003–1026 · PDF p. 17](https://cr.yp.to/bib/1980/pomerance-pseudo.pdf#page=17)
 7. [S. S. Gupta. Can You Find. Problem 23](https://shyamsundergupta.com/canyoufind.htm)
 8. [Jonathan P. Sorenson and Jonathan Webster (2015). Strong Pseudoprimes to Twelve Prime Bases. arXiv:1509.00864](https://arxiv.org/abs/1509.00864)
-9. [Centre for Experimental and Constructive Mathematics. Pseudoprime tables](https://www.cecm.sfu.ca/Pseudoprimes/)
+9. [J. Feitsma and W. Galway. Tables of pseudoprimes and related data. CECM, Simon Fraser University (archived project page)](https://web.archive.org/web/20250716032931/https://www.cecm.sfu.ca/Pseudoprimes/)
 10. [NTheory. Pseudoprime statistics and tables](https://ntheory.org/pseudoprimes.html)
 
 ## Use of prior work

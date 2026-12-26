@@ -12,7 +12,7 @@
 
 ### Sources for the argument
 
-The [dissertation, Section 1.2](https://koara.lib.keio.ac.jp/xoonips/modules/xoonips/download.php/KO50002002-20225913-0003.pdf?file_id=171234#page=19) states the fixed-step question. See [the source comparison](papers/support-01.md) for the scope of earlier results. In particular [Väänänen, Theorem 4 and Corollary 2](https://arxiv.org/pdf/1507.02510#page=2) already provides joint independence for four of the named families at a single point.
+The [dissertation, Section 1.2](https://koara.lib.keio.ac.jp/xoonips/modules/xoonips/download.php/KO50002002-20225913-0003.pdf?file_id=171234#page=19) states the fixed-step question. See [the source comparison](papers/support-01.md) for the scope of earlier results. In particular [Väänänen, Theorem 4](https://arxiv.org/pdf/1507.02510#page=2) and [Corollary 2](https://arxiv.org/pdf/1507.02510#page=3) already provide joint independence for four of the named families at a single point.
 
 For specialization see [Adamczewski and Faverjon, Corollary 3.5, Theorems 3.8 and 5.10](https://adamczewski.perso.math.cnrs.fr/MahlerFiniteAutomata_Final.pdf) and [Lemmas A.3 and A.5](https://adamczewski.perso.math.cnrs.fr/MahlerFiniteAutomata_Addendum.pdf). The [preprint, Theorem 1.1](https://arxiv.org/pdf/2611.12396v1#page=3) gives a separate route across groups.
 

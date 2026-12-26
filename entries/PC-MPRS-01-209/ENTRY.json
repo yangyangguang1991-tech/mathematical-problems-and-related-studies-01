@@ -22,9 +22,9 @@
       "url": "https://oeis.org/A001523/internal"
     },
     {
-      "name": "github.com",
-      "identifier": "A001523",
-      "url": "https://github.com/cdev9/oeis-proof-notes/blob/d0e04e788db5eb0a6154e00251dc7b33d2296794/A001523/README.md"
+      "name": "GitHub",
+      "identifier": "Issue 174492, item 1 (A001523)",
+      "url": "https://github.com/lefttosolve2/open-math-agents/issues/174492"
     }
   ],
   "path": "README.md",

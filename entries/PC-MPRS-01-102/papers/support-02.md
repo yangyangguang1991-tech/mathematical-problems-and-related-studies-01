@@ -23,7 +23,7 @@ $$
 \overline{\mathbb Q}(U_1,\ldots,U_r,Z_1,\ldots,Z_s)\ge n-1.
 $$
 
-The kernel of evaluation has height at most one. Two nonassociate irreducibles cannot both belong to this prime ideal in the Laurent polynomial ring, which is a unique factorization domain. The same coprimality principle appears in [Chonev, Ouaknine and Worrell, Proposition 5 and Theorem 7](https://drops.dagstuhl.de/storage/00lipics/lipics-vol055-icalp2016/LIPIcs.ICALP.2016.100/LIPIcs.ICALP.2016.100.pdf#page=5).
+The kernel of evaluation has height at most one. Two nonassociate irreducibles cannot both belong to this prime ideal in the Laurent polynomial ring, which is a unique factorization domain. The same coprimality principle appears in [Chonev, Ouaknine and Worrell, Proposition 5](https://drops.dagstuhl.de/storage/00lipics/lipics-vol055-icalp2016/LIPIcs.ICALP.2016.100/LIPIcs.ICALP.2016.100.pdf#page=5) and the proof of [Theorem 7](https://drops.dagstuhl.de/storage/00lipics/lipics-vol055-icalp2016/LIPIcs.ICALP.2016.100/LIPIcs.ICALP.2016.100.pdf#page=7).
 
 For each irreducible factor $F$ of $P$, let $F^\#$ conjugate coefficients and invert the $Z$ variables. On the real path this conjugates the value. If $F^\#$ is not associated to $F$, a real zero can occur only at $t=0$, determined by $F(\mathbf 1,\mathbf 1)$ independently of $m$.
 

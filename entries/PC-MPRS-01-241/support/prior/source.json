@@ -1,8 +1,8 @@
 {
   "author": "Zixuan He",
   "title": "The distinct-cycle-length probability decreases strictly from n = 30",
-  "locator": "https://zenodo.org/records/24808620",
+  "locator": "https://api.datacite.org/dois/10.5281/zenodo.24808620/activities",
   "section": "Theorem 1",
   "pages": 3,
-  "availability": "The original Zenodo record is unavailable. The accompanying program reproduces the integer enclosure independently."
+  "availability": "The link identifies the preprint in the DataCite registration history. The original Zenodo file is no longer available. The accompanying program reproduces the integer enclosure independently."
 }

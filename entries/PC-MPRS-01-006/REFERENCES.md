@@ -17,7 +17,7 @@ The [additional paper](extension/Note.md) identifies its sources at the relevant
 
 ### Scope of the thesis comparison
 
-[Anupriya Shetty’s faculty profile](https://staloysius.edu.in/faculty/dr-anupriya-shetty) and the [institutional award bulletin](https://staloysius.edu.in/storage/files/bulletin/SAU%20-%20IQAC%20Bulletin%20June%202025%20-%20July%202025.pdf#page=70) identify the researcher and doctoral work. The [finite-group paper with Shankar](https://jangjeonopen.or.kr/public/upload/1730504359-pjms27-4-%20%2818%29.pdf) discusses the range through 36. A comparison with the complete dissertation remains necessary for a priority claim.
+[Anupriya Shetty’s faculty profile](https://staloysius.edu.in/faculty/dr-anupriya-shetty) and the [institutional award bulletin](https://staloysius.edu.in/storage/files/bulletin/SAU%20-%20IQAC%20Bulletin%20June%202025%20-%20July%202025.pdf#page=70) identify the researcher and doctoral work. Shetty and Shankar tabulate product-dominant subsets of the multiplicative groups modulo the first nine primes, through 23, in [Section 6, Tables 1 and 2](https://jangjeonopen.or.kr/public/upload/1730504359-pjms27-4-%20%2818%29.pdf#page=8). They pose the integer and prime-field questions in [Section 7](https://jangjeonopen.or.kr/public/upload/1730504359-pjms27-4-%20%2818%29.pdf#page=9). A comparison with the complete dissertation remains necessary for a priority claim.
 
 ## Within the volume
 
