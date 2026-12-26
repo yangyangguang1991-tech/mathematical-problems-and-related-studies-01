@@ -1,0 +1,195 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\hypersetup{pdfauthor={Yang-Guang Yang}}
+\allowdisplaybreaks
+
+\raggedbottom
+\usepackage{amsthm}
+\newtheorem*{theorem}{Theorem}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={The spectrum of least periods for polynomial exponents},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-077}{PC-MPRS-01-077}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright The spectrum of least periods for polynomial exponents\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For a prime-power base and fixed width the paper identifies the possible least periods as the polynomial exponent varies.\par\medskip
+\paragraph{Setting.}
+Fix a prime $p$, integers $a,k\ge1$, and let $b=p^a$, $q=ak$, $Q=p^q$.
+For $P\in\mathbb Z[X]$ positive on positive integers, remove all factors
+of $b$ from $n^{P(n)}$ and let $F(n)$ be the resulting least residue modulo $Q$.
+
+\begin{theorem}
+As $P$ runs over the polynomials for which $F$ is eventually periodic, the
+possible least periods are as follows.
+\begin{itemize}
+\item Period $1$ always occurs.
+\item For odd $p$, the other periods are $p^t$ for $2\le t\le q$.
+\item For $p=2$, the other periods are $2^t$ for $3\le t\le q$, together with
+$4$ exactly when $q=2$ or $(a,k)=(4,1)$.
+\end{itemize}
+Each eventual period is already a period from the first index.
+\end{theorem}
+
+\paragraph{Reduction to one word.}
+Let $L=\operatorname{lcm}(a,\lambda(Q))=p^sM$, where $p\nmid M$ and
+$\lambda(Q)$ denotes the exponent of the unit group. Then $s<q$ by the group
+order and $v_p(a)<a$. For $n=p^v u$, $p\nmid u$,
+\[
+ F(n)\equiv p^{vP(n)\bmod a}u^{P(n)}\pmod Q. \tag{1}
+\]
+We first justify the criterion
+\[
+                  p^s\mid P(0),\qquad M\mid P(j)\quad(j\ge0). \tag{2}
+\]
+Suppose an eventual period is $p^tT_0$ with $p\nmid T_0$.
+Choose any $j$, any sufficiently large $v\ge\max(s,t)$, and any unit $U\bmod Q$.
+The conditions $u\equiv U\bmod Q$ and
+$p^vu\equiv j\bmod \operatorname{lcm}(M,T_0)$ give arbitrarily large $u$.
+All these inputs $n=p^vu$ have one eventual value, and their exponents have the
+same residue $E\bmod L$, equal to $P(0)\bmod p^s$ and $P(j)\bmod M$.
+Taking $a\mid v$ and varying $U$ forces $\lambda(Q)\mid E$ by (1).
+Taking $U=1$ and comparing $v\equiv0,1\bmod a$ forces $a\mid E$.
+Thus $L\mid E$, proving (2).
+
+Conversely, under (2) all $n$ with $v\ge s$ give $F(n)=1$.
+For $v<s$, adding $Q$ preserves $v$ and changes the unit part by $p^{q-v}$.
+The exponents agree modulo $L$, and $p^v\mid P(n)$. Raising two units
+congruent modulo $p^j$, $j\ge1$, to the $p$th power preserves congruence
+modulo $p^{j+1}$ by binomial expansion. Applying this $v$ times in (1)
+proves that $Q$ is a period. Any eventual period $T$ now works everywhere
+by shifting both indices by the same large multiple of $Q$. The least
+period divides $Q$, since the shifts fixing a cyclic word form a subgroup.
+One can therefore test the divisors of $Q$ on just its first $Q$ entries.
+
+\paragraph{Excluding period $p$.}
+The constant polynomial $L$ gives the constant word $1$.
+For each $1\le j<p$, take $n=j^{p^{q-1}}$. Then $n\equiv j\bmod p$ and
+$n^{p-1}\equiv1\bmod Q$. Reduction of units modulo $p$ is surjective, hence
+$p-1\mid\lambda(Q)$ and $p-1\mid M$. By (2) $F(n)=1$.
+In the zero class choose $n=p^{\max(1,s)}$. If $p$ were a period every
+class would thus have value one.
+
+\paragraph{Construction.}
+For $2\le t\le q$, put $d=q-t$ and $P(X)=Mp^dX$. This satisfies (2).
+If $v\ge t$ then $L\mid P(n)$, also after shifting by $p^t$.
+Otherwise the valuation stays $v$, the unit increases by $p^{t-v}$, and
+the exponent changes by $Mp^q$, a multiple of $L$. As $p^{d+v}\mid P(n)$,
+the same binomial argument gives agreement modulo $p^q$. Hence $p^t$ is
+a period. Compare $1$ and $1+p^{t-1}$. For $p$ odd or $t\ge3$,
+\[
+ v_p\left((1+p^{t-1})^{Mp^d(1+p^{t-1})}-1\right)=t-1+d=q-1.
+\]
+Indeed a $p$th power increases the valuation of the difference from one
+by exactly one when the initial valuation is at least one for odd $p$
+and at least two for $p=2$. In the binomial expansion the linear term
+then has strictly lowest valuation. An exponent prime to $p$ preserves
+the valuation. This excludes period $p^{t-1}$. For $p=2$, $q=t=2$ the
+comparison is instead $3^{3M}\equiv3\bmod4$, also giving least period four.
+
+\paragraph{When can four occur for larger binary moduli?}
+Suppose $p=2$, $q\ge3$, and $F$ is nonconstant with period four.
+The zero class has value one by large powers of two. Since $F(1)=F(5)=1$,
+reduction modulo eight forces $P(5)$ even. Hence $P$ is even on odd inputs.
+Taking $n=Q-1$ shows that class three also has value one. Thus
+$F(2)=2^r$, $r=P(2)\bmod a$, with $1\le r<a$. At $n=10$ equality of the
+residues forces the same valuation $r<q$, and
+$5^{P(10)}\equiv1\bmod 2^{q-r}$.
+
+Write $a=2^g m$ with $m$ odd and $h=v_2(P(10))$. The order of five
+modulo $2^q$ is $2^{q-2}$ by the binomial calculation, so $s\ge q-2$.
+Thus (2) gives $h\ge1$. Since $m\mid M\mid P(10)$ and $r>0$, we have
+$h<g$ and $2^hm\mid r$. In particular $a\ge4$. Now
+$v_2(5^{P(10)}-1)=h+2$, so
+\[
+ q=ak\le r+h+2\le a-2^hm+h+2\le a+1.
+\]
+Consequently $k=1$ and $2^hm\le h+2$, giving $m=1$ and $h=1$ or $2$.
+
+Suppose $q=a\ge8$, and write $P(X)=\sum_i c_i X^i$, allowing zero coefficients.
+Then $64\mid c_0$. Both $F(12)$ and $F(20)$ equal one. Their unit parts
+are powers of three and five, respectively, with even exponents. For even
+$E>0$, both $v_2(3^E-1)$ and $v_2(5^E-1)$ equal $v_2(E)+2$, by squaring
+first and then lifting. Hence $64$ divides both $P(12)$ and $P(20)$.
+
+If $h=1$, reducing $P(10)$ modulo four shows that $c_1$ is odd, forcing
+$v_2(P(12))=2$. If $h=2$, then $P(10)\equiv P(2)\equiv4\bmod8$,
+so $c_1$ is even and $c_1/2+c_2$ is odd. If $c_1\equiv2\bmod4$ then
+$v_2(P(12))=3$. Otherwise write $c_1=4z$, so $c_2$ is odd.
+For $u=3,5$ we have
+\[
+              0\equiv P(4u)/16\equiv zu+c_2u^2\pmod4.
+\]
+Dividing by $u$ and subtracting gives $2c_2\equiv0\bmod4$, impossible.
+
+Finally for $a=q=4$ use $P(X)=X(X-1)(X-3)+4$, positive on positive
+integers. Here $L=4$. On odd inputs and multiples of four, $4\mid P(n)$.
+For $n=2u$ with $u$ odd, $P(n)\equiv2\bmod4$ and
+$F(n)\equiv4u^{P(n)}\equiv4\bmod16$. This gives least period four and
+completes the classification.
+
+\paragraph{What changes for integer-valued polynomials?}
+We now let $P\in\mathbb Q[X]$ be integer-valued on $\mathbb Z$ and positive at positive integers. There is no degree bound. Period 1 is always possible and is the only possibility for $q=1$. For $q\ge2$ the complete list of other least periods is
+\begin{itemize}
+\item $p^t$ for every $t\ge2$ when $p$ is odd,
+\item $2^t$ for every $t\ge3$ when $p=2$, together with 4 exactly when $q=2$ or when $k=1$ and $a$ is a power of two.
+\end{itemize}
+
+\textbf{Reduction.}
+Write $P=G/D$ with $G\in\mathbb Z[X]$ and $D$ a positive integer. For each prime power $\ell^j$ the shift $\ell^{j+v_\ell(D)}$ preserves $P\bmod\ell^j$, by taking differences in the numerator. In the necessity proof of (2), take $v\ge s+v_p(D)$ and impose the congruence $p^vu\equiv j$ modulo $T_0$ and a period of $P\bmod M$ coprime to $p$. Such a period follows by taking a product over $\ell\mid M$. Thus (2) still follows. Conversely let $w=s+v_p(D)$. For $v\ge w$ equation (1) gives 1. For $v<w$ adding $p^{q+w}$ preserves $v$, the unit modulo $Q$ and the exponent modulo $L$. Hence the least period is a power of $p$ and works from the outset. For the zero class take $n=p^{\max(1,w)}$. In every nonzero class the representative in the earlier exclusion of period $p$ still gives 1. Hence a period $p$ forces the constant word. When $q=1$ one has $s=0$ and (2) forces the constant block 1.
+
+\textbf{Arbitrary residue tables.}
+Assume $q\ge2$, so $s\ge1$. Given any integer word $f$ periodic modulo $P_0=p^t$ in its argument, we can realize
+\[
+ P(n)\equiv f(n)\bmod p^s,\qquad M\mid P(n)
+\]
+at every positive integer. Take a periodic word $g$ with $Mg\equiv f\bmod p^s$, and let $\Delta$ be the forward difference. On these periodic words $\Delta^{P_0}$ is zero modulo $p$, by the binomial theorem applied to the shift minus the identity. Its values divided by $p$ form another periodic word. Thus $\Delta^{sP_0}g$ is identically zero modulo $p^s$. Finite Newton inversion at each $n\ge0$ gives
+\[
+       P_*(X)=M\sum_{i=0}^{sP_0-1}\Delta^i g(0)\binom Xi
+       \equiv f(X)\pmod{p^s}\qquad(X\in\mathbb Z_{\ge0}).
+\]
+The polynomial is integer-valued. Adding a sufficiently large positive integer multiple of $L(X+1)^{sP_0}$ makes it positive at all positive integers, since the quotient of $|P_*(X)|$ by $(X+1)^{sP_0}$ is bounded there.
+
+\textbf{New periods.}
+For $t>q$, take $f$ equal to $M$ on the class of $u_*=1+p$ modulo $p^t$, and zero elsewhere. For $p=2$ this uses $u_*=3$. Then $P(0)$ is zero modulo $p^s$ and (2) holds. The word is 1 except on this single class, where it equals $u_*^M\bmod Q$, different from 1 already modulo $p^2$ by the binomial theorem. Hence the least period is $p^t$. For smaller powers the earlier constructions apply. For $p=2$, $k=1$ and $a=2^g\ge4$, choose $f=a-1$ on the class 2 modulo 4 and zero elsewhere. Here $M=1$ and $a\mid 2^s$. The block on that class is $2^{a-1}$ by (1), and it is 1 on all other classes. This realizes period four.
+
+\textbf{Necessity for period four.}
+Let $p=2$ and $q\ge3$. A nonconstant period-four word has value 1 on classes zero and one. Class three has to be 1 as well. At $n=Q-1$ its value is $\pm1$, whereas at $n=3$ no power is $-1$ modulo 8. Thus the only remaining class must have a value $2^r$ with $0<r<a$, by taking $n=2$. For every odd $u$ the exponent $E=P(2u)$ satisfies
+\[
+ E\equiv r\bmod a,\qquad u^E\equiv1\bmod 2^{q-r}.
+\]
+Write $a=2^g m$ with $m$ odd. By (2), $m\mid E$, so $m\mid r$ and $h=v_2(r)<g$. Consequently $v_2(E)=h$. If $h=0$, take $u=3$ to get $q-r\le1$. Since $r\le a-m$ and $q=ak$, this forces $k=m=1$. If $h>0$, take $u=5$ to obtain $q-r\le h+2$. As $r\le a-2^hm$, this forces $k=1$ and $2^hm\le h+2$, again giving $m=1$. This proves the enlarged spectrum. The coefficient comparison for $q\ge8$ in the preceding section uses integral coefficients and cannot be transferred to this setting.
+
+\paragraph{Context.}
+For general bases and the automaticity argument see
+\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-074}{PC-MPRS-01-074}.
+The self-power setting occurs in
+\href{https://doi.org/10.4134/BKMS.2014.51.5.1325}{Grau and Oller-Marc\'en} and
+\href{https://hexagonmath.org/2612.00695v1}{C. L. Berg}.
+Compare also \href{https://doi.org/10.1007/s11139-023-00710-8}{Sobolewski}
+on fixed functions. Our second classification allows rational coefficients by finite Newton inversion. The question here is which least periods arise as
+the exponent polynomial varies. Priority for this formulation is unresolved.
+\end{document}

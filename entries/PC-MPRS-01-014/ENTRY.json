@@ -1,0 +1,92 @@
+{
+  "id": "PC-MPRS-01-014",
+  "title": "A composite witness and a lower bound on the least parameter for A205535",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Carmichael numbers and pseudoprimes"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For Vavak's composite N, the proposed lower bound for A205535 at N is strictly greater than 10^150. The first index above this threshold must be composite.",
+  "sources": [
+    {
+      "name": "OEIS",
+      "identifier": "A205535",
+      "url": "https://oeis.org/A205535/internal"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A205534",
+      "url": "https://oeis.org/A205534/internal"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A205532",
+      "url": "https://oeis.org/A205532/internal"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A102295",
+      "url": "https://oeis.org/A102295"
+    },
+    {
+      "name": "oeis.org",
+      "identifier": "history",
+      "url": "https://oeis.org/history?seq=A205534"
+    },
+    {
+      "name": "github.com",
+      "identifier": "oeis-a205534.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/ffc0a4095c0582697e7a8fe9afe6113618aabd81/statements/oeis-a205534.lean"
+    },
+    {
+      "name": "github.com",
+      "identifier": "oeis-a205532.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/ffc0a4095c0582697e7a8fe9afe6113618aabd81/proofs/oeis-a205532.lean"
+    },
+    {
+      "name": "campus.lakeforest.edu",
+      "identifier": "Burgess.pdf",
+      "url": "https://campus.lakeforest.edu/trevino/Burgess.pdf#page=2"
+    },
+    {
+      "name": "DOI",
+      "identifier": "10.1142/S1793042115400163",
+      "url": "https://doi.org/10.1142/S1793042115400163"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "1706.01265",
+      "url": "https://arxiv.org/pdf/1706.01265"
+    },
+    {
+      "name": "github.com",
+      "identifier": "8be04d76c17de92fbc38a1de22615b309bd8d060",
+      "url": "https://github.com/lefttosolve2/open-math-agents/commit/8be04d76c17de92fbc38a1de22615b309bd8d060"
+    },
+    {
+      "name": "github.com",
+      "identifier": "289158",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/289158"
+    },
+    {
+      "name": "DOI",
+      "identifier": "10.5281/zenodo.24771318",
+      "url": "https://doi.org/10.5281/zenodo.24771318"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

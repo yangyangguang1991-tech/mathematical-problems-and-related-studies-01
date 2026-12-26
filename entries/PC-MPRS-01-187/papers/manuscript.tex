@@ -1,0 +1,120 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{19465B}
+
+\newcommand{\head}[1]{{\Large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\lead}[1]{\par\textbf{#1}\enspace}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\mathcal G}\newcommand{\A}{\mathcal A}
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{mprs}{HTML}{195955}
+
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Four powers on an arithmetic progression},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-187}{PC-MPRS-01-187}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Four powers on an arithmetic progression\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} Four distinct integer powers of a positive real number $q\ne1$ lie on a common arithmetic progression precisely when $q^g$ is rational, where $g$ is the greatest common divisor of the exponent differences. We prove an exact polynomial gcd identity that recovers $q^g$ from two ratios of differences. It gives the upper bound three in the intersection problem of Dubickas and Jankauskas and the value $1/3$ for Sanna's second covering constant.
+
+\lead{The intersection problem.}
+Write $\G(u,q)=\{uq^n:n\in\Z_{\ge0}\}$ and
+$\A(v,D)=\{v+mD:m\in\Z_{\ge0}\}$ with $u,D>0$, $q>1$ and $v\ge0$.
+Dubickas and Jankauskas \href{https://klevas.mif.vu.lt/\string~dubickas/files/dvifai/brazil.pdf#page=2}{[1, Theorems 3 and 4]} treated the case where no positive power of $q$ is rational. They obtained a bound of three except when $q^d$ is a real cubic number for some integer $d\ge1$ and its two nonreal conjugates have modulus different from $q^d$. In that family they obtained six and \href{https://klevas.mif.vu.lt/\string~dubickas/files/dvifai/brazil.pdf#page=3}{conjectured three}. The distinction also appears in \href{https://uwaterloo.ca/pure-mathematics/events/number-theory-seminar-jankauskas-feb-27-2014}{Jankauskas's seminar abstract}. We give a proof valid without a degree restriction.
+
+\lead{Theorem 1.}
+Let $0<a<b<c$ be integers, $g=\gcd(a,b,c)$ and $q>0$, $q\ne1$. Put
+\[
+ r_j=\frac{q^j-1}{q^a-1},\qquad F_j(T)=T^j-1-r_j(T^a-1)\qquad (j=b,c).
+\]
+With monic gcd in $\R[T]$ we have
+\[
+ \gcd(F_b,F_c)=(T^g-1)(T^g-q^g).
+ \tag{1}
+\]
+In particular, $\Q(r_b,r_c)=\Q(q^g)$.
+
+\lead{Proof.}
+Let $z$ be a common complex root. Since $r_b>1$, zero is impossible. If $z^a=1$, the equations force $z^b=z^c=1$, or equivalently $z^g=1$.
+Otherwise set $V=(z^a-1)/(q^a-1)\ne0$. For $k\in\{0,a,b,c\}$,
+\[
+ z^k=1-V+V q^k.
+\]
+Taking squared absolute values and writing $\beta=2\log|z|/\log q$, we find that
+\[
+ x^\beta-Q(x),\qquad Q(x)=|V|^2x^2+
+ 2\operatorname{Re}((1-V)\overline V)x+|1-V|^2,
+\]
+vanishes at the four distinct positive numbers $x=q^k$. Three applications of Rolle's theorem give
+$\beta(\beta-1)(\beta-2)\xi^{\beta-3}=0$ for some $\xi>0$. Thus $\beta=0,1$ or $2$ and the difference is a polynomial of degree at most two. It must vanish identically. The leading term of $Q$ forces $\beta=2$. Its constant term gives $V=1$. We now have $(z/q)^a=(z/q)^b=(z/q)^c=1$, hence $z^g=q^g$ by B\'ezout's identity.
+
+Both classes of roots do satisfy both equations. To check multiplicities write $s=q^a$, $p=b/a>1$ and observe that $r_b$ is the secant slope of $x^p$ between $1$ and $s$. Strict convexity puts that slope strictly between $p$ and $p s^{p-1}$, in either order. At a root in the first class,
+$zF'_b(z)=b-a r_b$, and in the second class it equals $a s(p s^{p-1}-r_b)$. Neither vanishes. This proves (1).
+The Euclidean algorithm computes the same monic gcd over $\Q(r_b,r_c)$. Its constant term is $q^g$. Conversely each $r_j$ is a rational function of $q^g$. This proves the field identity even for transcendental $q$. \hfill$\square$
+
+\lead{An alternative to Rolle's theorem.}
+Write $w=|z|^2$. If $1,q,q^2,w$ were distinct, their columns of powers at exponents $0,a,b,c$ would be linearly dependent by the squared absolute value equation. A nonzero left null vector would yield a polynomial supported on $\{0,a,b,c\}$ vanishing at four distinct positive numbers. Descartes' rule of signs precludes this. Thus $w\in\{1,q,q^2\}$, and comparing the resulting polynomials of degree at most two again gives $V=1$.
+
+\head{Consequences for intersections}
+\lead{Corollary 2.}
+Let $I$ be a finite set of at least four distinct integers, $n_0=\min I$ and $g=\gcd\{n-n_0:n\in I\}$. For $u>0$, $q>0$, $q\ne1$ and any subfield $K\subseteq\R$, the numbers $u q^n$ for $n\in I$ lie in an affine copy $A+B K$ with $B\ne0$ if and only if $q^g\in K$.
+
+\lead{Proof.}
+Choose the least positive gap $a$ from $n_0$. For each pair of other positive gaps $b<c$, ratios of differences on this line give $r_b,r_c\in K$. Theorem 1 puts $q^{\gcd(a,b,c)}$ in $K$. The gcd of these gcds is $g$, so taking products and inverses gives $q^g\in K$. In the reverse direction take $A=0$ and $B=u q^{n_0}$. \hfill$\square$
+
+For $K=\Q$, belonging to such a line is equivalent here to containment in some arithmetic progression. Necessity follows from $\Z\subset\Q$. For sufficiency take a common denominator $L$ of the positive rationals $q^{n-n_0}$ and use the progression starting at $0$ with step $u q^{n_0}/L$. The progression may depend on the chosen exponents. A prescribed progression may miss some of the powers.
+
+It follows that $|\G(u,q)\cap\A(v,D)|\le3$ whenever $q^m\notin\Q$ for every $m\ge1$. In particular, for any $\xi>0$ each fractional part of $\xi q^n$ occurs at most three times, even when $n$ ranges over all integers. Four occurrences would lie in the same translate of $\Z$.
+
+\lead{Sharpness.}
+Use the example of \href{https://klevas.mif.vu.lt/\string~dubickas/files/dvifai/brazil.pdf#page=13}{Dubickas and Jankauskas [1, p.~563]}. The root $b>1$ of $X^3-X^2-X-1$ is the Tribonacci constant. The polynomial has no rational root and discriminant $-44$. The other roots have modulus $b^{-1/2}$, so no positive power of $b$ is rational. Multiplying the defining equation by $b-1$ gives $1+b^4=2b^3$. Thus $1,b^3,b^4$ are consecutive terms of an arithmetic progression. Multiplication by $1/(b^3-1)$ also shows sharpness for fractional parts.
+
+\head{Sanna's second covering constant}
+The intersection bound and the covering constant below are shared with \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-056}{PC-MPRS-01-056}. That article studies the eventual recurrence for each fixed ratio. Here we deduce the bound from the polynomial identity (1) and construct the covers directly.
+Let $a(S)$ denote the fewest arithmetic progressions covering a finite set $S$ of positive numbers. Write $\G^{(n)}=\{u q^j:0\le j<n\}$, with integer $j$. \href{https://arxiv.org/pdf/1311.4331#page=2}{Sanna [2, pp.~1--2]} asked for
+\[
+ C_2=\inf_{\G}\liminf_{n\to\infty}a(\G^{(n)})/n,
+\]
+where $u>0$, $q>1$ and every positive power of $q$ is irrational. His \href{https://arxiv.org/pdf/1311.4331v1#page=1}{Theorem 1.3} gives $1/6$ as a lower bound.
+
+\lead{Theorem 3.}
+We have $C_2=1/3$. A single fixed ratio gives the limiting value and attains the lower bound $\lceil n/3\rceil$ whenever $n\equiv1\pmod3$.
+
+\lead{Proof.}
+Corollary 2 limits each covering progression to three terms, so $a(\G^{(n)})\ge\lceil n/3\rceil$. For the reverse bound take $u=1$ and the unique $t>1$ satisfying $t^{-1}+t^{-2}+t^{-3}+t^{-4}=1$. Existence and uniqueness follow by monotonicity. Both $t$ and $t^{-1}=t^3-t^2-t-1$ are algebraic integers. A rational positive power of $t$ would be an integer with integral reciprocal and would have to equal $1$.
+
+The specialization $s=4$, $\ell=2$ of \href{https://klevas.mif.vu.lt/\string~dubickas/files/dvifai/brazil.pdf#page=6}{[1, equations (8)--(9)]} gives $1+t^5=2t^4$, also obtained by multiplying $t^4-t^3-t^2-t-1=0$ by $t-1$. The useful feature for covering is that $0,4,5$ represent distinct residues modulo three. The translates $3j+\{0,4,5\}$ for $0\le j<\lceil n/3\rceil$ cover every exponent in $[0,n-1]$ except possibly $1,2$. Each translate gives three terms in arithmetic progression. One more progression covers $t,t^2$. The upper bound $\lceil n/3\rceil+1$ gives the desired limit.
+
+If $n=3k+1$ with $k\ge1$, use just $0\le j<k-1$. These disjoint triples lie in $[0,3k]$ and leave exactly four exponents. Cover their powers in pairs. This costs $(k-1)+2=k+1$ progressions. The case $n=1$ is immediate. \hfill$\square$
+
+\lead{References.}
+[1] A. Dubickas and J. Jankauskas, \emph{On the intersection of infinite geometric and arithmetic progressions}, Bull. Braz. Math. Soc. (N.S.) \textbf{41} (2010), 551--566.
+\par
+[2] C. Sanna, \href{https://doi.org/10.1142/S1793042114500456}{\emph{Covering an arithmetic progression with geometric progressions and vice versa}}, Int. J. Number Theory \textbf{10} (2014), 1577--1582. \href{https://arxiv.org/abs/1311.4331}{Preprint}.
+\end{document}

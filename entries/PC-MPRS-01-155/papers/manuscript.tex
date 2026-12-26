@@ -1,0 +1,536 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{lmodern}
+
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,hyperref,fancyhdr}
+\definecolor{inkblue}{HTML}{12625F}
+
+\renewcommand{\headrulewidth}{0.25pt}
+
+\newcommand{\topic}[1]{{\LARGE\bfseries #1}\par}
+\newcommand{\secname}[1]{\par\smallskip{\large\bfseries #1}\par}
+\newcommand{\src}[2]{\href{#1}{#2}\quad}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\M}{\mathcal M}\newcommand{\F}{\mathcal F}\newcommand{\T}{\mathbb T}
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\den}{\operatorname{den}}
+\newcommand{\PP}{\mathbb P}\newcommand{\E}{\mathbb E}
+
+\raggedbottom
+
+\usepackage{booktabs}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\card}{\#}
+\newcommand{\vv}{\operatorname{Var}}
+\newcommand{\dd}{\mathrm d}
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{mprs}{HTML}{195955}
+
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\providecommand{\R}{\mathbb R}\providecommand{\C}{\mathbb C}
+\hypersetup{pdftitle={Shortest paths on Jane's rosary},pdfauthor={Yang-Guang Yang},colorlinks=true,urlcolor=mprs,linkcolor=mprs}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Shortest paths on Jane's rosary},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-155}{PC-MPRS-01-155} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-170}{PC-MPRS-01-170} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-176}{PC-MPRS-01-176} \quad \href{https://oeis.org/A358838}{OEIS A358838}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Shortest paths on Jane's rosary\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We study the minimum number of steps from one to a positive integer under the two moves of Jane's rosary. We establish a normal approximation for the distance to a uniformly sampled endpoint, analyze the associated tree and give bounds for the largest distances and for intervals of constant height.\par\medskip
+
+From 1 a step may go from $x$ to $U(x)=\lceil3x/2\rceil$, or, for $x>1$, to $D(x)=\lfloor x/2\rfloor$. Write $h(x)$ for the least number of steps to reach $x$. The term of index $n$ in A358838 is $h(n+1)$. We study random endpoints, the depth of the associated tree, the largest distances and intervals of constant height.
+
+\secname{Main results}
+All unmarked logarithms are natural. Put
+\[
+ a=\log(3/2),\quad p=2/9,\quad v=2/27,\quad
+ \mu=a-p\log2,\quad g=(1+p)/\mu,\quad w=\frac{\log3}{\mu}.
+\]
+Define $\sigma^2=w^2 v/\mu$. With $\Phi$ the standard normal distribution function we obtain
+\[
+ \boxed{\ \sup_{z\in\mathbb R}\left|
+ \frac1N\card\left\{1\le n\le N:\frac{h(n)-g\log N}{\sigma\sqrt{\log N}}\le z\right\}
+ -\Phi(z)\right|\ll(\log N)^{-1/1000}.\ }
+\]
+The same estimate holds with $g\log n$ in the numerator in place of $g\log N$. The absolute moments of every fixed positive order converge to their normal counterparts. In binary units,
+\[
+ g\log N=\frac{11}{9\log_2 3-11}\log_2 N,\qquad
+ \sigma\sqrt{\log N}=1.97450589\ldots\sqrt{\log_2 N}.
+\]
+In particular $h(n)/\log_2 n$ tends to $g\log2=3.36941413\ldots$ in natural density. These assertions address both parts of \href{https://hal.science/hal-05886944v1/document\#page=11}{F. Ruget's Conjecture 1}.
+
+Sections 1 and 2 establish the recursion. Sections 2A--2C give the two rounding rules for tree depth and a lower bound of $(3+g\log8)\log2/\log9$ for the limiting lower ratio of the maximum height to $\log_2 N$. The latter proof uses the Subspace Theorem. Sections 3--5 bound the probability of a change of height within a window. Sections 6--12 prove the normal law by comparing two nearby paths and resampling the remaining height. They use the elementary recursion independently of Sections 2A--2C. Sections 13--15 apply the law to depth and to the length of typical constant intervals.
+
+\topic{1. Shortest paths and the canonical predecessor}
+Call $x$ black if $x\equiv1\pmod3$, and white otherwise. The white beads are the images of $U$, with unique preimage $\lambda(x)=\lfloor2x/3\rfloor$. We use the following rules from \href{https://hal.science/hal-05886944v1/document\#page=6}{Ruget, Lemma 3 and Theorem 1(3)}, including the proof for clarity.
+\[
+ \begin{aligned}
+ h(x)&=1+h(\lambda(x)) &&(x\text{ white}),\\
+ h(x)&\ge\max\{h(x-1),h(x+1)\} &&(x>1\text{ black}).
+ \end{aligned} \tag{1}
+\]
+First, every point is reachable. A white point has a smaller preimage. For black $x\ge7$ both $2x$ and $2x+1$ are white, and their white predecessors are consecutive. At least one of those is white, with its own predecessor at most $(8x+4)/9<x$. For $x=4$ use $1,2,3,5,8,4$.
+
+\secname{White points}
+Induct on $h(x)$. An upward last step proves the assertion directly. Otherwise the final step comes from $z=2x$ or $2x+1$. If $z$ is white, induction and $D(\lambda(z))=\lambda(x)$ give $h(\lambda(x))\le h(z)$. If $z$ is black, its predecessor is $y=2z$ or $2z+1$, both white. Induction and $D^2(\lambda(y))=\lambda(x)$ give $h(\lambda(x))\le h(y)+1=h(z)$. Both identities follow by substituting the two possible white residues of $x$ and keeping the specified color of $z$. The upward step from $\lambda(x)$ then attains the minimum.
+
+\secname{Black points}
+Induct on the height of a black point. For $x=4$, direct enumeration gives heights $2,5,3$ at $3,4,5$. For $x>4$ write $2x+1=3^s u$ with $3\nmid u$. Put $b=2^s u$, $a=b-1$, $d=b/2$, $c=d-1$. Starting with $2x,2x+1$ and following white predecessors $s$ times gives $a,b$, since before each step the larger point is divisible by three and the smaller one is congruent to two. The same number of white steps from $x-1,x+1$ gives $c,d$, as follows by substituting $x=(3^su-1)/2$. Thus
+\[
+ h(x)=1+s+\min(h(a),h(b)),\qquad
+ (h(x-1),h(x+1))=s(1,1)+(h(c),h(d)).
+\]
+Exactly one of $a,b$ is white. It attains the minimum, since otherwise induction on its strictly lower black neighbor gives a contradiction. Applying $D$ to this white point gives the black member $y$ of $c,d$ and $y>1$ (the case $c=1$ would require $x=4$ here). Hence $h(y)\le h(x)-s<h(x)$. Induction gives $h(c),h(d)\le h(x)-s$, proving (1).
+
+\topic{2. One ternary digit per round}
+In a reverse search let the state $P=0$ represent a single position and $P=1$ two consecutive positions with upper endpoint $A$. The remaining distances are
+\[
+ H_0(A)=h(A),\qquad H_1(A)=\min(h(A-1),h(A)).
+\]
+For positions above the root each row of the table gives $H_P(A)=1+\eta+H_{P'}(A')$. Write $D_j$ for the sum of the extra costs $\eta$ after $j$ rounds, with $D_0=0$. The unsubscripted $D$ denotes the down move.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$P$ & $A\bmod3$ & $P'$ & $A'$ & $\eta$\\\midrule
+0&0&0&$2A/3$&0\\
+0&1&1&$(4A+2)/3$&1\\
+0&2&0&$(2A-1)/3$&0\\
+1&0&1&$2A/3$&0\\
+1&1&0&$(2A-2)/3$&0\\
+1&2&0&$(2A-1)/3$&0\\\bottomrule
+\end{tabular}
+\end{center}
+
+For a black singleton both candidates $2A,2A+1$ are white. Their white predecessors are adjacent. Two white positions move backwards together. In a pair of different colors choose the white one by (1). A round with $\eta=1$ cannot immediately follow another such round.
+
+\secname{Several starting points}
+Start at $n+i$ for $0\le i<L$ and reveal the ternary digits of $n$ from right to left. After $j$ digits write $n=r_j+3^jt$ with $0\le r_j<3^j$. On each path
+\[
+          A=a_0+2^{j+D_j}t,\quad a_0\in\Z_{\ge0},\qquad
+          h(n+i)=j+D_j+H_P(A).                                         \tag{2}
+\]
+Initially $a_0=i$. Writing $t=s+3t'$ selects the next row, and substitution gives the new affine expression. The coefficient of $t$ is a unit modulo three, so each single path can be assigned any desired residue. Each path forbids one digit if we want $P'=0$. Two paths thus have at least one common allowable digit.
+
+The affine recursion can be used formally even when a distance identity would encounter the root. For a construction with $k$ prescribed digits, take the free tail after the digits to be at least one. Then $A\ge2^{j+D_j}3^{k-j}$ at each $0\le j\le k$. For $k\ge1$ singletons are at least two and pairs have upper endpoint at least four, since pairs have incurred at least one extra step. Thus all uses of (2) are legal. If two paths have the same $D_j,P,a_0$ at the same time, they have merged and will agree thereafter.
+
+\topic{2A. Two height formulas for the onyx tree}
+The canonical path uses the white predecessor from Section 1. At a nonroot black bead $x=3m-2$, follow the candidate among $2x,2x+1$ that can be traced back by more white steps before reaching a black bead. In the proof of (1), precisely one of $a,b$ is white after the common $s$ steps, and its height realizes the minimum. This is Ruget's rule even when the starting candidate heights agree. Let $y$ be the black seed of this longer chain, and $q$ its number of white steps. Then $q\ge2$, $x=D(U^q(y))$, $h(x)=h(y)+q+1$ and $y<x$ by the bound in Section 1, with $x=4$ checked separately. Ruget calls the index $m$ an onyx. Its parent is $(y+2)/3$ and its depth is the number $d(x)$ of down steps on the canonical path. Extend $d$ to white beads by following their predecessors.
+
+\secname{Exact rounding}
+Put $\alpha=3/2$ and $M_x=\alpha^{h(x)}3^{-d(x)}$. We claim
+\[
+ d(x)=\left\lceil\frac{h(x)\log\alpha-\log x}{\log3}\right\rceil,\qquad
+ h(x)=\left\lfloor\log_\alpha(x3^{d(x)})\right\rfloor-1.
+\]
+The first identity always holds. The second holds except at $1,2,3,5$, where $d=0$ and the heights are $0,1,2,3$ respectively.
+
+For an edge from $y$ to $x$ let $r=\alpha^q/2$. We have $M_x=rM_y$ and
+\[
+                         x-1\ge r(y-1),\qquad x+2\le r(y+2).            \tag{2a}
+\]
+Indeed $\alpha^qy\le U^q(y)\le\alpha^q(y+1)-1$ gives $ry-1/2\le x\le r(y+1)-1/2$, which suffices for $q\ge3$ because $r\ge27/16$. If $q=2$ then $s=1$ in Section 1 and the state table gives $(y,x)=(8t+1,9t+1)$ or $(8t+6,9t+7)$. Substitution proves (2a) for $r=9/8$. A single white step satisfies the same inequalities with $r=\alpha$.
+
+The following finite certificate gives a stronger conclusion. Let $E$ consist of the nine entries of the first column. For each $y$ set $T=U^K(y)$. List all pairs $(q,x)$ with $2\le q<K$, $x=D(U^q(y))>y$ and $x$ black. The last column contains the candidates rejected by the longer-chain rule.
+\begin{center}
+\begin{tabular}{@{}rrrrrll@{}}\toprule
+$y$&$h(y)$&$d(y)$&$K$&$T$&Accepted&Rejected\\\midrule
+1&0&0&9&62&$(4,4),(7,13)$&\\
+4&5&1&5&32&$(3,7),(4,10)$&\\
+7&9&2&4&39&&$(3,13)$\\
+10&10&2&4&53&&\\
+13&8&1&4&68&$(3,22)$&\\
+22&12&2&4&113&$(2,25),(3,37)$&\\
+25&15&3&3&86&$(2,28)$&\\
+28&18&4&4&143&&$(2,31)$\\
+37&16&3&4&189&&\\\bottomrule
+\end{tabular}
+\end{center}
+The entries follow by iterating $U$ and comparing the two white-chain lengths. Each nonroot row satisfies $\alpha M_y\le y$ and $y+1<2M_y$. Every row satisfies
+\[
+ T-3\ge\alpha^{K+1}M_y,\qquad T+4<2\alpha^K M_y.
+\]
+These are rational comparisons. For $q\ge K$ use $r/\alpha^K\ge1/2$ to obtain
+\[
+ x-1\ge(r/\alpha^K)T-3/2\ge(r/\alpha^K)(T-3),\quad
+ x+2\le(r/\alpha^K)(T+1)+3/2\le(r/\alpha^K)(T+4).
+\]
+It follows that $x-1\ge\alpha M_x$ and $x+2<2M_x$ on every black bead outside $E$. Indeed all accepted shorter edges from $E$ stay in $E$, and for parents outside $E$ the inequalities propagate by (2a).
+
+White steps preserve $\alpha M_y\le y$ and $y+1<2M_y$, since $U(y)\ge\alpha y$ and $U(y)+1\le\alpha(y+1)$. On the initial chain $1,2,3,5,8,\ldots$ both inequalities hold from 8 on. Hence $\alpha M_x\le x<2M_x$ outside the four listed exceptions, and $M_x\le x<2M_x$ everywhere. Taking logarithms and using $2<\alpha^2$ proves both identities.
+
+For $x\ge3$, equality $h(x)=h(x+1)$ is equivalent to $d(x)=d(x+1)$. Indeed, for $x\ge8$ the ratio $(x+1)/x$ is at most $9/8$. If just one of the two quantities agrees, the larger of the ratios of the $M$ values is at least $3/2$. The larger ratio of the positions would exceed $(3/2)(3/4)=9/8$. The heights at $3,\ldots,8$ are $2,5,3,6,9,4$ and the down counts are $0,1,0,1,2,0$.
+
+\topic{2B. A lower bound in sparse dyadic progressions}
+We give a lower quantile estimate that uses only the shortest-path rules and a Diophantine input. In particular it is independent of the Gaussian limit below. The constants $p,\mu,g,w$ are as on the first page.
+
+\secname{Progression theorem}
+Fix $0<\delta<1$. Let $q$ be any power of two, $J$ a positive integer, $M=qJ$, $t=\log M$ and $J\ge M^\delta$. Uniformly for $1\le r\le q$, at least half the integers $j$ with $J\le j<2J$ satisfy
+\[
+                   h(r+qj)\ge g\log M-O_\delta(\sqrt{\log M}).         \tag{2b}
+\]
+All assertions in this proof concern sufficiently large $M$ depending on $\delta$. No effective starting point is claimed.
+
+\secname{A residue estimate}
+Let $b_*=\lfloor\delta t/(20\log3)\rfloor$. We consider rescaled positions $V=c(r+qj)$ with $0<c\le1$, $c=2^l/3^B$, $0\le l,B\le C_\delta t$ integers, and $Y=cM$. For $b=b_*$ and $cq>1$ assume either $c=1,B=0$ or $B\ge b_*$. In the former case $q$ is coprime to $3^b$, so each residue of $\lfloor V\rfloor$ modulo $K=3^b$ has mass at most $2/K$ under uniform sampling of $j$. For $B\ge b_*$ we claim mass at most $10/K$. For $cq\le1$ and any $b$ with $K=3^b\le Y$ we have the same bound. Indeed in this last case the interval has length at most $Y$, each residue occurs at most $Y/K+2$ times among the possible integer values, and a fixed value occurs at most $1+1/(cq)$ times in the sample.
+
+For the remaining case write $cq=2^L/3^B>1$ and $1\le m<K$. We need
+\[
+          \left\|\frac{m2^L}{3^{B+b}}\right\|_{\R/\Z}\ge e^{-\delta t/2}.   \tag{2c}
+\]
+Suppose this fails for an unbounded sequence of $t$. For the nearest integer $n$ let $X=m2^L$ and $Z=n3^{B+b}$. Here $n\ge1$ because $m cq/K\ge1/K$, and $X\ne Z$ because $m<K$. We have $|X-Z|/Z\le e^{-\delta t/2}$ and $\max(X,Z)\le e^{C'_\delta t}$. Take the forms $X,X-Z$ at infinity and $X,Z$ at both 2 and 3. They are independent at each place. Their product of absolute values is bounded by
+\[
+                X|X-Z|2^{-L}3^{-B-b}
+                 \le m e^{-\delta t/2}\le e^{-9\delta t/20}.
+\]
+This is smaller than $\max(X,Z)^{-\epsilon}$ for some fixed $\epsilon>0$. By the \href{https://arxiv.org/pdf/math/0511674\#page=8}{Subspace Theorem, Theorem E} over $\Q$ these pairs lie in a finite union of lines. Indeed dividing by the gcd cannot increase the product, by the product formula. For a primitive pair the finite local maximum norms are one and the infinite norm is comparable to the maximum norm, so one may decrease $\epsilon$ to absorb absolute constants. Bounded primitive pairs also give finitely many lines. But $X/Z\to1$ without equality, a contradiction.
+
+Put $e(v)=\exp(2\pi\mathrm i v)$. By summing a geometric progression, (2c) gives $|\E e(mV/K)|\le e^{-\delta t/2}$ for $1\le m<K$, since $J\ge e^{\delta t}$. For a fixed residue $a$ the event in question places $v=(V-a-1/2)/K$ within $1/(2K)$ of an integer. Then $|\sum_{m=0}^{K-1}e(mv)|^2\ge4K^2/\pi^2$ by the sine formula. Its expectation is at most $K+K^2e^{-\delta t/2}\le2K$. This proves the claim.
+
+\secname{Deterministic rescaling}
+At a single starting point $z$, the formal extra-step count $D_b(z)$ of Section 2 depends only on $z\bmod3^b$. Under uniform residues the variables
+\[
+        \eta_i-p-(P_i-P_{i-1})/3
+\]
+are bounded by one and conditionally centered by the table, since each new ternary digit yields a uniform residue. Exponential Markov applied to the sum (or the bounded-difference inequality) gives
+\[
+ \Pr(D_b<pb-A\sqrt b)\le e^{-(A-1)^2/2}\quad(A\ge1).
+\]
+The deterministic error in a block of $b$ rounds is at most 14 for its upper endpoint. Each rounding contributes at most $2/3$ and the following $u$ slopes have product at most $(2/3)^u2^{\lceil u/2\rceil}$, whose sum over $u\ge0$ is 21. Thus an integer $z'$ realizing the remaining minimum satisfies
+\[
+ h(z)=b+D_b(z)+h(z'),\qquad |z'-(2/3)^b2^{D_b(z)}z|\le15,
+\]
+provided the block is far from the root. For an integer $0\le d\le D_b(z)$ follow $D_b(z)-d$ down steps from $z'$ to $z''=\lfloor z'/2^{D_b(z)-d}\rfloor$. When $z''\ge1$ these are valid. The resulting inequality is
+\[
+            h(z)\ge b+d+h(z''),\qquad |z''-(2/3)^b2^d z|\le16.          \tag{2d}
+\]
+Only the inequality is used. It allows each new scale to be fixed in advance.
+
+Start with $c=1$, $Y=M$. At stage $i=0,1,\ldots$, stop if $\log Y\le\sqrt t$. Otherwise put
+\[
+ b=\min\{b_*,\lfloor\log Y/(4\log3)\rfloor\},\qquad
+ d=\lfloor pb-(10+i)\sqrt b\rfloor,\qquad
+ \rho=(2/3)^b2^d .
+\]
+Replace $c$ by $\rho c$ and $Y$ by $\rho Y$. While $\log Y>\sqrt t$, each $b\gg_\delta\sqrt t$. There are $O_\delta(1)$ stages at $b_*$ followed by $O(\log t)$ stages with geometrically decreasing $\log Y$, since $-\log\rho\ge\mu b$. This also proves $d\ge0$ throughout for large $t$ (apply the argument up to a hypothetical first failure). Thus $\rho\le1/16$ and $\sum b\le t/\mu$. In particular the exponents in $c$ are $O(t)$. Whenever $cq>1$, $Y>J\ge e^{\delta t}$, so $b=b_*$. Apart from the initial stage the exponent $B$ is then at least $b_*$. When $cq\le1$, $3^b\le Y$. The residue estimate therefore applies at every stage.
+
+Discard a sample if at some stage any of the integers $\lfloor V\rfloor+u$, $|u|\le21$, fails $D_b\ge d$. The discarded fraction is at most
+\[
+                        430\sum_{i\ge0}e^{-(9+i)^2/2}<1/2 .
+\]
+This uses only the unconditional residue bounds, with no conditioning on earlier stages. For a retained $j$ start with $z=r+qj$. If $|z-V|\le20$, the entire block stays far from one since $V\ge Y$, $b\le\log Y/(4\log3)$ and even the minimal product of slopes is $(2/3)^b$. The projected endpoint in (2d) is positive and within $16+20\rho\le20$ of the new $V$. Thus the induction holds. At each stage
+\[
+ b+d=-g\log\rho+w(d-pb).
+\]
+Summing (2d) and using the nonnegativity of the terminal height gives (2b), since the terminal $\log Y$ is at most $\sqrt t$ and $\sum_i(11+i)\sqrt{b_i}=O_\delta(\sqrt t)$ by the geometric decrease.
+
+\topic{2C. Extreme heights}
+Write $H(N)=\max_{1\le n\le N}h(n)$. Then
+\[
+ \boxed{\displaystyle
+ \liminf_{N\to\infty}\frac{H(N)}{\log_2 N}
+ \ \ge\ \frac{(3+g\log8)\log2}{\log9}=4.13519007\ldots .}             \tag{2e}
+\]
+This also bounds $\limsup h(n)/\log_2 n$ from below. It does not identify the exact constant in \href{https://hal.science/hal-05886944v1/document\#page=11}{Ruget's Question 1}.
+
+Indeed, the two consecutive rows from a singleton at $9s+1$ back to a singleton at $8s+1$ give $h(9s+1)=3+h(8s+1)$ for $s\ge1$. Hence
+\[
+                 h(9^k j+1)=3k+h(8^k j+1),\qquad k,j\ge1.
+\]
+Fix $\eta>0$ and take $J=\lceil e^{\eta k}\rceil$, $q=8^k$, $M=qJ$. Choose $\delta=\eta/(2(\log8+\eta))$. For large $k$ we have $J\ge M^\delta$. By (2b) at least $J/2$ distinct indices below $N_k=2\cdot9^k J+1$ have height at least
+\[
+                  3k+g(\log8+\eta)k-O_\eta(\sqrt k).
+\]
+The ratios $N_{k+1}/N_k$ are bounded for fixed $\eta$. Monotonicity of $H$ and $\log N_k=(\log9+\eta)k+O(1)$ give a lower bound $(3+g(\log8+\eta))\log2/(\log9+\eta)$ for the liminf. Now let $\eta$ decrease to zero. We have not used an estimate uniform in $\eta$.
+
+\topic{3. Merging two paths}
+Let $G(r)=(2/3)^r2^{\lceil r/2\rceil}$. Every product of $r$ consecutive slopes is at most $G(r)$. A single rounding error is at most $2/3$ and $\sum_{r\ge0}G(r)=21$. Consequently
+\[
+                 |A-2^{D_j}(2/3)^j(n+i)|\le14.
+\]
+For $L\ge2$ prescribe $K=2\lceil\log L/\log(9/8)\rceil$ ternary digits. At any depth $j\ge K$, two paths with equal $D_j$ have a difference independent of the free tail and of absolute value at most $28+4/3<30$. Thus only a bounded number of states are possible at each count and at most $O(K)$ groups remain after $K$ rounds.
+
+\secname{Equalizing the extra costs}
+One digit suffices to put any two paths in singleton states with no added extra cost, by Section 2. Label them so that $d=D_B-D_A\ge0$. By (2) their endpoints satisfy $B=2^d A+e$ with $e$ an integer independent of the free tail. For $d>0$ and $2^d+e\not\equiv1\pmod3$, prescribe $A$ black. Then $B$ is white. With one more digit both become singletons without another extra cost, reducing $d$ by one.
+
+Otherwise the two black residues coincide in the free digit. Put $z=e$ for even $d$ and $z=e+1$ for odd $d$. Then $3\mid z$. Taking $A\equiv0$ or $2$ modulo three makes both white. The new values of $z$ are
+\[
+                   2z/3,\qquad (2z+2^d-(-1)^d)/3
+\]
+respectively. Since $v_3(2^d-(-1)^d)=1+v_3(d)$ by lifting the exponent, at least one has valuation at most $v_3(d)$. Thereafter use the first choice while the residues still coincide, decreasing the valuation by one per step. At most $1+v_3(d)$ rounds break the coincidence. Repetition yields $d=0$.
+
+\secname{Equalizing the positions}
+With both paths singletons of equal cost, choose both white. Their absolute difference $E$ becomes at most $(2E+1)/3$, so within nine rounds it is at most one. If adjacent, prescribe the smaller endpoint to be $15\bmod27$. For the least representatives the next three rounds give
+\[
+ \begin{array}{llll}
+ (15,0)&\to(10,0)&\to(14,1)&\to(9,0)\\
+ (16,0)&\to(22,1)&\to(14,0)&\to(9,0).
+ \end{array}
+\]
+Both incur one extra step. Adding $27t$ to both starts adds $16t$ to the common endpoint. Thus at equal count at most 13 rounds suffice, including a possible initial return to singleton states. Already merged paths stay merged. Repeating with representatives of remaining groups gives a finite ternary prefix for any fixed length $L$. Every positive free tail gives a constant interval by (2).
+
+\topic{4. A uniform bound for the time to merge}
+Now choose fresh ternary digits independently and uniformly. The same digit acts on both paths. After any history of depth at least $K$ let $\tau$ be the number of further rounds to merge. We show, for $k\ge1$,
+\[
+             \Prob(\tau>k)\ll\min\{1,(1+|D_B-D_A|)/\sqrt k\}.            \tag{3}
+\]
+Set $Z=3(D_B-D_A)-P_B+P_A$. For each path the increment of $3D-P$ is two with probability $1/3$ from a singleton, or one with probability $2/3$ from a pair, and zero otherwise. Thus $Z$ is an integer martingale with jumps of size at most two. At $Z=1$ we have $d=0,P_A=1,P_B=0$, and the decrease cannot exceed one. By symmetry $Z$ cannot cross zero without visiting it.
+
+\secname{Holding times}
+Interchange the labels so $Z=z>0$. If the states differ, the two marginal increment laws force a probability at least $1/3$ of leaving $z$ in the next round. If the states agree, $z=3d$ with $d>0$. Call the digit producing a pair the trigger. Different triggers give departure probability $2/3$. Equal triggers in the two pair states give two singleton states with probability $2/3$. It remains to handle singleton states with equal triggers.
+
+Put $v=v_3(d)$. Use the successive residues of $A$ as independent uniform inputs, by the invertible coefficient in (2). Couple two continuations, one taking residue zero and one residue two in the first round, with identical subsequent $A$ residues. Section 3 shows the resulting difference of the two $e$ values has valuation exactly $v$. While both histories retain equal triggers in each pair of paths, their state changes are identical across histories. Indeed equal triggers fix $e\bmod3$ for fixed $d$ and common state, determining the residue of $B$ from that of $A$. Thus the difference of the $e$ values is multiplied by $2/3$ or $4/3$ each round. Its valuation decreases by one. At the latest after $v$ further aligned rounds, the difference is a unit, so at least one history must have different triggers before the next round.
+
+Each of the two initial alternatives has probability $1/3$. Hence the first trigger mismatch is reached with probability at least $1/3$ by that time. Its occurrence is known before the next digit is drawn, so departure then has probability $2/3$. Including a possible first return from pairs, departure within $v+3$ rounds has probability at least $4/27$. Reapplying the conditional estimate gives mean holding time at most $C b(z)$, where $b(z)=1$ if $3\nmid z$ and $b(z)=1+v_3(z/3)$ otherwise.
+
+\topic{5. From holding times to intervals}
+Start at $0<z_0<R$ and stop when $Z=0$ or $Z\ge R$. For each $1\le s<R$, the process $\min(Z,s)$ before stopping is a supermartingale by concavity. When $Z=s$ its conditional expected decrease equals half the expected absolute increment, at least half the departure probability. Stop first at a bounded time and pass to the limit. The expected number of departures from $s$ is at most $2\min(z_0,s)$. Each visit ends almost surely, so the mean stopping time is at most
+\[
+              2C\sum_{1\le s<R}\min(z_0,s)b(s)\ll z_0R ,
+\]
+since $\sum_{s<R}b(s)=O(R)$ by summation over powers of three. The stopped process is bounded, so the probability of exit at the upper boundary is at most $z_0/R$.
+
+At zero, unless already merged, allow a trial of 13 rounds. Section 3 gives conditional success probability at least $3^{-13}$. Failure leaves $|Z|\le26$. Take $R>26$ and repeat on returns to zero unless the outer boundary is reached first. The expected number of trials is at most $3^{13}$ without an independence assumption. The expected time to merger or $|Z|\ge R$ is $O((1+|Z_0|)R)$ and the probability of reaching the outer boundary is $O((1+|Z_0|)/R)$, also valid for starts outside. Take $R=27+\lceil\sqrt k\rceil$ and apply Markov's inequality to get (3).
+
+\secname{Merging a whole interval}
+After $K$ rounds sort the $O(K)$ groups by $D$. The successive differences sum to at most $K$. Summing (3) after $k$ further rounds gives $O(K/\sqrt k)$ expected unmerged consecutive pairs. The number of groups is at most one plus this number of pairs, pointwise. Take $m=\lfloor\frac12\log_3 N\rfloor$. If $K>m/2$ use the trivial estimate below. Otherwise set $k=m-K$. The proportion of bad residues modulo $3^m$ is $O(\log(2L)/\sqrt{\log N})$. Discarding the initial block with zero free tail and the last incomplete block costs at most $2\cdot3^m$ starts. Thus for $N\ge2$,
+\[
+ \frac1N\card\{1\le x\le N:h(x),\ldots,h(x+L-1)\text{ are not all equal}\}
+             \ll\min\{1,\log(2L)/\sqrt{\log N}\}.                      \tag{4}
+\]
+For $L=1$ the set is empty.
+
+\topic{6. The initial random variables}
+The recursion can be iterated formally without checking for arrival at one. We check legality when using a height identity. Write $A_j$ for the upper endpoint at round $j$ from $n$. Then
+\[
+ c(j,d)=(2/3)^j2^d,\qquad |A_j-c(j,D_j)n|\le14,\qquad c(j,D_j)\le4/3.    \tag{5}
+\]
+Under uniform residues modulo $3^b$, for either fixed $P_0$ the states $P_1,\ldots,P_b$ are independent Bernoulli variables of parameter $1/3$. Indeed, given the past, exactly one fresh digit produces a pair.
+
+\secname{Mean and variance}
+Let $\eta_j=D_j-D_{j-1}=(1-P_{j-1})P_j$ and put
+\[
+   Y_j=\eta_j-\tfrac13(P_j-P_{j-1})-p,\qquad
+   \sum_{j=1}^bY_j=D_b-pb-\tfrac13(P_b-P_0).
+\]
+Conditionally on the past $Y_j$ has mean zero and variance $8/81$ or $2/81$ according as $P_{j-1}=0$ or 1. From the second round its unconditional second moment is $v=2/27$. For martingale differences $Z_i$ bounded by one in absolute value,
+\[
+ \Prob\left(\left|\sum_{i=1}^k Z_i\right|\ge y\right)\le2e^{-y^2/(2k)} .
+\]
+Convexity bounds each conditional exponential moment by $\cosh s\le e^{s^2/2}$. Multiply the bounds by successive conditioning and optimize $s$.
+
+\secname{Local sampling}
+Put $t=\log N$, $b=\lfloor t/(2\log3)\rfloor$ and
+\[
+ U_b=\lfloor\exp(\mu b-b^{3/4})\rfloor,\qquad N_0=3^b\lfloor N/3^b\rfloor .
+\]
+For large $N$ choose $X$ uniformly in $[1,N_0]$ and $u,u'$ uniformly in $[0,U_b-1]$, independently, all integral. The total variation distance of $X+u$ from uniform sampling in $[1,N]$ is $O((3^b+U_b)/N)$. For the two paths starting at $X+u,X+u'$ take $P_0=0$. Given the addends, reveal the low ternary digits of $X$ successively. Each path still sees a conditionally uniform next residue, including when there is a carry. Thus $(Y_i,Y'_i)$ is a vector martingale difference. Its coordinates may be correlated.
+
+\topic{7. Controlling the cross term}
+Take blocks of length $r=\lfloor b^{1/2}\rfloor$ within the first $b$ rounds. For a full block starting after $j$ rounds with $j+r\le b-b^{4/5}$ put $Z_i=(Y_i,Y_i')^{\mathsf T}$, $W_j=\sum_{j<i\le j+r}Z_i$. Write $\F_j$ for the information in both addends and the first $j$ low digits of $X$. We claim
+\[
+ \E\left\|\E(W_jW_j^{\mathsf T}\mid\F_j)-rv I_2\right\|
+                   \ll r b^{-1/8}.                                    \tag{6}
+\]
+Use the sum of absolute matrix entries as norm. The diagonal errors are $O(1)$ by Section 6. Products across different times have conditional mean zero. Thus it suffices by conditional Jensen to show $\E|\sum Y_iY_i'|\ll rb^{-1/8}$ on this block.
+
+First fix the two initial states and consider two independent uniform endpoint residues modulo $3^r$. Then $Y_iY_i'$ is a martingale difference bounded by one. The proportion of residue pairs with $|\sum Y_iY_i'|>rb^{-1/8}$ is at most $2\exp(-rb^{-1/4}/2)$. Membership in this bad set depends only on the starting states and the two endpoint residues.
+
+In the actual sample, the probability that either count at time $j$ differs from $pj$ by more than $b^{2/3}$ is $O(e^{-c b^{1/3}})$ by Section 6. For the remaining cases enumerate the two counts $d,d'$ and states. For $\alpha=c(j,d)$,
+\[
+ \log(\alpha U_b)\ge\mu b^{4/5}-b^{3/4}-(\log2)b^{2/3}-O(1)\ge r\log3
+\]
+for large $b$, and likewise for $d'$. Fix the entire value of $X$. With a specified $d$, (5) puts the endpoint in an interval of length at most $\alpha U_b+28$, and at most $1+28/\alpha$ values of $u$ can give a fixed endpoint. Thus the probability of one specified residue together with this count and state is at most $C3^{-r}$. This joint bound does not condition on the count. Given $X$, the independent addends give at most $C^23^{-2r}$ for a pair of such events. Summing the independent-experiment bad proportion over $O(b^2)$ choices still gives an exponentially small error in a power of $b$. The trivial bound $r$ on the bad set proves (6).
+
+\topic{8. A normal approximation inside short intervals}
+Write $S=b^{-1/2}\sum_{i=1}^bZ_i$ and take $G,G'$ independent with law $\mathcal N(0,v)$. For bounded $C^3$ functions $f$ with bounded derivatives let $M_j$ bound the absolute partial derivatives of order $j$. We obtain
+\[
+ |\E f(S)-\E f(G,G')|\ll M_2b^{-1/8}+M_3b^{-1/4}.                    \tag{7}
+\]
+Replace the block sums from last to first by independent Gaussian vectors with covariance $vI_2$ times the block length, normalizing by $\sqrt b$. Expand to order two at the sum of the true prefix and Gaussian suffix. Given the prefix information and the independent suffix, the linear terms have zero mean. By (6) the total quadratic error from early blocks is $O(M_2b^{-1/8})$. For the last at most $b^{4/5}+2r$ rounds the second moment bound alone contributes $O(M_2b^{-1/5})$. Each unnormalized third absolute moment is $O(r^{3/2})$, by integrating the tail bound of Section 6 for the true blocks. Thus the third-order remainder is $O(M_3\sqrt{r/b})$.
+
+Take $s=b^{-1/32}$. Expand or contract an axis-parallel rectangle in each direction by $s$ and convolve with a smooth probability density supported on $[-s,s]^2$ to bound its indicator above and below. The lower function may be zero for narrow rectangles. Scaling a fixed density gives $M_j\ll s^{-j}$. The Gaussian mass in the boundary strips is $O(s)$, so the rectangle probabilities differ by $O(b^{-1/32})$, also for unbounded rectangles. Replacing the two coordinates of $S$ by
+\[
+ V(X+u)=\frac{D_b(X+u)-pb}{\sqrt b},\qquad V(X+u')
+\]
+moves each by at most $1/(3\sqrt b)$, preserving the error order.
+
+For each interval $I$ set $q_I(X)=\Prob_u(V(X+u)\in I\mid X)$ and $\pi_I=\Prob(G\in I)$. The one- and two-coordinate estimates give
+\[
+ \E q_I=\pi_I+O(b^{-1/32}),\quad \E q_I^2=\pi_I^2+O(b^{-1/32}),\quad
+ \E|q_I-\pi_I|\ll b^{-1/64}.                                         \tag{8}
+\]
+The second identity uses conditional independence of the addends given $X$. The third follows by Cauchy--Schwarz. It allows the replacement of local weights even on events depending on all the digits of $X$.
+
+\topic{9. Bounding the remaining height by down steps}
+Take $\delta=b^{-1/200}$. Divide $[-\log b,\log b)$ into $O(b^{1/200}\log b)$ intervals $I=[l,r)$ of length at most $\delta$. Set
+\[
+ d_-=\lfloor pb+l\sqrt b\rfloor,\qquad d_+=\lceil pb+r\sqrt b\rceil .
+\]
+If $V(X+u)\in I$ and $d=D_b(X+u)$, then $d_-\le d\le d_+$. For $e=d_-,d_+$ put
+\[
+ c_e=c(b,e),\quad y_e=\lceil c_eX\rceil,\qquad M_e=\lceil c_eN_0\rceil.
+\]
+Uniformly $\log c_e=-\mu b+O(\sqrt b\log b)$ and $c_eU_b=o(1)$. The law of $y_e$ is within $O(c_e+1/M_e)$ in total variation of the uniform law on $[1,M_e]$, since each value except the last has $1/c_e+O(1)$ preimages.
+
+Discard $X\le N^{1/2}$. Then every upper endpoint through round $b$ is at least $(2/3)^bX-14$, keeping the process away from the root. For each fixed cell require $h$ to be constant separately on the two integer intervals about $y_e$ of radius $W=32\cdot2^{d_+-d_-}$, and require positive left endpoints. Since $\log M_e\asymp t$, applying (4) to the starting points $y_e-W$ gives exceptional probability
+\[
+ O\left(\frac{\log(2W+2)}{\sqrt t}+\frac W{M_e}+c_e+N^{-1/2}\right)=O(\delta).
+\]
+For this cell the exceptions depend only on $X$. Each candidate $z$ for the remaining minimum satisfies $|z-c(b,d)X|\le16$. Descending $d-d_-$ times from $z$ ends within 18 of $y_{d_-}$. Conversely, $2^{d_+-d}z$ lies within $W$ of $y_{d_+}$ and descends to $z$ in $d_+-d$ steps. The two paths imply
+\[
+            b+d_-+h(y_{d_-})\le h(X+u)\le b+d_++h(y_{d_+}).           \tag{9}
+\]
+This argument needs no monotonicity of height in the endpoint.
+
+\topic{10. Resampling the remaining height}
+Let $F_N(s)=N^{-1}\card\{1\le n\le N:h(n)\le s\}$. For every real $s$,
+\[
+ \sum_I\pi_I F_{M_{d_+}}(s-b-d_+)-C\delta
+ \ \le F_N(s)\le\
+ \sum_I\pi_I F_{M_{d_-}}(s-b-d_-)+C\delta .                           \tag{10}
+\]
+Indeed the sum of the replacement errors in (8) is $O(b^{1/200-1/64}\log b)=O(\delta)$. The remaining tail mass is negligible by Section 6. For each cell, on the event where (9) holds, first replace the conditional weight $q_I(X)$ by $\pi_I$. This also bounds the total loss from exceptions by the replacement errors plus $\sum_I\pi_I O(\delta)=O(\delta)$. Taking the unweighted sum of the exceptional probabilities would be insufficient. Now use the total variation estimates for $y_e$ and $X+u$.
+
+Fix one sign throughout either bound. At the current size $N$ sample a fresh $G\sim\mathcal N(0,v)$, select $e=d_\pm$ from its cell, accumulate $b+e$ and replace $N$ by $M_e$. If $|G|\ge\log b$, use the cell containing zero. The added normal tail error is negligible. Put $\kappa=1/(2\log3)$ and $\rho=1-\mu\kappa\in(0,1)$. The new logarithmic size $t'=\log M_e$ satisfies
+\[
+ \begin{aligned}
+ t'&=t-\mu b+(e-pb)\log2+O(\exp(-t/3))=\rho t+O(\sqrt t\log t),\\
+ b+e-g(t-t')&=w(e-pb)+O(\exp(-t/3)).
+ \end{aligned}                                                         \tag{11}
+\]
+Here the exponential error accounts for rounding $N_0,M_e$, and $1+g\log2=w$.
+
+Write $T$ for the initial $\log N$. Stop at $t\le T^{1/4}$, then add the height of an independently chosen uniform integer at this final size. While continuing, $t'/t\in[\rho/2,(1+\rho)/2]$ for large $T$. Repeated substitution into (10) bounds the original distribution function between those of the two resulting sums with total error $O(T^{-1/800}\log T)=O(T^{-1/1000})$. Each subproblem uses the same original stopping threshold. We iterate inequalities between distribution functions without assuming that a conditioned path becomes uniform.
+
+\topic{11. The Gaussian limit and its variance}
+Index the fresh normals $G_i$ from zero and extend the sequence independently beyond the stopping time $J$. Thus $t_0=T$ and $t_J\le T^{1/4}$. With probability $1-O_A(T^{-A})$ for any fixed $A>0$, every $i<J$ satisfies $|G_i|<\log b_i$, since $b_i\gg T^{1/4}$ and there are at most $O(\log T)$ updates. Then
+\[
+ |e_i-pb_i-\sqrt{b_i}G_i|\le1+b_i^{1/2-1/200}.
+\]
+The error sum is $O(T^{1/2-1/200})$ by geometric decay. From (11),
+\[
+ |\sqrt{t_{i+1}}-\sqrt{\rho t_i}|\ll\log T,\qquad
+ |\sqrt{b_i}-\sqrt{\kappa\rho^i T}|\ll\log T .
+\]
+Iterate the first inequality with ratio $\sqrt\rho<1$ to get the second, using $b_i=\lfloor\kappa t_i\rfloor$. Replacing the random coefficients by the deterministic ones therefore costs $O((\log T)^3)$.
+
+The final height is $O(1+t_J)$ because two rounds have a product of slopes at most $8/9$ with bounded rounding errors. One reaches a bounded state within $O(1+\log x)$ rounds, or stops earlier at the root. Thus the last height minus $gt_J$ is $O(T^{1/4})$. The square-root estimate gives $\rho^J T\ll T^{1/4}+(\log T)^2$. Conditional on the history up to stopping, the remaining independent normal tail has variance $O(T^{1/4})$. Its absolute value exceeds $T^{1/4}$ with probability smaller than every negative power of $T$.
+
+Telescoping (11), each bounding sum minus $gT$ differs by $O(T^{1/2-1/200})$ on the good events from
+\[
+ \sum_{i\ge0}w\sqrt{\kappa\rho^i T}\,G_i\ \sim\
+ \mathcal N(0,w^2\kappa vT/(1-\rho))=\mathcal N(0,\sigma^2T).
+\]
+Its density is $O(T^{-1/2})$. Combining with the iteration error proves the asserted distribution bound. Removing $n<Ne^{-T^{1/4}}$ permits replacing $g\log N$ by $g\log n$, at a cost $O(T^{1/4})$ in the unnormalized center.
+
+\topic{12. Large deviations and convergence of moments}
+For $t=\log N\ge100$ and $u\ge1$ we prove
+\[
+ \frac1N\card\{N/2<n\le N:|h(n)-g\log n|>C\sqrt{tu}\}
+                           \ll t^2 e^{-cu}.                           \tag{12}
+\]
+For all $0\le j\le100t$, $0\le d\le\lceil j/2\rceil$ and both states write $H=\log(c(j,d)N)$. If $H\ge100$, consider the next $k=\lfloor H/(2\log3)\rfloor$ rounds.
+
+Section 6 bounds by $O(e^{-cu})$ the proportion of residues modulo $3^k$ of the current upper endpoint giving $|\Delta|>3\sqrt{ku}$, where $\Delta=D_{j+k}-D_j-pk$. Positive endpoints are at most $e^H+14$. Since $3^k\le e^{H/2}$, there are $O(e^H e^{-cu})$ bad endpoints. For fixed $j,d$ each has $O(N e^{-H})$ preimages by (5). Summing over the choices costs $O(t^2e^{-cu})$ in probability.
+
+Starting at $j=d=0$, process successive blocks until $H<100$. Throughout each block the logarithmic scale is at least $H-k\log3\ge H/2$, so endpoints stay at least $e^{H/2}/2-14$. The contraction in Section 3 implies $j\le100t$ whenever $H\ge50$. For $\beta=\frac12\log(9/8)$,
+\[
+ H'\le H-\beta k+\beta+\log(4/3)\le H-\beta k/2
+          \le (1-\beta/(6\log3))H.
+\]
+Thus $\sum\sqrt k\ll\sqrt t$, the terminal scale satisfies $50\le H<100$, and the remaining height is bounded. Each block cost minus $g(H-H')$ is $w\Delta$. Summing on the good set and absorbing $g\log(N/n)=O(1)$ proves (12).
+
+Sum over dyadic intervals in $(\sqrt N,N]$. The excluded fraction is $O(N^{-1/2})$ and the normalized variable is $O(\sqrt t)$ everywhere. For any fixed $s>0$ integration of (12) shows that the contribution to the absolute $s$th moment above $\log t$ tends to zero. On the truncated interval the distribution error contributes $O_s((\log t)^s t^{-1/1000})$ to the tail integral. This proves moment convergence centered at $g\log n$. Since $\log(N/n)$ has uniformly bounded moments of every fixed order the same conclusion holds at $g\log N$. Likewise the count of exceptions to any fixed relative tolerance $\epsilon\in(0,1]$ is $O_\epsilon(N^{1-c'\epsilon^2})$.
+
+\topic{13. Depth of a uniform onyx}
+Section 2A gives, for all $x\ge1$,
+\[
+ M_x\le x<2M_x,\qquad d(x)=\left\lceil\frac{a h(x)-\log x}{\log3}\right\rceil . \tag{13}
+\]
+The depth of the onyx $m$ is $\ell(m)=d(3m-2)$. Group the first $3N$ positive integers into consecutive triples. By (4) the proportion of triples with unequal heights is $O(1/\sqrt{\log N})$. We may thus transfer the height distribution for a uniform integer to the first element in each triple. Since $ag-1=p\log3/\mu$, the depth has the same normal approximation rate with center and scale
+\[
+ \frac p\mu\log N=0.61262075\ldots\log_2 N,\qquad
+ \frac{a\sigma}{\log3}\sqrt{\log N}=0.72873137\ldots\sqrt{\log_2 N}.       \tag{14}
+\]
+Indeed the difference between $\log(3m-2)$ and $\log N$ is $O(1+(\log N)^{1/4})$ outside $m<Ne^{-(\log N)^{1/4}}$, and the rounding error is bounded. This treats a uniformly chosen vertex. The number of children of a fixed vertex is a separate question.
+
+\topic{14. Intervals of constant height}
+Let $B(N,L)$ count starts $1\le x\le N$ where $h(x),\ldots,h(x+L-1)$ are not all equal. The window may extend beyond $N$. Uniformly for sufficiently large $N$ and integers $L\ge2$,
+\[
+                 B(N,L)/N\asymp\min\{1,\log L/\sqrt{\log N}\}.         \tag{15}
+\]
+The upper bound is (4).
+
+\secname{Comparing two scales}
+For integers $s\ge1$ and $0\le b\le s$ there is a residue class modulo $3^{4s+13}$ on which all $t\ge3^{4s+13}$ satisfy
+\[
+                      h(3^b t)-h(2^s t)=s.                            \tag{16}
+\]
+Indeed $b$ white steps backwards take $3^bt$ to $2^bt$. Compare $A=2^bt$ and $B=2^st$, using effective counts $b+D_A,s+D_B$ for the two current slopes. The slope ratio is still two to the power of their difference. By Section 3 reducing a positive difference $d$ by one takes at most $3+v_3(d)$ rounds. This uses at most $3s+s/2$ rounds in total. At equality the main terms in (5) coincide and the endpoints differ by at most 28. At most 13 more rounds merge them. Pad with arbitrary digits. The lower bound on $t$ keeps both paths above the root. At merger $b+D_A=s+D_B$, so the actual difference in costs is $b+D_A-D_B=s$.
+
+\secname{A chain of comparisons}
+For $L\ge3^{20}$ let $s=\min(\lfloor\sqrt{\log N}\rfloor,\lfloor\log_3 L/20\rfloor)$ and $c_j=2^{js}/3^{\lceil js\log_3 2\rceil}\in(1/3,1]$. For $N/2<n\le N$ compare the two windows at $\lfloor c_jn\rfloor,\lfloor c_{j+1}n\rfloor$. Their scale ratio is $2^s/3^b$ with $0\le b\le s$. In the class of (16) take the first $t\ge c_jn/3^b$. Its two corresponding positions are within the windows, since the offsets are less than $1+3^{5s+13}\le L$ and $N/(6\cdot3^s)\ge3^{4s+13}$ for large $N$. If both windows are constant, the first height exceeds the second by $s$.
+
+By the normal limit at most $N/100$ of the first $N$ heights lie outside $g\log N\pm C\sqrt{\log N}$ for sufficiently large fixed $C$. Set $J=\lceil(2C+1)\sqrt{\log N}/s\rceil$. Each endpoint map has at most three preimages per value, so at least $N/3$ choices of $n$ have both endpoint heights in the band. For each such choice at least one of the $J+1$ windows must fail, since $Js>2C\sqrt{\log N}$. Hence $3(J+1)B(N,L)\ge N/3$. For smaller $L$ use $B(\lfloor N/2\rfloor,3^{20})\le(3^{20}-1)B(N,2)$ for large $N$, and monotonicity.
+
+\topic{15. The probability of a constant window}
+Let $T=\log N$ and $H=\min(\log L,T)/\sqrt T$. For $H\ge1$ we have
+\[
+                 1-B(N,L)/N\ll\sqrt{1+\log H}/H .                      \tag{17}
+\]
+Thus a change occurs for almost every start if $\log L/\sqrt{\log N}$ tends to infinity. By (4), almost all starts have constant windows when this ratio tends to zero.
+
+For $n$ uniform up to $N$ and $A\ge1$,
+\[
+                 \Prob\{|h(n)-gT|>A\sqrt T\}\ll\exp(-cA^2).
+\]
+Indeed the normal approximation gives $O(\exp(-c_1A^2)+T^{-1/1000})$. Since $h(n)\ll1+T$ we need only $A\ll\sqrt T$. Removing $n<\sqrt N$ and $\log(N/n)>A\sqrt T/(2g)$ costs $O(\exp(-c_2A^2))$. On the remaining dyadic intervals (12) gives an overall $O(T^2\exp(-c_3A^2))$, adjusting constants for bounded $A$. Combine the two bounds using
+\[
+         \min(T^{-1/1000},T^2e^{-c_3 A^2})\le e^{-c_3A^2/2001}.
+\]
+
+Let $Q=\lfloor\min(\log_3 L/20,\log_3 N/40)\rfloor$ and $c_j=2^j/3^{\lceil j\log_3 2\rceil}$, $0\le j\le Q$. For $N^{3/5}\le n\le3N$, any two constant windows starting at $\lfloor c_jn\rfloor,\lfloor c_kn\rfloor$ with $j<k$ have distinct heights by (16) with $s=k-j$, since $3^{5Q+13}+1<\min(L,N^{3/5}/3)$ for large $N$. Thus for each $n$ there are at most $2A\sqrt T+1$ such windows with heights in the central band.
+
+Conversely for each $N^{3/5}\le x\le N$ and each $j$ take $n=\lceil x/c_j\rceil\le3N$, so $\lfloor c_jn\rfloor=x$. Counting pairs gives at most $3N(2A\sqrt T+1)/(Q+1)$ constant starts in the band, apart from the at most $N^{3/5}$ smaller starts. Use the tail estimate outside the band and take $A=C\sqrt{1+\log H}$ with sufficiently large $C$ to prove (17).
+
+\topic{16. Reproducibility and prior work}
+The program \texttt{law.py} with the option \texttt{-{}-long} uses fixed SHAKE256 bit strings. It reads each block of $k$ bits as an unsigned integer and adds one, giving inputs in $[1,2^k]$. It uses a table for ten ternary digits per batch and makes the path decisions with integers. The standard deviation uses the sample size as the divisor in the variance.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+ $k$  & Sample size & Average height divided by $k$  & Population SD divided by $\sqrt k$ \\ \midrule64 &16\,384&3.22072&2.00887\\
+256&16\,384&3.33226&1.98876\\
+1024&8\,192&3.35914&1.96450\\
+4096&4\,096&3.36711&2.00061\\ \midrule
+ Theoretical limit& &3.36941&1.97451\\ \bottomrule
+\end{tabular}
+\end{center}
+The program checks the first hundred samples at each width using individual predecessor steps. It checks the integer prefix through 300,000, the state word multiplicities for lengths 1 through 10 and the stationary one-step variance $2/27$. The simulations do not supply any independence assumption.
+
+\secname{Sources and scope}
+The problem is \href{https://www.janestreet.com/numberphile/}{Jane Street's \emph{Traversing the Infinite Sidewalk}}. The indexing is given by \href{https://oeis.org/A358838}{A358838}. For the canonical paths, onyx tree, conjectures and numerical observations see \href{https://hal.science/hal-05886944v1/document\#page=11}{F. Ruget, \emph{Shortest recitations on Jane's rosary, and the tree of its black beads}}, especially Lemma 3, Theorem 1 and Sections 4--5. The two-state recursion above is based on these rules. The argument of Section 2B uses the \href{https://arxiv.org/pdf/math/0511674\#page=8}{Subspace Theorem}. For related limit laws in different dynamical systems compare \href{https://doi.org/10.5281/zenodo.23046896}{Leen}, \href{https://doi.org/10.5281/zenodo.23269488}{the Brownian motion preprint} and \href{https://arxiv.org/abs/2611.39424}{Petojevi\'c and Tamura}. Their assertions are not used as inputs.
+
+The estimates (15) and (17) leave open the exact growth rate of the longest constant interval and the critical window law. Neither the depth distribution nor the lower bound (2e) decides the frequency in Ruget's Conjecture 2 or the optimal extreme height.
+\end{document}

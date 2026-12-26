@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+type: dataset
+message: "Cite this work by author, entry identifier, title and version. Cite the original sources separately."
+title: "PC-MPRS-01-216 · The sign of triangular truncations in A400616"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "The first omitted triangular degree is the exact threshold of a strict signed error. A separate involution realizes the positive expansion. The leading proportions in arithmetic progressions have a uniform error bound."
+url: "https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-216"

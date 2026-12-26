@@ -1,0 +1,244 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\hypersetup{pdfauthor={Yang-Guang Yang}}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Linear stability and rigidity for infinitely many components},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-137}{PC-MPRS-01-137}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Linear stability and rigidity for infinitely many components\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} The endpoint deficit controls the symmetric difference from an equality model and the endpoint errors of its component intervals. The estimates apply to countably many components at a fixed positive lower cutoff. At cutoff $1/(m+1)$ the constant must be at least $2m$.\par\medskip
+
+\par\medskip{\color{pine}\large\bfseries 1. Result}\par\nopagebreak
+
+Let $0<\eta<1$ be fixed. Suppose a nonempty open set $S\subset(\eta,1)$ has no representation of one as a nonempty finite sum with repetitions. Define $B=\sup S$, $Q(S)=\sum (b-u)/u$ over its open components $(u,b)$, and $\delta=B-Q(S)\ge0$ by \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-141}{PC-MPRS-01-141}. The proof of the finite result is included in \texttt{support-01.md}, Sections 1--3. Write $|A|$ for Lebesgue measure.
+
+\textbf{Theorem.} There is a constant $C_\eta$ such that, for some integers $1\le n\le m\le\lfloor1/\eta\rfloor$, putting $L_j=j/(m+1)$, $R_j=j/m$ and $E=\bigcup_{j=1}^n(L_j,R_j)$, we have
+
+\[
+|B-R_n|+|S\triangle E|\le C_\eta\delta, \tag{1}
+\]
+
+
+\[
+\bigcup_{j=1}^n(L_j+C_\eta\delta,R_j-C_\eta\delta)
+ \ \subseteq S\ \subseteq
+ \bigcup_{j=1}^n(L_j-C_\eta\delta,R_j+C_\eta\delta). \tag{2}
+\]
+
+
+Intervals with the lower endpoint at least the upper endpoint are empty. For small deficits this also gives a linear Hausdorff distance bound on the closures. Constants throughout the proof may depend on $\eta$, with no dependence on the number of intervals.
+
+Every nonempty admissible open subset of $(0,1)$ is bounded away from zero. Indeed if $(u,v)\subset S$ and $y\in S$ satisfies $0<y<v-u$, then $k=\lfloor(1-v)/y\rfloor+1$ gives $1-ky\in(u,v)$. Thus the zero-deficit case of (2) proves the countable equality claim of \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-141}{PC-MPRS-01-141}. The linear order cannot be improved to $o(\delta)$ in general. For $\eta\le1/2$, the interval $(1/2+\epsilon,1)$ has deficit $4\epsilon/(1+2\epsilon)$ and distance in measure $\epsilon$ to $E_{1,1}$, with all other eligible families at a distance bounded away from zero for small $\epsilon$.
+
+\par\medskip{\color{pine}\large\bfseries 2. Approximating by a finite maximizer}\par\nopagebreak
+
+It suffices to prove (1) for small positive error budgets $e$ with $\delta\le e$. Take a finite subunion of $S$ having $Q\ge B-2e$ and missing at most $e$ in measure. Use its list of right endpoints and any subset thereof, as in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-141}{PC-MPRS-01-141}. Let $T$ maximize
+
+\[
+Q(T)-\lambda|T\triangle S|,\qquad 0<\lambda<1/2,
+\]
+
+
+where $\lambda$ will be fixed sufficiently small in terms of $\eta$. Compactness and merging of touching intervals apply as before, since the penalty is continuous under endpoint convergence and a single point does not affect it. The chosen right endpoints are at least $\eta$, so by (3) of \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-141}{PC-MPRS-01-141} each left endpoint is at least $a_*=\eta/(1+\eta)$. In particular $T$ is nonempty for small $e$, and for $B_T=\sup T$,
+
+\[
+0\le B-B_T\le B-Q(T),\qquad
+ B-Q(T)+\lambda|T\triangle S|\le 3e. \tag{3}
+\]
+
+
+Index the intervals of $T$ in ascending order, with $b_0=0$, $d_i=b_i-b_{i-1}$, $s_i=b_i/u_i-1$. Every index occurs in a contact $h\cdot u=1$. Otherwise decreasing that one left endpoint is feasible and increases $Q$ at rate $b_i/u_i^2\ge1$, whereas the penalty can increase at rate at most $\lambda$.
+
+\par\medskip{\color{pine}\large\bfseries 3. A quantitative feasible direction}\par\nopagebreak
+
+For such a contact let $\mu_i=h_i u_i$ and $w=h\cdot(b-u)=\sum_i\mu_i s_i$. We have $w\le d_i$ on the support by \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-141}{PC-MPRS-01-141}, and $0\le w,d_i,s_i\le1$. Direct expansion about $w$ gives
+
+\[
+\begin{aligned}
+ \sum_i\mu_i\frac{d_i-s_i}{1+s_i}
+ &=\sum_i\mu_i\left(\frac{d_i-w}{1+s_i}
+       +\frac{(s_i-w)^2}{(1+w)(1+s_i)}\right)\\
+ &\ge\frac18\sum_i\mu_i(d_i-s_i)^2.
+\end{aligned}
+\]
+
+
+Indeed $(d_i-w)/(1+s_i)\ge(d_i-w)^2/2$ on the support, and the second coefficient is at least $1/4$. Hence the vector
+
+\[
+v_i=u_i\left(\frac{d_i-s_i}{1+s_i}-\frac{(d_i-s_i)^2}{8}\right)
+\]
+
+
+is feasible for sufficiently small positive steps in the left endpoints. Since $\sum_i(s_i+d_i)\le2$, we have $\sum_i|v_i|\le 9/4$. The one-sided variation of the penalty is bounded by $\lambda\sum_i|v_i|$ per unit step. Maximality and (3) imply
+
+\[
+Q(T)-B_T+\frac18\sum_i(1+s_i)(d_i-s_i)^2\le\frac94\lambda,\qquad
+ \rho:=\max_i|s_i-d_i|\le\sqrt{24e+18\lambda}. \tag{4}
+\]
+
+
+For any contact using $i$, the nonnegative numbers $d_k-w$ on its support have weighted sum $\sum_k\mu_k(d_k-s_k)\le\rho$. Since $\mu_i\ge a_*$,
+
+\[
+0\le d_i-w\le\rho/a_*. \tag{5}
+\]
+
+
+\par\medskip{\color{pine}\large\bfseries 4. Locating the large intervals}\par\nopagebreak
+
+Put $m=\lfloor1/b_1\rfloor$, so $1\le m\le\lfloor1/\eta\rfloor$. By (3) of \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-141}{PC-MPRS-01-141}, $s_1\le(m+1)b_1-1$. Since $d_1=b_1$, we have $0\le1-m b_1\le\rho$. The bottom interval has endpoints within $O_\eta(\rho)$ of $(L_1,R_1)$.
+
+Choose certain intervals as the main ones, starting with this bottom interval. Suppose main interval $j$ has index $k$ and $(u_k,b_k)=(L_j,R_j)+O_\eta(\rho)$. Seek the first subsequent index $i$ with
+
+\[
+b_i>1-(m-j)b_1.
+\]
+
+
+The threshold is $R_j+O_\eta(\rho)$. All intervening intervals lie within $O_\eta(\rho)$ of $R_j$. If no such $i$ exists, stop, including all remaining intervals in this last group. This always happens by $j=m$.
+
+Otherwise $j<m$. One term from $i$ with $m-j$ copies of the bottom interval forces $u_i\ge1-(m-j)u_1=L_{j+1}+O_\eta(\rho)$. In a contact using $i$ replace one such term by main interval $j$ and add the bottom interval. By (5) the upper sum is
+
+\[
+1+w-b_i+b_k+b_1
+ \ge1+b_1-\rho/a_*-(b_{i-1}-b_k)>1
+\]
+
+
+for small enough $\rho$, since $b_{i-1}-b_k=O_\eta(\rho)$. Thus $u_i\le u_k+u_1=L_{j+1}+O_\eta(\rho)$. The identity
+
+\[
+b_i(1-u_i)=u_i(1-b_{i-1}+s_i-d_i)
+\]
+
+
+gives $b_i=R_{j+1}+O_\eta(\rho)$, since $1-L_{j+1}\ge1/(m+1)$. The number of induction steps is bounded in terms of $\eta$.
+
+Relabel the main intervals as $(u_j,b_j)$, $1\le j\le n$. Denote the union of all additional intervals between main interval $j$ and the next, or above the final main interval, by $F_j$. Let $c_j=\sup((u_j,b_j)\cup F_j)$, $z_j=c_j-b_j$ and $w_j=|F_j|$. The endpoints $u_j,b_j,c_j$ are within $O_\eta(\rho)$ of $L_j,R_j,R_j$ respectively. We have $0\le w_j\le z_j$.
+
+\par\medskip{\color{pine}\large\bfseries 5. Moving small intervals against main intervals}\par\nopagebreak
+
+The family $T'$ with intervals $(u_j,b_j+w_j)$ is admissible for sufficiently small $\rho$. To see this, let $J=\sum_j j h_j$ for a nonzero multiplicity vector. Only a bounded number of terms matter, since all lower endpoints stay above $a_*$. If $J<m$ the upper sum is below one by closeness to the model. If $J>m+1$ the lower sum exceeds one. With $J=m+1$ the original main intervals have upper sum above one and hence lower sum at least one.
+
+It remains to handle $J=m$. If $G=\sum_j h_j c_j-1\le0$, the required upper sum is already at most one. Otherwise $G=O_\eta(\rho)>0$. There must be at least two terms since $c_j\le1$. For each occupied index $i$, we have $G\le z_i$. Indeed, keep this occurrence in its main interval and choose the other terms arbitrarily close to their suprema. The value needed to complete the sum tends to $c_i-G$, strictly between $u_i$ and $b_i$ if $G>z_i$ and $\rho$ is sufficiently small.
+
+Select two occurrences, with indices $i,j$ possibly equal. Choose all other terms close to their suprema. Let $G'$ be the excess over one when the two remaining terms are placed at $c_i,c_j$. Then $0<G'\le G$ and $G'$ can be arbitrarily close to $G$. On $(0,G')$ the two sets defined by $c_i-x\in F_i$ and $c_j-(G'-x)\in F_j$ are disjoint, since intersection represents one. This also works for two occurrences of the same index, counted twice. As $G'\le z_i,z_j$, the sum of their missing lengths is at most $(z_i-w_i)+(z_j-w_j)$ and at least $G'$. Taking the limit gives
+
+\[
+\sum_k h_k(z_k-w_k)\ge (z_i-w_i)+(z_j-w_j)\ge G.
+\]
+
+
+Thus $\sum h_j(b_j+w_j)\le1$, proving the claim.
+
+For any component $(u,b)$ of $F_j$, the difference $1/u_j-1/u$ tends uniformly to $1/j$ as $\rho\to0$. It is at least $1/(2j)$ for sufficiently small $\rho$. Therefore
+
+\[
+Q(T')-Q(T)\ge\sum_j w_j/(2j),\qquad B_T-B_{T'}=z_n-w_n\ge0. \tag{6}
+\]
+
+
+The following identity splits the deficit into four nonnegative terms.
+
+\[
+3e\ge B-Q(T)=(B-B_T)+(B_T-B_{T'})+(B_{T'}-Q(T'))+(Q(T')-Q(T)).
+\]
+
+
+By \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-141}{PC-MPRS-01-141} and (3) this bounds $\sum w_j$ by $O_\eta(e)$ and gives $B_{T'}-Q(T')\le3e$.
+
+\par\medskip{\color{pine}\large\bfseries 6. The remaining finite-dimensional estimate}\par\nopagebreak
+
+Set $x_j=u_j-L_j$ and $p_j=R_j-(b_j+w_j)$. The preceding argument gives $h\cdot x\ge0$ for every composition $J=m+1$ and $h\cdot p\ge0$ for every composition $J=m$. Here compositions are recorded by their nonnegative multiplicities on $1,\ldots,n$. For $r=m,m+1$ denote the resulting closed cone by $K_r$.
+
+Taylor expansion at the model gives, for $D=\|x\|_1+\|p\|_1$,
+
+\[
+B_{T'}-Q(T')=
+ \sum_{j=1}^n\frac{(m+1)^2}{mj}x_j+
+ \sum_{j=1}^n\left(\frac{m+1}{j}-\mathbf1_{j=n}\right)p_j+
+ O_\eta(D^2).
+\]
+
+
+Each displayed linear functional is strictly positive on nonzero vectors of its respective cone. In fact, start at the model and move just the lower endpoints along $x\in K_{m+1}$ or just the upper endpoints along $-p$ for $p\in K_m$. These perturbations are feasible for all sufficiently small positive steps. All critical sums are controlled by the cone conditions and the finitely many remaining relevant constraints have strict slack. When $n=m$, the upper restriction $b_n\le1$ follows from $p_n\ge0$.
+
+The first functional is the directional derivative of $B-Q$ in the lower endpoint perturbation. It cannot be negative by \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-141}{PC-MPRS-01-141}. If it vanished for $x\ne0$, the strictly negative second derivative of $B-Q$ along that line would contradict \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-141}{PC-MPRS-01-141}. In the upper endpoint perturbation the change is exactly linear. A zero coefficient for $p\ne0$ would give an entire segment of equality configurations with fixed lower endpoints, precluded by \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-141}{PC-MPRS-01-141}. Compactness of the unit sections of these cones, and the finite list of $(m,n)$, now give a uniform positive lower bound times $D$ for the linear part. The quadratic term is absorbed for small enough $\rho$.
+
+It follows that $D=O_\eta(e)$. The set $T'$ differs from $E$ in measure by at most $D$. Also $|T'\triangle T|\le2\sum_j w_j$, and $|B_{T'}-R_n|\le D$. We first choose $\lambda>0$ small depending only on $\eta$ and then restrict $e$ sufficiently, so that (4) guarantees all required smallness conditions. Combining (3) and (6) gives (1) with $e$ in place of $\delta$. Take $e=\delta$ if positive. When $\delta=0$ take $e\downarrow0$ and pass to a subsequence with fixed $(m,n)$.
+
+\par\medskip{\color{pine}\large\bfseries 7. From measure to pointwise inclusion}\par\nopagebreak
+
+For $x\in S$ let $a(x)$ be the left endpoint of its component. Then $Q(S)=\int_S 1/a(x)\,dx$. Write $I_j=(L_j,R_j)$. Since the model has a finite list of possible positive gaps, no component can meet two $I_j$ for small enough $\delta$, by (1). For $x\in S\cap I_j$ we have $a(x)\ge L_j-O_\eta(\delta)$, since any leftward overshoot must lie outside $E$.
+
+By (1), $Q(E)-Q(S)=R_n-B+\delta=O_\eta(\delta)$. The integrals on the symmetric difference cost $O_\eta(\delta)$ by the lower endpoint bounds. On $S\cap I_j$, negative values of $1/L_j-1/a(x)$ are bounded in absolute value by $O_\eta(\delta)$. Positive values are at least $a(x)-L_j$. Thus
+
+\[
+\sum_j\int_{S\cap I_j}(a(x)-L_j)_+\,dx=O_\eta(\delta).
+\]
+
+
+If $y\in I_j\setminus S$, the component of every point of $S\cap(y,R_j)$ starts at or above $y$. Consequently
+
+\[
+(y-L_j)(R_j-y-O_\eta(\delta))\le O_\eta(\delta).
+\]
+
+
+The model lengths have a uniform positive lower bound. Every omitted point in a model interval is therefore within $O_\eta(\delta)$ of an endpoint. This proves the first inclusion in (2).
+
+For the reverse inclusion, use the interval $(L_1+K\delta,R_1-K\delta)\subset S$ just obtained. For each $0\le j<n$, put $k=m-j$. Admissibility excludes from $S$ the interval
+
+\[
+\big(1-k(R_1-K\delta),\,1-k(L_1+K\delta)\big)
+ =\big(j/m+kK\delta,\,(j+1)/(m+1)-kK\delta\big).
+\]
+
+
+These intervals remove every intervening gap except near its endpoints. For $j=0$ the remaining part near zero is excluded by $S\subset(\eta,1)$. Above $R_n$ use (1). For positive $\delta$ choose the final constant strictly larger than the endpoint error constants to obtain the open outer intervals. At zero deficit, (1) and openness give $S\subseteq\operatorname{int}(\overline E)=E$, since the model intervals are strictly separated. The first inclusion gives $E\subseteq S$. This proves (2). For deficits bounded away from zero the conclusions follow by increasing $C_\eta$ and choosing $m=n=1$.
+
+The theorem controls the endpoint functional $Q$ with a fixed positive lower cutoff. The best unrestricted ratio in the logarithmic problem \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-139}{PC-MPRS-01-139} is a separate question.
+
+\par\medskip{\color{pine}\large\bfseries 8. Dependence on the lower cutoff is necessary}\par\nopagebreak
+Even (1) alone forces
+\[
+                 C_{1/(m+1)}\ge 2m\qquad (m\ge1).
+\]
+Start with $E_{m,m}$ and shorten only the final interval by moving its upper endpoint from one to $1-\epsilon$, where $0<\epsilon<1/(3(m+1))$. The resulting open set is admissible and is contained in $(1/(m+1),1)$. Its supremum decreases by $\epsilon$ while $Q$ decreases by $(m+1)\epsilon/m$. Thus $\delta=\epsilon/m$ and its measure is $1/2-\epsilon$.
+
+Any allowed comparison family $E_{a,b}$ has $a\le m+1$. If $b<a$, its supremum is at most $1-1/(m+1)$, contributing more than $2\epsilon$ to (1) from the endpoints alone. If $b=a$, its measure is $1/2$ by summing its lengths, so the measure and endpoint terms each contribute at least $\epsilon$. The original $E_{m,m}$ gives equality in the resulting distance bound $2\epsilon$. The example also works with $\epsilon$ arbitrarily small at each fixed cutoff. Therefore no constant independent of the cutoff suffices in the stated comparison class.
+
+\section*{Sources and further reading}
+\par\href{https://math.dartmouth.edu/~carlp/PDF/complexity12.pdf\#page=29}{H. W. Lenstra, Jr. and C. Pomerance, \emph{Primality testing with Gaussian periods}, preliminary manuscript (20 July 2005), PDF p.~29.}
+\par\href{https://pure.mpg.de/rest/items/item_3185527/component/file_3451085/content\#page=25}{H. W. Lenstra, Jr. and C. Pomerance, \emph{Primality testing with Gaussian periods}, J. Eur. Math. Soc. 21 (2019), 1229--1269, PDF p.~25.}
+\par\href{https://arxiv.org/abs/0911.5289}{V. F. Lev, \emph{The continuous postage stamp problem}, arXiv:0911.5289.}
+\end{document}

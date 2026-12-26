@@ -1,0 +1,120 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={The first negative and last nonnegative coefficients},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-220}{PC-MPRS-01-220}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright The first negative and last nonnegative coefficients\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For the two truncation classes that eventually become negative, the first negative and last nonnegative degrees lie near the first omitted triangular number. With $k\ge3$ fixed we locate both to within $O_k(\log N\log\log N)$. With two sizes the delays can be unbounded but are much smaller.\par\medskip
+
+
+\section*{Definitions and result}
+Let $k\ge0$, $N\ge1$, $N\equiv0,3\bmod4$, $h=k+N$, $T_j=j(j+1)/2$ and $b_l=\binom{k+l}{k}$. Let $p(n)$ count partitions with distinct odd parts and unrestricted even parts, with $p(0)=1$. Write $P=\sum_{n\ge0}p(n)q^n$. For signed counts with exactly $k$ different sizes, each of odd multiplicity, put
+\[
+ A_k=\sum_{n\ge0}a_k(n)q^n
+   =\sum_{1\le s_1<\cdots<s_k}\prod_i\frac{q^{s_i}}{1+q^{2s_i}},
+       \qquad A_0=1 .
+\]
+Let $f(n)$ be the coefficient of $q^n$ in $P$ times the first $N$ monomials of
+\[
+ \sum_{l\ge0}(-1)^l b_l\bigl(q^{T_{k+2l}}-q^{T_{k+2l+1}}\bigr).
+\]
+By (1) and (6) of the enclosed \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-216}{paper on exact error signs}, $f(n)=a_k(n)\ge0$ below $T_h$, while $f(n)<0$ for all sufficiently large $n$ with $k,N$ fixed. Define
+\[
+ u=\min\{n\ge0:f(n)<0\},\qquad v=\max\{n\ge0:f(n)\ge0\}.
+\]
+A negative term need not end the nonnegative terms. At $k=2,N=4$ the four coefficients starting at degree 21 are $2,-3,0,1$.
+
+\textbf{Theorem.} For fixed $k\ge3$ and either indicated class of $N$, both $w=u$ and $w=v$ satisfy
+\[
+ w=T_h+\frac{2(k-2)^2}{\pi^2}(\log N)^2+
+            O_k(\log N\log\log N).                               \tag{1}
+\]
+For fixed $k=0,1$ and sufficiently large $N$, $u=T_h$ and $v=T_h-1$. For $k=2$ both displacements are $O((1+\log\log\log N)^2)$ as $N\to\infty$, and both can be arbitrarily large in either residue class. The accompanying paper on extrema gives sharp and joint estimates.
+
+The first omitted term is $+b_{\lfloor N/2\rfloor}q^{T_h}$ and the next degree is $T_h+h+1$. Hence
+\[
+ f(T_h+t)=a_k(T_h+t)-b_{\lfloor N/2\rfloor}p(t),\qquad 0\le t\le h .    \tag{2}
+\]
+At $t=h+1$ the next term matters.
+
+\section*{Pointwise estimates at fixed degree}
+For fixed $k\ge2$ and large $n$ we claim
+\[
+ n^{k-1}\ll_k a_k(n)\ll_k n^{k-1}\log^{k+1}(2n).                    \tag{3}
+\]
+For the upper bound split the weight into $k$ positive contributions. The number of choices at weight $w$ is at most the divisor count $\tau(w)$. For two contributions totaling $s$, Cauchy--Schwarz bounds their convolution by
+\[
+ \sum_{w\le s}\tau(w)^2\le\sum_{w\le s}d_4(w)\ll s\log^3(2s).
+\]
+Here $d_4$ counts ordered factorizations into four positive integers. The inequality follows prime by prime from $(a+1)^2\le\binom{a+3}3$. The final estimate follows by fixing three factors and summing reciprocals. Bound each of the remaining $k-2$ sums by $\sum_{w\le n}\tau(w)\ll n\log(2n)$. Also $a_1(n)\le\tau(n)\ll_\epsilon n^\epsilon$.
+
+For $n=2^v m$, $m$ odd, write $\lambda(m)=\sum_{d\mid m}\chi_4(d)$ for the nonprincipal character modulo 4. By \href{https://arxiv.org/abs/2609.33770}{Merca, Theorem 1.1},
+\[
+ 4a_2(n)=g_v\sigma(m)-\lambda(m),\quad
+   g_0=1,\quad g_v=2^{v+1}-3\quad(v\ge1).
+\]
+The subscript $v$ in this formula denotes a valuation. Since $g_v/2^v\ge1/2$ and $0\le\lambda(m)\le2\sqrt m$, the lower bound follows for $k=2$.
+
+For the induction write $B_j$ for the signed series restricted to odd sizes. By \href{https://arxiv.org/pdf/2611.22720#page=8}{Merca, Sections 3 and 4},
+\[
+ A_k=\sum_{j=0}^k B_j(q)A_{k-j}(q^2)
+\]
+has nonnegative summands. Also $B_1=q\psi(q^4)^2$, where $\psi(x)=\sum_{l\ge0}x^{T_l}$, and $[q^{4t}]B_2\ge t$ for $t\ge1$ by retaining size one in the marked expansion.
+
+For odd $n$ and $k\ge3$ use $B_1 A_{k-1}(q^2)$. The sum of the coefficients of $B_1$ up to $n/2$ is $\gg n$, by taking both triangular indices up to a sufficiently small multiple of $\sqrt n$. Each remaining index of $A_{k-1}$ is comparable with $n$. For even $n$, $k\ge4$, use $B_2A_{k-2}(q^2)$ with $n/4\le4t\le n/2$. There are $\gg n$ choices, each giving $\gg_k n\cdot n^{k-3}$. For even $n$, $k=3$, take $1\le s\le n/4$ with $s\equiv n/2\bmod2$, and $4t=n-2s$. Then $t\gg n$ and $\sum_s a_1(s)\gg n$ on this progression, since $4a_1(s)=r_2(s)$ counts representations as two squares. A square of side comparable with $\sqrt n$ inside the disk of radius $\sqrt{n/4}$ contains $\gg n$ points with the required coordinate parities. This proves (3).
+
+\section*{Uniform exclusion of later nonnegative coefficients}
+We need a bound when the number of sizes grows. For fixed $M\ge1$, all sufficiently large $h$ and all $t\ge h$,
+\[
+                   a_h(T_h+t)\gg_M (t+1)^{2M-1}.                        \tag{4}
+\]
+Use Merca's choice in (24)--(25), $j_0=\lceil h/2\rceil$, $j_1=j_0+(-1)^h$. The minimum exponents $j_i^2+2T_{h-j_i}$ are $T_h,T_h+1$ respectively. At degree $l\ge1$, $A_l$ has coefficient one at $T_l$ and $T_l+1$ by using the smallest sizes or increasing the largest by one. Hence one can realize each offset $0,1,2,3$ by the choice of $i$ and of the term of $A_{h-j_i}(q^2)$. Select the offset congruent to $t$ modulo four.
+
+For $j=2a$ keep the smallest $a$ odd sizes in Merca's expansion for $B_j$ and allow repetitions and marks at the first $M$. Above $q^{j^2}$ this dominates $\prod_{i=1}^M(1-x^{2i-1})^{-2}$ with $x=q^4$. For $j=2a+1$ use the smallest $a$ positive sizes. The product is now $\prod_{i=1}^M(1-x^i)^{-2}$ with $x=q^8$, multiplied by $\psi(q^4)^2$ whose terms at zero and four suffice. This covers both residues of a multiple of four modulo eight. In either product the coefficient of $x^u$ is $\gg_M(u+1)^{2M-1}$. Reserve one copy of size one and choose the other $2M-1$ counts independently from $0$ through $\lfloor u/(4M^2)\rfloor$. The reserved count absorbs the remainder. Since $u\asymp t$ uniformly for $t\ge h$ large, this proves (4).
+
+For $N\equiv0\bmod4$ the error expansion (2) in the enclosed paper gives $a_k(T_h+t)-f(T_h+t)\ge a_h(T_h+t)$. For $N\equiv3\bmod4$ its (3) gives a lower bound $b_{\lfloor N/2\rfloor}p(t)$. At $t\ge h$ we have $T_h+t\ll t^2$. Use (4) with $M$ sufficiently large, or the exponential growth of $p(t)$, to dominate the polynomial upper bound for $a_k$ in either case. Thus $f(T_h+t)<0$ for every $t\ge h$ once $N$ is large enough.
+
+\section*{The transition window}
+For $k\ge3$, uniformly on $0\le t\le h$, (3) gives
+\[
+ \log\frac{a_k(T_h+t)}{b_{\lfloor N/2\rfloor}}
+        =(k-2)\log N+O_k(\log\log N).
+\]
+By \href{https://doi.org/10.1155/2010/630458}{Sills} as evaluated in the enclosed paper,
+$\log p(t)=c\sqrt t-\log(t+1)+O(1)$ with $c=\pi/\sqrt2$. Also $p(t)$ is nondecreasing by the alternative product allowing arbitrary ones. Evaluate at the two integers obtained by rounding $((k-2)\log N/c)^2\pm C_k\log N\log\log N$ outwards. For sufficiently large $C_k$ the lower endpoint gives a smaller logarithm than the entire ratio range above, and the upper gives a larger one. Monotonicity and (2) now prove (1), using the far range just established.
+
+For $k=0,1$ the ratio in (2) before subtracting $p(t)$ is uniformly below one for large $N$, by $A_0=1$ or the divisor bound. For $k=2$ Merca's divisor formula gives a ratio $\ll\log\log N$ since $\sigma(n)/n\ll\log\log(n+3)$ by Mertens' theorem, splitting at primes $\log n$. Nonnegativity thus requires $t\ll(1+\log\log\log N)^2$.
+
+To see that the delays for $k=2$ are unbounded, fix $L$. For $0\le t\le L$ choose disjoint finite sets of primes congruent to one modulo $8\operatorname{lcm}_{0\le s\le L}|1-8s|$, each set with $\prod(1+1/p)>16\max_{s\le L}p(s)$. The reciprocal prime sum in this progression diverges. Quadratic reciprocity makes $1-8t$ a square modulo every assigned prime, so we may prescribe $T_h+t\equiv0$ there. The Chinese remainder theorem, including $h\equiv N+2\bmod4$ for the desired class, gives a progression of solutions. For all sufficiently large members the divisor formula and $b_{\lfloor N/2\rfloor}\sim (T_h+t)/4$ give strict positivity simultaneously at these offsets.
+
+The script \texttt{verify\_transition.py} checks the first negative coefficient through $N=2000$ for $k=2$ in both classes. The largest delay in each is three. For $N=3,8$ the respective first negative degrees are 18 and 58.
+\end{document}

@@ -1,0 +1,232 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Algebraic encodings of the last nonzero digit},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-060}{PC-MPRS-01-060}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Algebraic encodings of the last nonzero digit\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We classify arbitrary algebraic weights on the last nonzero digit in radix $2p$ for an odd prime $p$. A finite matrix gives all relations over arbitrary integer evaluation bases. We also obtain orbit counts for Lambert phases of orders dividing $p$ or $2p$, and a four-class rule for decimal polynomial powers.\par\medskip
+
+
+\section*{Rank formulas}
+Write $K=\overline{\mathbb Q}$. Let $p$ be an odd prime, $r=2p$, and let $d(n)$ be the last nonzero base-$r$ digit of $n\ge1$. For $1\le j<r$ put
+\[
+ F_j(x)=\sum_{n\ge1}\mathbf1_{d(n)=j}x^n,\qquad
+ X_{j,a}=F_j(1/a),\qquad Z_{w,a}=\sum_{j=1}^{r-1}w_j X_{j,a},
+\]
+where $a\ge2$ is integral and $w_j\in K$. All series in the paper converge for $|x|<1$. Define $a\sim b$ if $a^{r^i}=b^{r^j}$ for some $i,j\ge0$. For a finite set $S$ of evaluation bases let
+\[
+ N_k=\left|\left(\bigcup_{i=0}^{k}\{a^{2^i}:a\in S\}\right)/{\sim}\right|.
+\]
+The rank of a family will mean the transcendence degree of its generated field over $K$.
+
+\textbf{Theorem.} All $r-1$ indicators at all $a\in S$ together have rank $(p-1)N_1$. For any finite list of weighted values a matrix described below gives the rank. Its kernel and explicit offsets give affine equations generating the polynomial relation ideal. Rational weights give rational equations. Distinct primes $p$ may be used together, with ranks added.
+
+For the Lambert sums
+\[
+ \mathcal L_\omega(x)=\sum_{t\ge0}\frac{x^{r^t}}{1-\omega x^{r^t}},
+\]
+taking all $a\in S$ and all $\omega^p=1$ gives rank $(p-2)N_0+N_1$. Taking all $\omega^r=1$ gives $(p-2)N_1+N_2$. A common set of coordinates also handles selected phases together with the digit indicators.
+
+For $r=10$ the indicators at $a,a^2$ have rank twelve. Besides the two sums $\sum_j X_{j,c}=1/(c-1)$, $c=a,a^2$, the four equations
+\[
+ X_{2j,a}=X_{j,a^2}+X_{j+5,a^2},\qquad 1\le j\le4,
+\]
+generate all relations. They give six independent linear constraints since the four even coordinates at $a$ are distinct, the first sum also uses odd coordinates, and the second sum uses only $a^2$. The two phase ranks for this pair of bases are nine and thirteen.
+
+\section*{Coordinates and affine offsets}
+For $1\le j<p$ put
+\[
+ H_j(x)=F_j(x)+F_{j+p}(x),\quad
+ L_j(x)=\frac{x^j}{1-x^p},\quad
+ H_j(x)-H_j(x^r)=L_j(x).
+\]
+The equation follows by stripping all factors of $r$. We also have $F_{2j}(x)=H_j(x^2)$. Indeed an even final digit requires an even integer. When $d(m)=p$, doubling the stripped odd multiple of $p$ and removing $r$ gives an odd number. In all other cases doubling the stripped integer gives final digit $2(d(m)\bmod p)$.
+
+Let $o(j)$ be the odd digit congruent to $j$ modulo $p$ and $[i]_p$ the least nonnegative residue. Since $F_p=x/(1-x)-\sum_jH_j$, the full decomposition is
+\[
+ \begin{aligned}
+ \sum_{i=1}^{r-1} w_iF_i(x)
+ ={}&w_p\frac{x}{1-x}+\sum_{j=1}^{p-1}(w_{o(j)}-w_p)H_j(x)\\
+ &+\sum_{j=1}^{p-1}(w_{2j}-w_{o([2j]_p)})H_j(x^2).
+ \end{aligned} \tag{1}
+\]
+Both lists of $H$ coordinates can conversely be recovered from the indicators by their definitions.
+
+Write $a=g^h$ with $g\ge2$ not a perfect power. In (1) use $x=g^{-h}$. Each of $e=h,2h$ reduces to $s$ by removing all factors $r$, using at every step
+\[
+ H_j(g^{-rb})=H_j(g^{-b})-L_j(g^{-b}).
+\]
+Record the constants with their signs and coefficients, including $w_p/(a-1)$, as an offset $\gamma$. Collect the remaining coefficients in rows $(g,s,j)$ of a column indexed by the input. Write $M$ for the resulting matrix. The labels $(g,s)$ are precisely the equivalence classes of the associated bases by unique factorization.
+
+\section*{Independence on one ray}
+For fixed $g$ we first work with functions $H_j(x^s)$ for distinct pairs $(s,j)$, $r\nmid s$. Suppose a constant linear combination is rational. Its coefficients belong to a finite set and eventually satisfy a recurrence with constant coefficients. The finite set of possible recurrence windows implies eventual periodicity. Choose a period $T$. Write each $s$ uniquely as
+\[
+ s=m 2^{\max(u,0)}p^{\max(-u,0)},\quad (m,r)=1,\quad u\in\mathbb Z.
+\]
+Let $D$ be a common multiple, prime to $r$, of all $m$ and the part of $T$ coprime to $r$. Process the $m$ in increasing order. For the current $m_0$ and any $k\in\mathbb Z$ choose large $I,J$ with $I-J=k$. Take $n=2^I p^J v$ where
+\[
+ 2^I p^J v\equiv m_0\pmod D,\qquad v\bmod r\text{ is any prescribed unit}.
+\]
+The Chinese remainder theorem gives arbitrarily large positive choices. These indices are congruent modulo $T$ even as $k$ varies. Also $s\mid n$ precisely when $m\mid m_0$. Proper divisors have already been eliminated.
+
+For $m=m_0$ the stripped quotient $n/s$ is a multiple of $p$ when $k<u$, so contributes to no $H_j$. When $k=u$ its residue modulo $p$ is $v/m_0$, which can be any nonzero class. Taking $k$ below all active $u$ gives zero for the common coefficient. Now set $k$ successively equal to the remaining $u$ in increasing order. Varying $v$ forces every coefficient at that $u$ to vanish. This proves the required independence modulo rational functions.
+
+For later use adjoin one function $G(x^m)=\mathcal L_1(x^m)$ for each occurring $m$. Its coefficient at $n$ is zero unless $m\mid n$, and otherwise equals $1+v_r(n/m)$, where $v_r(n)=\max\{j:r^j\mid n\}$. Coefficients of any such combination are $O(\log(2+n))$. A rational series with this bound has bounded coefficients. It has no poles in the open disk. In a partial fraction expansion, a maximal pole order $h\ge2$ on the unit circle would, after division of the coefficients by $n^{h-1}$, give a nonzero finite sum of distinct unit phases plus $o(1)$. Its limiting mean square is the sum of squared moduli of its amplitudes, contradicting convergence to zero. The other pole terms are bounded. Now at $n=m_0r^e$ boundedness forces the sum of coefficients of $G(x^m)$ over $m\mid m_0$ to be zero. Induction removes all these coefficients and the preceding argument removes the others.
+
+\section*{Values and ideal generation}
+All selected functions satisfy additive equations for step $r$, with seeds $L_j(x^s)$ or $x^m/(1-x^m)$. A rational difference between seeds would give a rational combination of functions after normalization at zero. Appendix A therefore proves function independence. There are no poles inside the disk. Appendix B gives independence at $1/g$, across all primitive $g$, and across distinct $r=2p$, which are pairwise multiplicatively independent. This allows, for instance, the simultaneous primitive bases $2,3,6$.
+
+Consequently the weighted rank is $\operatorname{rank} M$. Independent affine forms in independent coordinates are algebraically independent, as is seen by completing their linear parts to a basis. For $Mc=0$ the relation is
+$\sum_i c_i Z_{w_i,a_i}=\sum_i c_i\gamma_i$. Solving for the remaining inputs and substituting in any polynomial relation leaves the zero polynomial on a basis. Thus a kernel basis supplies ideal generators. The invertible recovery of both $H$ lists proves the full indicator count, with zero contribution for empty input.
+
+\section*{Lambert phases and gaps in the exponents}
+For $b=p,r$ the transform $b^{-1}\sum_{\omega^b=1}\omega^{1-j}\mathcal L_\omega(x)$ retains precisely inner exponents congruent to $j$ modulo $b$. It is invertible over the cyclotomic field. For $b=p$ it gives $H_1,\ldots,H_{p-1},G(x^p)$. For $b=r$ it gives $F_1,\ldots,F_{r-1},G(x^r)$. Use
+\[
+ G(x)-G(x^p)=\sum_jH_j(x),\qquad G(x)-G(x^r)=x/(1-x).
+\]
+Thus either list can use $G(x)$ in place of its last function.
+
+Fix $g,m$ and put $s_u=m2^{\max(u,0)}p^{\max(-u,0)}$, $J_u=G(g^{-s_u})$, $H_{j,u}=H_j(g^{-s_u})$. The input bases have a finite set $U$ of reduced indices $u$. Multiplication by two shifts $u$ up one after reduction and multiplication by $p$ shifts it down one. Hence
+\[
+ J_u-J_{u-1}\equiv\sum_{j=1}^{p-1}H_{j,u}\pmod{\mathbb Q}.
+\]
+The two exact equations above give all offsets. Repeated differences express every $J_u$ in the independent coordinates $J_0$ and the $H$ values.
+
+For phases of order dividing $p$ the $H$ indices are $U$. In nonempty $U$ the least $J_u$ adds one dimension. The difference of adjacent selected indices $u<v$ involves the sums of $H$ coordinates at indices $u+1,\ldots,v$. It adds one dimension exactly when $v-u\ge2$, because the gaps are disjoint and each such interval contains an omitted index. Thus the $J$ contribution counts runs of consecutive integers in $U$, namely $|U\cup(U+1)|-|U|$.
+
+For phases of order dividing $r$ the $H$ indices are $V=U\cup(U+1)$ and the $J$ indices remain $U$. Now a difference adds one dimension exactly when $v-u\ge3$. The total additional count is the number of runs of $V$, equal to $|V\cup(V+1)|-|V|$. Summing proves the two formulas. Arbitrary subsets and mixtures are handled by expressing the original inputs in the same independent coordinates and taking the matrix kernel. The changes of coordinates involving phases are over $K$.
+
+\section*{Polynomial exponents in decimal}
+Take $p=5$. Suppose $P\in\mathbb Q[X]$ takes positive integer values on the positive integers. Let $b\in\{1,2,3,4\}$ represent $P(0)$ modulo four. Then
+\[
+ Z_{P,a}=\sum_{n\ge1}d(n^{P(n)})a^{-n}
+          \equiv Z_{w^{(b)},a}\pmod{\mathbb Q},
+ \qquad w^{(b)}_j=[j^b]_{10}.
+\]
+Indeed the Newton expansion about one has integral coefficients in the basis $\binom{X-1}{i}$ by finite differences. In particular $P(0)$ is integral. Take $2^{t-1}>\deg P$, $t\ge1$. For $1\le l\le\deg P$,
+$v_2\binom{2^t}{l}=t-v_2(l)\ge2$ since $\binom{2^t-1}{l-1}$ is odd, as follows by expanding $(1+x)^{2^t-1}$ modulo two. Vandermonde's identity gives period $2^t$ modulo four including the value at zero. At $10^t\mid n$ the correction therefore vanishes. At every other position $n\bmod10^t$ determines both the stripped digit and the exponent modulo four. Positive powers of a nonzero decimal digit are periodic modulo ten with period dividing four, including nonunits by reduction modulo two and five. The discrepancy is thus periodic and explicitly summable.
+
+The rank for any list of such inputs is the number of distinct labels $(b,[a]_\sim)$. Equal labels differ by rational numbers. To see independence of distinct labels, use (1) in each $g,m$ group. Each column occupies indices $u,u+1$. At the least active $u$ the first coefficient block, ordered by odd digits $1,3,7,9$, is a selection of columns of
+\[
+ \begin{pmatrix}-4&-4&-4&-4\\-2&4&2&-4\\2&4&-2&-4\\4&-4&4&-4\end{pmatrix},
+ \qquad \det=-2048 .
+\]
+It has full column rank. Induct upwards to eliminate every coefficient. This also proves that the affine relations within labels generate the ideal.
+
+\section*{Two digit sums}
+Continue with the decimal digit $d(n)$ (\href{https://oeis.org/A065881}{A065881}). For integers $b\ge2$, $k\ge0$ define
+\[
+ E_{k,b}=\sum_{n\ge1}d(n^{kn+1}) b^{-n},\qquad
+ T_b=\sum_{n\ge1}d(S_n)b^{-n},\quad
+ S_n=n^n+(n+1)^n+(n+2)^n .
+\]
+The addition is performed before taking the digit. Small bases give weighted series whose coefficients may exceed $b-1$. Set
+\[
+ D_0(z)=\sum_{n\ge1}d(n)z^n,\qquad
+ H_0(z)=\frac{\sum_{j=1}^9 jz^j}{1-z^{10}}.
+\]
+Splitting multiples of ten gives $D_0(z)-D_0(z^{10})=H_0(z)$.
+
+At $z=1/b$ one has
+\[
+ E_{k,b}=D_0(z)+R_k(z),\qquad
+ R_k(z)=\frac{\sum_{j=1}^{100}(d(j^{kj+1})-d(j))z^j}{1-z^{100}}.
+\]
+Indeed write $n=10^v u$ with $10\nmid u$. No positive power of $u$ is divisible by ten. Positive powers modulo ten have period dividing four, by reduction modulo two and five. If $100\mid n$, the exponent is one modulo four, so the correction vanishes. Otherwise $n\bmod100$ determines both $u\bmod10$ and $n\bmod4$.
+
+The parity of $S_n$ is opposite to that of $n$. For odd $n$ put $u=n+1$. Modulo five the sum is $3u$ for $n\equiv1\bmod4$ and $3u(u^2+2)$ for $n\equiv3\bmod4$. Since $3$ is a nonsquare modulo five, precisely $n=10m-1$ are exceptional, i.e.\ have $10\mid S_n$. At these positions $u=10m$, $n\ge9$ and
+\[
+ \frac{S_n}{2u}=n+\sum_{\substack{3\le j\le n\\ j\ {\rm odd}}}\binom nj u^{j-1}
+                    +\frac{u^{n-1}}{2}\equiv 9\pmod {10}.
+\]
+This quotient is integral and prime to ten. Thus $d(S_n)=10-d(2m)$. Define a periodic sequence of period $100$ by
+\[
+ w(n)=\begin{cases}
+ 10-(2m\bmod10),& n=10m-1,\\
+ S_n\bmod10,&\text{otherwise}.
+ \end{cases}
+\]
+Here residues lie in $0,\ldots,9$, so $w(50j-1)=10$. At exactly these indices subtract $d(j)$ to recover the actual digit. With $R(z)=\sum_{j=1}^{100}w(j)z^j/(1-z^{100})$ we get
+\[
+ T_b= R(z)-bD_0(z^{50})=R(z)+bH_0(z^5)-bD_0(z^5).
+\]
+In particular $T_b+bE_{k,b^5}=R(z)+bH_0(z^5)+bR_k(z^5)$ is rational.
+
+\section*{Fibonacci digits and the range of the reduction}
+Let $f_0=0,f_1=1,f_{n+2}=f_{n+1}+f_n$, and $\mathcal B_a=\sum_{n\ge1}d(f_n)a^{-n}$. Then
+$\mathcal B_a\equiv-D_0(a^{-75})\pmod{\mathbb Q}$.
+Here are details to make the reduction reproducible. Starting at $(0,1)$ iterate $(u,v)\mapsto(v,u+v)$ modulo $10^5$ up to index $15000$. At $N=7500$ the pair is $(90000,45001)$. Modulo $10^4$ the pair returns at $2N$ and the first component vanishes in $[1,2N]$ just at $N,2N$. Hence outside multiples of $N$ the digit is periodic. With $u=f_{N-1}$ and $v=f_N$ expand the $t$th power of the Fibonacci matrix to the power $N$, namely $uI+v\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$. Comparing off-diagonal entries gives
+\[
+ \frac{f_{Nt}}{tv}=u^{t-1}+\sum_{j=2}^t\binom{t-1}{j-1}u^{t-j}\frac{v^{j-1}}{j}f_j.
+\]
+Every summand after the first has valuation at least $4(j-1)-v_l(j)>0$ for $l=2,5$, so the quotient is one modulo both primes. Thus $d(f_{Nt})=10-d(t)$. Fill the multiples of $N$ with ten in the periodic part and subtract $D_0(a^{-N})$. Two iterations give the stated congruence. In particular $T_{a^{15}}-a^{15}\mathcal B_a$ is rational.
+
+For the separate factorial family see \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-186}{PC-MPRS-01-186}. Its step $625$ is multiplicatively independent of every $2p$ here, so any independent subfamily furnished by that Mahler system can be adjoined by Appendix B. For the approximation questions see \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-067}{PC-MPRS-01-067} and \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-068}{PC-MPRS-01-068}. These applications are separate from the proof of the rank formulas.
+
+\section*{Sources}
+\href{https://oeis.org/A065881}{A065881} records the digit sequence. Kimberling's \href{https://oeis.org/A277588}{A277588} through \href{https://oeis.org/A277596}{A277596} list its digit positions. The half-indices of the even digits occur in \href{https://oeis.org/A277597}{A277597}, \href{https://oeis.org/A277598}{A277598}, \href{https://oeis.org/A277600}{A277600} and \href{https://oeis.org/A277601}{A277601}. See also \href{https://dresden.academic.wlu.edu/files/2017/08/lnzd2.pdf\#page=9}{Dresden's Fibonacci argument}.
+
+The single-point phase results have strong antecedents. For $p$ phases the private poles immediately meet the conditions of \href{https://doi.org/10.1017/S1446788714000524}{Bundschuh and V\"a\"an\"anen, Theorem 1.1}. For any $r-1$ phases the denominator of a nonzero combination has degree at most $r-1$, with numerator degree at most $r-1$. Theorem 1.2 there at weight one excludes rationality. Appendix A then gives independence, with specialization by Appendix B. Their \href{https://hrj.episciences.org/1358/pdf\#page=2}{Lambert series paper, Theorem 1} gives the orbit test for $G$ along one ray. For the distribution identity see \href{https://ir.library.osaka-u.ac.jp/repo/ouka/all/93062/ojm60_04_815.pdf\#page=3}{Ide, p.\ 816}. For general rational differences see \href{https://doi.org/10.1093/imrn/rnae238}{Arreche and Zhang}. The formulas here count overlapping coordinates over several evaluation bases.
+
+The two March 2026 public records concern \href{https://www.researchgate.net/publication/401857730_A_New_Transcendental_Number_Arising_from_the_Last_Non-Zero_Digits_of_nnn1nn2n}{Mandal's sum of three powers} and \href{https://www.researchgate.net/publication/402174974_On_irrationality_measures_and_transcendence_of_numbers_arising_from_the_digits_of_nkn1}{Chatterjee, Mandal and Manna's powers with exponent $kn+1$}. The latter abstract reports an irrationality exponent bound of at least $4.95$. These records motivate the choice of sequences. We specify parameters and starting indices here and use no theorem from either manuscript. Full texts were unavailable for comparison, so no assertion of priority relative to them is made.
+
+\section*{Appendix A \quad Independence before specialization}
+We include the elimination step to specify exactly the independence criterion used here. Let $K=\overline{\mathbb Q}$, $D\ge2$ and $\sigma f(z)=f(z^D)$. Suppose analytic germs $G_i$ with algebraic Taylor coefficients satisfy
+\[
+ G_i-A_i\sigma G_i=B_i\in K(z),\qquad A_i\in K^\times .
+\]
+For each fixed multiplier $A$, suppose that no nonzero constant linear combination of its seeds belongs to $(1-A\sigma)K(z)$. Then the $G_i$ are algebraically independent over $K(z)$.
+
+Indeed, choose a nonzero relation $P(z,Y)$ with least leading monomial in graded lexicographic order and normalize its leading coefficient to one. Write $u$ for the leading exponent vector and $A^u=\prod_i A_i^{u_i}$. The relation
+\[
+ A^u P\bigl(z^D,((Y_i-B_i)/A_i)_i\bigr)
+\]
+has the same leading term and hence equals $P$. At the top total degree every nonzero coefficient $c_w$ satisfies $c_w=(A^u/A^w)\sigma c_w$. The order at zero must be zero, evaluation there gives $A^w=A^u$, and the power series then gives $c_w\in K$. Choose $j$ with $u_j>0$ and put $v=u-e_j$. Writing $c_v$ for the coefficient of $Y^v$ gives
+\[
+ (1-A_j\sigma)c_v=-\sum_i(v_i+1)c_{v+e_i} B_i.
+\]
+All nonzero summands have $A_i=A_j$, and the coefficient of $B_j$ is $u_j$ up to sign. This contradicts the hypothesis.
+
+Conversely, for germs vanishing at zero, a rational identity $\sum_i t_i B_i=U-A\sigma U$ at a common multiplier gives $\sum_i t_i G_i=U$ whenever $U(0)=0$. The difference has zero constant term and cannot have a lowest nonzero degree. This argument also explains why one must retain the multiplier when computing the rational correction.
+
+\section*{Appendix B \quad Passage to algebraic values}
+We detail the specialization and separation steps. Consider a finite set of pairs $(d,\alpha)$ with $d\ge2$ integral and $0<|\alpha|<1$ algebraic. Group two pairs together when the steps are multiplicatively dependent and the points are multiplicatively dependent. These two dependence tests are separate. For a group let the common primitive step be $q$, so every step is a positive power of $q$. A generator $\beta$ for the points modulo torsion can be oriented so $0<|\beta|<1$, with each point a root of unity times a positive power of $\beta$.
+
+In the applications the normalized functions of a group, with the constant one adjoined, form a linear Mahler system at a common step $D=q^L$. Its matrix and inverse have no poles along $\beta,\beta^D,\ldots$. The additive equations have constant nonzero diagonal entries. Any product equations used in the paper have nonvanishing factors in the open disk. Thus the point is regular. Admissibility in one variable is automatic. By \href{https://adamczewski.perso.math.cnrs.fr/MahlerFiniteAutomata_Final.pdf}{Adamczewski and Faverjon, Corollary 3.5}, the transcendence degree of the values equals that of the functions over $K(z)$. Algebraic shifts and nonzero algebraic factors preserve independence.
+
+For separation across groups one can apply \href{https://arxiv.org/pdf/2611.12396v1\#page=3}{Adamczewski and Faverjon, Theorem 1.1(b)} with coefficient field $K$. Each original value belongs to its indicated Mahler algebra. Indeed the span of the iterates of a component of a finite rational system is finite dimensional over the rational function field, so clearing denominators gives a scalar Mahler equation. Injectivity of the multiplication map from the tensor product implies joint independence of the selected values.
+
+There is also a route using the \href{https://annals.math.princeton.edu/2026/204-2/p01}{published paper} and its \href{https://adamczewski.perso.math.cnrs.fr/MahlerFiniteAutomata_Addendum.pdf}{addendum}. For each primitive step $q$ write all arguments as $\zeta_i\boldsymbol\eta^{u_i}$ by Lemma A.3, with roots of unity $\zeta_i$, multiplicatively independent algebraic coordinates $0<|\eta_j|<1$ and nonzero vectors $u_i$ of nonnegative integers. Dependence of points is precisely proportionality of these vectors. Write $u_i=s_i v$ with $v$ primitive. On each ray perform the same reduction at $\boldsymbol\eta^v$. One may use an arbitrary common multiple of the synchronization lengths, since iterating an invertible system preserves regularity here. If the chosen parameter on a ray differs from the initial generator, the selected values are unchanged after the corresponding algebraic corrections. The associated functions are independent by the one-variable specialization result, or by specializing a putative relation after removing common factors at the point.
+
+Lemma A.5 gives additivity of function transcendence degrees after the monomial substitutions $\mathbf z^v$ on distinct rays. The combined system for $q$ uses $D I$ with a common positive power $D$ of $q$. It has regular orbit at $\boldsymbol\eta$. The matrix is nonsingular, has a positive eigenvector and has no root of unity as eigenvalue. The orbit tends to zero, and no nonzero integer vector $w$ has $(\boldsymbol\eta^w)^{D^k}=1$. Thus the pair is admissible by Theorem 5.10 of the main paper. Apply Corollary 3.5 again. Finally distinct primitive steps give pairwise multiplicatively independent spectral radii, so Theorem 3.8 separates their systems. These arguments require no joint multiplicative independence of three or more distinct primitive steps.
+
+\end{document}

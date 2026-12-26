@@ -1,0 +1,183 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Relations between last nonzero digit series in different bases},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-186}{PC-MPRS-01-186}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Relations between last nonzero digit series in different bases\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We classify the polynomial relations among three families of series evaluated at arbitrary finite sets of reciprocal integers. The relations have rational affine generators. All the individual values together are multiplicatively independent modulo algebraic numbers. We also prove that every nonconstant rational coding of the four eventual factorial digits has irrationality exponent two. The proof uses the published multivariate lifting and purity theorems.\par\medskip
+
+\section*{1. Classification}
+Use the decimal digits, $A_a,B_a,C_a$, and $t(n)$ of the enclosed \href{manuscript.pdf}{main paper}, Sections 1, 3 and 8. Thus $A,B,C$ use the last nonzero digits of $n^n,F_n,n!$, respectively, with weights $a^{-n}$ for $n\ge1$ and integers $a\ge2$. For an integer $q>1$ put
+\[
+     a\sim_q b\quad\Longleftrightarrow\quad a^{q^i}=b^{q^j}
+                     \text{ for some integers } i,j\ge0.
+\]
+Write $a=g^h$ where $g$ is not a perfect power, by taking $h$ to be the gcd of the positive exponents in the prime factorization. The class is specified by $g$ and the integer left when we divide $h$ repeatedly by $q$ as long as possible.
+
+\textbf{Theorem.}
+For finite sets $S_A,S_B,S_C$ of bases, possibly empty, the transcendence degree over $\overline{\mathbb Q}$ of the indicated values is
+\[
+     |S_A/{\sim_{10}}|+|S_B/{\sim_{10}}|+
+         \sum_{O\in S_C/{\sim_{625}}}\min(2,|O|).
+\]
+In each of the first two families choose one value per class. In the third choose two per class, or the unique value in a singleton. All chosen values are algebraically independent. Within each of the first two families the other values are rational translates of their representatives. In the third family they are rational affine combinations of their two representatives. These equations generate the ideal of relations. The union of the three families is multiplicatively independent modulo $\overline{\mathbb Q}^{\,\times}$.
+
+For example $S_A=S_B=\{2,3,4,6,1024\}$ and $S_C=\{2,3,6\}$ give transcendence degree 11. The relation $2\cdot3=6$ does not lower the count. The bases $2,2^{625},2^{390625}$ in the third family alone give degree two, whereas $2,2^5,2^{25},2^{125}$ give degree four.
+
+\paragraph{Coordinates.}
+Take variables $z_p$ for the primes occurring in the input and put $\alpha_p=1/p$. The empty input is immediate. For each primitive base $g$ as above let $v=v(g)$ be its vector of prime exponents, primitive in the integer lattice. Put $x_v=z^v$, so $x_v(\alpha)=1/g$. Distinct $v$ are nonparallel.
+
+We use \href{https://adamczewski.perso.math.cnrs.fr/MahlerFiniteAutomata_Final.pdf\#page=11}{Adamczewski and Faverjon, Corollary 3.5} (AF) for the coordinatewise power maps $z\mapsto z^q$ with $q=10,625$. Their \href{https://adamczewski.perso.math.cnrs.fr/MahlerFiniteAutomata_Final.pdf\#page=20}{Definition 5.1} holds for $(qI,\alpha)$. Indeed $(qI)^k=q^k I$ and each orbit coordinate decays at least as fast as $2^{-q^k}$. For a nonzero convergent power series the quantities $\prod p^{u_p}$ belonging to its nonzero coefficients at monomials $z^u$ are distinct positive integers. Divide its value on the orbit by the contribution of the smallest such integer. The quotient tends to one by dominated convergence, using absolute convergence at any sufficiently late orbit point. Thus the germ does not vanish eventually on the orbit.
+
+\section*{2. The two additive families}
+Write $D(z)=\sum_{n\ge1}d(n)z^n$, $J(z)=\sum_{n\ge1}h(n)z^n$ with $h(n)$ the residue of $d(n)^4$ in $[0,9]$. In this paper $J$ denotes this digit series. Sections 1 and 8 of the main paper give
+\[
+ A_{g^h}=V_{g^h}+J(g^{-100h}),\qquad B_{g^h}=U_{g^h}-D(g^{-7500h}),
+ \qquad V_{g^h},U_{g^h}\in\mathbb Q .
+\]
+For $(L,f)=(D,d),(J,h)$ the difference
+$L(y)-L(y^{10})=(\sum_{u=1}^9 f(u)y^u)/(1-y^{10})$
+is rational. In each family divide the argument exponent by ten repeatedly while integral, recording those rational differences. Two reduced exponents on the same ray agree exactly when the original exponents have ratio an integral power of ten, allowing negative powers. The fixed factors 100 and 7500 cancel in that test within each family.
+
+We prove independence of any finite selection of the distinct functions $J(x_v^s),D(x_v^s)$ with $10\nmid s$. A constant linear combination that is rational would give an eventually periodic coefficient sequence on each ray. Indeed, multiply by a nonzero polynomial $Q$ to clear denominators, and choose any exponent $u$ in its support. In positions $u+nv$ for all sufficiently large $n$, only translates of this ray itself can contribute, since each of the finitely many other translated rays intersects this line at most once. The terms of $Q$ on $u+\mathbb Z v$ therefore give a nonzero constant-coefficient recurrence for the combined coefficients on that ray. These coefficients take finitely many values, so a window of recurrence length repeats. This also covers the case of eventual zeros.
+
+Fix one ray. Write $s=m2^\lambda5^\nu$ with $(m,10)=1$ and $\min(\lambda,\nu)=0$. Put $t=\nu-\lambda$, $b_t=2^\nu5^\lambda$ and write $a_{mt},c_{mt}$ for the coefficients of $J,D$, using zero for a missing term. Choose a common eventual period $T$ divisible by all $s$ on this ray. Compare positions $10^e u$ and $10^e u+T$ with $u\ge1$ fixed and $e$ large. The divisibility test by $s$ is exactly $m\mid u$. At the first position the quotient by $s$ is $10^{e-\lambda-\nu} b_tu/m$. At the second the last nonzero digit of the quotient equals that of $T/s$. Thus
+\[
+ \sum_{m\mid u}\sum_t
+  \{a_{mt}h(b_tu/m)+c_{mt}d(b_tu/m)-K_{mt}\}=0,\quad
+ K_{mt}=a_{mt}h(T/s)+c_{mt}d(T/s).
+\]
+Proceed in increasing order of $m$. Set $u=m2^i5^j w$, $i,j\ge0$, choosing $w\equiv1$ modulo all selected $m'$ and $w\equiv\rho\bmod10$ with $\rho=1$ or $3$. The Chinese remainder theorem applies. Only divisors of $m$ enter, so only $m$ remains after induction. With $k=i-j$ the arguments of the two digit rules are now indexed by $l=k+t$:
+\[
+ L_\rho(l)=\begin{cases}5&l<0,\\\rho&l=0,\\
+ \rho\,2^l\bmod 10&l>0,\end{cases}
+ \qquad H(l)=\begin{cases}5&l<0,\\1&l=0,\\6&l>0.\end{cases}
+\]
+Here $d$ gives $L_\rho$ and $h$ gives $H$. Subtract the two choices of $\rho$. The difference $L_1-L_3$ has first nonzero entry at zero. Its distinct translates are linearly independent in any finite collection, by examining the earliest nonzero entry. Thus every $c_{mt}=0$. Take a first difference in $k$ to remove the constants. The difference $H(l+1)-H(l)$ has only the entries $-4,5$ at $-1,0$, giving the same conclusion for $a_{mt}$.
+
+The minimal leading monomial and differentiation argument of Section 8 of the main paper works over $\mathbb C(z)$ in several variables. For the invariant meromorphic germ $G=P/Q$ one may compare lowest total degrees of its numerator and denominator. Invariance under coordinatewise tenth powers makes their orders equal. The ratio $R$ of their initial homogeneous parts satisfies $R(z)=R(z^{10})$. A rational function in reduced form with this invariance is constant. Indeed substitution preserves coprimality since the coordinatewise power map is finite and cannot send a hypersurface into a set of codimension two. Its degree therefore multiplies by ten unless it is constant. Subtracting that constant from $G$ gives either zero or an invariant germ of strictly positive order, which is impossible. This proves algebraic independence. The additive systems with the constant coordinate one have no poles or determinant zeros on the orbit. AF, Corollary 3.5 gives the same independence at $\alpha$.
+
+\section*{3. Four phases for each complex character}
+Let $\epsilon=\pm1$, $l\in\mathbb Z/4$, and let $m$ be any positive integer prime to five. Define
+\[
+ F_\epsilon(y)=\sum_{n\ge0}\mathrm i^{\epsilon t(n)}y^n,\qquad
+ P_\epsilon(y)=1+y+\epsilon\mathrm i y^2+y^3-y^4 .
+\]
+The digit formula in Section 3 of the main paper gives $F_\epsilon(y)=P_\epsilon(y)F_\epsilon(\mathrm i^\epsilon y^5)$. The functions $F_\epsilon(\mathrm i^l x_v^m)$ therefore satisfy the diagonal equations $f(z)=Q(z)f(z^{625})$ with
+\[
+ Q_{\epsilon,l,m,v}(z)=\prod_{j=0}^3P_\epsilon(\mathrm i^{l+\epsilon j}x_v^{m5^j}).
+\]
+Each factor differs from one by at most $15/16$ on the orbit. We prove algebraic independence for any finite set of distinct such functions.
+
+First, $P_+$ is irreducible over $\mathbb Q(\mathrm i)$. Reduce modulo $(17,\mathrm i-4)$, so the coefficients in ascending order are $(1,1,4,1,16)$. The remainder of $y^{289}-y$ has coefficients $(3,8,12,9)$. The successive nonzero Euclidean remainders from division of the quartic by this cubic are $(4,15,15),(9,6),(11)$. Thus the quartic has no irreducible factor of degree one or two. Its leading coefficient is a unit, proving the claim by reduction. Conjugation gives the other sign. The eight rotated quartics are pairwise coprime, since the constant term is one, the linear coefficient determines $l$ and the quadratic coefficient determines $\epsilon$.
+
+Write $\mathcal H(b)=\max_\sigma|\sigma(b)|$ for the house of an algebraic number. The roots of both quartics have a common house $M$ by irreducibility and conjugation. In fact no root lies on the unit circle. Otherwise $P_+(y)$ and $y^4P_-(1/y)$ would have a common root and be proportional, contrary to their first two coefficients. The product of the root moduli is one, so $M>1$. Multiplication by a root of unity preserves the house, and $\mathcal H(b^r)=\mathcal H(b)^r$ for positive integers $r$.
+
+For a fixed index $i=(\epsilon,l,m,v)$ choose a solution $\beta$ of $P_\epsilon(\mathrm i^l\beta^m)=0$. On the complex torus $x_v=\beta$ is an irreducible hypersurface since a primitive lattice vector extends to a lattice basis. Distinct rays give distinct divisors and remain distinct under powering. A zero $\eta$ in this monomial coordinate of a factor at $(m',j)$ has house $M^{1/(m'5^j)}$. If $\beta^{625^r}=\eta^{625^s}$, then $m'5^j=m625^{s-r}$. Thus $j=0,r=s,m'=m$. At $\beta$ itself coprimality singles out exactly $Q_i$, with a simple zero. At all strict forward and backward iterates there are no multiplier zeros.
+
+A nonzero integer vector $(n_i)$ cannot satisfy
+\[
+                 \prod_i Q_i^{n_i}=R(z)/R(z^{625}),
+                 \qquad R\in\mathbb C(z)^\times .
+\]
+For $n_i\ne0$ take the divisor just selected. The order of the right side at $x_v=b$ is the difference of the orders of $R$ at $b,b^{625}$ in this coordinate. Indeed in lattice coordinates the power map is unramified on the torus and maps each such divisor onto the next. Along the strict forward orbit of $\beta$ the orders are constant, hence zero since the houses are distinct. Thus the order at $\beta$ itself is nonzero. It propagates unchanged up an infinite chain of strict preimages, impossible for a rational function.
+
+If a Laurent polynomial relation over $\mathbb C(z)$ existed, choose one with fewest terms and normalize a term to one. Substitute $z^{625}$ and use the diagonal equations. Subtracting the original gives fewer terms, hence zero identically. Each remaining coefficient $a_n$ then satisfies $\prod_i Q_i^{n_i}=a_n(z^{625})/a_n(z)$, already excluded. AF, Corollary 3.5 now gives independence of the phase values.
+
+\section*{4. Rational rank and all polynomial relations}
+At $x=1/g$ and $y=x^{m5^e}$, with $5\nmid m$, we have
+\[
+ C_{g^{m5^e}}=\frac5{1-y}-6-5y+c F_+(y)+\overline c F_-(y),
+ \qquad c=(1+3\mathrm i)/2.
+\]
+Iterate the equation for $F_\epsilon$ starting at $\mathrm i^{-\epsilon e}x^m$. This expresses $F_\epsilon(y)$ as a nonzero Gaussian rational multiple of $F_\epsilon(\mathrm i^{-\epsilon e}x^m)$. Thus distinct triples $(g,m,e\bmod4)$ use disjoint pairs of independent phase coordinates. They index precisely the $\sim_{625}$ classes.
+
+For two arguments in one class write them as $y,y^{625^L}$, $L\ge1$. Their positive phase coefficients, expressed in common coordinates, have ratio
+\[
+                   W_L(y)=\prod_{j=0}^{4L-1}P_+(\mathrm i^j y^{5^j}).
+\]
+The corresponding negative coefficients have ratio $\overline{W_L(y)}$. Unique base-five expansion shows every coefficient of $W_L$ is a Gaussian unit. The coefficient of $y^2$ is $\mathrm i$. The imaginary part, taken coefficientwise, is a nonzero polynomial in $\mathbb Z[y]$ with leading coefficient $\pm1$. By the rational root theorem it has no rational root in $(0,1)$. Thus the two ratios differ. The coefficient rows $(b,\overline b)$ and $(b',\overline b')$ have nonzero determinant. They form a basis over $\mathbb Q$ for the space of rows $(u,\overline u)$ with $u\in\mathbb Q(\mathrm i)$ and are independent over $\overline{\mathbb Q}$ as well. This proves the two-value rule, including the rational nature of the other affine combinations.
+
+Finally \href{https://adamczewski.perso.math.cnrs.fr/MahlerFiniteAutomata_Final.pdf\#page=14}{AF, Theorem 3.8} applies to the two systems at the same point $\alpha$ since their spectral radii 10 and 625 are multiplicatively independent. Take the coordinates of Section 2 without the constant one and all the phase coordinates of Section 3. The union is algebraically independent, so the stated independent affine forms in disjoint classes are jointly independent. When only one system is present the preceding specialization suffices. Eliminating each additional variable by its affine equation leaves a polynomial in the chosen representatives. It vanishes at the values only if it is identically zero, proving ideal generation.
+
+In that polynomial ring every individual value is an affine polynomial of degree one. Within an additive class these polynomials have the same linear part and distinct constants since each series decreases strictly as the base increases. Within a factorial class their linear parts are pairwise nonproportional. Distinct classes use disjoint variables. Hence these are pairwise nonassociate primes. Unique factorization proves the multiplicative assertion.
+
+\paragraph{A second route between primitive bases.}
+One can use the one-variable specializations for each $g$ separately and then
+\href{https://arxiv.org/pdf/2611.12396v1\#page=3}{Adamczewski and Faverjon, preprint, Theorem 1.1(b)} with $K=\overline{\mathbb Q}$. The parameter pairs $(q,1/g)$ with $q=10$ or 625 are pairwise inequivalent. Distinct primitive bases are multiplicatively independent in pairs, and 10 and 625 are multiplicatively independent. Each coordinate belongs to the required value algebra by its scalar equation or by elimination in the additive system. Linear disjointness preserves independence of the products of independent monomials from each group. This route also requires the analysis within each group. The preceding proof relies only on the published AF results.
+
+\section*{5. An extension to arbitrary rational codings}
+Let $g_0,g_1,g_2,g_3$ be arbitrary rational numbers, not all equal. We assert
+\[
+    \mu\left(\sum_{n\ge0}g_{t(n)}a^{-n}\right)=2
+              \qquad (a=2,3,\ldots).
+\]
+Finite changes by rational coefficients are allowed. Thus the four eventual factorial digits may have any nonconstant rational coding, even one identifying some letters.
+
+Set $x=1/a$ and use $U,V,Z$ from the main paper. Apart from a rational constant the expression is
+\[
+       \xi=\operatorname{Re}(\gamma Z(x))+cL(x),\quad
+       L(z)=\sum_{n\ge0}(-1)^{t(n)}z^n,\quad
+       \gamma=(g_0-g_2+\mathrm i(g_3-g_1))/2,\quad
+       c=(g_0-g_1+g_2-g_3)/4 .
+\]
+We can clear denominators, making $\gamma$ a Gaussian integer and $c$ an integer. The case $c=0$ follows from the main paper. Suppose now $c\ne0$.
+
+\paragraph{A third independent coordinate.}
+The series $L$ satisfies the equation $L(y)=P(y)L(-y^5)$ with
+$P(y)=1+y-y^2+y^3+y^4$. We may add $L$ to $Z,\overline Z$ in the one-variable diagonal system of Section 3, using the multiplier $\prod_{j=0}^3 P((-1)^j z^{5^j})$. It is again nonzero on the orbit. To check the divisor argument, write
+\[
+                  P(y)/y^2=(y+y^{-1})^2+(y+y^{-1})-3.
+\]
+The two roots of $X^2+X-3$ are conjugate, one in $(1,2)$ and the other below $-2$. Over the real quadratic field the quadratic $y^2-Xy+1$ cannot split because at the first embedding its discriminant is negative. Thus $P$ is irreducible over $\mathbb Q$, with two unit-modulus roots and two off the unit circle. All zeros of the added multiplier have a conjugate of modulus one and house greater than one, since embeddings extend over root extractions. Neither a zero of a complex-character multiplier nor any positive power thereof has a conjugate of modulus one. Hence their forward and backward orbits are disjoint from those of the new zeros. Within the new multiplier, the house test of Section 3, now using the common house of roots of $P$ and $m=1$, isolates the factor $j=0$ as before. The same proof gives algebraic independence of $U(x),V(x),L(x)$.
+
+\paragraph{The two-parameter approximation.}
+For $4\mid m$ put $M=5^m$, $Y=a^M$, and
+\[
+ \alpha_m+\mathrm i\beta_m=\gamma B_m(x),\qquad
+ \delta_m=c\sum_{n<M}(-1)^{t(n)}x^n .
+\]
+The block identity gives
+$\xi=\alpha_m U(1/Y)-\beta_m V(1/Y)+\delta_m L(1/Y)$.
+For $\gamma\ne0$ put $T_m=-\beta_m/\alpha_m$, $S_m=\delta_m/\alpha_m$ and
+$\Phi=U+TV+SL$. The two ratios have algebraically independent limits, since the limits of $\alpha_m,-\beta_m,\delta_m$ are an invertible rational linear transform of the three independent coordinates just proved. In particular $\alpha_m$ is eventually nonzero. Hence the leading coefficient test of Section 4 of the main paper holds in both parameters simultaneously.
+
+For clarity we give the changed dimension and denominator estimates. Let $k\ge2$, $H=k^2$, $H\le l<625H$, $h=k+l$, and take
+\[
+         d=h+4+\lfloor4h/(k+1)\rfloor,\qquad N_k=\binom{k+2}{2}.
+\]
+The argument of Sections 5--6 of the main paper bounds the length of agreement by $2D+3$ as before, since specializing $T=S=0$ gives $U$. Use total degree at most $k$ in $T,S$ for the denominator $Q$, and $z$-degree at most $d$. With numerator the truncation of $Q\Phi$ below degree $d$, vanishing of the next $h$ coefficients leaves dimension at least $(d+1)N_k-hN_{k+1}$. If only one fraction were obtained, the pivot argument gives dimension at most $(d-h+5)N_k/2$. This is impossible because $N_{k+1}/N_k=1+2/(k+1)$ and $(d-h-3)(k+1)>4h$.
+
+At $(T_m,S_m,1/Y)$ the two fractions remain distinct. After multiplication by $\alpha_m$ the clearing factor for a denominator is $Y^d(Y\alpha_m)^k$. Indeed $Y\alpha_m,Y\beta_m,Y\delta_m$ are integers, and the numerator has total parameter degree at most $k+1$ and $z$-degree at most $d-1$. Thus the same estimates $q_i^*\ll Y^{d+k}$ and $q_i^*|\xi-\xi_i|\ll Y^{k-h}$ hold. With the new $d$, $(d+k)/l$ still tends uniformly to one. Section 7 of the main paper gives exponent two.
+
+If $\gamma=0$, use $\Phi=L$ and the outside factor $\delta_m$, which tends to a nonzero limit by the product formula. Write $L_n=(-1)^{t(n)}$. Since $(L_n+1)/2\equiv U_n\bmod2$, the determinants of the first differences divided by two have the same binary certificate. Scaling differences does not alter rank over $\mathbb Q$. Thus the length bound still holds. Use the same $k,h,d$ and no parameter variables. The solution space has dimension at least $d+1-h>(d-h+5)/2$. The signed denominator is $Y^dQ(1/Y)$ and the numerator is integral after multiplying by $\delta_m$ because $Y\delta_m$ is integral. These bounds are stronger than the two estimates above. The same threshold argument completes the proof.
+\end{document}

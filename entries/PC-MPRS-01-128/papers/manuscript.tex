@@ -1,0 +1,254 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Five integer zeros and the algebraic degree of the ratio of moduli},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-108}{PC-MPRS-01-108} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-113}{PC-MPRS-01-113} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-122}{PC-MPRS-01-122} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-128}{PC-MPRS-01-128}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Five integer zeros and the algebraic degree of the ratio of moduli\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For an exponential polynomial with two real double bases of opposite signs and different absolute values, we classify the five-point zero sets for which the ratio of moduli has degree at most ten. There are eleven pairs of radii when common factors are retained. More generally the outer radius is $O(k\log(2k))$ at degree $k$. We use the five-point symmetry theorem in the enclosed companion paper. An appendix gives separate quantitative obstructions to asymmetry, including the finite certificates for the height test.\par\medskip
+
+\section*{Five-point sets}
+Write
+\[
+ u_n=(c_0+c_1n)\lambda^n+(d_0+d_1n)\mu^n,\qquad
+ c_1d_1\ne0,\quad \lambda\mu<0,\quad x=|\mu/\lambda|>1,\quad n\in\mathbb Z .
+\]
+The four coefficients can be complex. Write $\ell=\tfrac12\log x$. We use the following result proved in the enclosed \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-104}{PC-MPRS-01-104}, \emph{Five integer zeros with two double characteristic roots}, Sections 1--14. There are at most five zeros. If there are five, translation gives $0,\pm a,\pm b$ with $a$ even, $b$ odd and $0<a<b$. The gap pattern is therefore $(b-a,a,a,b-a)$. The proof of symmetry in that paper is independent of all the computations below.
+
+\textbf{Theorem.} For each such pair of radii there is precisely one possible $x$, an algebraic number. At degree $k=[\mathbb Q(x):\mathbb Q]$ the radii satisfy
+\[
+                         b<16k\log_2(16k).
+\]
+For $k\le10$ the complete list is
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+$k$ & $(a,b)$\\ \midrule
+$2$ & $(2,3)$\\
+$4$ & $(2,5)$\\
+$6$ & $(4,5),\ (2,7),\ (6,9)$\\
+$8$ & $(4,7),\ (2,9)$\\
+$10$ & $(6,7),\ (4,9),\ (2,11),\ (10,15)$\\ \bottomrule
+\end{tabular}
+\end{center}
+There are no odd degrees in this range. In this table $x$ is a unit exactly when $b-a=\gcd(a,b)$. The table includes the nonprimitive pairs. Scaling the radii by an odd factor $r$ replaces $x$ by its positive $r$th root, which need not have the same degree.
+
+\paragraph{The equation.}
+Three zeros determine a fractional linear map $M$ with $M(n)=(-x)^n$ at every zero. Indeed, the two linear factors cannot be proportional at five zeros, and the negative of their quotient gives the map. We have $M(0)=1$ and $M(a)M(-a)=1$, so $M(t)=(s+t)/(s-t)$ for some $s\ne0$. Consequently
+\[
+             s=a\coth(a\ell)=b\tanh(b\ell).
+\]
+One side decreases from infinity to $a$ while the other increases from zero to $b$. At the unique intersection the sequence $(n+s)+(-x)^n(n-s)$ gives the required zeros. With $d=b-a$ and $N=a+b$, clearing denominators gives
+\[
+              P(X)=d(X^N+1)-N(X^a+X^b),\qquad P(x)=0. \tag{1}
+\]
+Thus $x$ is the unique real root greater than one. In particular the theorem gives an effective enumeration in any fixed degree, by factoring (1) and isolating that root.
+
+\section*{Size and height}
+Every conjugate $z$ satisfies $x^{-1}\le |z|\le x$. Indeed, squaring the equality in (1) after division by $d$ and subtracting $(X^a+X^b)^2$ gives, at any root,
+\[
+           (X^{2a}-1)(X^{2b}-1)
+           =\frac{4ab}{d^2}X^{2a}(X^d+1)^2. \tag{2}
+\]
+By the triangle inequalities, with $t=\tfrac12|\log|z||$,
+\[
+          \frac{\sinh(2at)\sinh(2bt)}{\cosh^2(dt)}\le \frac{4ab}{d^2}.
+\]
+Equality holds at $\ell$. The logarithmic derivative of the left side for $t>0$ exceeds $2a+2b-2d>0$. This proves the claim. Also $x^a<2N/d$ by (1). The identity
+\[
+              \frac{\cosh((d+2a)\ell)}{d+2a}=\frac{\cosh(d\ell)}d
+\]
+is just (1) after division by $2x^{N/2}$. The function $\cosh(t)/t$ is strictly increasing for $t\ge6/5$ since $(6/5)\tanh(6/5)>1$. Hence $d\ell<6/5$ and $x^d<12$.
+
+Let $h(x)$ denote the absolute logarithmic Weil height, with local degrees divided by $k$. We claim
+\[
+                   a h(x)\le\log(2N),\qquad d h(x)\le\log(2b). \tag{3}
+\]
+At an infinite place use $|z|^a\le x^a<2N/d$. At a finite place with $|x|_v>1$, (1) gives $|x|_v^a=|N/d|_v\le|d|_v^{-1}$. The total finite contribution to $a h$ is at most $\log d$. For the second inequality use $x^b=(N x^a-d)/(d x^a-N)$. The two linear forms increase projective height by at most $\log(N+d)$ since both row sums of absolute coefficients are $N+d$ and the coefficients are integral. This proves (3), also giving $b h(x)\le\log(8b^2)$.
+
+If $x$ is a nonunit, the primitive minimal polynomial has leading or constant coefficient of absolute value greater than one. Both are odd by Gauss's lemma applied to (1). Thus $k h(x)\ge\log3$ by the height formula using Mahler measure, applied also to the reciprocal. This gives $b\le k\log_3(8b^2)$. If $x$ is a unit, its largest conjugate modulus is $x$. Apply \href{https://annals.math.princeton.edu/articles/22975}{Dimitrov's theorem} to the reversed minimal polynomial, choosing its sign to have constant term one. Since $x>1$, this gives $x\ge2^{1/(4k)}$. From $x^b<24N/d<48b$ we deduce $b<4k\log_2(48b)$. The latter also follows in the nonunit case. At $B=16k\log_2(16k)$ we have $48B<(16k)^4$, and $\log(48t)/t$ decreases for $t\ge B$. This proves the stated bound.
+
+\section*{The degree-ten cutoff}
+For a unit of degree at most ten we have $x>L=211/200$. If $1/x$ is a conjugate, the absolute norm of $1-x$ is at least one. For $x\le L$ it is at most
+\[
+               \frac{(L-1)^2}{L}(1+L)^8<1,
+\]
+using the two specified conjugates. Otherwise \href{https://arxiv.org/pdf/math/0701397\#page=7}{Smyth's bound (15)} gives $k h(x)\ge\log\theta>0.28$, where $\theta$ is the real root of $X^3-X-1$. For a unit the sum of logarithms of the moduli is zero. Since each absolute logarithm is at most $\log x$, we have $k h(x)\le5\log x$. This again excludes $x\le L$.
+
+Use the union of the following two tests on $0<a<b$ of the required parities:
+\[
+ \begin{array}{ll}
+ \text{unit}& L^d<12,\quad dL^a<2N,\\
+ \text{nonunit}& 3^a\le(4b)^{10},\quad3^d\le(2b)^{10},\quad3^b\le(8b^2)^{10}.
+ \end{array} \tag{4}
+\]
+For units $L^{47}>12$ and $L^{150}>2+4\cdot150$ rule out $d\ge47$ and $a\ge150$, by successive ratios since $2N/d\le2+4a$. For nonunits the last test fails from $b=200$ on, by evaluation there and $(201/200)^{20}<3$. Testing $b<200$ leaves 681 pairs.
+
+\paragraph{Finite field certificate.}
+Set $g=\gcd(a,b)$ and
+\[
+                         R(X)=\frac{P(X)}{g(1+X^g)^3}.
+\]
+The quotient is integral. Indeed $a/g$ is even and $b/g$ odd. In the variable $Y=X^g$, the value and the first two derivatives of $P/g$ vanish at $-1$ by direct substitution. The positive root is unchanged. For each candidate the script lists primes avoiding the leading coefficient of $R$. A factor of degree $j$ over $\mathbb Q$ reduces to a divisor of the same degree at each such prime, by Gauss's lemma. Compute
+\[
+ D_i=\deg\gcd(\overline R,X^{p^i}-X),\qquad
+ E_i=D_i-\sum_{t\mid i,\ t<i} E_t .
+\]
+Then $E_i$ is the total degree of the distinct irreducible factors of degree $i$ over $\mathbb F_p$. Any possible $j\le10$ must be a sum, with repetitions allowed, of indices $i$ for which $E_i>0$. Allowing arbitrary repetitions is safe even at primes of bad reduction. Intersect these tests over the primes supplied for that pair.
+
+In 669 cases no degree survives. In the eleven rows of the theorem the only surviving degree is $\deg R$, so $R$ is irreducible. Its primitive leading and constant coefficients both equal $d/g$, since $\gcd(d,N)=g$. This proves the unit assertion. For $(22,55)$ the polynomial is $R_{2,5}(X^{11})$, where
+\[
+                    R_{2,5}(Y)=3Y^4-9Y^3+11Y^2-9Y+3 .
+\]
+The quartic is irreducible by the earlier test. Some conjugate of $x^{11}$ has negative 3-adic valuation since its monic polynomial is not integral at three. At that embedding the leading and quadratic terms must tie for minimum valuation, giving $v_3(x^{11})=-1/2$. Extending the embedding to $x$ gives $v_3(x)=-1/22$. The powers $1,x,\ldots,x^{21}$ are independent over $\mathbb Q$ by their distinct valuations modulo integers. This removes the last pair.
+
+The certificate in \texttt{ten.py} reconstructs (4), checks the primes and computes every modular exclusion using integer arithmetic. Its last check identifies the polynomial for $(22,55)$. The valuation argument above supplies the exclusion. The quadratic case recovers the Lucas--Fibonacci example of \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-099}{PC-MPRS-01-099}, where the assumptions include other restrictions on the roots. At degree four the trace $x+1/x=(9+\sqrt{21})/6$ yields the example with radii $2,5$.
+
+\section*{Appendix. Independent bounds in the symmetry argument}
+The degree classification uses the full symmetry theorem. This appendix records a separate test of the hypothetical asymmetric case. We use only Sections 1--7 of the enclosed \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-104}{PC-MPRS-01-104} in this appendix. The final argument at the prime two in that paper dispenses with the height test entirely. The two calculations therefore have different logical roles.
+
+\paragraph{Inputs from real and local interpolation.}
+Take five zeros in increasing order and translate the minimum to zero. Divide by the gcd of all differences, which is odd by the first and last four-point tests. This raises the modulus ratio to the same odd power. In the appendix $x,\ell$ refer to these primitive positions. Write $A,B,C,D$ for successive gaps, $T$ for their sum, $w=-x$, and $L_0=B+C$. By reversal we may assume $B<C$ if the pattern is asymmetric. The gaps have parities odd, even, even, odd, respectively. For any four positions let $E,F,G$ be the successive gaps, $S=E+F+G$, $P=EG$, $R=FS$, $J=P+R$. Fractional linear interpolation gives
+\[
+           P(1-w^F)(1-w^S)=Rw^F(1-w^E)(1-w^G).
+\]
+The real comparison and spacing estimates in Sections 2--3 of the companion give
+\[
+  0<A-D<(C-B)/3,\quad D<(3/2)C^{3/2},\quad
+  T\log x<6.2+2\log T .
+\]
+The first inequality uses the sign change in the difference of a triangular density and its reflection there. The contribution to the mean is a multiple of $1/3$, giving the additional spacing used in the second inequality. Also $|\log|z||\le2\ell$ for every conjugate $z$ of $w$. For $\alpha=\ell A,\delta=\ell D,U=\ell L_0$ the same estimates give
+\[
+         0<\delta<\alpha<6/5,\qquad
+         1/\alpha-\tanh\alpha>\coth U-1/U.
+\]
+Sections 4--7 show that no finite valuation of $w$ is nonzero. Thus $x$ is an algebraic unit. This already excludes every nonunit before scaling, since an element whose positive power is a unit is itself a unit. A transcendental ratio cannot give four points, by the nonzero constant term in the four-point equation.
+
+\paragraph{The degree of an asymmetric witness.}
+We include the short-relation argument of \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-099}{PC-MPRS-01-099}, Sections 8--10. For the five positions $n_i$ consider the rank-three lattice
+\[
+             \Lambda=\{v\in\mathbb Z^5:\ \textstyle\sum v_i=\sum n_i v_i=0\}.
+\]
+Its determinant is $\sqrt{\sum_{i<j}(n_i-n_j)^2}\le\sqrt6 T$. Indeed the minors of the two-row matrix have gcd one, so the row lattice is primitive and has the same covolume as its integer orthogonal complement by exterior duality. The sum of squares is convex in each position and has maximum at endpoints. The gcd of the entire list is relevant, with no pairwise coprimality assumption. By Minkowski's second theorem for the Euclidean ball, vectors $a,b$ for the first two successive minima satisfy
+\[
+       \|a\|_2\|b\|_2\le (6\sqrt6 T/\pi)^{2/3}.
+\]
+For $v=a,b$ put $d_v=\|v\|_1/2$. Applying Cauchy's inequality on the positive and negative supports of sizes $u,v'$ gives $d_v^2\le uv'\|v\|_2^2/(u+v')\le(6/5)\|v\|_2^2$. Thus $d_a d_b<3.37T^{2/3}$.
+
+Write the interpolant as $M(t)=\gamma(t-z)/(t-p)$. Both $z,p$ are finite by the two nonzero linear coefficients. Neither is a node. The functions $f_v(t)=\prod_i(t-n_i)^{v_i}$ satisfy $f_v(z)=f_v(p)$ by the two relations on $v$. Three pairs of values give $z,p\in\mathbb Q(w)$. Conversely $M(0)=1$ recovers $\gamma$, and the gcd of the positions gives $w$, so $\mathbb Q(z,p)=\mathbb Q(w)$.
+
+The two equations for $(z,p)$ have no common curve through this off-diagonal solution. Otherwise the map $(f_a,f_b)$ would have degree $e\ge2$ onto its normalized image, as neither coordinate of a curve in the pair of variables can stay constant. By Lüroth's theorem the normalization is a projective line. Let $\Sigma$ be the union of the supports of the two divisors on the image and let $m$ be the size of its full inverse image. The independent divisors require $|\Sigma|\ge3$, and $m\le5$. By Riemann--Hurwitz,
+\[
+                       e|\Sigma|-m\le2e-2 .
+\]
+Thus $|\Sigma|=3$. Normalize it to $0,1,\infty$. The two functions downstairs are constant multiples of monomials in $t,t-1$ with independent exponent vectors. Their logarithmic derivatives cannot vanish together outside those three points. At infinity upstairs both functions are units with vanishing derivative in the local coordinate $1/t$, since $\sum v_i n_i=0$. This additional ramification gives $e\le m-3\le2$. Thus $e=2$, $m=5$. The involution of this double cover fixes infinity and the remaining ramified point, one of the nodes. It permutes all five nodes and acts by reflection, contradicting asymmetry.
+
+Clear denominators and divide by the diagonal. The two bidegrees are at most $(d_v-1,d_v-1)$. Bézout on the product of projective lines bounds the number of isolated common points by $2d_a d_b$, after removal of any common curves away from the conjugate solutions. Hence $k=[\mathbb Q(x):\mathbb Q]<6.74T^{2/3}$. Interchanging $z,p$ gives the inverse interpolated powers. If $x$ and $1/x$ are not conjugate, this gives a disjoint orbit of the same size and $k<3.37T^{2/3}$.
+
+Use the house bound of Dimitrov as before. Then $(\log2)T^{1/3}/26.96<6.2+2\log T$, implying $T<2^{33}$ by comparison of values and logarithmic slopes there. In the nonreciprocal case $0.28<k h(x)\le k\ell$ by Smyth and the bound on the conjugates. Hence $0.56T^{1/3}/3.37<6.2+2\log T$, giving $T<2^{24}$ by the same comparison.
+
+\paragraph{A height test using five cross-ratios.}
+Let $\rho$ be the proportion of conjugates off the unit circle. The product formula for a unit gives
+\[
+          \eta=h(x)/\ell=\frac1k\sum_z\frac{|\log|z||}{2\ell}\le\rho .
+\]
+The four-point relation can also be written
+\[
+       P(1-w^{E+F})(1-w^{F+G})=Jw^F(1-w^E)(1-w^G).
+\]
+After cancellation of $\gcd(P,R)$, the integer $J'=J/\gcd(P,R)$ divides $(1-w^{E+F})(1-w^{F+G})$ in the ring of integers. Write $C_j=\cosh(j\ell)$. Since $|1-z^j|\le2|z|^{j/2}\cosh(j\log|z|/2)$ and $\log\cosh$ is convex and zero at zero, taking absolute norms gives
+\[
+                        J'\le4(C_{E+F}C_{F+G})^\eta.
+\]
+The product in the divisibility condition is nonzero.
+
+Let the interior positions $i_1=A,i_2=A+B,i_3=A+B+C$ have odds $i_j/(T-i_j)$ equal to $y,yr,yt$, respectively. Thus
+\[
+ r=\left(1+\frac BA\right)\left(1+\frac B{C+D}\right),\qquad
+ \frac tr=\left(1+\frac CD\right)\left(1+\frac C{A+B}\right).
+\]
+The gap comparison makes the second product larger factor by factor, so $1<r<\sqrt t$. In lowest terms $r=a/b,t=c/d$ have odd numerators and denominators and $a\equiv b,\ c\equiv d\bmod4$, since before reduction the differences are $BT$ and $L_0T$.
+
+Put $H=C_A C_D<\cosh^2(6/5)<82/25$. The reduced numerator in each of the following fractions is precisely $J'$ for the indicated subset. This follows by substituting the gaps in $J/P$ or $J/R$.
+\begin{center}\begin{tabular}{@{}clll@{}}
+\toprule
+Omit & Fraction & $C_{E+F}C_{F+G}$ & Upper bound\\ \midrule
+$i_3$ & $r$ & $C_{A+B}C_{B+C+D}$ & $H\sqrt{tr}$\\
+$i_2$ & $t$ & $C_{A+B+C}C_{B+C+D}$ & $Ht$\\
+$i_1$ & $t/r$ & $C_{A+B+C}C_{C+D}$ & $Ht/\sqrt r$\\
+$0$ & $(t-1)/(r-1)$ & $C_{B+C}C_{C+D}$ & $Ht/\sqrt r$\\
+$T$ & $r(t-1)/(t(r-1))$ & $C_{A+B}C_{B+C}$ & $H\sqrt{tr}$\\ \bottomrule
+\end{tabular}\end{center}
+For the last column, interpolation at the endpoints gives
+\[
+ r=\frac{C_{i_2}C_{T-i_1}}{C_{i_1}C_{T-i_2}},\qquad
+ t=\frac{C_{i_3}C_{T-i_1}}{C_{i_1}C_{T-i_3}} .
+\]
+The product $C_iC_{T-i}$ increases with $|i-T/2|$. The middle interior point is closest to the center by the strict gap comparison. Squaring the ratios of columns three and four in rows one and three gives the product at $i_2$ divided by that at $i_3$ and $i_1$, respectively. The last two rows follow by monotonicity.
+
+Suppose $\eta\le3/4$. Then $t<1024$. Otherwise $t<e^{2U}$ gives $U>3$ and $1/\alpha-\tanh\alpha>2/3$, hence $\alpha<0.8$. Since
+\[
+        t=(1+U/\alpha)(1+U/\delta),\qquad e^{2U}\le4Ht,
+\]
+we obtain $\delta<U/(\sqrt t-1)\le\log(4Ht)/(2(\sqrt t-1))<0.2$ by the decreasing bound with $H$ replaced by $82/25$. Thus $H<\cosh(0.8)\cosh(0.2)<1.4$. Row two gives $t\le c\le4(Ht)^{3/4}$, forcing $t\le4^4H^3<1024$.
+
+All five reduced numerators are at most $K=\lfloor4(82c/(25d))^{3/4}\rfloor$, so $cd^3 25^3\le4^4 82^3$. Enumerate $c,d$ under this bound and $c<1024d$. For $5\le a\le K$ use
+\[
+      a\sqrt{d/c}< b\le K\gcd(a,c)d/c
+\]
+from $r<\sqrt t$ and the reduced numerator $bc/(\gcd(a,c)\gcd(b,d))$ of $t/r$. Retain the parity, congruence and coprimality conditions, and use eighth powers in the last column tests. This leaves 1064 candidates. The second enumeration drops the upper restriction on $b$ apart from $b<a$. It uses $a^{16}d^9 25^{12}\le4^{16}82^{12}c^9$ from $r<\sqrt t$ and row one. It obtains the same candidates from 1,372,917 intermediate pairs.
+
+\paragraph{Isolating the real solution.}
+Write $p_j=i_j/T$, $v=\ell T$ and $\psi_v(p)=\log\cosh(vp)-\log\cosh(v(1-p))$. For $p_1,p_2,p_3$ substitute $s/(1+s)$ with $s=y,yr,yt$. The required equations are
+\[
+ L_1=\psi_v(p_2)-\psi_v(p_1)-\log r=0,\qquad
+ L_2=\psi_v(p_3)-\psi_v(p_2)-\log(t/r)=0 .
+\]
+Both left sides increase strictly with $v>0$ since $\partial_v\psi_v=p\tanh(vp)-(1-p)\tanh(v(1-p))$ increases strictly in $p$. With $z=\log(p/(1-p))$,
+\[
+       \partial_z\psi_v=\frac{vp(1-p)\sinh v}{\cosh(vp)\cosh(v(1-p))}.
+\]
+This function is even in $z$ and decreases strictly for $z>0$. The first two interior points are left of the center and the third is farther from the center than the second. Thus $y^2r<1<y^2rt$. On this interval and for fixed $v$, differentiation in $\log y$ shows that $L_1$ increases strictly and $L_2$ decreases strictly. In particular there is at most one joint solution.
+
+For each candidate, the file \texttt{brackets.tsv} gives $l<u$ inside this interval and a common trial $v_0$ with signs $(-,+)$ at $l$ and $(+,-)$ at $u$. These force $l<y<u$ since outside this bracket the two equations require opposite changes in $v$. The endpoints are bounded by fractions
+\[
+  p'/q'\le l<u\le p''/q'',\qquad p''q'-p'q''=1,\qquad
+  0<q',q''\le2^{33}<q'+q''.
+\]
+The two primitive column vectors form an integral basis. Any rational inside the bracket has a reduced vector that is a positive integral combination, so its denominator exceeds $2^{33}$. Yet $y=A/(T-A)$ has denominator less than $2^{33}$.
+
+The checker \texttt{projective.py} takes the first four columns as $a,b,c,d$. The next two encode $l,u$ in units of $10^{-29}$ and the seventh encodes $v_0$ in units of $10^{-44}$. The final four give the bounding fractions. The signs are checked by cross multiplication with positive hyperbolic cosines. At scale $Q=2^{200}$ divide arguments by 32, obtaining arguments in $[0,1/2]$. Each successive Taylor term is computed from the preceding one with downward rounding and multiplier at most $1/8$. The cumulative error through degree 62 is below $31\cdot8/7$ units. The remaining tail costs less than $2Q/64!<1$ unit. The checker allows 70 units and applies the double-angle formula five times with outward rounding. Floating point arithmetic enters only the optional generation of the brackets.
+
+The second checker \texttt{alternate.py} uses degree 200 and direct interval evaluation, with the scaled tail bounded by $2\cdot16^{202}10^{65}/202!<1$. It checks the open bracket by the distance from its midpoint to a closest fraction with denominator at most $2^{33}$. The two checks exclude every candidate. Hence asymmetry would imply $\rho\ge\eta>3/4$, or $h(x)>(3/8)\log x$. The last estimate also holds before taking the primitive subsequence since height and logarithm scale in the same way. This implication uses neither the final local classification at two nor the two-adic norm bounds of the full proof.
+
+\section*{Attribution and scope}
+For the zero bound with polynomial coefficients see \href{https://urresearch.rochester.edu/fileDownloadForInstitutionalItem.action?itemFileId=28430\&itemId=12412\#page=22}{J.~D. Dreibelbis, Lemma 2.2.5}. For simple real roots see \href{https://mathreports.ca/article/zeros-of-a-real-linear-recurrence-of-degree-ngeq-4/}{Hagedorn's journal abstract} and \href{https://arxiv.org/pdf/2612.23443\#page=10}{Rajaei, Theorem 10}. The full text of Hagedorn's article was unavailable for comparison. For the nonreciprocal lower bound see \href{https://doi.org/10.1112/blms/3.2.169}{Smyth} and his survey cited above. No assertion of priority is intended. The two independent certificate calculations concern different finite questions. The classification through degree ten uses only the symmetry theorem and the first certificate.
+\end{document}

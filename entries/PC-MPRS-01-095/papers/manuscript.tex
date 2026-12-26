@@ -1,0 +1,133 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Divisor sums for Zagier reduction and the columns of the trace triangle},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-095}{PC-MPRS-01-095}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Divisor sums for Zagier reduction and the columns of the trace triangle\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} Two conjectured OEIS formulas follow from Zagier's parametrization and Technau's divisor identity. We give a direct involution, clarify the square boundary and state the trace normalization explicitly. A separate elementary estimate describes the joint distribution of the diagonal entries and the logarithm of the positive column under a trace bound.\par\medskip
+
+
+\section*{Which forms are counted?}
+Count ordered triples \((A,B,C)\in\mathbb Z^3\) with \(A,C>0\), \(B>A+C\), and \(B^2-4AC=D\). Denote their number by \(Z(D)\). We distinguish equivalent forms and include imprimitive forms. For example \(D=20\) gives five triples including \((2,6,2)\), only four of them primitive. These are the reduction inequalities of
+\href{https://doi.org/10.1007/978-3-642-61829-1}{Zagier, Section 13, (6)--(7)}. For a square discriminant we use the same strict inequalities as a counting convention. See also
+\href{https://fsw01.bcc.cuny.edu/cormac.osullivan/Research/topographs-revised.pdf#page=27}{O'Sullivan, Lemma 7.6}. No triples occur for \(D\le0\) or \(D\not\equiv0,1\bmod4\).
+
+Let \(\tau\) count positive divisors of a positive integer.
+The formulas proposed by Ridouane Oudra for Barry R. Smith's sequences
+\href{https://oeis.org/A257007/internal}{A257007} and
+\href{https://oeis.org/A257008/internal}{A257008} take the following form for \(n\ge1\).
+\[
+\begin{aligned}
+ Z(n^2-4)&=
+ \begin{cases}
+ 0&n=1,2,\\
+ \tfrac12\displaystyle\sum_{k=1}^{n-1}\tau(k(n-k)-1)&n\ge3,
+ \end{cases}\\
+ Z(n^2+4)&=\tfrac12\sum_{k=0}^{n}\tau(k(n-k)+1).
+\end{aligned}
+\]
+The first sum is empty at \(n=1\) and would involve \(\tau(0)\) at \(n=2\). The two zeros come directly from the discriminants. For an alternative description by sequences see
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL17/Smith/smith5.html}{Smith, Theorem 2}.
+
+\textbf{Known identity and direct proof.} For \(D>0\) put
+\[
+ S(D)=\sum_{\substack{u\in\mathbb Z,\ u^2<D\\u^2\equiv D\bmod4}}
+ \tau((D-u^2)/4).
+ \qquad
+ S(D)-2Z(D)=
+ \begin{cases}s-1&D=s^2,\ s>0,\\0&\text{otherwise}.\end{cases}
+\]
+This is \href{https://arxiv.org/pdf/2304.08143#page=5}{Technau, Lemma 4}.
+Indeed the terms count \(u^2+4At=D\), \(A,t>0\), and we recover
+\(B=u+2A,\ C=u+A-t\). The inverse is \(u=B-2A,\ t=B-A-C\).
+The condition \(C>0\) is equivalent to \(2A>\sqrt D-u\) and also to \(2t<\sqrt D+u\), by \(4At=D-u^2\). Thus Technau's \((\lambda,\mu,m)=(t,A,u)\) gives exactly \(S(D)=\Upsilon(D)\) and \(Z(D)=\Upsilon_{<}(D)\). The involution
+\[
+                         (u,A,t)\longmapsto(-u,t,A)
+\]
+negates \(C\). The zero boundary consists of \(A+t=s,\ u=t-A\) when \(D=s^2\), hence has \(s-1\) points. This also accounts for \(u=0\).
+In the two applications to positive \(n^2\pm4\) neither discriminant is a square. Set \(u=n-2k\). The inequality is precisely \(k(n-k)\pm1>0\), giving the displayed ranges, including \(n=1\) for the plus sign.
+
+\section*{Trace conventions}
+For \(n\ge3\), let \(h=n-k\), \(v=kh-1\), \(1\le k<n\). The truncated sum in
+\href{https://arxiv.org/pdf/cond-mat/9808182#page=8}{Kleban and \"Ozl\"uk, Theorem 4}, counts those divisors \(a\mid v\) with \(a<k\). Pair \((k,a)\) with \((h,v/a)\). Both inequalities cannot fail since then \(v\ge kh\). Both cannot hold since \((k-1)(h-1)<v\). Thus precisely half the unrestricted sum is counted. In the notation of
+\href{https://doi.org/10.1090/proc/16520}{Technau, Lemma 3 and Theorem 2},
+\[
+             \Phi_{\rm KO}(n)=Z(n^2-4)=\tfrac12\Phi_{\rm T}(n).
+\]
+This answers the identification raised by N. J. A. Sloane in A257007. The pointwise asymptotic conjecture in the spin-chain paper is a different question. Its disproof by Peter is discussed in Technau's introduction.
+
+For \href{https://oeis.org/A264597/internal}{A264597} use the monoid generated by
+\(L=\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)\) and
+\(R=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)\).
+It consists of all nonnegative integral matrices \(X=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\) of determinant one. In fact if the entries are positive then the rows are comparable coordinatewise. The case \(a>c,b<d\) would give \((a-c)d+c(d-b)\ge2\), and the opposite crossing has negative determinant. Subtracting the smaller row from the larger inverts a generator and strictly decreases the entry sum. A zero forces a power of \(L\) or \(R\), including the identity.
+
+At trace \(n\ge3\) all entries are positive. Each \(1\le a<n\) and \(c\mid a(n-a)-1\), \(c>0\), gives exactly one matrix. The column of \(X\) is
+\[
+ m=\left\lfloor\frac{a+b}{c+d}\right\rfloor
+   =\left\lfloor\frac ac-\frac1{c(c+d)}\right\rfloor
+   =\left\lfloor\frac{a-1}{c}\right\rfloor .
+\]
+Hence \(T(n,m)\) counts those pairs with \(mc<a\le(m+1)c\). The largest column is \(n-2\) and contains only \(a=n-1,c=1\). Swapping both rows and columns inverts the ratio, which cannot equal one because the row sums are coprime and both exceed one. Therefore
+\[
+ T(n,0)=Z(n^2-4),\quad
+ \sum_{m=0}^{n-2}T(n,m)=2Z(n^2-4),\quad
+ \sum_{j=3}^n Z(j^2-4)=\tfrac12\sum_{j=3}^n\Phi_{\rm T}(j).
+\]
+The last two counts are \href{https://oeis.org/A264598/internal}{A264598} and
+\href{https://oeis.org/A264599/internal}{A264599}. The former also records the unrestricted divisor sum and the matrix interpretation due to Vladeta Jovovic. At trace two the identity and \(L^j,R^j\), \(j\ge1\), give ratios \(1,1/(j+1),j+1\). Thus column zero has infinite size and each positive column has size one. The initial printed row \([1]\) needs a separate convention. These boundary facts and first-column identities already occur in
+\href{https://web.archive.org/web/20171109080920/http://www.mathematik.uni-wuerzburg.de/~steuding/technau.pdf}{Technau's thesis, Theorems 1.1 and 1.3}.
+
+\section*{A joint estimate under a trace bound}
+Take all matrices of trace \(3\le n\le Y\), with equal weights, conditional on \(m\ge1\). For real \(s\in[0,1]\) and any axis-parallel rectangle \(B\subset[0,1]^2\), set \(\Omega=B\cap\{(x,y):x,y>0,\ x+y\le1\}\). Then, uniformly,
+\[
+ \Pr\left\{\left(\frac aY,\frac dY\right)\in B,\
+                  \frac{\log m}{\log Y}\le s\right\}
+ =2|\Omega|s+O(1/\log Y).
+\]
+Here \(|\Omega|\) denotes area. The error order is sharp for this uniform estimate. In particular the limiting law of the rescaled trace has distribution function \(z^2\) on \([0,1]\) and is independent of the limiting logarithmic column. The proof also works for a triangle cut by \(x+y\le z\).
+
+Fix \(1\le M\le Y\) integral and count the tail \(m\ge M\). This is \(a>Mc\), so \(c\le Y/M\). For each such \(c\), choose a unit \(j\bmod c\), requiring
+\(a\equiv j,\ d\equiv j^{-1}\bmod c\), using the unique residue also for \(c=1\). The determinant fixes \(b=(ad-1)/c>0\). In this translated grid the count is
+\[
+ \frac{Y^2}{c^2}|\Omega\cap\{x>Mc/Y\}|+O(Y/c+1).
+\]
+Indeed squares of side \(c/Y\) meeting the polygon boundary lie along a bounded number of line segments of bounded length. This also handles closed edges. Summing errors with multiplicities \(\varphi(c)\le c\) costs \(O(Y^2/M)\). Restoring the strip \(x\le Mc/Y\) in the areas costs at most
+\(YM\sum_{c\le Y/M}\varphi(c)/c=O(Y^2)\).
+By \(\varphi(c)/c=\sum_{r\mid c}\mu(r)/r\) and the harmonic sum,
+\[
+ \sum_{c\le Z}\varphi(c)/c^2=\log Z/\zeta(2)+O(1),\qquad Z\ge1 .
+\]
+The tail count is consequently \(Y^2|\Omega|\log(Y/M)/\zeta(2)+O(Y^2)\).
+Use \(M=1\) for normalization, then subtract the tail starting at \(\lfloor Y^s\rfloor+1\), taking the empty tail if necessary. This proves the formula. At \(s=0\) column one alone contributes \(\gg Y^2\) matrices. Indeed take \(c\le Y/4\), \(a=c+j\), \(1\le j\le c\) a unit and \(d\le Y/2\) in its inverse class. Each such \(j\) yields at least \(Y/(4c)\) choices and \(\sum_{c\le Y/4}\varphi(c)/c\gg Y\) by the same divisor expansion. This proves sharpness.
+
+The supplied enumeration compares all discriminants through 4096, the two specializations through \(n=250\), and word and divisor counts through trace 100. A separate calculation compares the residue grids with the matrix counts. These tests cover finite ranges.
+\end{document}

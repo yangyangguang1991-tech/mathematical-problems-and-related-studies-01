@@ -1,0 +1,127 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Bernoulli-primitive primes in every reduced residue class},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-234}{PC-MPRS-01-234}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Bernoulli-primitive primes in every reduced residue class\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} Pomerance and Wagstaff prove that the exceptional primes have relative density zero, and prove infinitude under a prime tuple conjecture. We deduce unconditional infinitude in every reduced residue class from Maynard's theorem on linear forms. The construction supplies arbitrarily long chains in which the predecessors divide one another.\par\medskip
+
+\section*{The exception set}
+Let $D_n$ be the positive denominator of $B_n$ in lowest terms. Put
+\[
+ \mathcal D=\{D_{2n}:n\ge1\},\qquad e_p=D_{p-1}/p\quad(p\text{ prime}).
+\]
+We use the name Bernoulli-primitive from \href{https://oeis.org/A397607}{OEIS A397607} for a prime $p$ for which $e_p$ never occurs as the denominator of a Bernoulli number of any index. Write $\mathcal E$ for this set. The denominators of all indices form $\mathcal D\cup\{1,2\}$. In particular $2,3$ are outside $\mathcal E$ because $e_2=1=D_0$ and $e_3=2=D_1$.
+
+For $p\ge5$ we have $6\mid e_p$ by von Staudt--Clausen. Thus membership is equivalent to $e_p\notin\mathcal D$. The difference at three matters for finite counts over odd primes. \href{https://math.dartmouth.edu/~carlp/pw2.pdf\#page=12}{Pomerance and Wagstaff, Theorem 4} give, for some $c>0$,
+\[
+ \#\{p\le x:p\in\mathcal E\}\ll \pi(x)(\log x)^{-c}.
+\]
+This answers the density question in \href{https://groups.google.com/g/seqfan/c/pXLwQ3SCo1k}{Ordowski's discussion} and Eldar's OEIS comment. Their Theorem 5 gives infinitude conditional on the prime tuple conjecture and a lower bound of order $x/(\log x)^2$ under its quantitative form. The argument below gives unconditional infinitude, with a weaker quantitative lower bound.
+
+\paragraph{Theorem.}
+Fix a modulus $M\ge1$, a residue $a$ coprime to $M$, and $h\ge1$. There are constants $A_h,C_{M,a,h}>0$ such that for all sufficiently large $x$ there are at least
+\[
+                        C_{M,a,h}x/(\log x)^{A_h}
+\]
+distinct terminal primes of chains $p_1<\cdots<p_h\le x$ in $\mathcal E$ with $p_j\equiv a\bmod M$. The ratios $(p_{j+1}-1)/(p_j-1)$ can all be taken to be positive powers of the same fixed odd prime $\ell\equiv1\bmod M$. In fact each $p_j$ admits two smaller primes in the same residue class whose predecessors have least common multiple $p_j-1$.
+
+\section*{Proof}
+For any prime $p\ge5$ define
+\[
+ d_p=\operatorname{lcm}\{q-1:q<p,\ q\ \text{prime},\ q-1\mid p-1\}.
+\]
+The criterion $p\in\mathcal E$ if and only if $d_p=p-1$ is the squarefree case of the denominator test in \href{https://doi.org/10.4064/aa210601-16-11}{Pomerance and Wagstaff, Lemma 3}. The restriction $p\ge5$ is needed for their even-index convention, since $\lambda(e_3)=1<2$ while $2\notin\mathcal D$. Indeed for $p\ge5$, $d_p$ is even and divides $p-1$. If $d_p<p-1$, von Staudt--Clausen gives $D_{d_p}=e_p$ since the primes $q$ with $q-1\mid d_p$ are exactly those in the displayed set. If $d_p=p-1$, any positive even $n$ with $D_n=e_p$ would satisfy $d_p\mid n$ and hence $p\mid D_n$, impossible. In particular two smaller primes suffice if their predecessors have least common multiple $p-1$. For example $13$ has witnesses $5,7$ and $61$ has witnesses $13,31$.
+
+\paragraph{Input on linear forms.}
+Use \href{https://arxiv.org/pdf/1405.2593\#page=4}{Maynard, \emph{Dense clusters of primes in subsets}, Theorem 3.5} for the trivial extension $\mathbb Q/\mathbb Q$. The discriminant is one and the single conjugacy class selects all primes. For any fixed $h$ one can therefore choose $k=k(h)$ sufficiently large so that any fixed admissible family of $k$ distinct nonproportional linear forms with positive integral slopes and integral constants has at least $h+1$ prime values simultaneously for $\gg X/(\log X)^{A_h}$ integers in $[X,2X]$. Here admissible means that for each prime there is an input at which none of the forms is divisible by that prime. The implied constant and threshold may depend on the forms. No prescribed subfamily has to be prime.
+
+\paragraph{Auxiliary primes.}
+Choose an odd prime $\ell\equiv1\bmod M$ by Dirichlet's theorem. For each $1\le j\le k$ choose a prime $q_j$ satisfying
+\[
+ q_j\equiv a\bmod M,\qquad q_j\equiv1+\ell^j\bmod\ell^{j+1}.
+\]
+These specify a reduced class by the Chinese remainder theorem. Put $b_j=(q_j-1)/\ell^j$. Then $b_j\equiv a-1\bmod M$ and $b_j\equiv1\bmod\ell$. Let $B$ be the least common multiple of the $b_j$ and all primes at most $k$ not dividing $M\ell$. We have
+\[
+                   (B,\ell)=1,\qquad (B,M)=(a-1,M).
+\]
+Indeed taking the least common multiple preserves the common truncated valuations at primes dividing $M$.
+
+\paragraph{One admissible family.}
+Choose $n=n_0+Lt$ in the simultaneous progression
+\[
+ n\equiv0\bmod B,\qquad n\equiv a-1\bmod M,\qquad n\equiv1\bmod\ell ,
+ \quad L=\operatorname{lcm}(B,M,\ell).
+\]
+The gcd identities give compatibility, including $a=1$. Take $0<n_0\le L$. The $k$ linear forms
+\[
+                    F_j(t)=1+\ell^j(n_0+Lt)
+\]
+are pairwise nonproportional since the determinant for $i,j$ is $\pm L(\ell^j-\ell^i)$. At a prime dividing $M$ they are all congruent to the unit $a$. At a prime dividing $B$ or equal to $\ell$ they are one. Every other prime exceeds $k$, the slopes are invertible there and at most $k$ residues are forbidden. This proves admissibility.
+
+\paragraph{Why any two prime values work.}
+Suppose $i<j$ and both values are prime. For sufficiently large $t$, $q_j<F_j(t)$. We have $b_j\mid n$ and $\ell\nmid n$, so
+\[
+ \operatorname{lcm}\bigl(F_i(t)-1,q_j-1\bigr)
+   =\operatorname{lcm}(\ell^i n,\ell^j b_j)=\ell^j n=F_j(t)-1 .
+\]
+Both witnesses are strictly smaller than $F_j(t)$ and lie in the same class modulo $M$. Thus $F_j(t)\in\mathcal E$. Among any $h+1$ prime values given by Maynard's theorem, discard the smallest and keep the other $h$. The discarded prime can serve as the first witness for each retained prime. All claimed ratios follow by division.
+
+Take $X=x/(4L\ell^k)$. For large $x$, every form on $[X,2X]$ is at most $x$. A terminal prime determines the index $j$ by $v_\ell(p-1)=j$, then determines $n$ and $t$. Hence distinct successful inputs give distinct terminal primes. This proves the theorem.
+
+\section*{Finite counts and conventions}
+For $p=2m+1\ge5$, division of the even predecessors by two gives the equivalent test
+\[
+ \operatorname{lcm}\{d:d\mid m,\ d<m,\ 2d+1\text{ prime}\}=m .
+\]
+The prime two contributes only one before division and can be omitted. A direct calculation can enumerate divisors of $m$ or propagate each qualifying $d$ to its strict multiples. The cutoff by number of odd primes differs from an upper bound on their values.
+
+\begin{center}\begin{tabular}{r@{\qquad}r@{\qquad}r}
+Number of odd primes & Last odd prime & Count in $\mathcal E$\\\hline10 & 31 & 2\\
+100 & 547 & 31\\
+1\,000 & 7\,927 & 419\\
+10\,000 & 104\,743 & 4\,370\\
+100\,000 & 1\,299\,721 & 44\,108\\
+1\,000\,000 & 15\,485\,867 & 440\,649\\
+10\,000\,000 & 179\,424\,691 & 4\,375\,856
+\end{tabular}\end{center}
+In particular the last proportion is $43.75856\%$. The second table uses
+$A(x)=\#\{p\in\mathcal E:p\le x\}$.
+\begin{center}\small\begin{tabular}{r@{\qquad}r@{\qquad}r}
+Upper bound $x$  & \href{https://math.dartmouth.edu/~carlp/pw2.pdf\#page=13}{Pomerance and Wagstaff, Table 7} &  $A(x)$ by the lcm test\\\hline $10^5$  & 4\,183 & 4\,183\\
+$10^6$ & 34\,647 & 34\,647\\
+$10^7$ & 293\,117 & 293\,117\\
+$10^8$ & 2\,525\,121 & \textbf{2\,526\,121}\\
+$10^9$ & 22\,119\,959 & 22\,119\,959
+\end{tabular}\end{center}
+The difference at $10^8$ is $1000$. A separate issue is the convention at three. The literal count of odd primes $p$ with $e_p\notin\mathcal D$ is $A(x)+1$ for $x\ge3$, hence $2\,526\,122$ at $10^8$. The first $10\,000$ terms under the all-index convention run from $13$ to $257\,611$ and can be checked against \href{https://oeis.org/A397607/b397607.txt}{Eldar's table}.
+\end{document}

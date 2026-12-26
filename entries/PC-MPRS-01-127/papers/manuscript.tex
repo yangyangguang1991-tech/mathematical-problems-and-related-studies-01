@@ -1,0 +1,885 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,fancyhdr,hyperref,booktabs}
+\definecolor{ink}{HTML}{162C46}\definecolor{teal}{HTML}{006963}\definecolor{blue}{HTML}{154E81}
+\definecolor{light}{HTML}{ECF5F4}
+
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}\newcommand{\B}{\mathcal B}\newcommand{\G}{\Gamma}
+\newcommand{\trd}{\operatorname{trdeg}}\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sec}[1]{\section{#1}}
+\newcommand{\thm}[1]{\noindent{\bfseries\color{teal}#1}\quad}
+\newcommand{\refline}[2]{\par\noindent\href{#1}{#2}\quad}
+\newcommand{\asinh}{\operatorname{arsinh}}
+\newcommand{\ab}{\overline{\mathbb Q}}
+\newcommand{\ph}{P^{\#}}
+\newcommand{\one}{\mathbf{1}}
+
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\E}{\mathbb E}
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{mprs}{HTML}{195955}
+
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\setcounter{secnumdepth}{0}
+\definecolor{volink}{HTML}{195955}
+\hypersetup{colorlinks=true,linkcolor=volink,citecolor=volink,urlcolor=volink,pdfauthor={Yang-Guang Yang}}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Integer zeros of fourth-order recurrences with two real characteristic roots},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-100}{PC-MPRS-01-100} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-103}{PC-MPRS-01-103} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-112}{PC-MPRS-01-112} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-115}{PC-MPRS-01-115} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-119}{PC-MPRS-01-119} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-127}{PC-MPRS-01-127}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Integer zeros of fourth-order recurrences with two real characteristic roots\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We classify exact zero sets on $\Z$ of bilateral sequences whose minimal characteristic polynomial is
+\[
+ (T-\lambda)^i(T-\mu)^j,\qquad i,j\ge1,\quad i+j=4,\quad
+ \lambda,\mu\in\R\setminus\{0\},\quad \lambda\ne\mu .
+\]
+The coefficients of the sequence may be complex. The roots and the initial data may vary with the set. A key step is a sharp four-point bound for a triple root and a simple root of opposite signs and unequal moduli. The proof for two double roots is included in the appendix.
+
+\thm{Classification.} Each set with at most three elements occurs. For four elements let $(u,v,w)$ be their consecutive positive gaps. Every such set occurs except in these cases.
+\begin{itemize}
+\item All three gaps are odd or all three gaps are even.
+\item The gaps are $(2j,2j,h)$ or $(h,2j,2j)$ with $j$ any positive integer and $h$ a positive odd integer.
+\end{itemize}
+If the moduli must differ, exclude also $(h,4j,h)$ with the same conventions.
+The five-element sets are exactly
+\[
+             \{m-b,m-a,m,m+a,m+b\},\qquad
+ m\in\Z,\quad 0<a<b,\quad a\text{ even},\quad b\text{ odd}.
+\]
+No larger finite set occurs. An infinite set consists of an entire parity class and at most one integer of the other parity. Such sets require equal moduli, and all occur.
+
+\Sec{1. A quadratic and a negative geometric progression}
+\thm{Four-point theorem.} For $x>1$ and a complex polynomial $P$ of degree at most two, the equation $P(n)=(-x)^n$ has at most four integer solutions. This bound is attained. The proof in Sections 1--8 uses no upper bound on the span.
+
+With a triple real root and a simple real root of opposite signs and different absolute values, reverse time if necessary so that the simple root has larger modulus. Dividing by its nonzero coefficient and by the power of the triple root gives this equation, with $P$ quadratic for minimal order four. Indeed the shift minus a characteristic root lowers the degree of its own polynomial and acts invertibly on all other terms.
+
+\subsection{Four prescribed positions}
+Translate the first position to zero, rescaling the polynomial accordingly. For positions $0<p<q<r$ in addition to zero put
+\[
+ A=(r-q)(q-p)(r-p),\quad B=qr(r-q),\quad C=pr(r-p),\quad D=pq(q-p).
+\]
+The third divided difference vanishes precisely when
+\begin{equation}
+                  -A+B(-x)^p-C(-x)^q+D(-x)^r=0.       \label{quad}
+\end{equation}
+The parity strings of $(p,q,r)$ giving a solution $x>1$ are exactly
+\[
+                   100,\qquad 011,\qquad 110\text{ with }r>p+q .
+\]
+In each case that solution is unique. Indeed the expression for positive base $x$ is positive by the strictly positive third derivative of $x^t$. This gives positivity for 000 and 010. For 111 the expression is the negative of the positive-base expression minus $2A$, and 101 is negative term by term. For 001 the first three terms sum to $-D$ at 1 and decrease for $x\ge1$ because $pB<qC$. For 100 the value at 1 is negative, the leading coefficient positive and there is one sign variation. For 011 the signs at $0,1,+\infty$ are $-,+,-$ and there are two variations. For 110 the value at 1 is $2r(q-p)(p+q-r)$ and there is one variation. Descartes' rule gives the claims.
+
+An affine interpolant is impossible at four positions. For three positions starting at zero the two positive offsets would both have to be odd. Opposite parities give slopes of opposite signs, and two even offsets give distinct slopes by strict convexity. Applying this necessary condition to the first and last triples gives a contradiction.
+
+\subsection{Five positions}
+If five points are possible, every three-symbol subsequence of the four positive parities must be in the displayed list. Only 1100 works, and the inequality for 110 gives
+\begin{equation}
+             0<c<d<a<b,\qquad c,d\text{ odd},\quad a,b\text{ even},\qquad a>c+d. \label{ord31}
+\end{equation}
+Divide all positions by their odd greatest common divisor $g$, replacing $P(n)$ by $P(gn)$ and $x$ by $x^g$. We can therefore assume the differences have greatest common divisor one. By \eqref{quad}, $x$ is algebraic, and interpolation at three points puts the coefficients in $\Q(x)$. Embed this field in $\overline{\Q}_2$, with valuation $v(2)=1$, $v(0)=+\infty$. Write $A\equiv_s B$ for $v(A-B)\ge s$. Reduction to the residue field, denoted by a bar, is weaker than congruence at precision 1 in a ramified extension.
+
+\Sec{2. Secants in the unit case}
+We first exclude interpolation at three even and two odd positions with primitive differences for any unit $w$ that is not a root of unity, applied here to $w=-x$. Among the three even points the valuations of the pairwise differences are $r,r,f$ with $f>r\ge1$, by factoring out the smallest power of two. Translate one endpoint of the closest pair to zero and normalize its value to 1. The five positions are
+\[
+          0,t,q,j,k,\quad v(t)=r,\quad v(q)=f,\quad
+          j,k\text{ odd},\quad L=k-j,\quad l=v(L)\ge1 .
+\]
+Offsets may be negative. Write $P(n)=1+Un+Vn^2$ and $F(n)=(w^n-1)/n$ for $n\ne0$. For two distinct positions $a,b$ the secant relation is
+\begin{equation}
+                         w^a F(b-a)=U+(a+b)V.              \label{sl31}
+\end{equation}
+Let $e$ be the odd order of $\bar w$, and set
+\[
+       u=v(w^e-1),\qquad y_i=v(w^{e2^i}-1),\qquad G_i=F(e2^i).
+\]
+If $e\nmid n$, then $v(F(n))=-v(n)$. For $e\mid n$ and $i=v(n)$,
+\begin{equation}
+                  v(F(n))=y_i-i,\qquad F(n)/G_i\equiv_{y_i}1 . \label{inside31}
+\end{equation}
+Indeed for the odd integer $a=n/(e2^i)$ the expression $(Y^a-1)/(a(Y-1))$ is a Laurent polynomial with 2-adically integral coefficients and value 1 at $Y=1$. Substitute $Y=w^{e2^i}$. Squaring gives
+\begin{equation}
+ y_{i+1}=\begin{cases}
+ 2y_i& y_i<1,\\
+ \text{at least }2& y_i=1,\\
+ y_i+1& y_i>1,
+ \end{cases}
+ \qquad G_{i+1}/G_i=1+(w^{e2^i}-1)/2.                  \label{step31}
+\end{equation}
+Thus two $F$ values for multiples of $e$ at the same level $i$ have ratio congruent to 1 at precision $y_i$. At different levels with lower index $i$ and $y_i>1$, the precision is at least $y_i-1$. No monotonicity of $y_i-i$ is assumed.
+
+\Sec{3. Two auxiliary estimates and negative quadratic valuation}
+\subsection{A derivative test}
+Suppose $u<1$, $R\in\Z[X,X^{-1}]$ and $R(w)\equiv_1 0$. Then $\overline{R'(w)}=0$. Indeed choose $a>0$ with $e\mid2^a-1$. The quotient modulo 2 has characteristic two, so
+$R(w^{2^a})\equiv_1 R(w)^{2^a}\equiv_1 0$. But $v(w^{2^a}-w)=u$ by oddness of $(2^a-1)/e$. A unit derivative would give a unit difference quotient, since the two arguments coincide in the residue field. The valuation of the difference would be $u<1$, impossible. The same argument applies to Laurent powers since $w$ is a unit.
+
+\subsection{The quadratic coefficient from two even offsets}
+Assume $e\mid t,q$ and set $g=\gcd(t,q)>0$, $X=w^g-1$, $y=v(X)=y_r$ and $h=y-r$. For $y\ge1$ we have
+\begin{equation}
+        v(V)=2h-1,\qquad v\bigl(V-F(g)^2/2\bigr)\ge2h.       \label{V31}
+\end{equation}
+For any nonzero integer $a$, the convergent expansion is
+\[
+ \frac{F(ag)}{F(g)}=1+\frac{a-1}{2}X+
+       \sum_{\nu\ge3}\binom{a-1}{\nu-1}\frac{X^{\nu-1}}{\nu}.
+\]
+For $\nu\ge3$ each summand has valuation at least $(\nu-1)y-v(\nu)\ge y$. Subtract the expansions for $q/g$ and $t/g$, multiply by $F(g)$ and divide by $q-t$. The result is $V$ by \eqref{sl31}. The linear term gives $F(g)^2/2$ and the error has valuation at least $h+y-r=2h$, proving \eqref{V31}.
+
+\subsection{The case of negative valuation of the quadratic coefficient}
+Assume $H=v(V)<0$. Since $j$ is odd and $F(j)=U+jV$ is integral, cancellation of the terms of negative valuation forces $v(U)=H$. Applying \eqref{sl31} to same-parity pairs gives
+\begin{equation}
+ v(F(t))=v(F(q))=v(F(L))=H,\qquad
+ \frac{F(q)}{F(t)}\equiv_1\frac{w^j F(L)}{F(t)}\equiv_1 1. \label{neg31}
+\end{equation}
+Indeed the relevant differences are $V(q-t)$ and $V(j+k-t)$ of valuation at least $H+1$.
+
+If $e\mid t$, then $H>-r$, so $e\mid q$ as $f>r$. We have $h=H$. For $y\ge1$, \eqref{V31} gives $H=2H-1$, impossible. For $y<1$, $H=y-r$ is nonintegral, forcing $e\mid L$. Since $y_l=l-r+y>0$ we have $l\ge r$. For $l=r$ we get $F(L)/F(t)\equiv_y1$. For $l>r$, $y_l,y_f\ge1+y$ give $F(L)/F(q)\equiv_y1$. By \eqref{neg31} either case yields $w^j\equiv_y1$. Yet for odd $j$ the valuation of $w^j-1$ is zero or $u=y/2^r<y$, a contradiction.
+
+\Sec{4. Negative valuation when the residue order misses the first offset}
+Now $e\nmid t$ and $H=-r$. By $f>r$ and \eqref{neg31},
+\[
+                    e\mid q,\qquad y_f=f-r,\qquad v(w^L-1)=l-r\ge0.
+\]
+We must have $y_{r+1}\le1$, since otherwise \eqref{step31} gives $y_f>f-r$. Thus $u\le 2^{-r-1}<1$. Set $B(n)=2^rF(n)$ and $X=w^t$. As $t/2^r$ is odd, \eqref{neg31} gives
+\begin{equation}
+             B(q)\equiv_1 w^j B(L)\equiv_1 B(t)\equiv_1 X-1 . \label{b31}
+\end{equation}
+All four are units.
+
+If $l=r$, then $w^k-w^j\equiv_1 w^t-1$. Apply the derivative test to $R(Z)=Z^k-Z^j-Z^t+1$. We have $\overline{wR'(w)}=\bar w^k-\bar w^j\ne0$ since $v(w^L-1)=0$, impossible.
+
+If $l>r$, then $e\mid L$ and $y_l=l-r$. When $l=f$ or $\min(l,f)\ge r+2$, equations \eqref{inside31} and \eqref{step31} give $F(L)/F(q)\equiv_1 1$. This forces $w^j\equiv_1 1$, impossible for odd $j$ and $u<1$.
+
+It remains that $l\ne f$ and $M=\min(l,f)=r+1$, with $y_M=1$. Order $q,L$ as $n_0,n_1$ by increasing valuation. Then
+\[
+                   B(n_1)\equiv_1 B(n_0)(1+B(n_0)).
+\]
+Indeed the first step ratio in \eqref{step31} is $1+e\,2^r G_M$. It is a unit since the two scaled values are units and later ratios are units. Later ratios are congruent to 1 at precision 1, and \eqref{inside31} gives $2^r G_M\equiv_1 B(n_0)$.
+
+For $n_0=q$, substitution in \eqref{b31} and cancellation of $B(q)$ give $w^j(1+B(q))\equiv_1 1$, hence $w^{j+t}\equiv_1 1$, impossible since $j+t$ is odd. For $n_0=L$ we obtain $w^j\equiv_1 1+B(L)$, hence $w^{2j}-w^j\equiv_1 w^t-1$. The derivative test for $R(Z)=Z^{2j}-Z^j-Z^t+1$ fails because $\overline{wR'(w)}=-\bar w^j\ne0$. This exhausts negative valuations.
+
+\Sec{5. Integral quadratic coefficient in the unit case}
+Let $v(V)\ge0$, allowing $V=0$. Then $F(j)$ shows that $U$ is integral. Applying \eqref{sl31} to the same-parity pairs gives $e\mid t,q,L$. Thus $h=y_r-r=v(F(t))\ge0$ and $y_r\ge1$. By \eqref{V31}, $v(V)=2h-1$, so $V\ne0$ and $h\ge1/2$.
+
+Since $v(tV)\ge2h>h$, $v(U)=h$. Likewise $v((j+k)V)\ge2h$, giving $v(F(L))=h$ and $w^jF(L)/F(t)\equiv_h1$. Now $y_l=l+h$ and $y_r=r+h$ are both at least $1+h$, so Section 2 gives $F(L)/F(t)\equiv_h1$. Thus $v(w^j-1)\ge h$ and $e\mid j$. Together with $e\mid t,q,L$ and primitivity this gives $e=1$ and $u=v(w-1)\ge h$.
+
+For $h<1$ the equation $F(j)=U+jV$ gives $v(w^j-1)=2h-1<h$, impossible. For $h=1$ we have $u=1$, since $u>1$ would give $y_r=r+u$. Write $w=1+2z$ for a unit $z$. Since $y_r=r+1$, repeated squaring gives $y_1=2$. Thus $w^2=1+4z(1+z)$ and
+\[
+ F(g)/2\equiv_1 F(t)/2\equiv_1 F(2)/2=z(1+z),\qquad F(j)/2\equiv_1 z.
+\]
+Using $v(tV)\ge2$ and \eqref{V31} gives
+\[
+              U/2\equiv_1 z(1+z),\qquad V/2\equiv_1 z^2(1+z)^2.
+\]
+Reducing $F(j)/2=(U+jV)/2$ in the residue field yields $\bar z=\bar z(1+\bar z)+\bar z^2(1+\bar z)^2=\bar z+\bar z^4$, impossible.
+
+For $h>1$ we have $u>1$. Put $X=w-1$ and expand $w^n=\sum_{m\ge0}\binom nm X^m$ at each of the five integer nodes, including negative nodes. Apply the fourth divided difference term by term. On a polynomial this functional gives the quartic coefficient of the remainder modulo the monic polynomial with the five nodes as roots. It therefore takes integral values on integer-coefficient polynomials, vanishes in degrees below four and takes value 1 on a monic quartic. The first nonzero term is $X^4/24$, of valuation $4u-3$. For $m\ge5$ the remaining terms have valuations at least $mu-v(m!)\ge mu-(m-1)>4u-3$. This contradicts quadratic interpolation, finishing the unit case.
+
+\Sec{6. Nonunits and divisibility of gaps}
+Use the ordering \eqref{ord31} and set $w_*=-x$. For $v(w_*)>0$ put $w=w_*$. For $v(w_*)<0$ replace $w_*$ by $w=w_*^{-1}$ and the polynomial by $P(b-i)/w_*^b$ at the new argument $i$. Write $s=v(w)>0$. Label the odd and nonzero even positions by
+\[
+ (C,D,A,B)=
+ \begin{cases}
+  (c,d,a,b), & v(w_*)>0,\\
+  (b-d,b-c,b-a,b),&v(w_*)<0.
+ \end{cases}
+\]
+In both cases $C<D<B$, $A<B$ and $\gcd(C,D,A,B)=1$. Let $L=D-C$ and $H=B-A$.
+
+Interpolate at $C,D,K$ for $K=A,B$ to recover the value at zero,
+\[
+ 1=\frac{DK\,w^C}{(C-D)(C-K)}
+   +\frac{CK\,w^D}{(D-C)(D-K)}
+   +\frac{CD\,w^K}{(K-C)(K-D)}.
+\]
+The three valuations are $v(K)-v(L)+sC$, $v(K)-v(L)+sD$ and $sK$. The second exceeds the first and the third is positive. The first must therefore be zero, giving
+\[
+       v(A)=v(B)=r\ge1,\qquad v(L)=r+m,\qquad m=sC\in\Z_{>0}.
+\]
+Interpolating at $C,A,B$ gives
+\[
+ 1=\frac{AB\,w^C}{(C-A)(C-B)}
+   +\frac{CB\,w^A}{(A-C)(A-B)}
+   +\frac{CA\,w^B}{(B-C)(B-A)}.
+\]
+The valuations are $m+2r$, $r-v(H)+sA$, $r-v(H)+sB$. The second must be zero. Thus $v(H)=r+n$, $n=sA\in\Z_{>0}$, and $2^r\mid n$ since $s=m/C$ with $C$ odd.
+
+Let $E$ be the denominator of $s$ in lowest terms. It is odd and divides $C,A$. Put
+\[
+                     Z=w^E/2^{sE},\qquad y=sL,\qquad z=sH .
+\]
+This $Z$ is a unit. Substitute $w^C=2^mZ^{C/E}$ and $w^A=2^nZ^{A/E}$ in the two interpolation formulas, obtaining
+\begin{align}
+ 1&=\alpha_K Z^{C/E}+\beta_K Z^{C/E}w^L+\gamma_K w^K
+       \quad(K=A,B),\label{powK}\\
+ 1&=\lambda Z^{C/E}+\mu Z^{A/E}+\nu Z^{A/E}w^H .\label{powH}
+\end{align}
+All coefficients are rational 2-adic units except $\lambda$, with $v(\lambda)=m+2r$.
+
+\Sec{7. Integrality of the two precisions}
+Take a finite unramified extension $F/\Q_2$ whose residue field contains $\bar Z$. Its value group is $\Z$. We use the simple-root form of Hensel's lemma in $F$. The lifted root remains unique in its residue class in any algebraic extension, since the difference quotient between two distinct lifts would be a unit and zero simultaneously. See the Stacks Project on \href{https://stacks.math.columbia.edu/tag/04GE}{henselian local rings} and \href{https://stacks.math.columbia.edu/tag/09E9}{unramified extensions}.
+
+If $y$ is integral, $E\mid L$. Equation \eqref{powK} at $K=A$ becomes
+\[
+               1=\alpha_A Z^{C/E}+\beta_A2^y Z^{D/E}+\gamma_A2^n Z^{A/E}.
+\]
+Modulo the maximal ideal only $1=\bar\alpha_A\bar Z^{C/E}$ remains, and $C/E$ is odd. This simple-root condition gives $Z\in F$. Thus $w^C,w^D,w^A\in F$ and interpolation gives $w^B\in F$. It follows that $z=v(w^B)-n$ is integral.
+
+Suppose instead that $y$ is nonintegral. Equation \eqref{powK} for $K=B$ and $sB>y$ give $v(\alpha_B Z^{C/E}-1)=y$. Take $Z_0\in F$ with $\alpha_B Z_0^{C/E}=1$ and $\bar Z_0=\bar Z$ by simple-root lifting. The difference quotient of the odd power is a unit, so $v(Z-Z_0)=y$.
+
+For any positive integer $N$ with $v(N)=r$,
+\[
+      v(Z^N-Z_0^N)=\rho=2^j y+r-j,\qquad 0\le j\le r,\quad \rho\le y+r .
+\]
+Indeed odd powers preserve the valuation of the difference. Each squaring takes a valuation $h$ to $h+\min(h,1)$ unless $h=1$. The reduced denominator of $y$ is odd and greater than one. Thus no $2^j y$ is integral and the critical value never occurs. In particular $\rho$ is nonintegral and the same for all such $N$.
+
+Let $R(T)=1-\lambda T^{C/E}-\mu T^{A/E}$. Since $v(A/E)=r$, \eqref{powH} gives
+\[
+                      v(R(Z)-R(Z_0))=\rho,\qquad v(R(Z))=z .
+\]
+The $\lambda$ term in the difference has valuation $m+2r+y>y+r$. If $z$ were integral we would have $E\mid H$. Then $S(T)=R(T)-\nu2^zT^{B/E}$ vanishes at $Z$, and $v(B/E)=r$ gives a difference of valuation $z+\rho>\rho$ in the additional term. This would give $v(S(Z_0))=\rho$ despite $S(Z_0)\in F$. Thus $z$ is nonintegral. Since $v(R(Z_0))$ is integral or infinite we must have $z=\rho$.
+
+\Sec{8. Comparison with real growth}
+If both $y$ and $z$ are nonintegral, their ordinary rational 2-adic valuations satisfy
+\[
+                 v_2(y)=v_2(m)+r+m,\qquad v_2(z)=v_2(m)+r+n .
+\]
+Both are at least $r+1$. Thus $z=2^jy+r-j$ forces $2^{r+1}\mid r-j$, whence $j=r$ and $H=2^rL$. Comparison of valuations gives $n=m+r$. In the original orientation $A>2C$ gives $n>2m$, so $r>m$ and $0<n<2r\le2^r$, contradicting $2^r\mid n$. In reverse orientation $A<C$ gives $n<m$, again impossible.
+
+Hence $y,z$ are both integral. Since $E\mid C,A,L,H$, primitivity forces $E=1$ and $s$ is a positive integer. The gap valuations yield
+\begin{equation}
+                      L\ge2^{C+1},\qquad H\ge2^{A+1}.      \label{long31}
+\end{equation}
+Return to the original ordering and put $P(n)=1+Un+Vn^2$, $\tau=\log x>0$, $J=(x^d-x^c)/(d-c)$. Interpolation gives
+\[
+ U+V(c+d)=-J,\qquad Vcd=1+x^c-cJ,\qquad V(a-c-d)=J+(x^a-1)/a .
+\]
+Thus $V>0$, and $J\ge\tau x^c$, $e^{c\tau}(1-c\tau)\le1$ give $Vcd\le2$. In particular
+\begin{equation}\label{realbound31}
+ x^b=V(b-c)(b-d)-x^c-(b-c)J<\frac{2(b-c)(b-d)}{cd}.
+\end{equation}
+First $\tau\ge3/a^2$. This follows from $a\ge6$ when $\tau a\ge1/2$. Otherwise $J<2\tau$, $(x^a-1)/a<2\tau$ and $cJ<1/2$ since $2c<a$. Then $Vcd>3/2$, and $cd<a^2/4$, $a-c-d\ge2$ imply $4\tau>2V>12/a^2$.
+
+In the original orientation $d-c\ge2^{c+1}$ gives $a\ge8$. We have $b>2^{a+1}$, whereas \eqref{realbound31} implies $3b/a^2<\log(2b^2)$. At $b_0=2^{a+1}$ one already has $3b_0/a^2\ge2a+3>\log(2b_0^2)$. The first inequality holds at $a=8$ and persists since the left side grows by a factor at least $128/81$ per unit increase of $a$. For fixed $a$ the difference $3b/a^2-\log(2b^2)$ increases for $b\ge b_0$ since $3/a^2>2/b_0$. This is a contradiction.
+
+In reverse orientation $C=b-d$. The function $e^{\tau t}-P(t)$ vanishes at $0,a,b$ and has strictly positive third derivative. The divided difference at $0,a,b,b$ gives a positive derivative of the difference at $b$. Moreover $P'(b)>(P(b)-P(d))/(b-d)>x^b/C$, so $\tau>1/C$. By \eqref{long31}, $d>2^{C+1}\ge C^2$. Since $b=d+C<2d$, \eqref{realbound31} gives $e^{b/C}<4C$, whereas $e^{b/C}>e^{1+C}>4C$. Both orientations are excluded.
+
+This proves the four-point theorem. Equality occurs at $0,1,2,4$ for $x=3$ and $P(n)=1-12n+8n^2$. $\square$
+
+\Sec{9. Four positions for each multiplicity pattern}
+Let $u,v,w$ be the three gaps in increasing order of the positions, and $x$ the larger modulus divided by the smaller one. We first assume opposite signs and $x>1$.
+
+\subsection{A triple root and a simple root}
+When the simple root has larger modulus, Section 1 with $(p,q,r)=(u,u+v,u+v+w)$ gives the alternatives
+\[
+ \mathcal T:\quad (v\text{ odd and }w\text{ even})\quad\text{or}\quad
+ (v\text{ even},\ u,w\text{ odd and }u<w).
+\]
+The unique admissible ratio solves \eqref{quad}. The quadratic has full degree by Section 1, and the four-point theorem rules out extra zeros. When the triple root has larger modulus, interchange $u$ and $w$ by reversing the sequence.
+
+\subsection{Two double roots}
+Dividing out the smaller root gives $P(n)+(-x)^n Q(n)$ for polynomials of degree one. Sections 1 and 15 of the appendix give the necessary and sufficient condition that $v$ be even and at least one of $u,w$ odd. The unique ratio satisfies
+\[
+ f_v f_{u+v+w}=f_u f_w,\qquad
+ f_t=\begin{cases}\sinh(t\ell)/t,&t\text{ even},\\
+ \cosh(t\ell)/t,&t\text{ odd},\end{cases}
+ \qquad \ell=\tfrac12\log x.
+\]
+A fifth point is forced precisely when the four extend to the five-point shape of the classification. Section 15 of the appendix tests the six pairwise midpoints, including completions outside a given window. The ratio for the five points satisfies $a\coth(a\ell)=b\tanh(b\ell)$.
+
+\subsection{Same sign or equal modulus}
+For roots of the same sign the problem reduces to $P(t)+e^{\alpha t}Q(t)$ with $\alpha\ne0$ real and $\deg P+\deg Q=2$. Multiply by a phase so that taking real parts keeps both leading terms. After $\deg P+1$ derivatives the remaining exponential factor multiplies a polynomial of degree $\deg Q$. Rolle's theorem gives at most three real zeros of the real part, hence at most three integer zeros of the original sequence.
+
+For equal moduli the roots are negatives of one another. In the $3+1$ case, completing the square gives $(n-c)^2=L_0$ on one parity and $(n-c)^2=L_1$ on the other, with $L_0\ne L_1$. Four zeros require two pairs with common integer midpoint. Their radii have different parities, so $u=w$ is odd and $v$ is even. Conversely take $c$ to be that midpoint and use the two squared radii as $L_0,L_1$. The average and difference of the two constants recover the quadratic and the nonzero simple term.
+
+In the $2+2$ case the two parity classes use $P+Q$ and $P-Q$, both of degree at most one. A finite zero set has at most two elements. If one polynomial vanishes identically, the other has degree one. Its root can be prescribed in the remaining class or taken nonintegral. This proves the assertion on infinite sets.
+
+\Sec{10. Exact sets after combining the cases}
+Write $h=b-a$ for the positive odd difference of radii in the five-point pattern. The following table lists all deletions from such a set. A realization with two double roots would restore the deleted point. The last column records exact realizations by other means.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Deleted point & Remaining gaps & Alternative for exactly four zeros\\\midrule
+$m-b$ & $(a,a,h)$ & none\\
+$m+b$ & $(h,a,a)$ & none\\
+$m-a$ & $(b,a,h)$ & triple root of larger modulus\\
+$m+a$ & $(h,a,b)$ & simple root of larger modulus\\
+$m$   & $(h,2a,h)$ & triple and simple roots of equal modulus\\\bottomrule
+\end{tabular}
+\end{center}
+The endpoint deletions fail $\mathcal T$ in both orientations. Deleting the center gives equal outer gaps, so neither strict inequality holds. For the two remaining rows use $b>h$.
+
+If $v$ is odd, only $\mathcal T$ and its reversal apply. Their union requires an even outer gap. If $v$ is even and both outer gaps are even, no case works. Otherwise two double roots are possible, subject to the completion test. The table then excludes exactly the two endpoint deletions and, when equal moduli are forbidden, the center deletion. Here $a$ is any positive even number, so the middle gap on the last line runs through the positive multiples of four.
+
+To prescribe three zeros, interpolate the values $2^n$ there by a quadratic $P$. Strict convexity gives full degree, and the same-sign bound excludes other zeros of $P(n)-2^n$. For $k\le2$ positions $V$, let $R$ be the rational interpolant of degree less than $k$, with $R=0$ for the empty set. Put
+\[
+ P(n)=R(n)+\sqrt2\,(n-\tfrac12)^{2-k}\prod_{t\in V}(n-t).
+\]
+It is quadratic and is irrational at all other integers. This argument also works with $(-2)^n$ in place of $2^n$. For three positions and opposite signs use $(-x)^n$ with transcendental $x>1$. A drop in degree or an extra position gives a nonzero Laurent polynomial relation by divided differences. The four-point theorem and the appendix finish the classification.
+
+\Sec{11. Comparing the two orientations}
+\thm{Ratio bound.} A given exact four-point set allows at most two ratios, counting equal moduli as ratio one. Gaps $(1,2,1)$ attain the bound. We give the strict ordering when two ratios occur.
+
+Both orientations of $3+1$ with unequal moduli require even $u,w$ and odd $v$. For $u=w$ they give the same ratio. Assume $u<w$. Set
+\[
+ A=(u+v)\ell,\quad B=(v+w)\ell,\quad H=v\ell,\quad
+ S(t)=\sinh(t)/t,\quad C(t)=\cosh(t)/t .
+\]
+Then $0<H<A<B$. With the simple root of larger modulus the normalized values are $1,x^u,-x^{u+v},-x^{u+v+w}$. Dividing the successive secant slopes $s_0,s_1,s_2$ by $2\ell e^{(2u+v)\ell}$ gives $e^{-A}S(A-H),-C(H),-e^B S(B-H)$. The quadratic condition $(v+w)(s_1-s_0)=(u+v)(s_2-s_1)$ becomes
+\[
+ R_1=Ae^B S(B-H)-Be^{-A}S(A-H)-(A+B)C(H)=0 .
+\]
+Interchanging $A,B$ gives $R_2=0$ for the reverse orientation. Each has one positive root and is eventually positive. For $K(t)=C(t)S(t-H)$,
+\[
+ R_1-R_2=2AB(K(B)-K(A)).
+\]
+As $\ell$ increases, $K(B)/K(A)$ increases from $(u+v)/(v+w)$ to infinity. Its logarithmic derivative times $\ell$ is
+\[
+ B\tanh B-A\tanh A+(B-H)\coth(B-H)-(A-H)\coth(A-H)>0,
+\]
+using $\sinh t\cosh t>t$ for $t>0$.
+
+At the crossing $K(B)=K(A)=K_0$ we have $C(B)<C(A)$ because $S$ increases. Strict concavity of $d(t)=(\log C)'(t)=\tanh t-1/t$ gives
+\[
+ \tfrac12(d(A)+d(B))<\frac{\log C(B)-\log C(A)}{B-A}<0,\qquad
+ AB(\tanh A+\tanh B)<A+B.
+\]
+Now hold $H$ fixed. Both $\log C$ and $\log S$ are strictly convex since $d'>0$ and $(\log S)''=1/t^2-1/\sinh^2t>0$. Thus $(\log K)'(A)=d(A)+(\log S)'(A-H)<0$. For $H<t<A$ the derivative of $\log C(t)-\log S(A-t)$ is strictly smaller still. Comparing the endpoints with $S(0)=1$ gives $C(H)>K_0$. Consequently
+\[
+ R_1=R_2=ABK_0(\tanh A+\tanh B)-(A+B)C(H)<0.
+\]
+Both zeros lie beyond the crossing, where $R_1>R_2$. The ratio with the simple root of larger modulus is therefore smaller. Reversal settles $u>w$.
+
+\Sec{12. Comparing multiplicities and counting sets}
+Unequal-modulus solutions of types $3+1$ and $2+2$ can coexist only for even $v$ and distinct odd $u,w$. By reflection suppose $u<w$. At the $3+1$ ratio $x_{31}$ the values of the quadratic are $1,-x_{31}^u,-x_{31}^{u+v},x_{31}^{u+v+w}$. Write $n_i$ for the positions starting at zero and $s_{ij}$ for the secant slopes. For leading coefficient $L$ one has
+\[
+ s_{01}s_{23}-s_{12}s_{03}=-L^2(n_2-n_0)(n_3-n_1)<0.
+\]
+Both products are negative. Cancelling exponential factors gives
+\[
+ \frac{f_v f_{u+v+w}}{f_u f_w}
+ =\frac{s_{12}s_{03}}{s_{01}s_{23}}<1.
+\]
+The left side increases strictly with $\ell$ since its numerator uses even indices and its denominator odd ones, with $\coth t>1>\tanh t$ for positive $t$. Thus $x_{31}<x_{22}$. A forced fifth zero disqualifies $x_{22}$ for an exact four-point set.
+
+Equal moduli overlap with unequal moduli only when $u=w$ is odd and $v$ is even. Here the $2+2$ solution has exactly four zeros precisely for $4\nmid v$. This completes the proof of the ratio bound.
+
+\subsection{Window counts}
+Let $D_k(X)$ count exact zero sets of size $k$ contained in $[1,X]$ for nonnegative integral $X$. A star restricts the roots to unequal moduli. Write $[D_k]=\sum_{X\ge0}D_k(X)z^X$ and similarly for other counts. A pattern of span $d$ gives $(X-d)_+$ translates, hence contributes $z^dW$ with $W=z/(1-z)^2$. Define
+\[
+ M=\frac{3z^4}{(1-z)(1-z^2)^2},\qquad
+ D=\frac{z^5}{(1-z^2)(1-z^4)},\qquad S=\frac{z^6}{(1-z^4)^2}.
+\]
+Here $M$ counts triples of gaps of mixed parity by span, obtained by subtracting the two constant parity patterns from $(z/(1-z))^3$. The series $D$ counts $(2j,2j,h)$ and $S$ counts $(h,4j,h)$ for positive $j$ and positive odd $h$. Therefore
+\[
+ [D_4]=W(M-2D),\quad [D_4^*]=W(M-2D-S),\quad [D_5]=[D_5^*]=WS.
+\]
+In fact $D_4(X)-D_4^*(X)=D_5(X)$ by deleting the center. The original center is recovered as the midpoint of the endpoints, and the span is unchanged. Also $D_k=D_k^*=\binom Xk$ for $0\le k\le3$ and both vanish for $k\ge6$.
+
+\Sec{13. The frequency of two ratios and the least quasiperiods}
+Let $R(X)$ count exact four-point sets with two distinct ratios, including ratio one. By Sections 10--12 the contributing shapes have span series
+\begin{align*}
+ u,w\text{ distinct even},\ v\text{ odd}\quad&
+ \frac{z^5}{(1-z^2)^3}-D,\\
+ u,w\text{ distinct odd},\ v\text{ even}\quad&
+ \frac{z^4}{(1-z^2)^3}-\frac{z^4}{(1-z^2)(1-z^4)}-2S,\\
+ u=w\text{ odd},\ v\equiv2\pmod4\quad&
+ \frac{z^4}{(1-z^4)^2}.
+\end{align*}
+In the first two lines subtract the equal outer gaps. In the second also subtract the two deletions of noncentral interior points, each with span series $S$. Summing and multiplying by $W$ gives
+\[
+ [R]=\frac{z^5(1-z+2z^3+2z^4)}{(1-z)^3(1-z^4)^2}.
+\]
+The leading poles at one give $R(X)=X^4/96+O(X^3)$, $D_4(X),D_4^*(X)\sim X^4/32$, and $D_5(X)\sim X^3/96$. Thus $R(X)/D_4(X)\to1/3$.
+
+For $3+1$ with the simple root of larger modulus the two alternatives in $\mathcal T$ give
+\[
+ T=\frac{z^4}{(1-z)(1-z^2)^2}+\frac{z^6}{(1-z^2)^2(1-z^4)}.
+\]
+Allowing both orientations with unequal moduli gives $U=2T-z^5/(1-z^2)^3$, since the intersection has even outer gaps and odd middle gap. Equal moduli add the disjoint case of equal odd outer gaps and an even middle gap, giving
+\[
+ U+\frac{z^4}{(1-z^2)(1-z^4)}=\frac{z^4(3+z)}{(1-z^2)^3}.
+\]
+The corresponding window series are obtained by multiplying by $W$. All are proper rational functions with poles at fourth roots of unity. Partial fractions give quasipolynomials from $X=0$. The last series times $W$ has a pole at $-1$ and no poles outside $\{\pm1\}$, so its least quasiperiod is two. Each of $WT,WU,[R],[D_4],[D_4^*],[D_5]$ has a pole at $\mathrm i$, hence least quasiperiod four. Indeed summing a quasipolynomial over its residue classes modulo $p$ permits poles only at $p$th roots of unity.
+
+\Sec{14. A bijection for the five-point count}
+Write $X=N+7$ with $N\ge0$. For the five-point pattern define
+\[
+ l=m-b-1,\quad r=X-m-b,\quad i=a/2-1,\quad j=(b-a-1)/2 .
+\]
+These are nonnegative integers satisfying $l+r+4i+4j=N$. Conversely set $a=2(i+1)$, $b=a+2j+1$, $m=1+l+b$. This recovers exactly one set. Summing over $k=i+j$ gives, with $q=\lfloor N/4\rfloor$,
+\[
+ D_5(N+7)=\sum_{k=0}^q(k+1)(N-4k+1)
+ =\frac{(q+1)(q+2)(3N-8q+3)}6 .
+\]
+Eliminating $r$ gives triples with $l+4i+4j\le N$, the oscillator state count of weights $1,4,4$. The formula is known. It occurs in \href{https://arxiv.org/pdf/0810.0231\#page=3}{B. O'Sullivan and T. Busch, equation (10b)} with $\lambda=4$ (see the \href{https://doi.org/10.1103/PhysRevA.79.033602}{journal article}). In \href{https://oeis.org/A144678}{OEIS A144678} see also J. W. Meijer's generating function and A. P. Heinz's partition interpretation. The correspondence above identifies the objects counted with exact zero sets, including by center deletion the four-point sets that require equal moduli.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+ $X$ & $[z^X]WT$ & $D_4$ & $D_4^*$ & $D_5$ & $R$ \\\midrule
+7&9&20&19&1&3\\
+16&540&1\,232&1\,204&28&308\\
+32&11\,032&25\,760&25\,480&280&7\,560\\
+64&197\,040&466\,240&463\,760&2\,480&146\,320\\
+96&1\,033\,160&2\,456\,032&2\,447\,384&8\,648&786\,968\\\bottomrule
+\end{tabular}
+\end{center}
+The first count fixes the simple root as the root of larger modulus. Each set is counted once in each applicable column.
+
+\Sec{15. Seven zeros in a bilateral difference table}
+Paul Curtz's \href{https://oeis.org/A240847}{OEIS A240847} starts with $0,0,1,0$ and satisfies
+\[
+ a(n)=2a(n-1)+a(n-2)-2a(n-3)-a(n-4).
+\]
+The characteristic polynomial is $(T^2-T-1)^2$. In that entry G. C. Greubel gives
+\[
+ a(n)=g(n-3),\qquad g(t)=(6F_t-tL_t)/5,
+\]
+where $F_t,L_t$ are the Fibonacci and Lucas numbers. We use their ordinary recurrences in both directions. The formula follows also by checking the recurrence and the first four values.
+
+Let $E$ denote the forward shift. On the four-dimensional space of solutions $\Delta=E-1$ has inverse $-E^3+E^2+2E$, as is seen by multiplication modulo the characteristic polynomial. Thus $B(m,n)=(\Delta^m a)(n)$ is defined on $\Z^2$. For $t=n-m-3$ one has
+\[
+                          B(m,n)=g(t)-mF_{t+1}.
+\]
+Indeed $g(t+1)-g(t)=g(t-1)-F_t$ and $F_{t+2}-F_{t+1}=F_t$. The formula gives the initial row and satisfies the forward difference identity for every $m$. Each row lies in the same solution space, so the inverse difference is also valid.
+
+Using $L_t=2F_{t+1}-F_t$, a zero requires
+\[
+                      (5m+2t)F_{t+1}=(t+6)F_t .
+\]
+The case $t=-1$ fails. Otherwise coprimality gives $F_{t+1}\mid t+6$. For $t\ge6$ one has $F_{t+1}>t+6$, and for $t\le-7$ one has $|F_{t+1}|>|t+6|$ by the recurrence and $F_{-j}=(-1)^{j+1}F_j$. In $-6\le t\le5$ divisibility fails for $t=\pm5$, and $t=-6,4$ give respectively $m=12/5,-2/5$. Substitution of $t=-4,-3,-2,0,1,2,3$ gives
+\[
+ \{(m,n):B(m,n)=0\}=\{(0,0),(0,1),(0,3),(0,5),(0,6),(1,0),(1,5)\}.
+\]
+For the second table start with $(-1)^nB(n,0)$. For $n\ge0$ the binomial expansion of $(E-1)^n$ gives exactly the signed inverse binomial transform in the entry. On $\Z^2$ the table is $(-1)^{m+n}B(n,m)$ by the identity $B(n+1,m)+B(n,m)=B(n,m+1)$. In each row the signed shift in the original order variable has characteristic roots $1-\lambda,1-\mu$, which interchange the two roots of $T^2-T-1$. Thus the same inverse applies and the zero coordinates are interchanged.
+
+\Sec{16. Three bilateral examples with a triple root}
+The following extensions use the unique bilateral recurrence attached to the displayed exponential polynomial. Each has a nonzero quadratic leading coefficient and a nonzero simple term, so the indicated order four is minimal.
+
+\subsection{A102841}
+The formula in \href{https://oeis.org/A102841}{OEIS A102841}, an entry by C. Dement with a correction by T. D. Noe, is
+\[
+ a(n)=\big((9n^2+33n+26)2^n+(-1)^n\big)/27 .
+\]
+The zeros are $-3,-2,-1$. These work by substitution and $a(n)>0$ for $n\ge0$. At $n=-k$ with $k\ge4$ we would need $P(k)=9k^2-33k+26=(-1)^{k+1}2^k$. Since $P(k)>0$ only odd $k$ matter. The values $86,236$ at $5,7$ exceed $2^k$. At $9$ we have $458<512$, and $2P(k)-P(k+1)=9k^2-51k+50>0$ thereafter.
+
+\subsection{A232601 and A232603}
+S. Sykora's \href{https://oeis.org/A232601}{A232601} and \href{https://oeis.org/A232603}{A232603} give $\sum_{j=0}^n j^2(-2)^j$ and $2^n\sum_{j=0}^n j^2(-1/2)^j$ for $n\ge0$. We use the closed forms in the entries (see also G. C. Greubel's implementations)
+\[
+ a(n)=\frac{2((-2)^n(9n^2+6n-1)+1)}{27},\qquad
+ b(n)=\frac{(-1)^n(9n^2+12n+2)-2^{n+1}}{27}=-2^n a(-n-1).
+\]
+They follow by differencing the sums and checking $n=0$. Both have precisely the integer zeros $-1,0$. Indeed $a(n)\ne0$ for $n\ge1$. At $n=-k$, $k\ge1$, we need $Q(k)=9k^2-6k-1=(-1)^{k+1}2^k$. This requires odd $k$. Equality holds at $1$. The values $62,194,398,674$ at $3,5,7,9$ are too large, while $Q(11)=1022<2^{11}$. For $k\ge11$ we have $2Q(k)-Q(k+1)=9k^2-24k-4>0$. Reflection gives the assertion for $b$.
+
+\Sec{17. Prior work and scope}
+\href{https://mathreports.ca/article/zeros-of-a-real-linear-recurrence-of-degree-ngeq-4/}{T. R. Hagedorn (2005)} gives the $2d-3$ upper bound under simplicity, reality and nondegeneracy of the characteristic roots. The comparison here is based on the journal abstract. We have not verified the full article. \href{https://arxiv.org/pdf/2612.23443\#page=10}{R. Rajaei, Theorem 10} states sharpness for every $d\ge2$ for simple real nondegenerate recurrences. The repeated roots in the present paper require a different argument.
+\href{https://www.impan.pl/shop/publication/transaction/download/product/83761\#page=3}{Amoroso and Viada, Theorem 1.2} gives a general bound for nondegenerate recurrences allowing multiplicities. Our question is the classification of the positions of the zeros.
+
+\href{https://journals.msp.org/mscand/article/download/348/347/379\#page=18}{Fr\"oberg and Shapiro, Questions 5, 7 and 8} concern related zero patterns and exponential sums. The five-point theorem addresses a particular two-root problem. For counts of recurrences with zeros compare \href{https://arxiv.org/abs/2503.03985}{Ostafe, Pomerance and Shparlinski}. Here we count different sets of integers in a window. The initial values have no height restriction.
+
+The determination of the zero set of an input recurrence is a separate question. See \href{https://arxiv.org/abs/2612.20482}{Jian and He}, \href{https://hexagonmath.org/2612.01979v1}{Goel} and the \href{https://math.mit.edu/~drew/alpoge-anon-claude/project-03/index.html}{MIT verification report}. No result on decidability is used above. For the local arguments compare the Stacks Project on \href{https://stacks.math.columbia.edu/tag/04GE}{henselian local rings} and \href{https://stacks.math.columbia.edu/tag/09E9}{unramified extensions}. No priority assertion is made.
+
+\clearpage
+{\LARGE\bfseries Appendix. Five integer zeros with two double characteristic roots\par}
+\medskip
+For completeness the following proof reproduces Sections 1--15 of \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-104}{PC-MPRS-01-104}. Section references in the appendix use its own numbering. The same notation may have different meanings in the main text.
+\Sec{1. The five-point theorem}
+Let $\lambda,\mu$ be nonzero real numbers of opposite signs with $|\lambda|<|\mu|$. Write $x=|\mu/\lambda|>1$, $w=-x$ and $\ell=(\log x)/2$. Consider
+\[
+                 u_n=(a_0+a_1n)\lambda^n+(b_0+b_1n)\mu^n,\qquad
+                 n\in\Z,\quad a_1b_1\ne0,
+\]
+with complex coefficients. Its characteristic roots both have multiplicity two.
+
+\thm{Five-point theorem.} There are at most five distinct integer zeros. If there are five, they are exactly $c,c\pm a,c\pm b$ with $c\in\Z$, $0<a<b$, $a$ even and $b$ odd. For given roots and such positions, suitable coefficients exist if and only if
+\[
+                           a\coth(a\ell)=b\tanh(b\ell).
+\]
+Each such pair $a,b$ determines exactly one $x>1$.
+
+Divide by $\lambda^n$ to get $P(n)+w^nQ(n)$ with $P,Q$ linear. At three or more zeros $P,Q$ cannot be proportional, since a common linear factor and the injectivity of $w^n$ would allow at most two zeros. Neither can vanish at a zero of the sequence. Thus $w^n=M(n)$ there for the nonconstant fractional linear map $M=-P/Q$. Three real input-output pairs determine the map, so we can take $P,Q$ real after a common scaling. Each curve $P(t)\pm x^tQ(t)$ has at most three real zeros with multiplicity by differentiating twice and using Rolle's theorem. The signs of the curves agree at negative infinity and differ at positive infinity, so their total multiplicity is odd and at most five. This bounds the integer zeros.
+
+\subsection{Cross-ratios}
+For four increasing positions with successive gaps $E,F,G$, set $S=E+F+G$. Equality of the cross-ratios of the positions and their images gives
+\begin{equation}
+ EG(1-w^F)(1-w^S)=FSw^F(1-w^E)(1-w^G). \label{cross}
+\end{equation}
+We may interchange $E,G$ or invert $w$. If $F$ is odd then the two sides have opposite signs, whether $E,G$ have the same parity or not. All three gaps cannot be even by the single-curve bound. At five positions the first and last quadruples thus force the parity pattern odd, even, even, odd for gaps $A,B,C,D$. Let $T=A+B+C+D$. Translate the minimum to zero and divide by the odd greatest common divisor of the gaps, replacing $x$ by the corresponding odd power. Symmetry and the parities of the radii lift back, so we work with primitive gaps.
+
+For $j>0$ integral put $f_j=\sinh(j\ell)/j$ for even $j$ and $f_j=\cosh(j\ell)/j$ for odd $j$. Equation \eqref{cross} becomes $f_F f_S=f_E f_G$. Let $L=B+C$ and $G(t)=\log(\cosh(\ell t)/t)$ for $t>0$. The quantities $G(A+L)-G(A)$ and $G(D+L)-G(D)$ equal $\log(f_C/f_B)$ and its negative respectively. Since $G''>0$, $B=C$ gives $A=D$. Otherwise reverse if necessary to take $B<C$, which implies $A>D$ by strict increase of $\sinh t/t$. Reversal preserves interpolation by replacing $M(n)$ with $w^T/M(T-n)$.
+
+\subsection{Symmetric configurations}
+Translate the center to zero. The radii have the stated parity. Since $M(0)=1$, write $M(t)=(1+ut)/(1+vt)$. Then $M(a)M(-a)=1$ forces $u^2=v^2$, hence $u=-v\ne0$. Writing $M(t)=(s+t)/(s-t)$ gives $s=a\coth(a\ell)=b\tanh(b\ell)$. As $\ell$ increases, the first quantity decreases from infinity to $a$ and the second increases from zero to $b$. Their unique intersection gives the sequence after normalization,
+\[
+                          (n+s)+(-1)^n e^{2n\ell}(n-s).
+\]
+It has the five required zeros. We now exclude asymmetry.
+
+\Sec{2. A strict comparison of gaps}
+Let $m=T/2$ and $H(y)=G(m+y)-G(m-y)$ for $|y|<m$. The endpoints have values $1,x^T$ and the three odd interior positions $n$ have values $-x^n$. The ratio $(x^n+1)(T-n)/((x^n+x^T)n)$ is constant by fractional linearity. Taking logarithms gives equal values of $H$ at
+\[
+                         A-m,\quad A+B-m,\quad m-D .
+\]
+As $G'''(t)=-2/t^3-2\ell^3\tanh(\ell t)\sech^2(\ell t)<0$, the odd function $H$ is strictly concave on $(0,m)$. The three arguments cannot lie on a single closed half-axis. Write the outer ones as $-a,c$, so $c-a=A-D>0$. From $H(c)=-H(a)$ and strict concavity with $H(0)=0$ we obtain $H(a)>0>H(c)$. The middle argument must be negative, say $-b$, with $0<b<a<c$. These letters are local to the asymmetric case.
+
+Set $z=\ell t$ and $v=\tanh z$. Differentiation gives
+\[
+             t^5G^{(5)}(t)=-24+8z^5v(1-v^2)(2-3v^2).
+\]
+If the last parenthesis is nonnegative then $z<6/5$, $v(1-v^2)\le2/(3\sqrt3)$ and the added term is less than 24. Otherwise its absolute value is at most $32z^5e^{-2z}\le32(5/2)^5e^{-5}<22$. Thus $-46/t^5<G^{(5)}(t)<0$. The continuous extension of $K(y)=-H''(y)/y$ is twice the average of the strictly convex function $-G'''$ over $[m-y,m+y]$. Consequently $K$ is even and strictly increasing on $(0,m)$, with $K(0)\ge4/m^3$. Strict increase also follows by pairing the integrand at $m\pm uy$ for $0<u<1$.
+
+Give $Y$ the density
+\[
+ \omega(y)=\frac2{a+c}
+ \begin{cases}
+ (y+a)/(a-b), & -a\le y\le-b,\\
+ (c-y)/(c+b), & -b<y\le c,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Integrating on the two intervals by parts and using the three equal values gives $\E H''(Y)=0$, or $\E[Y K(Y)]=0$. The function $\omega(t)-\omega(-t)$ is negative on $(0,b]$, increases linearly through zero on $[b,a]$, and is positive on $[a,c)$. At its unique sign change $t_0$, strict increase of $K$ gives $\E[Y(K(Y)-K(t_0))]>0$. Hence
+\[
+           \E Y=\frac{c-a-b}3=\frac{3(A-D)-(C-B)}6<0 .
+\]
+We have proved $0<A-D<(C-B)/3$. Parity now gives $\E Y\le-1/3$, $C-B\ge8$, $C\ge10$ and $c=(B+C+A-D)/2<C$.
+
+\Sec{3. Spacing and complex conjugates}
+For $0\le y\le c$ we have $|H^{(5)}(y)|\le92/D^5$. Taylor expansion of the odd function $H''$ gives $0\le K(y)-K(0)\le46y^2/(3D^5)$. Discarding nonpositive contributions at negative $Y$ yields
+\[
+ \frac4{3m^3}\le\E[Y(K(Y)-K(0))]
+ \le\frac{46}{3D^5}\E[(Y_+)^3],\qquad
+ \E[(Y_+)^3]=\frac{c^5}{10(a+c)(b+c)}<\frac{C^3}{10}.
+\]
+Since $m=D+c$, we obtain $D^2<(23/20)C^3(1+C/D)^3$. If $D\ge(3/2)C^{3/2}$ then the right side divided by $C^3$ is at most $(23/20)(1+2/(3\sqrt{10}))^3<9/4$. Thus $D<(3/2)C^{3/2}$.
+
+Equation \eqref{cross} has nonzero constant term as a polynomial equation for $w$, so $w$ is algebraic. Use both endpoints and any two interior positions. The outer gaps are odd and the middle gap and span even. Each conjugate $\xi$ satisfies the same equation. With $t=|\log|\xi||/2$ the triangle inequalities give
+\[
+       \frac{\sinh(Ft)\sinh(St)}{FS}\le\frac{\cosh(Et)\cosh(Gt)}{EG}.
+\]
+The ratio of the two sides increases for $t>0$, as its logarithmic derivative exceeds $F+S-E-G=2F$. Equality holds at $t=\ell$, so $|\log|\xi||\le2\ell$. For equality all interior powers must be negative real and the endpoint power positive real, using all choices of the pair. Primitivity forces $\xi/|\xi|=-1$.
+
+Put $\alpha=\ell A$, $\delta=\ell D$, $U=\ell L$, $f(t)=\sinh(t)/t$ and $g(t)=\cosh(t)/t$. From Section 1,
+\[
+ \frac{g(\alpha+U)}{g(\alpha)}
+  =\frac{f(\ell C)}{f(\ell B)}<f(U),\qquad
+  \frac1\alpha-\tanh\alpha>\coth U-\frac1U>0 .
+\]
+The second inequality follows by expanding the first. Thus $0<\delta<\alpha<6/5$. For the gaps $(A,L,D)$, \eqref{cross} gives $\sinh U\,\sinh(\ell T)=LT\cosh\alpha\cosh\delta/(AD)$. Since $\sinh(\ell T)\ge\sinh U\cosh\alpha\cosh\delta$, we get $e^{2U}\le4LT/(AD)+2\le4T^2+2$. In particular $T\log x<4.8+\log(4T^2+2)<6.2+2\log T$ for the present $T\ge14$.
+
+\Sec{4. A finite place with nonzero valuation}
+If $w$ is not an algebraic unit, then $v(w)\ne0$ in some embedding into $\overline{\Q}_p$, where $v(p)=1$. Replace $w$ by its reciprocal if necessary so that $s=v(w)>0$. This preserves the cross-ratios and fractional linear interpolation. In \eqref{cross} for $(A,L,D)$ the constant $AD$ is odd and all other terms involve positive powers of $w$. Thus $p\ne2$.
+
+Use the local notation
+\[
+ g=\gcd(B,C),\quad b=B/g,\quad c=C/g,\quad L=B+C,\quad
+ U=sB,\quad V=sC,\quad m=sg,\quad \delta=v(c)-v(b).
+\]
+Let $e$ be the reduced denominator of $s$, $t_A=AC/(B(A+L))$ and $t_D=DB/(C(D+L))$. The first four points give
+\[
+                 t_A(1-w^B)(1-w^{A+L})=w^B(1-w^A)(1-w^C).
+\]
+For the last four interchange $A,D$ and $B,C$. Hence $v(t_A)=U$, $v(t_D)=V$ are positive integers. Coprimality of $b,c$ makes $m$ a positive integer, $U=mb<V=mc$ and $e\mid g$. We have
+\[
+                 v(A)-v(A+L)=U-\delta,\qquad v(D)-v(D+L)=V+\delta .
+\]
+The latter is positive, since for $\delta<0$ we have $V>U\ge b\ge p^{-\delta}$. Thus $v(D)=v(L)+V+\delta$. If $p\mid b$ put $r=v(b)\ge1$. Then $p\nmid c$, $v(L)=v(g)$ and
+\begin{equation}
+                    v(A)=v(g)+U+r,\qquad v(D)=v(g)+V-r . \label{vp}
+\end{equation}
+
+For $Y=w^g$ the fractional linear function giving $w^{n-A}$ takes the values $1,Y^b,Y^{b+c}$ at the middle three positions. Its coefficients may therefore be taken in $\Q(Y)$. Evaluating at the endpoints recovers $w^{-A},w^{L+D}$. Since the gaps are primitive, the powers determine $w$ by an integer linear combination of their exponents. Thus $\Q(Y)=\Q(w)$. Also $W=w^e/p^{se}$ satisfies $\Q(W)=\Q(w)$ because $e\mid g$.
+
+\Sec{5. Restrictions on the denominator}
+If $e\mid D$, divide the reversed cross-ratio equation by $p^V$ after using $t_D$ as in Section 4. Expressing powers by $w^e=p^{se}W$ gives a polynomial over the valuation ring reducing to $\overline{t_D/p^V}-W^{C/e}$. Work over the maximal unramified extension of $\Q_p$. This henselian field has value group $\Z$ and algebraically closed residue field. All conjugates of $W$ over it are units with the same residue. Its monic minimal polynomial divides the displayed polynomial before reduction, and monic division preserves integrality. Its degree is therefore at most the multiplicity $p^{v(C/e)}$ of the nonzero residual root. On the other hand the extension generated by $W$ contains $w$. The powers $1,w,\ldots,w^{e-1}$ have valuations distinct modulo $\Z$ and hence are linearly independent over the unramified field. Thus
+\[
+                 e\le p^{v(C/e)}\le C/e\le V .
+\]
+Similarly $e\mid A$ implies $e\le p^{v(B/e)}\le U$.
+
+If $e\mid D$, then $v(D/e)\ge V+\delta$ and $p^\delta\ge1/U$. Thus
+\[
+                 ep^V/U\le D<(3/2)(eV)^{3/2}.
+\]
+Using $e\le V$ and $U\le V-1$ gives $3^V<(3/2)V^2(V-1)$. For $V=2,3,4$ the two sides are $(9,6),(27,27),(81,72)$. Thereafter the right side grows by a factor less than three. Hence $e\nmid D$.
+
+If $p\mid b$ and $e\mid A$, then $e\le U$ and $D\ge p^V/U$. Hence
+\[
+                   3^V<(3/2)U^{5/2}V^{3/2}<(3/2)V^4 .
+\]
+For $V\ge8$ the left side is larger, by comparison at 8 and successive ratios. Thus $V\le7$, $U\le6$, leaving $p=3$ or 5, $r=1$ and $U\ge3$. Equation \eqref{vp} implies $p^3\mid A-D$, yet $0<A-D<e(V-U)/3\le U(V-U)/3\le49/12$, impossible.
+
+\Sec{6. Comparing the two local precisions}
+Write $Y=p^m Z$ with $Z$ a unit. Put
+\[
+\begin{aligned}
+ F_A(Y)&=t_A-(1+t_A)Y^b+Y^{b+c},\\
+ G_A(Y)&=1-(1+t_A)Y^c+t_A Y^{b+c},\\
+ f_A(Z)&=F_A(p^m Z)/p^U=t_A/p^U-(1+t_A)Z^b+p^V Z^{b+c}.
+\end{aligned}
+\]
+Interchange $A,D$, $b,c$ and $U,V$ for the other triple. Expanding the cross-ratios gives
+\[
+               F_A(Y)=-w^{A+B}G_A(Y),\qquad F_D(Y)=-w^{D+C}G_D(Y).
+\]
+Both $G$ values are units, so $v(f_A(Z))=sA$, $v(f_D(Z))=sD$.
+
+If $p\nmid b$, the residue of $Z$ is a simple root of the reduction of $f_A$. Hensel lifting in a finite unramified extension containing that residue gives a root $\theta$ with $v(Z-\theta)=sA$, since the difference quotient is a unit. Thus $v(f_D(Z)-f_D(\theta))\ge sA>sD$, so $v(f_D(\theta))=sD$ is integral, contradicting $e\nmid D$.
+
+Now $p\mid b$ and both $sA,sD$ are nonintegral. As $p\nmid c$, lift the root of $f_D$ instead. Write $y=v(Z-\theta)=sD$. Applying the rational valuation to the numbers $y,sA$ gives by \eqref{vp}
+\[
+                   v(y)=v(m)+V-r>0,\qquad v(sA)=v(m)+U+r .
+\]
+Write $b=p^r b_0$. The $b_0$th power preserves the valuation of the difference between the two congruent units. A $p$th power takes a difference valuation $t>0$ to $\Phi(t)=\min(pt,t+1)$ unless $t=1/(p-1)$, by the binomial theorem. The first critical equality $p^j y=1/(p-1)$ is impossible since $v(y)>0$. Above the threshold each step adds one. Hence
+\[
+                  v(Z^b-\theta^b)=p^j y+r-j,\qquad 0\le j\le r.
+\]
+The result is nonintegral because $y$ has denominator prime to $p$ and greater than one. The remaining variable term of $f_A$ contributes valuation at least $V+y>r+y$. Since $v(f_A(\theta))$ is integral or infinite and $v(f_A(Z))=sA$ nonintegral, we get $sA=p^j sD+r-j$.
+
+\Sec{7. The final nonunit case}
+If $j<r$ then $v(r-j)\ge\min(U+r,V-r)>r$ since $V>U\ge p^r$, impossible for $1\le r-j\le r$. Thus $j=r$. Set $h=p^r$. Then $A=hD$, and comparison in \eqref{vp} gives $V=U+r$. Since the last step still multiplies by $p$,
+\[
+          y<1/((p-1)p^{r-1}),\qquad
+          g>mD(p-1)p^{r-1}\ge m p^U(p-1)p^{r-1}.
+\]
+Eliminating $w^D$ from the two identities of Section 6 gives
+\[
+       Y^{ch-b} F_A(Y)G_D(Y)^h=(-1)^{h-1}F_D(Y)^h G_A(Y).
+\]
+This is a nontrivial polynomial relation, since only the right side has nonzero constant term. Its degree is at most $hb+(2h+1)c$. As $e\ge g/m$ and $\Q(Y)=\Q(w)$, we conclude
+\[
+ p^U(1-1/p)< e/h
+ \le [\Q(Y):\Q]/h
+ \le b+(2+1/h)c
+ \le (3+1/h)U+(2+1/h)r\le37U/9 .
+\]
+Here $h\ge3$ and $U\ge p^r\ge3r$. But $(2/3)3^U>37U/9$ for $U\ge3$. This proves that $w$ is an algebraic unit.
+
+\Sec{8. The two possible types of embeddings at two}
+Fix the primitive positions $0,i,j,k,T$ with $i=A$, $j=A+B$, $k=A+B+C$, $T=k+D$. The interior positions are odd and the endpoints even. Set $K=\Q(w)$ and fix an embedding in $\overline{\Q}_2$, using $v(2)=1$. Let $e$ be the order of the residue of $w$. It is odd. Define
+\[
+ b=\min(v(B),v(C)),\quad t=v(T),\quad g=\gcd(B,C),\quad
+ G=\gcd(B,C,A-D),\quad l=v(G).
+\]
+The three interior differences have valuations $b,b,d$ with $d>b\ge1$. Call the closest pair $m,n$ and the other position $s$. Put $H=\gcd(T,s,m+n)$. Here $G$ is even and $H$ odd, and neither depends on the embedding.
+
+\thm{Local lemma.} Every embedding has one of the following types.
+\begin{itemize}
+\item Type I has $e=1$ or $e\nmid T$. Then $t=1$, $e\mid G$ and
+\[
+ \begin{cases}
+       v(1-w^G)=b+1,&l=b,\\
+       l\ge2,\quad v(1-w^{2G})=l+2,&l<b.
+ \end{cases}
+\]
+If $b=1$ and this type occurs, $G\ge6$.
+\item Type II has $e>1$ and $e\mid T$. Then $e\mid H$, $d=b+1$ and
+$v(1+w^H)=b+1$, $v(1-w^H)=1$.
+\end{itemize}
+
+Write $h(q)=v(1-w^q)-v(q)$ for $q\ne0$. The difference quotient of a fractional linear function is a constant divided by the two denominators. As $w$ is a unit, for distinct interior points $p,q$ we obtain
+\begin{equation}
+             h(T)+h(p-q)=h(p)+h(T-q)=h(q)+h(T-p). \label{hrel}
+\end{equation}
+Also, subtracting any base position from the other four gives offsets $z$ satisfying
+\begin{equation}
+                     F(z)=\frac z{w^z-1}=P+Qz. \label{aff}
+\end{equation}
+Indeed after shifting and dividing by the value at the base, the fractional linear map takes value 1 at zero. The coefficients $P,Q$ depend on that choice. All identities persist under the embedding because three positions determine the map over $K$.
+
+\Sec{9. Two even offsets}
+Set $u=v(1-w^e)>0$, $f_a=v(1-w^{e2^a})$, $R_a=f_a-a$. Taking an odd power of a unit congruent to 1 preserves the valuation of its difference from 1. Thus $h(q)=R_{v(q)}$ for $e\mid q$ and $h(q)=-v(q)$ otherwise. Difference of squares gives
+\[
+ f_{a+1}=\begin{cases}
+  2f_a,&f_a<1,\\
+  \text{at least two},&f_a=1,\\
+  f_a+1,&f_a>1 .
+ \end{cases}
+\]
+Thus $R_a$ decreases strictly while $f_a<1$. It can jump upward at $f_a=1$, then stays constant. If $R_t>u$ then $u=2^{-k_0}$, $f_{k_0}=1$, $t>k_0$. If $R_t>0$ for $t\ge1$, then $f_t>1$ and all later values of $R$ are identical.
+
+Assume $e\mid g$ and $R_b=R_d=R\ge0$. Base \eqref{aff} at $m$, taking even offsets $n-m=gr_1$ and $s-m=gr_2$, with $r_1$ even and $r_2$ odd. Write $X=w^g-1$, $y=v(X)=b+R\ge1$ and
+\[
+ V_r=\frac{(1+X)^r-1}{rX}
+   =1+\frac{r-1}{2}X+\sum_{\nu\ge3}\binom{r-1}{\nu-1}\frac{X^{\nu-1}}\nu .
+\]
+This converges also for negative integers $r$. Both $V_{r_i}$ are units since $h(gr_i)=R$. Each tail term has valuation at least $(\nu-1)y-v(\nu)\ge y$, and at least $2y$ when $y\ge2$. Thus $v(V_{r_2}-V_{r_1})=y-1$. Using $F(gr)=g/(X V_r)$ gives
+\[
+          Q=-\frac{V_{r_2}-V_{r_1}}{X(r_2-r_1)V_{r_1}V_{r_2}} .
+\]
+Hence $v(Q)=-1$ and $v(P)=-R$ by evaluating at $gr_1$ of valuation $d\ge2$. If $R\ne1$ then both odd offsets $z$ satisfy $h(z)=\max(1,R)$. If $R=1$ we get
+\begin{equation}
+          v(2Q+1)\ge b,\qquad 2P\equiv 2g/X\pmod{\mathfrak m}, \label{slope}
+\end{equation}
+where $\mathfrak m$ is the maximal ideal. The first estimate uses $V_{r_i}\equiv1\bmod2^b$ and the $2y$ bound for the tail. The second follows at $gr_1$. Congruence modulo $2^a$ always means valuation at least $a$, potentially stronger than equality of residues.
+
+\Sec{10. Type I}
+If $e\nmid T$, then $h(T)=-t$. The pair $(h(p),h(T-p))$ at an interior point is one of $(0,0),(u,0),(0,u)$. By \eqref{hrel} its coordinate difference is fixed, so all three pairs agree. All interior differences have common value $R=t+h(p)+h(T-p)\ge1$ under $h$, forcing $e\mid g$. At least one odd offset from $m$ has $h=0$. Section 9 thus forces $R=t=1$.
+
+Now let $e=1$. The interior differences have common value $R=2u-R_t$. For $u>1$ base at zero, set $X=w-1$ and expand
+\[
+ XF(q)=\left(\sum_{\nu\ge0}\frac{(q-1)\cdots(q-\nu)}{(\nu+1)!}X^\nu\right)^{-1}
+       =1-\frac{q-1}{2}X+\frac{q^2-1}{12}X^2+\cdots .
+\]
+The coefficient of $X^\nu$ in the inverse is polynomial in $q$ with all coefficients of valuation at least $-\nu$, by $v((\nu+1)!)\le\nu$ and the inverse series recurrence. Take a second divided difference at three distinct positive offsets. The divided difference of a monomial is an integer polynomial in the nodes, by monic division by their cubic. The first surviving term $X^2/12$ has valuation $2u-2$ strictly below all later terms, contradicting \eqref{aff}.
+
+For $u=1$, all $R_a$ with $a\ge1$ agree, so $R=2-R$ and $R=1$. Write $w=1+2z_0$. Then $z_0$ and $1+z_0$ are units by $f_1=2$. Odd powers and repeated squaring of $w^2=1+4z_0(1+z_0)$ show that $(w^g-1)/(2g)$ reduces to $\bar z_0(1+\bar z_0)$. For an odd offset $z$ from $m$, $2F(z)$ reduces to $1/\bar z_0$, whereas \eqref{slope} gives $1+1/(\bar z_0(1+\bar z_0))$. Equality forces $\bar z_0^2=0$, impossible.
+
+For $u<1$ we must have $R\ge u$. Otherwise $R_t>u$ and the equal values $R_b=R_d<u$ would have to occur twice in the strictly decreasing part before the upward jump. Now the odd offsets have $h=u<1$, so Section 9 forces $R=1$. Thus $R_t=2u-1=R_1$. Since $R_b=R_d=1$ is the final constant value, $t=1$ and $b\ge2$.
+
+In both remaining cases $R=t=1$. Put $z_1=-m$, $z_2=T-m$. From \eqref{aff},
+\[
+ w^{z_1+z_2}-1=\frac{P(z_1+z_2)+(2Q+1)z_1z_2}{F(z_1)F(z_2)} .
+\]
+Since $4\mid T-2m$, the numerator has valuation at least one by \eqref{slope}, and the denominator has nonpositive valuation. As $T-2m\equiv D-A\bmod g$ and $v(1-w^g)=b+1$, we obtain $v(1-w^{A-D})\ge1$ and $e\mid G$. If $l=b$ then $f_l=b+1$. Otherwise $4\mid B,C$ and $t=1$ imply $4\mid A-D$, hence $l\ge2$. Now $f_l\ge1$, and $R_a$ is constant and equal to 1 from $a=l+1$ onward because $l+1\le b$. For $b=1$ we have excluded $e=1$, so $G\ge2e\ge6$.
+
+\Sec{11. Type II with an interior multiple}
+Suppose $e>1$, $e\mid T$, and at least one interior point is divisible by $e$. All three cannot be multiples by primitivity. For a pair $p,q$ with exactly one multiple, \eqref{hrel} gives $R_t=u+v(p-q)$. Both cross-group differences therefore have valuation $b$, so $R_t=u+b>u$ and $u=2^{-k_0}$ for some $k_0\ge0$.
+
+If there are two multiples they must be $m,n$. Then \eqref{hrel} gives $R_d=u-b$, so $f_d=d+u-b>1$. This would put $R_d$ and $R_t$ on the same constant part, impossible. Hence the sole multiple is $s$.
+
+We have $h(m-n)=-u-b$. If $e\mid m-n$ then $f_d=d-b-u>0$. Since $R_d<0<R_t$, we must have $d\le k_0$, $u\le1/2$ and $f_d\le1$. The integer $d-b=f_d+u$ is therefore 1, giving $(2^d+1)u=1$, incompatible with $u=2^{-k_0}$. Thus $e\nmid m-n$ and $d=u+b$. It follows that $u=1$, $d=b+1$, $f_1=b+2$. Every odd multiple $q$ of $e$ satisfies
+\[
+                         v(1-w^q)=1,\qquad v(1+w^q)=b+1 .
+\]
+
+Base \eqref{aff} at zero. Then $U(q)=(w^q+1)/(w^q-1)=P_1/q+Q_1$. As $v(U(s))=b$ and $U(m),U(n)$ are units, comparison at $m,s$ gives $v(P_1)=-b$. Also
+\[
+                   U(m)+U(n)=2U(s)+P_1(1/m+1/n-2/s).
+\]
+The numerator $s(m+n)-2mn=s(m-n)+2n(s-m)$ is a sum of two rational integers each of valuation $b+1$, hence is divisible by $2^{b+2}$. Thus $v(U(m)+U(n))\ge2$. The sum equals $2(w^{m+n}-1)/((w^m-1)(w^n-1))$, forcing $e\mid m+n$. Hence $e\mid H$ and the claims follow by oddness of $H$.
+
+\Sec{12. Excluding type II without interior multiples}
+Suppose $e>1$ divides $T$ but none of $i,j,k$. By \eqref{hrel} all interior differences have $h=-R_t$. If none is a multiple of $e$, the three values are $-b,-b,-d$, impossible. If two are multiples, so is the third.
+
+\subsection{Exactly one difference is a multiple}
+The other two have valuation $b$. Thus $R_t=b$, $R_d=-b$ and $f_d=d-b\ge1$. If $f_d>1$, then $R_t>0$ can occur neither before nor after $d$, since a positive $R_a$ for $a\ge1$ already forces $f_a>1$ and constancy. Therefore
+\[
+       d=b+1,\quad f_d=1,\quad u=2^{-d},\quad R_{d+1}=b,\quad
+       v(1+w^{n-m})=2b+1 .
+\]
+Let $X=w^m$, $Y=w^s$. Both $X-1,Y-1$ are units. Base at zero. Since $w^n\equiv-X\bmod4$ and $4\mid n-m$,
+\[
+       \frac{F(n)-F(m)}2\equiv-\frac{mX}{X^2-1}
+                     \equiv\frac X{(X-1)^2}\pmod2 .
+\]
+As $v(n-m)=b+1$, we get $2^b Q\equiv X/(X-1)^2\bmod2$. Comparing $F(s)-F(m)$ with $v(s-m)=b$ yields
+\[
+                  \frac1{Y-1}-\frac1{X-1}\equiv\frac X{(X-1)^2}\pmod2,
+                  \qquad Y\equiv X^2\pmod2 .
+\]
+Thus $v(1-w^{s-2m})\ge1$. The exponent is odd, so this valuation is zero or $u<1$, impossible.
+
+\subsection{Every difference is a multiple}
+Now $e\mid g$, $R_b=R_d=R=-R_t$. If $R<0$, both $R_b,R_d$ lie on the strictly decreasing part before the positive constant value $R_t$, impossible. Otherwise, with base $m$, Section 9 and the odd offsets of $h$ value zero force $R=1$. Thus $R_t=-1$, $f_t=t-1>0$ and $f_b=b+1>1$. The negative $R_t$ must precede the constant part. Thus $f_t\le1$, $t=2$, $u=1/4$, $b\ge3$, $f_3=4$. Hence $w^T\equiv-1\bmod8$.
+
+Put $z=-m$, $X=w^z$. The numbers $X\pm1$ are units. By \eqref{slope},
+\[
+           -\frac{z+T}{X+1}-\frac z{X-1}
+              \equiv F(z+T)-F(z)=QT\equiv-T/2\pmod8 .
+\]
+Multiply by $X^2-1$, transpose and divide by two. Modulo 2 this gives $-zX+(T/4)(X-1)^2\equiv0$, hence $X^2+X+1\equiv0$. Then $v(1-w^{3z})\ge1$, impossible for an odd exponent. This proves the local lemma.
+
+\Sec{13. Norms and the real inequalities}
+Restore the real notation $(\alpha,\beta,\gamma,\delta)=\ell(A,B,C,D)$ and $U=\beta+\gamma$. Put $z=\ell G$, $h=\ell H$. Let $P,Q$ now denote the proportions of types I and II among the $[K:\Q]$ embeddings into $\overline{\Q}_2$, so $P+Q=1$.
+
+Suppose a proportion at least $R$ has $v(1\pm w^N)\ge J\ge2$ for a fixed sign. On the same embeddings the opposite sign has valuation 1. Both expressions are nonzero algebraic integers. Their absolute norms raised to $1/[K:\Q]$ are at least $2^{JR},2^R$ because a nonzero rational integer has absolute value at least its 2-part. For each complex embedding $\xi$ put $a_\xi^\pm=|1\pm\xi(w)^N|^2/|\xi(w)|^N$. The denominators have product 1 since $w$ is a unit. Applying the arithmetic-geometric mean inequality to each sign, then Section 3, gives
+\begin{equation}
+     F_J(R):=2^{2JR}+2^{2R}\le
+       \frac1{[K:\Q]}\sum_\xi(a_\xi^++a_\xi^-)
+          \le4\cosh(2N\ell).                    \label{normbound}
+\end{equation}
+
+For the positions $0,i,j,T$ another arrangement of the cross-ratio gives
+\[
+ (1+\beta/\alpha)(1+\beta/(\gamma+\delta))
+ =\frac{\cosh(\alpha+\beta)\cosh(U+\delta)}
+        {\cosh\alpha\cosh(\gamma+\delta)} .
+\]
+Since $\cosh(U+\delta)/\cosh(\gamma+\delta)>e^\beta/(1+e^{-2\gamma})$, we need
+\[
+ \frac{\cosh(\alpha+\beta)e^\beta}{\cosh\alpha}
+  <(1+\beta/\alpha)(1+\beta/\gamma)(1+e^{-2\gamma}) .
+\]
+Each row of the following table gives three simultaneous lower bounds that are impossible. The last two columns apply at the corner specified by the first three.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}\toprule
+ $\alpha$ & $\beta$ & $\gamma$ & Lower bound on left & Upper bound on right\\\midrule
+0.57&0.57&2.28&2.61&2.53\\
+0.35&1.75&1.75&22.45&12.37\\
+0.60&1.80&1.80&28.35&8.22\\\bottomrule
+\end{tabular}
+\end{center}
+The ratio of the left side to the right increases with $\alpha$ and $\gamma$. Its logarithmic derivative in $\beta$ is $1+\tanh(\alpha+\beta)-1/(\alpha+\beta)-1/(\gamma+\beta)$, positive in each range by substitution of the lower bounds. For $z\ge0.57$ we have $\beta\ge z$, $\alpha-\delta\ge z$, and $\gamma>\beta+3(\alpha-\delta)$ by Section 2. This violates the first row, so $z<0.57$.
+
+\Sec{14. Incompatible proportions}
+Apply \eqref{normbound} to type I with $N=G,J=2$ for $l=b$ and $N=2G,J=4$ otherwise. We have
+\[
+ F_2(4/7)>7.04>4\cosh(1.14),\qquad F_4(4/7)>25.62>4\cosh(2.28).
+\]
+Thus $P<4/7$ and $Q>3/7$, so type II occurs and $H\ge3$. Use $N=H,J=b+1$. Since
+\[
+ F_2(3/7)>5.08>4\cosh(0.70),\qquad F_3(3/7)>7.73>4\cosh(1.20),
+\]
+we have $h>0.35$ when $b=1$ and $h>0.60$ when $b\ge2$. The fractional powers can be bounded by $2^{8/7}>2.2$ and $2^{6/7}>1.81$, verified by seventh powers. For every exponential estimate in Sections 13 and 14, an exact rational check uses
+\[
+ S_{50}(t)=\sum_{j=0}^{50}t^j/j!,\qquad
+ S_{50}(t)\le e^t\le S_{50}(t)+\frac{t^{51}}{51!(1-t/52)}
+ \quad (0\le t<52).
+\]
+Apply reciprocation for negative arguments. The remainder bound follows by comparison of consecutive terms with a geometric progression.
+
+By $H=\gcd(T,s,m+n)$ we have
+\begin{center}\begin{tabular}{@{}ccc@{}}\toprule
+ $s$ & First divisibility & Second divisibility\\\midrule
+$i$ & $H\mid A$ & $H\mid B-D$ \\
+$j$ & $H\mid A-D$ & $H\mid A+B$\\
+$k$ & $H\mid D$ & $H\mid 2A+B$\\\bottomrule
+\end{tabular}\end{center}
+Also $\gcd(G,H)=1$, since a common prime would divide $B,C,s,T$ and hence all four gaps. First $h<1$. For $s=j$ we have $GH\mid A-D$, so $h<1.2/G\le0.6$. In the other rows, $h\ge1$ would force $H=A$ or $H=D$ since $\delta<\alpha<1.2$. In the former case $D<A$, $B\ne D$ and $H\mid B-D$ give $B\ge D+A$, hence $U>2$. In the latter case $T$ is a multiple of $2D$ exceeding $2D$, so $U\ge3\delta-\alpha>1.8$. Both contradict Section 3, which gives $U<1$ for $\alpha\ge1$ by monotonicity of $\coth U-1/U$ and $1-\tanh1<\coth1-1$. Thus $h<1$. As $F_2(1)=20>4\cosh2$, \eqref{normbound} implies $Q<1$.
+
+Now type I also occurs. Thus $G\ge6$ for $b=1$ and $G\ge4$ for $b\ge2$ by the local lemma. If $s=j$ then $h<1.2/G\le0.30$, impossible. In the other rows, if $H$ is a proper divisor of the corresponding $A$ or $D$, oddness gives $h\le\alpha/3<0.4$. As $h>0.35$, we get $\alpha>1.05$, so $U<1$. Since $U>5z$, also $z<0.2$. Use $F_2(1/2)=6>4\cosh(0.8)$ with $N=G$ or $2G$ for type I and $N=H$ for type II. This gives both $P,Q<1/2$, impossible.
+
+If $s=i,H=A$, then $GH\mid A+B-D$ and $\beta\ge(G-1)\alpha+\delta$. With $\gamma>\beta$ we violate the second or third row of Section 13 according as $b=1$ or $b\ge2$. If $s=k,H=D$, then $GH\mid B+2(A-D)$, giving $U>2\beta+3(\alpha-\delta)>\tfrac32 G\delta$. Write $v_0=U/\delta$. The last four points give $g(\delta+U)/g(\delta)=f(\beta)/f(\gamma)<1$, so $e^U<2(1+v_0)$. But $\delta>0.35,v_0>9$ or $\delta>0.60,v_0>6$. Each implies $e^{\delta v_0}>2(1+v_0)$ by monotonicity of the ratio and $e^{3.15}>20$, $e^{3.6}>14$. Thus asymmetry is impossible. This completes the five-point theorem. $\square$
+
+\Sec{15. When four points force a fifth}
+For consecutive positive gaps $E,F,G$ with $S=E+F+G$, there exists a ratio $x>1$ giving all four zeros precisely when $F$ is even and at least one of $E,G$ is odd. At that ratio $f_F f_S/(f_E f_G)=1$. Necessity follows from Section 1. For sufficiency equal cross-ratios give fractional linear interpolation, since three points determine the map and the four images are distinct.
+
+To prove existence and uniqueness set $J(t)=t\tanh t$, $K(t)=t\coth t$. The logarithmic derivative of the ratio in $\ell$, multiplied by $\ell$, has contributions $J(j\ell)$ and $K(j\ell)$ for odd and even $j$ respectively, with negative signs in the denominator. For two odd outer gaps positivity follows from $K(t)>t>J(t)$ and $S>E+G$. For $E$ odd and $G$ even use strict superadditivity of $J$ from increasing $\tanh$, together with $K(t)>1$ and $K(t)-J(t)=2t/\sinh(2t)<1$. The reversed case is identical. At $\ell\downarrow0$ the ratio tends to zero for two odd gaps, to $E/S$ for $E$ odd and $G$ even, and to $G/S$ in the reversed case. At infinity the ratio diverges.
+
+Neither the map nor its reciprocal can be affine. Indeed an affine interpolant for $w^n$ at $0,p,q$ with $0<p<q$ requires both offsets odd. Mixed parities give slopes of opposite sign and two even offsets violate strict convexity. The first and last triples cannot both have the required parities after translation. Reversing handles the reciprocal. Hence the recurrence has order four and is unique after fixing the roots up to common scaling of its coefficients.
+
+Given four positions $V$, test every integral midpoint $c$ of a pair and form
+\[
+                 V_c=V\cup\{c\}\cup\{2c-y:y\in V\}.
+\]
+If some $V_c$ has size five with even inner radius and odd outer radius, the fifth point is forced. Otherwise the four positions, when attainable, form the whole zero set. Indeed any four members of a symmetric five-point set retain a symmetric pair. Conversely the completed set is realizable and the ratio and interpolation are unique for the given four points. This also excludes two different completions, even if the additional point lies outside the observation window.
+
+For example, with Fibonacci and Lucas numbers extended to negative indices, $nL_n-6F_n$ vanishes at $0,\pm2,\pm3$ by direct substitution. The ratio is $(3+\sqrt5)/2$, so these are all its zeros. Prescribing $0,2,3,-2$ forces $-3$.
+
+\end{document}

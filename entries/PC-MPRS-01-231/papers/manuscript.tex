@@ -1,0 +1,223 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={An extremal problem for missing prime powers},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-231}{PC-MPRS-01-231}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright An extremal problem for missing prime powers\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We find the limiting minimum cost of omitting prime powers in a finite Euler product for the values of Svinin's function. For a prescribed logarithmic penalty $s$ between zero and $\log2$, the extra loss is $s^2/2$. A two-sided stability inequality localizes the missing powers. The analytic input is Theorem 3 of the preprint by Hughes.\par\medskip
+
+\section*{The product and the extremum}
+Let $Y\to\infty$, $L=\log Y$, $N=\operatorname{lcm}(1,\ldots,\lfloor Y\rfloor)$. For each even divisor $D$ of $N$ and prime $\ell\le Y$ let $h_\ell=\ell^{v_\ell(D)+1}$. Put
+\[
+ \mathcal H=\{h_\ell:h_\ell\le Y\},\quad
+ a_h=1/\varphi(h),\quad t_h=(\log h)/L,\quad
+ A=A(D)=-\sum_{h\in\mathcal H}\log(1-a_h).
+\]
+Each $a_{h_\ell}\le1/2$. Letters $p,q,\ell$ in prime sums denote primes. Define
+\[
+ b(D)=\prod_{\ell\le Y}(1-a_{h_\ell})
+       \prod_{\substack{q>Y\\q-1\mid D}}\left(1-\frac1{q-1}\right),
+ \qquad \beta(Y)=\max_{2\mid D,\ D\mid N} b(D).
+\]
+Omitting a prime power from $N$ can increase the second product. The largest possible first penalty $A$ is $A(2)$. Use the Dickman function $\rho$, equal to zero on negative arguments and one on $[0,1]$, with $u\rho'(u)=-\rho(u-1)$ for $u>1$. Put
+\[
+ C(s)=\int_{e^s}^\infty\rho(v)\,\frac{dv}{v},\quad
+ G(s)=s+C(s)-C(0),\quad R=L^{-1/2+\epsilon},\quad 0<\epsilon<1/2.
+\]
+
+\paragraph{Theorem 1.}
+Using \href{https://arxiv.org/pdf/2612.15815\#page=2}{Hughes, Theorem 3}, we have uniformly for $0\le s\le A(2)$
+\[
+ \min_{\substack{2\mid D,\ D\mid N\\ A(D)\ge s}}-\log b(D)
+             =s+C(s)+O_\epsilon(R).                                 \tag{1}
+\]
+In particular $\beta(Y)=\exp(-C(0))+O_\epsilon(R)$. The loss relative to the unrestricted optimum on the logarithmic scale is $G(s)+O_\epsilon(R)$. Since $G'(s)=1-\rho(e^s)$ and $\rho(v)=1-\log v$ for $1\le v\le2$, the limiting loss is exactly $s^2/2$ for $0\le s\le\log 2$.
+
+\paragraph{Theorem 2.}
+Put $\Delta_A=1-e^{-A}-\sum_{h\in\mathcal H}a_ht_h$ and $E_D=\log(\beta(Y)/b(D))-G(A)$. For fixed $M>0$ and $A\le M$ there exist positive constants $c_M,C_M$ such that
+\[
+ c_M\Delta_A-O_{\epsilon,M}(R)\le E_D\le
+ C_M\Delta_A+O_{\epsilon,M}(R).                                      \tag{2}
+\]
+Here $\Delta_A\ge-O_M(L^{-1/2})$. Thus attainment of the limiting curve within $o(1)$ is equivalent to $\Delta_A\to0$ for bounded costs. If $A\to0$ and $R=o(A^2)$, the relative log loss is asymptotic to $A^2/2$ precisely when $\Delta_A=o(A^2)$.
+
+\paragraph{Counting consequence.}
+In the accompanying paper on the range, $A_z(x)$ sums $z^{\omega(m)}$ once per distinct value $m\le x$ of $(p-1)/\gcd(p-1,\operatorname{num}(B_{p-1}))$ on odd primes. With $U=\log\log x$, $Y=U/\log U$, $b_*=\exp(-C(0))$, its weighted estimate and (1) give
+\[
+ \log(A_z(x)/x)=(zb_*-1)U+
+               O_{\epsilon,I}(U/(\log U)^{1/2-\epsilon})
+\]
+uniformly on compact intervals $I\subset(0,\infty)$. The formula for exactly $j$ prime divisors there likewise allows $\beta(Y)$ to be replaced by $b_*$ for $j/U\in I$, with this error in the logarithm, since $\beta(Y)$ stays bounded away from zero. The integral certificate in the accompanying papers gives $1-b_*=0.40661294955032866562\ldots$.
+
+\section*{Comparison with sifted integers}
+Take $B=80\log L$, $T=2\log\log L$. Denote an unspecified fixed power of $1+\log L$ by $P(L)$, allowing the exponent to increase. With $Q(D)=\sum_{q>Y,\ q-1\mid D}1/q$ we have
+\[
+ -\log b(D)=A+Q(D)+O(1/L),\qquad
+ Q(D)=\sum_{\substack{Y<q\le Y^B\\q-1\mid D}}1/q+O(Le^{-B}).
+\]
+Indeed $h_\ell>Y$ costs at most $O(1/Y)$ per prime and the quadratic terms in the second product cost $O(1/Y)$ in total. For the tail take $\alpha=1/L$ and sum over $Y$-smooth integers, those with greatest prime factor $P^+(n)\le Y$, with $P^+(1)=1$. Then
+\[
+ \sum_{\substack{n>Y^B/2\\P^+(n)\le Y}}1/n
+ \le2e^{-B}\prod_{p\le Y}(1-p^{\alpha-1})^{-1}\ll Le^{-B},
+\]
+since $\sum_{p\le Y}(p^\alpha-1)/p\ll L^{-1}\sum_{p\le Y}(\log p)/p\ll1$.
+
+Let $W_w(n)=\prod_{p\le w}\mathbf1_{p\nmid n}(1-1/p)^{-1}$. Hughes gives, uniformly for multiplicative $|f|\le1$,
+\[
+ \sum_{q\le X}(\log q) f(q-1)=
+ \sum_{2\le n\le X}W_w(n)f(n-1)+O_\epsilon(X(\log X)^{-1/2+\epsilon})
+\]
+for $(\log X)^{B_0}\le w\le\exp(\sqrt{\log X})$ with absolute $B_0$. Take $w=(BL)^{|B_0|+3}$ throughout $Y\le X\le Y^B$. The indicator $f(n)=\mathbf1_{n\mid D}$ is multiplicative, and dependence on $Y$ is allowed. Partial summation against $1/(X\log X)$ costs
+$O_\epsilon(R)$ since $\int_L^\infty t^{-3/2+\epsilon}\,dt\ll_\epsilon R$. Setting $m=n-1$, shifting the weights and endpoints at cost $O((\log w)/Y)$, yields
+\[
+ Q(D)=\sum_{\substack{Y<m\le Y^B\\m\mid D}}\frac{W_w(m+1)}{m\log m}
+                  +O_\epsilon(R).                                    \tag{3}
+\]
+We may replace $m\mid D$ by smoothness and $h\nmid m$ for $h\in\mathcal H$. Any excess term is divisible by some prime power $p^a>Y$, $a\ge2$. Their contribution is
+$\ll B(\log w)\sum_{p^a>Y,\ a\ge2}p^{-a}\ll P(L)/\sqrt Y$, by summing the geometric tails separately for $p\le\sqrt Y$ and $p>\sqrt Y$.
+
+\section*{A uniform harmonic sum}
+For $0\le v\le B$ and a positive $Y$-smooth integer $H$ we claim
+\[
+ \frac1L\sum_{\substack{m\le Y^v\\P^+(m)\le Y}}
+       \frac{W_w(Hm+1)}m
+   =c_w(H)\int_0^v\rho(u)\,du+O(P(L)/L),\quad
+ c_w(H)=\prod_{\substack{p\mid H\\p\le w}}(1-1/p)^{-1}.                \tag{4}
+\]
+For any $d$ with all prime factors above $Y$, including $d=1$, and $1\le Z'\le Y^B$,
+\[
+             \sum_{n\le Z'}W_w(Hdn+1)/n=c_w(H)\log Z'+O(P(L)).
+\]
+Below $Z_0=\exp((\log L)^4)$ this is immediate from $W_w,c_w\ll\log w$. For a cutoff $Z'\ge Z_0$ first count without $1/n$. Each prime $p\le w$ not dividing $H$ excludes exactly one residue. Use adjacent Bonferroni truncations of orders $k=\lceil(\log L)^2\rceil$ and $k-1$. The rounding error before normalization is at most $(1+w)^k=\exp(O((\log L)^3))$. The model gap is at most $(\sum_{p\le w}1/p)^k/k!\ll L^{-10}$. After normalization we obtain $Z'c_w(H)+O(Z'L^{-8})$. Partial summation from $Z_0$ proves the assertion.
+
+Exclude all primes above $Y$ by inclusion-exclusion. The sum of $1/d$ over contributing squarefree products is at most $\prod_{Y<p\le Y^B}(1+1/p)\ll B$. The left side of (4) therefore equals
+\[
+ c_w(H)\int_0^v\sum_{\substack{d\le Y^u\\p\mid d\ \Rightarrow\ p>Y}}
+                   \frac{\mu(d)}d\,du+O(P(L)/L).
+\]
+Here $\mu$ is the M\"obius function. The inner sum is $\rho(u)+O(B/L)$. Indeed the measures $\sum_{Y<p\le Y^B}p^{-1}\delta_{\log p/L}$ and $dt/t$ on $[1,B]$ differ on initial intervals by $O(1/L)$ by Mertens' theorem. Each has mass at most $M_0=\log B+O(1/L)$. Replacing one factor at a time in a $j$-fold convolution costs $O(jM_0^{j-1}/L)$ cumulatively on any initial interval. Repeated primes cost at most $\binom j2 M_0^{j-2}\sum_{p>Y}p^{-2}$ for $j\ge2$. Divide by $j!$ and sum. For the continuous integrals $I_j(u)=\int_{t_i>1,\ \sum t_i\le u}\prod_i dt_i/t_i$, symmetry on the boundary gives $u I_j'(u)=j I_{j-1}(u-1)$ almost everywhere, with $I_0=\mathbf1_{[0,\infty)}$. Thus $\sum_j(-1)^j I_j/j!$ satisfies the Dickman equation and initial conditions. This proves (4).
+
+\section*{A continuous model}
+Assume first that $A\le T+1$. Define
+\[
+ K(t)=\int_1^\infty\rho(u-t)\frac{du}{u},\quad
+ a_J=\prod_{h\in J}a_h,\qquad t_J=\sum_{h\in J}t_h.
+\]
+The identity $v\rho(v)=\int_{v-1}^v\rho(y)\,dy$ for $v>0$ follows by differentiation. It rules out a first zero and yields $\rho(n)\le1/n!$ by monotonicity. Thus $K$ is bounded. The zero extension has variation two, so the translation inequality in $L^1$ makes $K$ Lipschitz with constant two. We obtain
+\[
+ Q(D)=\sum_{J\subseteq\mathcal H}(-1)^{|J|} a_J K(t_J)+O_\epsilon(R).     \tag{5}
+\]
+Indeed inclusion-exclusion in (3) requires multiples of $H=\prod_{h\in J}h$, since the bases are distinct. For such multiples $Hm$ apply (4) by partial summation with weight $1/(t_J+v)$ on $1<t_J+v\le B$, where $v=(\log m)/L$. This yields
+\[
+ \frac{c_w(H)}H\int_1^B\rho(u-t_J)\frac{du}u+O(P(L)/(HL)).
+\]
+The possible atom at $v=0$ is covered by the error of (4). Both main terms with cutoff $B$ vanish if $t_J>B$. Since $\sum_Ja_J\le e^A\le e(\log L)^2$, the summed error is $O(P(L)/L)$. Replacing $c_w(H)/H$ by $a_J$ costs at most $O(e^A\sum_{p>w}1/(p(p-1)))$, by telescoping the factors. To extend the integral to infinity use the factorial tail for $|J|\le B/2$ and the bound $\sum_{j>B/2}(T+1)^j/j!$ for the other terms. Both costs are $O(L^{-2})$.
+
+Put $Z=\exp(\sqrt L)$ and let $A_0$ be the part of $A$ from $h\le Z$. Moving those atoms to zero costs $O(e^A A/\sqrt L)$ by the Lipschitz bound. Summing over them gives $e^{-A_0}$. Higher powers above $Z$ have total weight $O(Z^{-1/2})$ by geometric summation. For the remaining primes define
+\[
+ \nu=\sum_{\substack{p\in\mathcal H\\p>Z}}a_p\delta_{t_p},
+ \qquad m=\|\nu\|=A-A_0+O(Z^{-1/2}).
+\]
+Allowing repeated primes in the ordered convolutions with weight $1/j!$ costs $O(e^A\sum_{p>Z}a_p^2)$ by a union bound on repeated pairs.
+
+In the coordinate $x=-\log t$, arrange intervals of lengths $1/(p-1)$ consecutively from zero for \emph{all} primes $Z<p\le Y$ in decreasing order. Mertens' estimate puts both endpoints within $O(1/\sqrt L)$ of $-\log t_p$. Keep just the intervals corresponding to the atoms of $\nu$ and transfer length back to the $t$ coordinate. This gives a measure $\lambda\le dt/t$ of mass $m$ on $(0,1]$ with support bounded away from zero. Each point moves by $O(1/\sqrt L)$ in $t$. In the integrals against $K$ the total error is $O(e^m m/\sqrt L)$ by summing $jm^j/j!$.
+
+With convolution on the nonnegative half-line put
+\[
+ r_\lambda=\rho*\sum_{j\ge0}(-1)^j\lambda^{*j}/j!,\qquad
+ I(\lambda)=\int_1^\infty r_\lambda(v)\frac{dv}v,
+ \qquad \lambda^{*0}=\delta_0 .
+\]
+Absolute convergence in total variation of the measure series and integrability of $\rho$ justify the exchanges. Equation (5) becomes
+\[
+                           Q(D)=e^{-A_0} I(\lambda)+O_\epsilon(R).       \tag{6}
+\]
+
+\section*{Optimization}
+Using $v(f*g)=(vf)*g+f*(vg)$ and the integral equation for $\rho$ gives
+\[
+ v r_\lambda(v)=\int_0^v r_\lambda(v-t)\chi(t)\,dt,\qquad
+ \chi(t)=\mathbf1_{(0,1]}(t)-t\,d\lambda/dt .
+\]
+Here $0\le\chi\le1$ and both functions are one near zero on the right. Rescale this initial interval to $[0,1]$, choosing endpoint values as needed. The continuous form of Hildebrand's bound in \href{https://arxiv.org/pdf/math/0308009\#page=14}{Granville and Soundararajan, Theorem 5} gives for $v\ge1$
+\[
+ r_\lambda(v)\ge\rho\left(\exp\int_0^v(1-\chi(t))\,dt/t\right)=\rho(e^m v).
+\]
+For $\lambda_*=\mathbf1_{[e^{-m},1]}dt/t$ the kernel is the indicator up to $e^{-m}$, so the solution is $\rho(e^m v)$ by scaling the Dickman equation. Hence $I(\lambda)\ge C(m)$. Also
+\[
+ \rho(e^s)-C(s)=\int_{e^s}^\infty[\rho(v-1)-\rho(v)]\,dv/v>0 .
+\]
+Integrating $e^{t-A_0}(\rho(e^{m+t})-C(m+t))$ over $0\le t\le A_0$ gives $e^{-A_0}C(m)-C(m+A_0)$. This is nonnegative, and comparable to $A_0$ on bounded cost ranges. Thus $-\log b(D)\ge A+C(A)-O_\epsilon(R)$. For $A\ge T$ the simple bound $-\log b(D)\ge A$ suffices because $C(T)=O(L^{-2})$. Monotonicity of $s+C(s)$ proves the lower bound in (1).
+
+\paragraph{Attaining all costs.}
+Start with $N$ and remove entire odd prime powers in decreasing order of the base. Each removal adds $w_p=-\log(1-1/(p-1))$. For $0<s\le T$ stop at the first $A\ge s$. The sum above $Z$ is $\tfrac12\log L+O(L^{-1/2})>T$ so the overshoot is $O(1/Z)$. Then $A_0=0$ and the retained intervals in the preceding construction fill the interval from zero in the $x$ coordinate. Thus $\lambda=\lambda_*$, and (6) proves the upper bound. For $s=0$ take $D=N$.
+
+At the stopping point for $T$ write $A'$ for the cost and $P$ for the largest remaining odd prime. Mertens' theorem gives $\log P=(1+o(1))L/(\log L)^2$. Here $P$ is at least half the last removed prime by Bertrand's postulate. We have $Q(D)=O_\epsilon(R)$, which persists under any further deletions. For $T<s\le A'$ keep this choice. For $s>A'$ we can reduce the exponent at two to one at cost $\log2$, or delete any remaining odd base at cost $w_p$. All choices together attain $A(2)$. Consider two and $p\le P^{1/4}$ first, adding any item that does not overshoot. A skipped item makes the remaining gap at most $\log2$, whereas the cost available from $P^{1/4}<p\le P$ totals $\log4+o(1)$. If nothing was skipped, that total still covers the gap by the restriction $s\le A(2)$. Add from this last block until the target is met, overshooting by at most $O(P^{-1/4})$. This proves (1).
+
+\section*{Stability and a divisibility consequence}
+For $m\le M$ define
+\[
+ \Delta=1-e^{-m}-\int t\,d\lambda(t)=\int t\,d(\lambda_*-\lambda)(t).
+\]
+The upper bound $d\lambda\le dt/t$ means $\lambda_*$ dominates on every right tail. Pairing equal quantiles gives $t_*\ge t$ with total displacement $\Delta$. We prove
+\[
+             c_M\Delta\le I(\lambda)-C(m)\le C_M\Delta .               \tag{7}
+\]
+Put $f=r_\lambda-r_{\lambda_*}$ and $\lambda_\theta=(1-\theta)\lambda+\theta\lambda_*$. Differentiating the absolutely convergent series gives
+\[
+ f=\int_0^1 r_{\lambda_\theta}*(\lambda_*-\lambda)\,d\theta.
+\]
+Since $\operatorname{Var}(r_{\lambda_\theta})\le2e^M$, the translation inequality applied to the pairing gives $\|f\|_1\le2e^M\Delta$. This proves the upper bound.
+
+For $z>0$ write $H_*(z)=\int_0^\infty e^{zv}\rho(e^m v)\,dv$. The factorial tail and compactly supported measures justify
+\[
+ \int_0^\infty e^{zv} f(v)\,dv=H_*(z)(e^J-1),\qquad
+ J=\int e^{zt}\,d(\lambda_*-\lambda)(t).
+\]
+The pairing gives $z\Delta\le J\le ze^z\Delta$ and $\Delta\le M$. Also $H_*(z)\ge e^{2z}\rho(3e^M)$ by integrating from two to three. Choose $z=z(M)$ so that the full integral exceeds or equals $(2e^{M+z}+2)\Delta$. The absolute contribution below one is at most $2e^{M+z}\Delta$. On $v\ge1$ the difference $f$ is nonnegative. The same moment identity at $z+1$, using $e^J-1\le Je^J$ and the bound below one, gives $\int_1^\infty e^{(z+1)v} f(v)\,dv\ll_M\Delta$. Hence for some fixed $R_M>1$ the contribution above $R_M$ to the moment at $z$ is at most $\Delta$. On $[1,R_M]$ we deduce $\int f(v)\,dv/v\ge\Delta/(R_M e^{zR_M})$, proving (7).
+
+For bounded $A$ the displacement estimate and the treatment of small powers give
+\[
+             \Delta_A=\Delta+e^{-m}(1-e^{-A_0})+O_M(L^{-1/2}).
+\]
+Combining (6), (7) and the term comparable to $A_0$ proves (2).
+
+For any exact maximizer, (1) first gives $A=O_\epsilon(\sqrt R)$ by the quadratic loss near zero. Moreover $E_D=-G(A)\le0$, so (2) implies $\Delta=O_\epsilon(R)$ and $A_0=O_\epsilon(R)$. Consequently for each fixed $0<\delta<1/2$ and all sufficiently large $Y$,
+\[
+             \operatorname{lcm}(1,\ldots,\lfloor L^{1/2-\delta}\rfloor)
+                    \mid D .
+\]
+Indeed a missing power below that cutoff would put a first missing power $h\le L^{1/2-\delta}$ into $A_0$, contributing at least $1/h$, impossible on taking $\epsilon<\delta$. The same proof works for relative log loss $O_\epsilon(R)$ with $\epsilon<\delta$.
+
+\paragraph{Scope.}
+The proof uses the uniform multiplicative comparison of \href{https://arxiv.org/abs/2612.15815}{Scott D. Hughes} as an external theorem. Its use and the stability estimate here are separate from the \href{https://github.com/scottdhughes/chowla-shifted-primes-lean/tree/3bf815d9b2b0d058bfa353e9a12ff611e55888d8}{author's Lean development}. The product-weighted rectangle consequence is derived in the accompanying note on the limiting constant. No estimate for arbitrary joint coefficients is required.
+\end{document}

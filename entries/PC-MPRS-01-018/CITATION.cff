@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+type: dataset
+message: "Cite this work by author, entry identifier, title and version. Cite the original sources separately."
+title: "PC-MPRS-01-018 · Candidate counts for three searches of Webster and Webster"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "The complete traversals N, P and W have the same logarithmic rate at fixed excess. The positive rate at zero excess comes from intermediate nodes. A single integer can be reported more than once by the stopping rule of W."
+url: "https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-018"

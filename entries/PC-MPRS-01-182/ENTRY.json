@@ -1,0 +1,42 @@
+{
+  "id": "PC-MPRS-01-182",
+  "title": "Mixed bases and algebraic arguments for three function families",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Mahler functions and special constants"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "Two matrices classify the Fredholm, product and Lambert values jointly at algebraic points. For six constants over arbitrary integer bases the rank is five times the binary orbit count plus the ternary orbit count.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "2610.23435",
+      "url": "https://arxiv.org/abs/2610.23435"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2611.12396",
+      "url": "https://arxiv.org/abs/2611.12396"
+    },
+    {
+      "name": "annals.math.princeton.edu",
+      "identifier": "p01",
+      "url": "https://annals.math.princeton.edu/2026/204-2/p01"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

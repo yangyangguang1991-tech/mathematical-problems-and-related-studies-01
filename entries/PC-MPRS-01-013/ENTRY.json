@@ -1,0 +1,57 @@
+{
+  "id": "PC-MPRS-01-013",
+  "title": "Maximal fibers of four arithmetic functions",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Carmichael numbers and pseudoprimes"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "We give upper bounds for maximal fibers of the Carmichael function, the least common multiple of prime predecessors, the totient and the sum of divisors. Two distinct correction terms reflect the difference between prescribing an exponent and requiring a prime to occur.",
+  "sources": [
+    {
+      "name": "math.dartmouth.edu",
+      "identifier": "paper32.pdf",
+      "url": "https://math.dartmouth.edu/~carlp/PDF/paper32.pdf#page=5"
+    },
+    {
+      "name": "math.dartmouth.edu",
+      "identifier": "paper25.pdf",
+      "url": "https://math.dartmouth.edu/~carlp/PDF/paper25.pdf#page=11"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2401.04073",
+      "url": "https://arxiv.org/pdf/2401.04073#page=1"
+    },
+    {
+      "name": "pollack-math.net",
+      "identifier": "smalllambda.pdf",
+      "url": "https://www.pollack-math.net/smalllambda.pdf"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "1208.5992v1",
+      "url": "https://arxiv.org/pdf/1208.5992v1#page=3"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2504.09056v2",
+      "url": "https://arxiv.org/pdf/2504.09056v2#page=20"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

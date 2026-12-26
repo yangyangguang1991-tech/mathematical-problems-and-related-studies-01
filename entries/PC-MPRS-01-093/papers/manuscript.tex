@@ -1,0 +1,138 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Counting Aassila's universal exponents},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-093}{PC-MPRS-01-093}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Counting Aassila's universal exponents\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} The number of universal odd exponents through \(X\) is asymptotic to \(\delta X\), with \(1/16500<\delta<0.04970466647179\). We prove a logarithmic error estimate by comparing finite local data for two consecutive integers with independent prime coordinates. We give both a computable modulus of approximation and an integer certificate for the upper bound.\par\medskip
+
+
+\section*{The counting question}
+An odd positive integer \(m\) is universal when the sum of every nonempty finite arithmetic progression of integers divides the sum of the \(m\)-th powers of its terms. At sum zero symmetry gives a zero power sum as well. Write \(U(X)\) for the count through \(X\), including 1. In
+\href{https://www.technoskypub.com/wp-content/uploads/2026/12/P6-acm-09053-V2.pdf#page=12}{Aassila, Section 8, Question 4}, the suggested scale is \(X/\log X\). His Corollary C and von Staudt--Clausen give, for \(t=m-1>0\) even,
+\[
+ m\text{ universal}
+ \iff D_t\mid2(t+1)
+ \iff q-1\mid t\ \Longrightarrow\ q\mid t+1
+                    \quad\text{for every odd prime }q.           \tag{1}
+\]
+Here \(D_t=\operatorname{den}(B_t)\) for the Bernoulli number \(B_t\). Equivalently
+\href{https://oeis.org/A006955/internal}{A006955} at \(t/2\) equals two.
+
+\textbf{Theorem.} With
+\(\beta=1-(1+\log\log2)/\log2=0.08607\ldots\), there is a computable real number \(\delta\) such that
+\[
+ U(X)=\delta X+O\!\left(\frac{X}{(\log X)^\beta
+                              (\log\log X)^{1/2-\beta}}\right),
+ \qquad \frac1{16500}<\delta<0.04970466647179.
+\]
+In particular no finite constant gives the proposed asymptotic on the smaller scale. Density here and throughout is relative to all positive integers.
+
+Let \(\delta_Y\) be the density of the even \(t\) satisfying (1) for \(3\le q\le Y\). This is the proportion in one period of length
+\(\operatorname{lcm}(2,\{q(q-1):3\le q\le Y\})\), over primes. The tests become stricter as \(Y\) increases. Failure at a larger prime requires a divisor \(q-1>Y-1\). By
+\href{https://users.renyi.hu/~p_erdos/1980-45.pdf}{Erd\H os and Wagstaff, Theorem 2}, this proves existence of \(\delta=\lim\delta_Y\). Moreover
+\href{https://math.dartmouth.edu/~carlp/erdoswagstaff16.pdf#page=2}{McNew, Pollack and Pomerance, Theorem 1.2}, give
+\[
+ 0\le\delta_Y-\delta\ll(\log Y)^{-\beta}(\log\log Y)^{-1/2}       \tag{2}
+\]
+for large \(Y\), and the same upper bound for the fraction of \(t\le X\) with such a divisor, uniformly in \(X\). Compare
+\href{https://arxiv.org/abs/1604.00281}{Ford's order estimate}. The accompanying paper on fixed Bernoulli denominators proves, in (5), the explicit bound
+\[
+     \delta_Y-\delta\le
+       \frac{38}{1-2^{-.055}}(\log(Y-1))^{-.055}
+          \qquad(\log\log(Y-1)\ge200).
+\]
+Thus finite enumeration gives a computable approximation at any prescribed accuracy. The threshold is very large.
+
+\section*{Lower bounds}
+The positivity follows already from Erd\H os and Wagstaff, Theorem 3. In the positive-density set \(D_t=6\), the index \(t\) is prime to 3 because \(6\mid t\) forces \(7\mid D_t\). The two unit classes modulo three split the mass equally. Indeed negation permutes the finite divisibility tests defining the truncated set, and the omitted tail tends to zero. The class \(t\equiv-1\bmod3\) supplies universal exponents. Similarly \(D_t=30\) forces \(4\mid t\) and \((t,15)=1\) since a factor of 3 or 5 would introduce 7 or 11. Multiplication by units of a common period including 15 permutes the eight unit classes transitively, giving
+\[
+ \delta\ge \tfrac12 d\{t:D_t=6\}+\tfrac18 d\{t:D_t=30\}.
+\]
+The explicit lower bound uses five disjoint layers \(v_2(t)=1,\ldots,5\). The proof with all constants is included in the accompanying paper,
+\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-084}{PC-MPRS-01-084}, in the section on explicit lower bounds. It gives
+\(\delta>1207356655667519/19814400000000000000>1/16500\), independently of earlier numerical tables.
+
+\section*{A comparison at a growing cutoff}
+Take \(X\) an integer, \(L=\log\log X\),
+\(K=\lceil100L\rceil,\ Y=X^{1/(1000L)}\), for sufficiently large \(X\). For each prime \(p\le Y\), let \(a_p=\lfloor\log Y/\log p\rfloor\). Record one local label, consisting of either
+\begin{itemize}
+\item \(\min(v_p(t),a_p)\) if \(p\mid t\),
+\item a separate symbol if \(p\mid t+1\), or
+\item the inactive label otherwise.
+\end{itemize}
+These labels decide the truncated test since every prime power in \(q-1\) is at most \(Y\). Compare uniform \(1\le t\le X\) with the product model in which residues modulo the \(p^{a_p}\) are independent and uniform. Under the product model the test has mean \(\delta_Y\) by the Chinese remainder theorem.
+
+We claim that the two expectations of \emph{any} indicator \(F\) of the labels differ by \(O((\log X)^{-2})\). Define \(F\) arbitrarily on impossible label lists if necessary. For an observed active set \(A\), use the exact expansion
+\[
+ F=\sum_{S\subseteq A}c_S,\qquad
+ c_S=\sum_{R\subseteq S}(-1)^{|S|-|R|}F(\text{only labels in }R\text{ retained}).
+\]
+Thus \(|c_S|\le2^{|S|}\) and it depends only on the labels in \(S\). Keep terms with \(|S|<K\). If \(N=|A|\ge K\), the error is at most
+\(1+\sum_{j<K}2^j\binom Nj\le(1+3^K)\binom NK\)
+by \(\binom Nj\le\binom NK\binom Kj\). Otherwise it is zero.
+In both models
+\[
+ \mathbb E\binom NK\le
+ \frac{(2\sum_{p\le Y}1/p)^K}{K!}+\frac{(2Y)^K}{X}.
+\]
+Indeed activation on any \(K\) primes specifies two classes at each prime, and the finite interval error for each joint residue is at most \(1/X\). Since \(2\sum_{p\le Y}1/p\le3L\) for large \(X\) and \(K!\ge(K/e)^K\), the expected truncation error is \(O((\log X)^{-2})\).
+
+For the retained terms, a specified active label is one residue condition or the difference of two, using possibly different powers of its prime. For \(j\) specified labels the expectation error is at most \(2^j/X\) by expansion and CRT. Across primes there are at most \(2Y\) possible active labels counted with their prime, since each positive valuation label corresponds to a distinct prime power and there is one further symbol per prime. Consequently the comparison of the retained expectations costs at most
+\(\sum_{j<K}(8Y)^j/X=X^{-9/10+o(1)}\).
+This proves the claim. Using (2) for both tails gives the stated theorem, since \(\log Y=(\log X)/(1000L)\) and \(\log\log Y\sim L\). Translation from \(t\) to \(m\), the isolated exponent one and rounding \(X\) cost \(O(1)\).
+
+\section*{A finite certificate}
+For \(Y=3,5,11,17,23,37\), the successive selected values of \(\delta_Y\) are
+\[
+ \tfrac16,\quad \tfrac1{10},\quad \tfrac{14}{165},\quad \tfrac{227}{2805},
+ \quad \tfrac{9551}{129030},\quad \tfrac{270973}{3741870}.
+\]
+For a more effective upper bound select a different finite subset of the tests. Put
+\[
+ M=2^6 5^2 7^2 11^2\cdot13\cdot17\cdot19\cdot23\cdot29\cdot31\cdot37\cdot41,
+ \qquad Q=\{q>2:q\text{ prime},\ q-1\mid M\}.
+\]
+For \(g=(t,M)\) even the initial mass is \(\varphi(M/g)/M\). For each \(q\in Q\) with \(q-1\mid g\), impose \(t\equiv-1\bmod q\). The multiplier is zero if \(q\mid g\), \(1/(q-1)\) if \(q\mid M,\ q\nmid g\), and \(1/q\) otherwise. This follows from the independent local distributions conditional on \(g\). The program verifies the 4841 base primes using small division and the complete factorization of \(q-1\) for Lucas tests. For each prime divisor of \(q-1\), a successful witness forces the full power of that prime in the order modulo every prime factor of \(q\). Thus every such factor is at least \(q\).
+
+Add disjoint groups with prime center \(r\nmid M\) and prime targets \(q=ar+1\), where \(a\mid M\). Targets are all distinct and outside \(Q\), the factors of \(M\) and the centers. Conditional on \(g\), the active targets are precisely those with \(a\mid g\) when \(r\mid t\). Let \(P\) be the product over those \(a\mid g\) in a group. The group factor is
+\(((r-1)P+1)/(rP)\), except that it equals one if \(r\in Q\) and \(r-1\mid g\), since the base tests then force \(r\nmid t\). Remaining groups use independent coordinates.
+
+First take unused pairs \(r,2r+1\) through \(r=3000000\), then add targets in increasing center order through \(r=200000\) using \(a=4,8,10,14,16,20,22,26,28\), skipping occupied targets and keeping a center available for its own group. This gives 26779 centers and 31235 targets. Finally take 14582 more disjoint pairs with \(3000000<r\le6000000\), excluding potential prior targets and any intersection with \(Q\). Each contributes \((2r-1)/(2r+1)\).
+
+The program rounds outwards on the grid \(2^{-112}\), including after summation of the individual class contributions. The upper endpoint gives
+\[
+       \delta\le\frac{258081383575967902354906547447319}{2^{112}}
+                 <0.04970466647179.
+\]
+The corresponding lower endpoint encloses only this finite sieve. Direct application of (1) gives \(U(10^j)=9,65,578,5360,50659\) for \(j=2,\ldots,6\). These counts illustrate why the limiting upper bound cannot be inferred from that range alone.
+\end{document}

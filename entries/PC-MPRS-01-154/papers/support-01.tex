@@ -1,0 +1,170 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={The largest balanced coalescence probability for odd multipliers at least five},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-154}{PC-MPRS-01-154}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright The largest balanced coalescence probability for odd multipliers at least five\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} Among the maps that halve even inputs and send odd inputs to $(qx+1)/2$, the largest probability of balanced coalescence at a nonzero integral offset occurs at $q=7$ and offset $\pm1$, for odd $q\ge5$. The proof uses a return probability to one state of the pair process. An analytic estimate applies outside a finite computation. Independent local inequalities certify every improved bound in the finite part. The argument concerns uniform sampling modulo powers of two.
+
+\section*{1. The problem and the separation}
+
+Let $q\ge5$ be odd. Iterate
+\[
+ f_q(x)=\begin{cases}x/2&x\text{ even},\\(qx+1)/2&x\text{ odd}\end{cases}
+\]
+from $X$ and $X+c$, with $c$ a nonzero integer. At the first balanced time the current values agree and both paths have used the odd branch equally often. Let $P_{q,N}(c)$ be the fraction of residues $X\bmod 2^N$ for which this has happened by time $N$. The fractions increase with $N$, and we write $L_{q,c}$ for their limit. The dependence on a residue alone follows from the affine slopes in Section 2. Equivalently sample $X$ with uniform independent binary digits. Translation and exchange of the two paths show $L_{q,c}=L_{q,-c}$.
+
+\textbf{Theorem.} The following bounds hold simultaneously.
+\[
+ \begin{aligned}
+ &\frac{27811}{262144}\ \le\ L_{7,1}\
+       \le\frac{1006744}{8242493}<\frac18,\\[2pt]
+ &L_{q,c}<\frac{19}{200}
+                 \qquad\text{if }(q,|c|)\ne(7,1).
+ \end{aligned}                                                    \tag{1}
+\]
+In particular the maximum is isolated since $27811/262144>1/10$.
+
+\textbf{Previous work.} \href{https://zenodo.org/records/25061681/files/said-duran-2026-qxr-balanced-merging.pdf\#page=8}{Omar Javier Said Duran} gives the parity-word and pair-state formulations and asks about the limiting probability. See also the \href{https://mathematics.distributed.systems/problems/open-dynamical-systems-general-offsets.html}{general-offset project of Arthur Coll\'e} for qualitative non-coalescence and dependence on the offset. The \href{https://rstation.ai/r/collatz/posts/206}{rStation post by \texttt{cassian\_mahler}}, Sections 2 and 3, uses a shifted pair coordinate and the unique state immediately before coalescence. It reports $L_{5,1}<L_{7,1}$, narrower numerical bounds for some individual pairs and a common bound for odd $q\ge9$ at offset one. We use the same shifted threshold, with conventions made explicit below, and give a separate proof of the estimates needed here. The comparison in (1) ranges over both unbounded parameters. It requires no numerical bound from those sources.
+
+\section*{2. A return to the state immediately before coalescence}
+
+Write $x,y$ for the current path values, $K_x,K_y$ for the odd counts. After $n$ steps adding $2^n t$ to $X$ changes these values by $q^{K_x}t,q^{K_y}t$ without changing the previous branches. This follows by substitution at each step. In particular each next parity is conditionally fair, and either one determines the next digit of the starting value.
+
+Order the paths so $h=K_y-K_x\ge0$. Put $D=y-q^h x$ and take $D\ge0$ on ties. This is an integer determined by the prefix, even when sampling infinite digit strings, since the free slopes cancel. The state starts at $(0,|c|)$. Balanced coalescence is absorption at $(0,0)$. Conditional on $(h,D)$, one may take $x=0,1$ with equal probabilities and $y=q^hx+D$. These representatives give the correct parity pairs. Changing $x$ by an even integer does not change the updated state. Apply $f_q$ to both, update the counts, then restore the order. This is a time-homogeneous Markov chain.
+
+If the old counts agree, reaching absorption requires equal branches, which are injective separately. Thus one cannot enter absorption from a different equal-count state. From positive $h$ the only possibility is $h=1$, with $x$ odd and $y$ even, and $y=qx+1$. Consequently the unique predecessor is
+\[
+             A=(1,1).
+\]
+From $A$ one transition absorbs and the other leads to $B=(2,(q+1)/2)$, each with probability one half. Let $p(s)$ denote the probability of ever visiting $A$ from state $s$, counting time zero. By conditioning on the first visit and then on the first return,
+\[
+ L_{q,c}=\frac{p(0,|c|)}{2-p(B)}.                                \tag{2}
+\]
+In particular an upper bound for either probability in this quotient gives an upper bound on the result when the other is held fixed. The denominator is at least one.
+
+\section*{3. A bound valid on the infinite state space}
+
+Let $a=1/(q-2)$. Allow the two labels in either order temporarily and put $\lambda=q^{K_y-K_x}$, $D=y-\lambda x$. Put
+\[
+          W=\max\{(D+a)/\lambda,\ \lambda a-D\}.
+\]
+The two terms interchange when labels are reversed. In the sorted convention this reads
+\[
+              W(h,D)=\max\{(D+a)/q^h,\ q^h a-D\}.
+\]
+It is always at least $a$. This follows by comparing $D$ with $(\lambda-1)a$. Choose the order realizing the first term before the next step. If $i,j$ are the respective parities, then
+\[
+ \lambda'=q^{j-i}\lambda,\qquad
+ 2D'=q^jD+j-\lambda'i,\qquad
+ 2W'\ \ge\ \frac{2(D'+a)}{\lambda'}
+           \ \ge\ q^i W-i .                                   \tag{3}
+\]
+The last step uses $j+2a\ge q^j a$ for $j=0,1$. Only $i$ needs to be fair. At the predecessor $W(A)=2a$ and after absorption $W=a$.
+
+Define
+\[
+ V_q(w)=\min\left(1,\left(\frac{2R+1}{2w+1}\right)^\gamma\right),
+ \qquad (R,\gamma)=
+   \begin{cases}(1,1/3)&q=5,\\ (2/5,1/2)&q\ge7.\end{cases}
+\]
+Then $V_q(W)$ is a supermartingale, equal to one at $A$ and at absorption. Indeed for $w>R$ twice the conditional expected ratio is at most
+\[
+ \left(\frac{2w+1}{w+1}\right)^\gamma+
+ \left(\frac{2w+1}{qw}\right)^\gamma
+ =2^\gamma(1+u)^{-\gamma}+(2/q)^\gamma(1-u)^{-\gamma},
+ \qquad u=(2w+1)^{-1}.
+\]
+The right side is convex in $u$. At $w=R$ and $w=\infty$, respectively, the two sums for $q=5$ are bounded above by $(1145+844)/1000$ and $(1260+737)/1000$. For $q\ge7$ use $q=7$ in the denominator, obtaining $(1134+802)/1000$ and $(1415+535)/1000$. Cubing or squaring the individual bounds verifies every comparison. All sums are below two. For $w\le R$ the current value is already one. Stopping at the first visit to $A$ or a finite horizon and passing to the limit gives
+\[
+                        p(h,D)\le V_q(W(h,D)).                \tag{4}
+\]
+
+\section*{4. A single scalar calculation for every odd $q\ge19$}
+
+Start with $z_0=1$ and use the same selected fair bits $i$ as in (3), with
+\[
+                  z'=\max(0,19^i z-i)/2.
+\]
+Since $W(0,|c|)\ge1$, induction gives $z_n\le W_n$ at all times, continuing after absorption. The selected bits are independent fair bits by conditional fairness at every history. The monotonicity of $V_q$ and the conditional probability bound for eventual absorption give
+\[
+    L_{q,c}\le\mathbb E V_{19}(z_{18})
+          \le\frac{197437457899}{2199023255552}<\frac{19}{200}.
+\]
+The first inequality also follows by conditioning on the state at time 18, since $V_q$ equals one at absorption and bounds the probability of absorption at every other state by (4). For the second inequality enumerate the $2^{18}$ words, rounding the weight of each leaf upwards to a multiple of $2^{-23}$. The exact ceiling rule is given below.
+
+\section*{5. A finite certificate for the other multipliers}
+
+Set $S=2^{23}$. At any state define $J(h,D)=\lceil S V_q(W(h,D))\rceil$. For $W=n/d$ with $d>0$, the ceiling is the least nonnegative integer $k\le S$ satisfying the relevant inequality below, or $S$ if none exists.
+\[
+ \begin{array}{c|c}
+ q=5& k^3(2n+d)\ge3dS^3\\
+ q\ge7& k^2(10n+5d)\ge9dS^2
+ \end{array}
+\]
+
+\textbf{Local criterion.} Assign integers $U(s)\in[0,S]$ on a finite list of states and use $U=J$ elsewhere. Require $U(A)=S$. At each listed state other than $A$ require either $U(s)\ge J(s)$ or
+\[
+                   2U(s)\ge U(s_0)+U(s_1),                     \tag{5}
+\]
+where $s_i$ are the two successors in Section 2. Then $p(s)\le U(s)/S$ everywhere. Indeed the bound holds for visiting $A$ within zero steps. At the next horizon use (4) where the analytic bound is retained, and (5) with the induction hypothesis elsewhere. This proves the claim for every finite horizon and hence for eventual visits. No claim about recurrence or uniqueness of solutions of an infinite linear system is needed.
+
+\textbf{Construction.} Use the parameters
+\[
+ \begin{array}{c|rrrr}
+ q&H&L&b&C\\\hline
+ 5&12000&10&3&250\\
+ 7&11000&7&3&32\\
+ 9,11,13,15,17&1600&5&5&32
+ \end{array}
+\]
+Start with $B$ and $(0,c)$ in increasing order $1\le c\le C$. Traverse the list in insertion order, retaining previously unseen successors in parity order zero then one. Treat $A$ as terminal. Retain a state only if $h\le L$ and $W b^{h[D>0]}\le H$, using the indicator of positive $D$. The list is finite since $q^h a-H\le D\le q^h H-a$. Initialize $U=J$. Perform 64 reverse passes over the list. At each state other than $A$, replace $U$ by the smaller of its current value and $\lceil(U(s_0)+U(s_1))/2\rceil$. Each update uses the most recent values.
+
+The program \texttt{rechecks/maximum.py} then verifies the local criterion separately, recovering successors by applying the defining integer map to representatives, without consulting the graph edges used for the passes. For offsets above $C$, monotonicity gives $p(0,c)\le V_q(C+1)$ by (4). Let $M$ be the larger of the rounded tail bound $\lceil S V_q(C+1)\rceil$ and all $U(0,c)$ for $1\le c\le C$, excluding $c=1$ when $q=7$. The following upper bounds are $M/(2S-U(B))$, using (2).
+\[
+\begin{array}{r|r|r|r}
+ q&\text{Listed states}&U(B)&\text{Upper bound outside }(7,1)\\\hline
+ 5&175017&694475&1521275/16082741\\
+ 7&192480&292230&687478/8242493\\
+ 9&4449&685386&687478/8045915\\
+ 11&5348&411420&343739/4091449\\
+ 13&6040&526604&343739/4062653\\
+ 15&3732&220214&62498/752591\\
+ 17&6838&392442&687478/8192387
+\end{array}
+\]
+Each fraction is strictly less than $19/200$. For $(7,1)$ the same computation gives $U(0,1)=2013488$, yielding the upper bound in (1). Finally, iterating the two integer paths directly for $0\le X<2^{18}$ and checking equal values and equal counts by time 18 gives $27811$ successes for $(7,1)$. This proves the lower bound and completes the comparison.
+
+\section*{Reproduction}
+
+From the entry directory run \texttt{python -B rechecks/maximum.py} with assertions enabled. Only the Python standard library is required. The local verifier checks 393904 states. The separate enumeration of starting integers uses neither the graph nor its bounds. The output is included as \texttt{rechecks/maximum.txt}. This result compares balanced coalescence probabilities. It does not decide convergence of individual integer trajectories.
+\end{document}

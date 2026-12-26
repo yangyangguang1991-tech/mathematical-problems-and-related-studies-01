@@ -1,0 +1,121 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={A secondary term for Hirzebruch numbers},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-224}{PC-MPRS-01-224}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright A secondary term for Hirzebruch numbers\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We evaluate the first correction to Stirling's formula for the logarithm of the Hirzebruch number. It is $-\zeta(1/2)\sqrt n$. We bound the remainder using a reciprocal exponential sum and the classical prime number theorem.\par\medskip
+
+\section*{Statement and comparison}
+For the numbers \href{https://oeis.org/A091137}{A091137}, also studied by
+\href{https://arxiv.org/abs/2310.07383}{Buchstaber and Veselov} in connection with Todd polynomials, we obtain
+\[
+ \log H_n=n\log n-n-\zeta(1/2)\sqrt n+O(\sqrt n\exp(-c\sqrt{\log n}))
+\]
+for some $c>0$. Indeed (H) below implies this by Stirling's formula, decreasing $c$ if needed.
+
+The coefficient in \href{https://cs.uwaterloo.ca/journals/JIS/VOL26/Farhi/farhi32.pdf\#page=12}{Bedhouche and Farhi, J. Integer Seq. 26 (2023), Article 23.1.5, Theorem 12}, where $\sigma_n=H_n$, is $2$. The positive constant in our formula is strictly smaller. The version matters here, since the \href{https://arxiv.org/abs/2207.07957v1}{earlier preprint} has different statements. A distinct issue concerns the product on \href{https://cs.uwaterloo.ca/journals/JIS/VOL26/Farhi/farhi32.pdf\#page=15}{p.~15}. At $n=4$, $H_4=2^4 3^2 5=720$ and $H_4/4!=30$, whereas the correction product over primes exceeding $\sqrt5$ gives $3\cdot5=15$. The omitted factor is $2$. This finite discrepancy alone would leave the asymptotic question open.
+
+For comparison, \href{https://arxiv.org/abs/1706.09804}{Bordell\`es et al., Corollary 1.6 and Theorem 1.7} give respectively a count asymptotic to $2\sqrt n/\log n$ and a logarithmic weight asymptotic to $\sqrt n$ for the primes $p>\sqrt n$ with $s_p(n)\ge p$. Multiplying that count by $\log n$ would give an incorrect leading coefficient for the weight. The shift in a reciprocal exponential sum has a precedent in \href{https://arxiv.org/pdf/1705.06128\#page=4}{Bordell\`es, Lemma 8}. We use a single range about $\sqrt n$ to recover the contribution of both sides of the cutoff.
+\section*{The size of the Hirzebruch number}
+For a positive integer $n$ put
+\[
+ H_n=\prod_{p\le n+1}p^{\lfloor n/(p-1)\rfloor},\quad
+ D_n=\log H_n-\log(n!),\quad K=-\zeta(1/2).
+\]
+Products and sums indexed by $p$ run over primes. We prove that for some $c>0$
+\[
+ D_n=K\sqrt n+O(\sqrt n\exp(-c\sqrt{\log n})). \tag{H}
+\]
+The elementary part of the argument already gives $0\le D_n\ll\sqrt n\log(2n)$. Indeed by Legendre's formula, with $s_p$ the digit sum in base $p$,
+\[
+ e_p=v_p(H_n/n!)=\left\lfloor\frac{s_p(n)}{p-1}\right\rfloor,\qquad
+ 0\le e_p\log p\le\log n+\log p.
+\]
+This bounds the total up to $p\le X=\sqrt n$. For $p>X$ the exponent counts the positive integers $m$ with $m(p-1)\le n<mp$. Each such $m$ determines $p=\lfloor n/m\rfloor+1$, and $m\le n/(X-1)$. The bound follows.
+
+\paragraph{Reducing the range.}
+Take $Y=n^{1/1000}$. We first prove
+\[
+ D_n=\sum_p \{n/p^2\}\log p+O(n^{499/1000}\log n). \tag{R}
+\]
+For $p\le X/Y$ and $p>XY$ the preceding two bounds give $O((X/Y)\log n)$ in total. The tails of the displayed prime sum are $O(X/Y)$ by $\vartheta(t)=\sum_{p\le t}\log p\ll t$ and partial summation. In the remaining range $p^3>n$. With $\psi(v)=\{v\}-1/2$, including at integers, we have
+\[
+ e_p=\frac{n}{p(p-1)}-\lfloor n/p^2\rfloor
+             +\psi(n/p)-\psi(n/(p-1)).
+\]
+Replacing $n/(p(p-1))$ by $n/p^2$ costs $O(n\sum_{p>X/Y}p^{-3}\log p)=O(Y^2)$ in total.
+
+\paragraph{The two discontinuous terms.}
+Write $e(v)=\exp(2\pi i v)$. We use \href{https://arxiv.org/pdf/1706.09804\#page=16}{Bordell\`es, Luca, Moree and Shparlinski, Lemma 4.5}, a consequence of \href{https://dms.umontreal.ca/~andrew/PDF/ramare.pdf\#page=5}{Granville and Ramar\'e, Theorem 9}. For $M\le x^{3/5}/5$ and $M<U\le2M$ it gives
+\[
+ \left|\sum_{M<m\le U}\Lambda(m)e(x/m)\right|
+ \ll (x^2M^{19})^{1/24}\log^{11/4}(16M),
+\]
+where $\Lambda(p^a)=\log p$ for $a\ge1$ and $\Lambda$ is zero otherwise. The classical prime number theorem with its zero-free region is the other analytic input.
+
+Let $L=\lceil Y^2\rceil$, $1\le h\le L^2$, $x=hn$. Partition $(X/Y,XY]$ into dyadic intervals, truncating the last one. Every lower endpoint $M$ satisfies the hypothesis for large $n$. Removing proper prime powers costs $O(\sqrt M\log^2(2M))$ per interval by summing over exponents. Thus on each interval and all its initial segments
+\[
+ \left|\sum_{M<p\le U}(\log p)e(hn/p)\right|
+   \ll n^{23/48}Y^{27/24}\log^3 n .
+\]
+For the phase $hn/(p-1)$, multiply by $e(hn/(p(p-1)))$. Its total variation is $O(hn/M^2)=O(Y^6)$, so partial summation increases the bound by at most a factor $O(Y^6)$.
+
+For completeness, the average of $\psi(v+t)$ for $0\le t\le1/L$ minus $1/(2L)$ bounds $\psi(v)$ from below. The average of $\psi(v-t)$ plus $1/(2L)$ bounds it from above. The pointwise inequalities follow by monotonicity of the floor function, including at a jump. Each average has zero mean, and its nonzero Fourier coefficients are $O(\min(|h|^{-1},L/h^2))$ by integration. Both series converge absolutely with uniform tail $O(1/L)$ beyond $L^2$. Apply the inequalities with weights $\log p$. Each of the two weighted sums of $\psi$ is bounded in absolute value by
+\[
+ O\left(XY/L+n^{23/48}Y^{27/24+6}\log^5 n\right)=O(X/Y).
+\]
+Here one logarithm counts the intervals and one bounds the harmonic sum. This proves (R).
+
+\paragraph{The continuous integral.}
+Set $g(u)=\{u^{-2}\}$ for $u>0$. The classical estimate $\vartheta(v)=v+O(v\exp(-c_0\sqrt{\log v}))$ gives, for $Z=\exp(\eta\sqrt{\log n})$ with a sufficiently small fixed $\eta>0$,
+\[
+ \sup_{X/Z\le v\le XZ}|\vartheta(v)-v|
+     \ll XZ\exp(-c_1\sqrt{\log n})
+\]
+with $c_1>0$ independent of sufficiently small $\eta$. On $[1/Z,Z]$ the function $g$ has variation $O(Z^2)$, counting both the smooth changes and the jumps. Integrating against the difference of the prime measure and Lebesgue measure therefore gives
+\[
+ \sum_p(\log p)g(p/X)=X\int_0^\infty g(u)\,du+O(X/Z).
+\]
+Indeed split at the jumps, using the left or right limits of the summatory function according to endpoint inclusion. The same supremum bound holds for left limits. The middle error is $O(XZ^3\exp(-c_1\sqrt{\log n}))$ and we take $4\eta<c_1$. Both tails follow from $g(u)\le\min(1,u^{-2})$ and the Chebyshev bound.
+
+For each integer $q\ge1$, integrate the floor as a sum of $q$ indicators. This gives
+\[
+ \int_{1/\sqrt q}^\infty g(u)\,du
+   =\sqrt q-\sum_{j=1}^q(j^{-1/2}-q^{-1/2})
+   \longrightarrow -\zeta(1/2).
+\]
+The limit uses the usual continued zeta formula from Euler summation. This proves (H). In particular $0<K<2$, since the integral on $(0,1)$ is strictly between zero and one and the remaining integral is one.
+
+\paragraph{Independent mean calculation and application.}
+The companion paper derives the mean of $\log(H_n/n!)$ by exact floor sums without exponential sums. The pointwise bound above also implies that mean by summation. \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-088}{Entry 088} applies the same estimate to the maximum power of an integer dividing its factorial and includes this argument for standalone use. The program \texttt{verify\_hirzebruch\_pointwise.py} checks finite identities. The supplementary calculation \texttt{capacity.py} tests both decompositions and the witness at four.
+\end{document}

@@ -1,0 +1,236 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\LR}{K_{\rm LR}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Ph}{\mathbb P}
+\newcommand{\od}{\mathop{\rm ord}}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={A sharp lower bound for missing coordinate sums on modular hyperbolas},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-191}{PC-MPRS-01-191}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright A sharp lower bound for missing coordinate sums on modular hyperbolas\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We estimate how many attainable traces have only one ordinary sum. The main term in the lower bound has best possible coefficient. A weighted count gives an explicit cutoff uniform in the prescribed unit product. For product one we give a complete list of exceptions among squarefull moduli.
+\par\medskip
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ph}{\varphi(c)}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\head}[1]{\par\medskip\textbf{#1}\par}
+For an integer $c\ge2$ and a unit $a$ modulo $c$, take the standard positive representatives of the coordinates and define\[
+ S_a(c)=\{x+y:1\le x,y<c,\ xy\equiv a\pmod c\},\qquad
+ T_a(c)=S_a(c)\bmod c,\qquad B=|T_a(c)|.
+\]
+Each residue in $T_a(c)$ has at most two representatives in the ordinary sum set $S_a(c)$, since $2\le x+y\le2c-2$. Thus $D_a(c)=2B-|S_a(c)|$ counts residues with exactly one representative. For example, $S_1(9)=\{2,7,11,16\}$. Both $2$ and $7$ modulo $9$ occur twice, so $D_1(9)=0$.
+
+\head{Theorem 1. A uniform bound for all units}
+For every $\epsilon>0$ there is an effective constant $C_\epsilon$, depending only on $\epsilon$, such that for $c\ge2$ and $(a,c)=1$,\[
+ \boxed{\displaystyle D_a(c)\ \ge\ \frac{2B^2}{\ph}-C_\epsilon c^{1/2+\epsilon}.} \tag{1}
+\]
+Here $\varphi$ is Euler's totient function. The coefficient $2$ is best possible. For an odd prime $p$ and a quadratic nonresidue $a$ modulo $p$ we have $B=D_a(p)=(p-1)/2=2B^2/\varphi(p)$. The same coefficient is asymptotically best possible for $a=1$ as $p$ tends to infinity through odd primes.
+
+In particular, given $\epsilon>0$, for all sufficiently large $c$ we have $D_a(c)\ge c^{1-\epsilon}$ simultaneously for all units $a$. Hence only finitely many moduli admit equality $|S_a(c)|=2B$ for any unit. A uniform positive lower bound for $D_a(c)/c$ is impossible. For $a=1$ and $c$ a product of increasingly many distinct odd primes, $D_1(c)/c\le B/c=\prod_{p\mid c}(p+1)/(2p)\longrightarrow0$.
+
+\head{Theorem 2. Equality in two families of moduli}
+Take $a=1$. Among squarefull moduli, exactly $34$ attain $|S_1(c)|=2B$. The largest is $112896$. If only the prime divisors $p\ge5$ are required to occur to exponent at least two, the list has $41$ members. Of these, only $900,28800,112896$ have a prime divisor $p\ge5$. Sections 7 and 8 describe the reduction to a finite search and the resulting lists.
+
+\textbf{An earlier formula.} The count modulo $64$ in Section 9 distinguishes two versions of a recurrence in Hittmeir's preprint. The formula of Bower et al. already covers the revised cases.
+
+Eichhorn, Khan, Stein and Yankov gave the upper bound $2B$ for $a=1$. Shparlinski's Question 24 asks for estimates of the sizes of ordinary sum and difference sets. Theorem 1 bounds the deficit from $2B$ for every unit $a$. Section 6 proves the explicit necessary condition $c<2^{587}$ for equality. The companion \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-190}{study of equality} classifies all moduli with at most four distinct prime factors for product one. A complete list of equality cases for unrestricted moduli remains to be determined.\par
+\href{https://math.colgate.edu/~integers/j3proc/j3proc.pdf\#page=7}{Eichhorn et al. Equation (3)}  \href{https://arxiv.org/pdf/1103.2879\#page=29}{Shparlinski, Question 24}
+
+\section{Local Fourier coefficients}
+Let $g_{p^e}(s)$ indicate whether $X^2-sX+a$ has a root modulo $p^e$. Any such root is a unit. Write $\widehat g(k)=p^{-e}\sum_s g(s)\ee^{-2\pi iks/p^e}$. For a frequency of additive order $p^m>1$ we claim\[
+                      |\widehat g_{p^e}(k)|\le8p^{-m/2}.                  \tag{2}
+\]
+For odd $p$ and $m=1$, compare the average of $g$ on each residue class modulo $p$ with $\tfrac12\#\{x\in\F_p^\times:x+a/x=s\}$. Off $s^2=4a$ the two are equal, since simple roots lift. On the at most two exceptional classes the discrepancy is at most $1/2$. At a nonzero frequency the comparison function gives half a normalized Kloosterman sum, of absolute value at most $1/\sqrt p$. The resulting bound is $p^{-1/2}+p^{-1}$.
+
+For odd $p$ and $m\ge2$, if $p^{m-1}\nmid s^2-4a$, the square criterion depends only on $s\bmod p^{m-1}$. Indeed the valuation is at most $m-2$, and only its parity and the square class of the unit part modulo $p$ matter. This contribution cancels at every frequency of order $p^m$. At most two classes modulo $p^{m-1}$ remain, since $4a$ is a unit and the roots of $s^2=4a$ are simple. Their total density is at most $2p^{1-m}\le2p^{-m/2}$.
+
+For $p=2$, only even $s=2u$ are feasible. Completing the square gives the criterion that $u^2-a$ be a square modulo $2^e$. If $m\ge6$, increasing $s$ by $2^{m-1}$ changes $u^2-a$ by a multiple of $2^{m-1}$. When $v_2(u^2-a)\le m-4$, the valuation and the odd unit part modulo $8$ are unchanged. This contribution cancels. The remaining even $s$ satisfy $2^{m-3}\mid u^2-a$. There are at most four square roots of the unit $a$ modulo $2^{m-3}$, so the remaining density is at most $16/2^m$. For $m\le5$ the trivial bound $1$ suffices.
+
+\section{The full set of traces}
+By the Chinese remainder theorem, the indicator $g$ of $T_a(c)$ factors into the local indicators and has mean $B/c$. For $1\le k<c$, (2) gives\[
+ |\widehat g(k)|\le 8^{\omega(c)}\sqrt{(k,c)/c}.
+\]
+Write $\tau$ for the divisor function and $\omega$ for the number of distinct prime divisors. At a nonzero frequency $k$ the interval sum is bounded by $c/(2|k|_c)$, where $|k|_c=\min_{j\in\Z}|k-jc|$. Summing with $\sqrt{(k,c)}\le\sum_{d\mid(k,c)}\sqrt d$ gives, for any interval $I$ of $H\le c$ consecutive integers,\[
+ \#\{s\in I:s\bmod c\in T_a(c)\}
+ = HB/c+O\!\left(8^{\omega(c)}\sqrt c\,\tau(c)(1+\log c)\right).        \tag{3}
+\]
+The standard bounds $\tau(c)=c^{o(1)}$ and $8^{\omega(c)}=c^{o(1)}$ are effective.\par
+\href{https://arxiv.org/abs/1212.2930}{Bower et al. local feasibility criteria and reduced coordinates}  \href{https://sites.math.rutgers.edu/~chanillo/kloosterman-sums-notes.pdf\#page=1}{The complete Kloosterman sum estimate}
+
+\section{Ordered points in a triangle}
+For $1\le H\le c$ let $P(H)$ count ordered pairs with $x,y\ge1$, $x+y\le H$ and $xy\equiv a\bmod c$. Put $e_c(z)=\exp(2\pi iz/c)$. The unnormalized Fourier transform of the triangle is\[
+ G(r,s)=\sum_{x=1}^{H-1}e_c(rx)\sum_{y=1}^{H-x}e_c(sy).
+\]
+The zero frequency gives $H(H-1)/2$. If $s\ne0\bmod c$, summing the inner geometric series leaves geometric sums in $r$ and $r-s$. With $w(k)=1/(1+|k|_c)$ this gives\[
+ |G(r,s)|/c^2\ll w(s)\{w(r)+w(r-s)\}.
+\]
+For $s=0$, $r\ne0$, partial summation in $\sum_{x=1}^{H-1}(H-x)e_c(rx)$ gives $|G(r,0)|/c^2\ll w(r)$.
+
+Fourier inversion pairs $G(r,s)$ with the complete Kloosterman sum $\sum_{u\bmod c,\,(u,c)=1}e_c(-ru-sa/u)$. The classical bound for its absolute value is $\tau(c)\sqrt{c(r,s,c)}$, uniformly in the unit $a$. For nonzero frequency pairs, use $\sqrt{(r,s,c)}\le\sum_{d\mid(r,s,c)}\sqrt d$. For $d\mid c$, the sum of $w(s)$ over nonzero multiples of $d$ modulo $c$ is $O((1+\log c)/d)$. Allowing zero adds one. When $d\mid s$, replacing $r$ by $r-s$ preserves divisibility by $d$. Summing the terms on and off the axes gives\[
+ P(H)=\frac{\ph H(H-1)}{2c^2}
+       +O\!\left(\sqrt c\,\tau(c)^2(1+\log c)^2\right).                 \tag{4}
+\]
+Only slope $-1$ is needed here, with arbitrary unit $a$ and possibly composite $c$.\par
+\href{https://arxiv.org/pdf/1103.2879\#page=14}{Shparlinski, rectangular counts}
+
+\section{Residues missing their lower representative}
+Put $J=\#\{x\bmod c:x^2\equiv a\pmod c\}\le4\cdot2^{\omega(c)}$. Swapping the coordinates bounds the number of distinct sums in $[1,H]$ by $(P(H)+J)/2$. Take $H<c$. If a feasible residue $s$ in this interval lacks the sum $s$, it has only the sum $s+c$. Complementing both coordinates gives the residue $c-s$ with only its lower sum. The two sets of residues are disjoint. The zero residue, if feasible, gives only $c$. Thus twice the number of residues missing their lower sum is a lower bound for $D_a(c)$. Equations (3) and (4) yield\[
+ D_a(c)\ge 2HB/c-\ph H^2/(2c^2)-O(c^{1/2+o(1)}).                    \tag{5}
+\]
+
+\section{Optimization and the size of the local images}
+The quadratic in (5) is maximal at $H_*=2cB/\ph$, where it equals $2B^2/\ph$. Take $H=\min(c-1,\lfloor H_*\rfloor)$. Since there are $(\ph+J)/2$ unordered pairs, $B\le(\ph+J)/2$. Thus $|H-H_*|\le2+cJ/\ph=c^{o(1)}$. The loss $\ph(H-H_*)^2/(2c^2)$ fits the stated error, proving (1). At odd primes the trace determines an unordered pair, giving $|S_a(p)|=B=(p+(\frac ap))/2$. This proves sharpness.
+
+Put $b_{p,e}=|T_a(p^e)|/p^e$. We use
+\[
+ b_{p,e}\ge\beta_{p,e}:=
+ \begin{cases}
+ 1/48&p=2,\\
+ 1/12&p=3,\\
+ (p-1)/(2p)&p\ge5,\ e=1,\\
+ (p-3)/(2p)&p\ge5,\ e>1.
+ \end{cases}
+\]
+For $p\ge5$ the prime formula and simple lifting of all traces away from the at most two double roots give these bounds. For $p=3$ a nonsquare gives $b_{3,e}=1/3$. In the square case scale to $a=1$. For $e\ge3$ each of the two singular traces modulo three contributes at least $\varphi(3^{e-2})/2$ values, using discriminants of valuation two with square unit part. The map $s\mapsto s^2-4$ has nonzero derivative at either trace and hence covers its residue class bijectively at every level. Thus $b_{3,e}\ge2/27$ from this valuation alone. To reach $1/12$, count also zero and all higher even valuations. This gives
+\[
+ |T_1(3^e)|=2+\sum_{j=1}^{\lfloor(e-1)/2\rfloor}2\cdot3^{e-2j-1}
+ \ \ge\ 3^e/12
+\]
+by summing the geometric progression, including $e=1,2$. For $p=2$ use Bower et al., Theorem 3.3, for $e\ge5$ and nonemptiness otherwise. Consequently $B/c=\prod b_{p,e}\ge c^{-o(1)}$ effectively, and (1) gives the asserted uniform exponent.
+
+For a second proof of the exponent bound take $0<\alpha<1/2$ and $X=\lfloor c^{1-\alpha}\rfloor$. Equation (3) gives at least $Xc^{-o(1)}$ feasible classes in $[1,X]$. Using the least positive representative of $a$, each ordinary sum there comes from $xy=a+jc$ for $0\le j\le X^2/(4c)$. Each right side has at most $c^{o(1)}$ ordered factorizations. Hence the number of lower sums is at most $(1+X^2/c)c^{o(1)}$, smaller by a fixed power. Letting $\alpha$ decrease gives the result.
+
+\section{An explicit cutoff uniform in the product}
+We prove that $D_a(c)=0$ implies $c<2^{587}$. The purpose of a second weighting is to avoid logarithmic factors in this explicit estimate. Write $b=B/c$, $\rho=\ph/c$ and
+\[
+ K=\tau(c)\prod_{p\mid c}(1-p^{-1/2})^{-1}.
+\]
+Assume $c\ge4$. For $1\le H\le c/4$ put $u=H/c$ and take the triangular function
+$F_H(t)=(1-|t|_c/H)_+$. Its normalized Fourier coefficients are
+$|\sum_{0\le j<H}e_c(kj)|^2/(cH)$, with sum one. For $d\mid c$ the sum over nonzero multiples of $d$ equals $r(m-r)/(dHm)\le1/d$ where $m=c/d$ and $r=H\bmod m$. Indeed writing $H=jm+r$, the sum including zero is $(mj^2+2jr+r)/(dH)$ by orthogonality, and the constant term is $u$.
+
+\textbf{Weighted traces.} For a local frequency of order $p^k$, let $A_{p,k}$ be the largest absolute normalized coefficient of the local indicator at this order. For global order $l>1$ the Fourier mass of the translated triangular weight is at most $l/c$, by the preceding estimate with $d=c/l$. Thus the Chinese remainder factorization gives
+\[
+ \left|\sum_{t\bmod c}g(t)F_H(t-H)-Bu\right|
+ \le\prod_{p^e\parallel c}\left(b_{p,e}+\sum_{k=1}^e p^k A_{p,k}\right)
+ \le6\tau(c)\sqrt c .
+\]
+For odd primes Section 1 bounds the local parenthesis by $2+\sqrt p+2p(e-1)$. This is at most $(e+1)p^{e/2}$ for $p\ge5$ and at most twice that for three. Check $e=1,2$ directly. From $e=2$ onwards the increase on the right dominates $2p$. At two use $1+\sum_{k=1}^e\min(2^k,16)$ by Section 1 and the trivial bound through order $16$. For $k=5$ the restriction to even traces gives $A_{2,5}\le1/2$. The resulting bound is at most $3(e+1)2^{e/2}$ by inspection through $e=5$ and then by growth.
+
+\textbf{Weighted pairs.} Fourier expansion and the complete Kloosterman bound give
+\[
+ Z=\sum_{x\bmod c,\,(x,c)=1} F_{2H}(x)F_{2H}(a/x)
+ \le4\ph u^2+3K\sqrt c .
+\]
+In fact outside the double zero frequency, pairs of frequencies divisible by $d$ have total absolute weight at most $2/d+1/d^2$. Bound the square root of the common gcd by $\sum_{d\mid(k,l,c)}\sqrt d$ and sum over $d$.
+
+Assume $D_a(c)=0$. Every feasible $1\le t<2H$ then has a lower pair $x+y=t$. For such a pair
+$F_H(t-H)\le 2(1-t/(2H))\le2 F_{2H}(x)F_{2H}(y)$.
+Unless $x=y$ the two orders both occur in $Z$. The possible deficit at a diagonal pair is at most $1/2$ since the trace weight is at most one. Hence
+\[
+ Bu\le Z+J/2+6\tau(c)\sqrt c.
+\]
+Take $H=\max(1,\lfloor cb/(8\rho)\rfloor)$, allowed since $B\le\ph$. The loss at the maximum of $Bu-4\ph u^2$ is at most $4\ph/c^2$. Since $J\le4\tau(c)$ this gives
+\[
+ \frac{cb^2}{16\rho}\le15K\sqrt c,\qquad
+ c^{1/7}\le240\prod_{p^e\parallel c}
+ \frac{(e+1)(1+p^{-1/2})}{\beta_{p,e}^2 p^{5e/14}}.                  \tag{6}
+\]
+For fixed $p$, consecutive factors decrease from $e=5$ on, since $7/6<2^{5/14}$. At $p>500$ all factors are below one. Indeed use $\beta^{-1}\le1000/497$, $1+p^{-1/2}<23/22$ and the first exponent with this common majorant, which decreases thereafter. The script \texttt{cutoff.py} raises (6) to power $14$ and takes the larger of one and the maximum factor to that power for each prime through $500$. It rounds $p^{-1/2}$ up to $10^5/\lfloor\sqrt{10^{10}p}\rfloor$. The rational upper bound has integer part of bit length $1173$, in particular $c^2<2^{1174}$ as asserted.
+\section{Squarefull moduli away from two and three}
+Take $a=1$ and write $c=2^i3^j n$, $m=2^i3^j$, $R=\prod_{p\mid n}p$. Assume that every $p\mid n$ satisfies $p\ge5$ and $p^2\mid n$. Then $c\ge mR^2$. Suppose $D_1(c)=0$. If $s\ge3$ is a feasible trace, there exists $1\le x\le s/2$ with $c\mid x(s-x)-1$. Indeed, the lower sum for $s\bmod c$ occurs. Increase one coordinate by the appropriate multiple of $c$ and reorder the pair. Since $x(s-x)>1$, we have\[
+                        c\le\lfloor s^2/4\rfloor-1.                     \tag{7}
+\]
+Take $L=2^{\min(i,7)}3^{\min(j,3)}$, and let $u$ be the smallest representative of $686\bmod L$ that is not less than $3$. Every $s=u+Lh$ is feasible modulo $2^i,3^j$ since $686\equiv46\bmod128,\ 686\equiv11\bmod27$. The former makes $((s/2)^2-1)/16\equiv1\bmod8$, the latter makes $(s^2-4)/9\equiv1\bmod3$. If the exponent is smaller, simply take the corresponding reduction. We also have $L/\sqrt m\le\sqrt{3456}<60$.
+
+For each $p\mid R$, let $f_p(t)$ be the number of non-degenerate roots of $z+z^{-1}=t$, i.e. excluding $z=\pm1$. Its unnormalized zero-frequency coefficient is $p-3$, and the remaining absolute coefficients divided by $p-3$ are at most\[
+ \gamma_p=\min\{1,(2\sqrt p+2)/(p-3)\},\qquad w_p=\gamma_p+1/p.
+\]
+This follows from the Kloosterman bound and nonnegativity. Let $H=\lfloor\sqrt m R/L\rfloor-1$. When $R\ge4096$ we have $H\ge1$. Put $h=h_1+h_2$, where $0\le h_1,h_2<H$. By $u\le L+2$ we have $3\le u+Lh\le2\sqrt c$, so (7) rules out all these traces.
+
+Average $\prod_{p\mid R}f_p(u+Lh)$ over $(h_1,h_2)$ and group the frequencies modulo $R$ by their additive order $b\mid R$. Relative to the zero-frequency contribution, the coefficients of order $b$ are bounded by $\prod_{p\mid b}\gamma_p$. Since $(L,b)=1$, multiplication by $L$ permutes the primitive frequencies. Bound the sum of the squared geometric averages by including every nonzero frequency modulo $b$. Then\[
+ \sum_{t=1}^{b-1}\left|H^{-1}\sum_{v=0}^{H-1}e_b(tv)\right|^2
+     = r(b-r)/H^2\le b/H,\qquad r=H\bmod b.
+\]
+This identity follows by orthogonality modulo $b$. Therefore, the overall error is no more than $(R/H)\prod_{p\mid R}w_p$. If this value is less than $1$, then a simple trace lifts to all the required moduli, a contradiction. Since $H/R>1/64$, the necessary condition $\prod w_p\ge1/64$ is obtained. If $R<4096$, the same condition follows from $w_p>p^{-1/2}$.
+
+
+\section{Lists of equality cases}
+The squarefull moduli are
+\begin{align*}
+ &4,8,9,16,27,32,36,64,72,108,128,144,216,256,288,324,432,512,\\
+ &576,864,900,1152,1296,1728,2304,2592,3456,4608,5184,6912,\\
+ &9216,13824,28800,112896.
+\end{align*}
+Allowing the exponent of $2$ or $3$ to equal one adds precisely $12,18,24,48,54,192,384$. The three cases involving a larger prime are $900=2^2 3^2 5^2$, $28800=2^7 3^2 5^2$ and $112896=2^8 3^2 7^2$.
+
+\textbf{Exhaustiveness.} Only $5,7,11$ can have $w_p>1$, and their product of weights is less than $3/2$. For $p\ge65536$ we have $w_p<2.5/\sqrt p$, so any such prime violates the necessary product bound of Section 7. For $5\le p<65536$ the enumeration uses rational upper bounds for the weights. A branch can be discarded when no later factor increases the product and the upper bound has fallen below the threshold. The program replaces $\sqrt p$ in the decreasing function $(2x+2)/(x^2-3)+1/x^2$ by its lower approximation in steps of $1/1000$, takes the smaller of this and $1+1/p$, and rounds up to a multiple of $1/65536$. It checks monotonicity of these upper bounds.
+
+For each retained support, a feasible integer trace $s\ge3$ yields an upper bound on $c$ by (7). Existence follows by taking $s=2+K^2$, where $K$ is eight times the product of the required odd primes. Then $s^2-4=K^2(K^2+4)$, and $K^2+4$ is a square in each required local field. The computation uses smaller witnesses. It enumerates the remaining exponents within (7) and checks ordinary sums and their reductions. In \texttt{squarefull.py} the envelope retains $1314507$ supports of primes at least five, including the empty one. Feasible traces at both two and three and all the listed primes exclude $1313962$ of these before the exponent search. The program uses a bit mask of candidate traces up to $140000$, supplemented as needed by a search along $686+3456j$. For each of the remaining $545$ supports it tries all four choices of whether to include two and three. It finds the first trace feasible at unlimited precision at the included primes, enumerates admissible exponents within the resulting size bound and tests divisibility by $x(s-x)-1$ for some $1\le x\le s/2$. Further feasible traces can exclude a candidate by the same test. The final count evaluates $330$ moduli directly, giving the two lists.
+
+\section{Counts of residues modulo powers of two}
+Remark 7.5 in the revised preprint by Hittmeir, page 21, concerns odd $N,k$. Write\[
+ L_{N,m,k}=\{kx+y\bmod m:xy\equiv N\bmod m\},\qquad n_e=|L_{N,2^e,k}|.
+\]
+When $(k,m)=1$, the map $(x,y)\mapsto(kx,y)$ takes the congruence with product $N$ bijectively to the one with product $kN$. The weighted expression becomes an unweighted sum modulo $m$. Thus for odd $N,k$ we have the set identity
+\[
+                         L_{N,2^e,k}=T_{kN}(2^e).                        \tag{8}
+\]
+Put $b=kN\bmod8$. Bower, Evans, Luo and Miller, \emph{Integers} 13 (2013), A31, Theorem 3.3, equation (3.1), give for $e\ge5$\[
+ n_e=
+ \begin{cases}
+ (2^{e-4}+(-1)^{e-1})/3+3,& b=1,\\
+ 2^{e-3},& b=3,7,\\
+ 2^{e-4},& b=5.
+ \end{cases}
+\]
+Direct enumeration gives $n_1=n_2=1$, $n_4=2$ and $n_3=2$ for $b\equiv1\bmod4$, with $n_3=1$ otherwise. At $e=5$ the table gives $n_5=2$ for $b=5$ and $n_5=4$ otherwise.
+
+Finally, $k^2\equiv1\bmod8$, so $b=1,5$ corresponds to $N\equiv k,5k\bmod8$, and $b=3,7$ corresponds to $N\equiv3k\bmod4$. The two pure power branches in the closed form are both $n_{e+1}=2n_e$. In the branch of $b=1$, direct subtraction yields\[
+ 2n_e-n_{e+1}=3+(-1)^{e-1}=2\cdot2^{\,e\bmod2}.
+\]
+This recovers the revised recurrence, including $e=5$. Version 1 has $2^{(e+1)\bmod2}$ in the corresponding exponent term. For $N=k=1$ and $e=5$ it predicts $n_6=6$, whereas $n_5=n_6=4$. Version 2 corrects the index. The 2013 formula already covers all cases. Earlier special cases for $b=1$ and $b=7$ follow from Eichhorn et al., Theorems 8 and 7 respectively, by scaling by a square root of $kN$ or $-kN$ and in the latter case reversing one sign.\par
+\href{https://arxiv.org/pdf/2205.10074v1\#page=21}{Hittmeir, v1}\quad
+\href{https://arxiv.org/pdf/2205.10074v2\#page=21}{Hittmeir, v2}  \href{https://math.colgate.edu/~integers/n31/n31.pdf\#page=6}{Bower et al. Journal, Page 6}  \href{https://arxiv.org/pdf/1212.2930v1\#page=5}{Preprint Theorem 3.3}
+
+For $N=k=1$, the sets modulo $32$ and $64$ are $\{2,14,18,30\}$ and $\{2,18,46,62\}$, respectively. The comparison here concerns the two preprint versions. No assertion is made here about the wording of the \href{https://doi.org/10.1016/j.jnt.2023.02.010}{journal version}.
+
+\head{Difference set in Question 24}
+Put $\Delta^{\pm}_a=\{x-y:xy\equiv a\bmod c,\ 1\le x,y<c\}$. Replacing $y$ by $c-y$ gives $S_{-a}(c)=c+\Delta^{\pm}_a$, so (1) applies to directed differences. By symmetry, the number of distinct absolute differences is $(|\Delta_a^\pm|+\mathbf1_{\exists x:\,x^2\equiv a\bmod c})/2$.
+\end{document}

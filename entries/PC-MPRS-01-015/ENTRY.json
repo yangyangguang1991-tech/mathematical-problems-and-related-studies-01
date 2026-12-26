@@ -1,0 +1,62 @@
+{
+  "id": "PC-MPRS-01-015",
+  "title": "A logarithmic bound for the least Carmichael number with a given length",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Carmichael numbers and pseudoprimes"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For cyclic and Carmichael numbers with R prime factors in a prescribed reduced class, the logarithmic excess of each minimum over the product of the first R progression primes lies between explicit orders. The modulus may grow as a fixed power of log R.",
+  "sources": [
+    {
+      "name": "OEIS",
+      "identifier": "A006931",
+      "url": "https://oeis.org/A006931"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A135717",
+      "url": "https://oeis.org/A135717"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2611.21013v1",
+      "url": "https://arxiv.org/pdf/2611.21013v1#page=8"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2611.21013v1",
+      "url": "https://arxiv.org/pdf/2611.21013v1#page=20"
+    },
+    {
+      "name": "math.colgate.edu",
+      "identifier": "aap15.pdf",
+      "url": "https://math.colgate.edu/~integers/aap15/aap15.pdf#page=1"
+    },
+    {
+      "name": "github.com",
+      "identifier": "Challenge.lean",
+      "url": "https://github.com/JENW1N/erdos1057-lean/blob/fd7bc2cac0e0518406be9eb6f07b29cb5239b0e3/standalone/Challenge.lean#L354470"
+    },
+    {
+      "name": "github.com",
+      "identifier": "ExpandedFrontier.lean",
+      "url": "https://github.com/JENW1N/erdos1057-lean/blob/fd7bc2cac0e0518406be9eb6f07b29cb5239b0e3/modular/src/ExpandedFrontier.lean#L97895"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

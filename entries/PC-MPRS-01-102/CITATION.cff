@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+type: dataset
+message: "Cite this work by author, entry identifier, title and version. Cite the original sources separately."
+title: "PC-MPRS-01-102 · Arithmetic boundaries for four and five terms"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "The sharp real multiplicity bound for at most four terms with algebraic data and distinct real parts is the term count minus one. A four-term sum with algebraic coefficients and general complex exponents has exactly seven simple real zeros."
+url: "https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-102"

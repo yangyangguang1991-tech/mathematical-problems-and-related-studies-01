@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+type: dataset
+message: "Cite this work by author, entry identifier, title and version. Cite the original sources separately."
+title: "PC-MPRS-01-192 · Joint density of fractional parts of magnetic integrals"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "On every fixed progression the proposed joint law for polynomial multiples of Hurwitz numbers and magnetic Laurent coefficients is purely atomic. Integer polynomial relations determine its support, including the case of the unweighted Hurwitz numbers."
+url: "https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-192"

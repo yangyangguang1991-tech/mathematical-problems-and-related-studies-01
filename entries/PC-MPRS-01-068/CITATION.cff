@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+type: dataset
+message: "Cite this work by author, entry identifier, title and version. Cite the original sources separately."
+title: "PC-MPRS-01-068 · Irrationality exponents for last nonzero digits"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "For extraction radix r at least three and integer evaluation base B at least two the exponent is max(2,r/2). For r at least five the normalized lower limit is r - 1. The single decimal digit of the sum of three powers has exponent five with normalized lower limit 90."
+url: "https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-068"

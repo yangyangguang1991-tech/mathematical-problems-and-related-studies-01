@@ -1,0 +1,37 @@
+{
+  "id": "PC-MPRS-01-150",
+  "title": "A rational factor in the tail of the central remainder",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Integer dynamics and coalescence"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For odd modulus 2a+1 and multiplier a+1, centered remainders give an exact rational limit for the expected range of branch counts. A denominator bound and a second-order recurrence hold from the explicit threshold k+h+1.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "2611.39424v1",
+      "url": "https://arxiv.org/pdf/2611.39424v1#page=113"
+    },
+    {
+      "name": "DOI",
+      "identifier": "10.5281/zenodo.25026969",
+      "url": "https://doi.org/10.5281/zenodo.25026969"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

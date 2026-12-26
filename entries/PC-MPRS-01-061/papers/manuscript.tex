@@ -1,0 +1,111 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={An optimal counting error for A116081},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-061}{PC-MPRS-01-061}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright An optimal counting error for A116081\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For each last nonzero digit of $n^n$ we compute the exact counting error from the decimal digits of the endpoint. We determine all simultaneous limits on the logarithmic scale, both for prefixes and for intervals with arbitrary starting point. The same table gives a joint normal limit of rank two.\par\medskip
+
+\section*{Frequencies and sharp constants}
+Let $a(n)$ be the last nonzero decimal digit of $n^n$ and let $C_s(N)$ count $1\le n\le N$ with $a(n)=s$. Write $f_s$ for the limiting frequency and $E_s(N)=C_s(N)-f_sN$. We prove
+\[
+ c_s=\limsup_{N\to\infty}\frac{E_s(N)}{\log_{10}N}
+     =-\liminf_{N\to\infty}\frac{E_s(N)}{\log_{10}N}
+\]
+with the following values. Every zero constant corresponds to a bounded error.
+\begin{center}
+\begin{tabular}{c|rrrrrrrrrr}
+\toprule $s$&0&1&2&3&4&5&6&7&8&9\\
+\midrule $900f_s$&0&112&0&90&90&100&310&90&0&108\\
+$c_s$&0&$2/3$&0&0&0&$4/9$&$4/9$&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Charles R. Greathouse IV derived the frequencies by separating the integers according to divisibility by 10 and 100. The comment on \href{https://oeis.org/A116081}{OEIS A116081} gives $307/900$ for digit 6, which makes the frequencies sum to $299/300$. In the \href{https://oeis.org/history?seq=A116081\&start=10}{discussion following revision 57}, Greathouse corrected the percentage for 6 to $34\frac49\%$, equivalent to $310/900$, and suggested that the error grows logarithmically. For the decimal formed from this sequence see Dresden's work on \href{https://arxiv.org/abs/1904.10274}{irrationality} and \href{https://dresden.academic.wlu.edu/files/2017/08/lnzd2.pdf}{transcendence}.
+
+\section*{Digit formula}
+Write $n=10^ju$ with $10\nmid u$. Then $n^n=10^{jn}u^n$ and $10\nmid u^n$, so removing the trailing zeros leaves $u^n$. For $j=0$ read the power modulo 10 from $n\bmod20$. For $j=1$ the exponent is 2 modulo 4 if $u$ is odd and 0 otherwise. For $j\ge2$ it is always 0 modulo 4. The cycles of powers modulo 10 give exactly
+\[
+\begin{array}{cl}
+ a(n)=3 & n\equiv7,13\pmod{20},\\
+ a(n)=4 & n\equiv2,18\pmod{20},\\
+ a(n)=7 & n\equiv3,17\pmod{20},\\
+ a(n)=9 & n\equiv9\pmod{10}\ \text{or}\ n\equiv30,70\pmod{100}.
+\end{array}
+\]
+These four errors are periodic, and digits 0, 2 and 8 never occur.
+
+For $D\subseteq\{1,\ldots,9\}$ let $A_D(N)$ count integers from 1 to $N$ whose own last nonzero digit belongs to $D$. Put $A_D(0)=0$. Counting multiples of ten separately yields
+\[
+ A_D(10q+r)=|D|q+|D\cap[1,r]|+A_D(q),\qquad 0\le r\le9.
+\]
+Subtract the linear part and iterate. For decimal digits $r_i$ of $N$, with repetitions,
+\[
+ A_D(N)-\frac{|D|}9N=\sum_i w_D(r_i),\qquad w_D(r)=|D\cap[1,r]|-|D|r/9.
+\]
+Put $D_1=\{1,3,7,9\}$, $D_5=\{5\}$ and $D_6=\{2,4,6,8\}$. The residue classification and preservation of the three digit classes under powers give
+\[
+ C_5=A_{D_5},\quad C_6=A_{D_6}-C_4,\quad C_1=A_{D_1}-C_3-C_7-C_9 .
+\]
+In particular $f_6=4/9-1/10$ and $f_1=4/9-1/10-1/10-3/25$. The digit sums are $O(\log(N+1))$, which proves the existence of the frequencies. The next table records nine times each digit weight.
+\begin{center}
+\begin{tabular}{c|rrrrrrrrrr}
+\toprule $r$&0&1&2&3&4&5&6&7&8&9\\
+\midrule $9w_{D_1}(r)$&0&5&1&6&2&$-2$&$-6$&$-1$&$-5$&0\\
+$9w_{D_5}(r)$&0&$-1$&$-2$&$-3$&$-4$&4&3&2&1&0\\
+$9w_{D_6}(r)$&0&$-4$&1&$-3$&2&$-2$&3&$-1$&4&0\\
+\bottomrule\end{tabular}
+\end{center}
+For $N=10^m$ with $m\ge2$, all periods divide $N$. Thus $(E_1,E_5,E_6)=(5,-1,-4)/9$ and the other errors vanish. For example $C_6(10^6)=344444$.
+
+\section*{Joint limits for prefixes and moving intervals}
+Write $E=(E_1,E_5,E_6)$ and let $P$ be the convex hull of the ten column vectors in the weight table divided by 9. Then the accumulation set of $E(N)/\log_{10}N$ is exactly $P$. Indeed $E(N)$ is a sum of the corresponding column vectors after division by 9, plus a bounded periodic vector. An $m$-digit number has $\log_{10}N=m+O(1)$. Conversely choose digit multiplicities whose proportions approach any desired convex coefficients and prepend a 1. This realizes every point of $P$. In particular repeated digits 3 and 6 give the two extremes for digit 1, digits 5 and 4 for digit 5, and digits 8 and 1 for digit 6.
+
+For $M\ge0$ and $H\ge1$ put $\Delta_s(M,H)=E_s(M+H)-E_s(M)$ and use the same three coordinates for $\Delta$. The set of limits of $\Delta(M,H)/\log_{10}H$ over all sequences with $H\to\infty$ and arbitrary starting points $M$ is $P-P=2P$. The equality follows from the opposite columns at $r$ and $9-r$. Split the endpoints before the last $h=\lceil\log_{10}(H+1)\rceil$ digits, padding with zeros. The two upper parts are identical or consecutive. In adding one, a suffix of nines becomes zeros, which carry the same weight. Only one other digit can change, including a possible leading digit. This bounds the upper contribution independently of $M$. The lower parts contribute a vector in $h(P-P)$.
+
+Conversely use arbitrary strings of $m$ digits approximating the two desired convex combinations, prefixing the lower endpoint by 1 and the upper endpoint by 3. Then $10^m\le H\le3\cdot10^m$, so the difference realizes the prescribed normalized vector. In particular for every digit
+\[
+ \sup_{M\ge0}|\Delta_s(M,H)|\le 2c_s\log_{10}H+O(1),\qquad
+ \limsup_{H\to\infty}\frac{\sup_M|\Delta_s(M,H)|}{\log_{10}H}=2c_s .
+\]
+The upper bound also proves uniformity of the frequencies over starting points.
+
+\section*{Random endpoint}
+Choose $N$ uniformly from $0,\ldots,10^m-1$. The padded digits are independent and uniform. Each weight row has mean zero. The multivariate central limit theorem gives
+\[
+ \frac{E(N)}{\sqrt m}\ \Longrightarrow\
+ \mathcal N\left(0,\frac1{810}
+ \begin{pmatrix}132&-66&-66\\-66&60&6\\-66&6&60\end{pmatrix}\right).
+\]
+This covariance is the Gram matrix of the three integer rows divided by 810. They sum to zero and the last two are independent, so its rank is two. The bounded periodic vector vanishes after normalization. The accompanying computations check the residue classification, prefix formulas and covariance by finite arithmetic.
+\end{document}

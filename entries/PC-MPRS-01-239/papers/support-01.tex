@@ -1,0 +1,229 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Fixed and slowly growing layers in the range of Svinin's function},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-239}{PC-MPRS-01-239}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Fixed and slowly growing layers in the range of Svinin's function\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We prove a relative asymptotic at any fixed number of distinct prime factors and a uniform logarithmic estimate when their number tends to infinity arbitrarily slowly. The constants in the fixed-layer formula have an exact root asymptotic governed by Golomb's greedy primes.\par\medskip
+
+\section*{Statements}
+Use the notation of the accompanying range paper. Thus
+\[
+ F(n)=\prod_{\substack{q\mid n\\q-1\mid n}}q^{v_q(n)},\qquad
+ M(m)=\operatorname{lcm}(m,\{q-1:q\mid m\}),\qquad
+ \mathcal A=\{m>1:F(M(m))=m\}.
+\]
+Here $A^{[j]}(x)$ counts $m\le x$ in $\mathcal A$ with $\omega(m)=j$, $U=\log\log x$, and $p,q,r,\ell$ in prime sums denote primes. We use only classical estimates for primes.
+
+\paragraph{Theorem 2.}
+For $x\ge1$ we have $A^{[0]}(x)=0$ and $A^{[1]}(x)=\lfloor\log_2 x\rfloor$, since the prime powers in $\mathcal A$ are precisely positive powers of two. For each fixed integer $k\ge1$,
+\[
+ A^{[k+1]}(x)\sim\kappa_k\frac{x}{\log x}\frac{U^{k-1}}{(k-1)!},
+ \qquad 0<\kappa_k\le1.                                               \tag{1}
+\]
+For each $a\ge1$ take independent variables $V_{i,p}$ for $1\le i\le k$ and all primes with $\Pr(V_{i,p}\ge e)=1/\varphi(p^e)$ for $e\ge1$. Let $D_\infty$ have coordinate $\max(v_p(2^a),V_{1,p},\ldots,V_{k,p})$ at $p$. Test divisibility coordinatewise. Define
+\[
+ c_{a,k}=\Pr\{\max_i V_{i,2}\le a,\quad q(q-1)\nmid D_\infty
+                      \text{ for all odd primes }q\},\quad
+ \kappa_k=\sum_{a\ge1}2^{-a}c_{a,k}.
+\]
+
+\paragraph{Theorem 3.}
+Fix $C>0$. Uniformly for all sufficiently large integers $j$ with $j\le CU$, put
+$Y=j/(\log j)^4$, $H=j\log\log j/\log j$, $L=L_Y=\operatorname{lcm}(1,\ldots,\lfloor Y\rfloor)$. For $2\mid D\mid L$, put $d_D=\omega(F(D))$ and use $b(D)$ of (4) in the range paper. Then
+\[
+ A^{[j]}(x)=\frac{x}{\log x}\exp(O_C(H))
+       \max_{2\mid D\mid L}\frac{(b(D)U)^{j-d_D-1}}{(j-d_D-1)!}.         \tag{2}
+\]
+The dependence of the exponent on $D$ matters when $U$ is large compared with $j$.
+
+\paragraph{Theorem 4.}
+The constants in (1) satisfy
+\[
+                    \lim_{k\to\infty}(\log\log k)\kappa_k^{1/k}=1.      \tag{3}
+\]
+This limit concerns the roots. It gives no relative asymptotic for $\kappa_k$ itself.
+
+\section*{Fixed layers}
+Fix $a=v_2(m)\ge1$ and let $y=x/2^a$. The number of integers up to $y\ge3$ with $k$ distinct prime factors is $O_k(y(1+\log\log y)^{k-1}/\log y)$. For squarefree integers write the largest prime as $R$ and the others as an ordered tuple $r_1,\ldots,r_{k-1}$. Then $Z=y/\prod r_i\ge y^{1/k}$ for a feasible tuple, so the number of choices for $R$ is $O_k(Z/\log y)$. Sum reciprocally over the others. For nonsquarefree integers sum over exact factors $p^e$, $e\ge2$. Those above $\sqrt y$ contribute $O(y^{3/4}\log y)$ by dyadic counting of powers. For the others and $k\ge2$ apply induction to the quotient, saving one factor $1+\log\log y$ since $\sum_{p,e\ge2}p^{-e}<\infty$. For $k=1$ the higher powers alone contribute $O(\sqrt y\log y)$. This proves the bound and shows the nonsquarefree odd parts are negligible.
+
+Write $\Lambda=yU^{k-1}/\log x$. At cost $o_{a,k}(\Lambda)$ restrict all $r_i$ to at most $x^{1/U}$, since larger primes have reciprocal sum $O(\log U)=o(U)$. We may also require $R>\sqrt x$ since otherwise the product is at most $x^{1/2+(k-1)/U}$. Repetitions in independent sums cost a factor $\sum_p1/p^2$ in place of two growing reciprocal sums. A fixed finite set of small primes can likewise be omitted. When $k=1$ use the empty tuple.
+
+For fixed $z\ge3$ take every chosen prime above $z$ and write $r_k=R$,
+\[
+ D_0=\operatorname{lcm}(2^a,r_1-1,\ldots,r_k-1),\qquad
+ Q=\operatorname{lcm}(2^{a+1},\{q(q-1):3\le q\le z\}).
+\]
+The tests $v_2(D_0)=a$ and $q(q-1)\nmid D_0$ for odd $q\le z$ depend only on residues modulo $Q$. Each reduced class has $(1+o(1))Z/(\varphi(Q)\log x)$ choices of $R$ since $\log Z\sim\log x$ uniformly. The reciprocal sum of smaller primes in each class is $(1+o(1))U/\varphi(Q)$. Both statements follow from the prime number theorem in fixed progressions. By the Chinese remainder theorem the count passing is $(c_{a,k}(z)+o(1))\Lambda/(k-1)!$, using the truncated model. Only the smaller primes may be permuted.
+
+\paragraph{Restoring the selected primes.}
+The actual test uses $M=\operatorname{lcm}(m,D_0)$ where $m=2^a\prod r_i$. No selected odd prime divides the modulus of any test up to $z$. If the tests pass but $F(M)\ne m$, some odd $q>z$ satisfies $q\mid r_i-1$ and $q-1\mid M$. For a new prime the first condition is necessary to enter $M$. For a selected prime an excess exponent would require $q^2\mid M$ and hence the same condition. The distinction matters. For $m=2\cdot11\cdot47$ one has $D_0=230$ with no odd obstruction, but $23\cdot22\mid M=118910$. For $m=42$, the prime three detected in $D_0=6$ is already selected and $42$ qualifies.
+
+Let $s=P^+(q-1)$. When $s>2$ we also need $s\mid r_j-1$ or $s=r_j$, with $s<q<R$. Equality can only fix a smaller prime. For $s=2$ omit the second test at a factor of two. For small choices use (5) in the range paper for the reciprocal sums, or $1/s$ for a fixed prime. When both congruences occur at one variable use modulus $qs$. For $q\le x^{1/6}$ the modulus $d$ at $R$ is $1,q,s$ or $qs$, at most $x^{1/3}$, and Brun--Titchmarsh gives $O(Z/(\varphi(d)\log x))$ possibilities. For larger $q$ use $Z/d$ when restricted. Thus the cost per $q$ is $O_k(\Lambda\tau(q)/(qs))$, where $\tau(q)=1$ up to $x^{1/6}$ and $\log x$ thereafter.
+
+We have for $V\ge3$
+\[
+                 \sum_{q>V}\frac1{qP^+(q-1)}\ll(\log V)^{-2}.           \tag{4}
+\]
+For $s>\log^3 q$ sum $1/(q\log^3 q)$ over integers. Otherwise on $(T,2T]$ the number of candidates is
+$O(T^{5/6}\exp(O(\sqrt{\log T})))=O(T^{9/10})$ by Rankin's bound on $\log^3(2T)$-smooth predecessors. Sum dyadically. Hence the relative tail is $O_k((\log z)^{-2}+1/\log x)$. Pass first to $x\to\infty$, then $z\to\infty$. In summing over $a$, for $2^a\le\sqrt x$ the initial upper bound gives a normalized majorant $O_k(2^{-a})$. Larger powers contribute $O(\sqrt x)$ in total.
+
+For positivity, the chance of each odd obstruction is at most $k^2/((q-1)(s-1))$ by a union bound over the variables supplying $q$ and $s$, and is strictly below one since the coordinate at $q$ can be zero throughout. These probabilities are summable by (4). Every avoidance event and the upper bound at two are decreasing events in independent coordinates. Their intersection has probability at least the product of their probabilities. For one coordinate this follows by taking two independent copies and multiplying the two differences of functions monotone in the same direction. Condition successively for finitely many coordinates, then use continuity from above. The product is positive, proving (1).
+
+\section*{A uniform estimate for sparse growing layers}
+Write $\lambda=\log j$, $\eta=(\log\lambda)/\lambda$, $H=j\eta$,
+\[
+ Y=j/\lambda^4,\qquad W=j\lambda^6,\qquad
+ \log\log E=C'Y\log\lambda.
+\]
+In the construction of the range paper use these parameters, keeping $h_\ell=\ell^{v_\ell(D)+1}$, $G_D=\{q>Y:q-1\mid D\}$ and the set $\mathcal D$ of all $h_\ell$, primes in $G_D$ and primes in $(Y,W]$. We have $b(D)\gg1/\lambda$ for every even $D\mid L$. Indeed $h_2\ge4$ and $\prod_{2<\ell\le Y}(1-1/(\ell-1))\gg1/\log Y$ by Mertens' theorem. The other product is bounded below by (6) of the range paper. Its proof of (7) with truncation order $\lceil C_1\log\lambda\rceil$ now gives absolute error $O(\lambda^{-5})$ inside the parentheses, taking $C_1$ and then $C'$ large. The logarithm of the number of terms and of the largest modulus is $O_{C_1}(Y\log\lambda)$. Adding or deleting any of the primes in $(Y,W]$, powers $h_\ell>Y$ or at most $j$ prime moduli above $W$ changes the product by a relative $O(\eta)$, since their reciprocal totient sums are $O(\eta)$.
+
+\paragraph{Lower bound.}
+For $q\le e^W$ with $s>W$ the estimate of (10) in the range paper applies without the factor $\tau$ and with $U$ replaced by $\log W$. Indeed $s>W^3$ costs $O(\log W/W^3)$ and for $W<s\le W^3$ the reciprocal sum of $q$ is bounded by the same smooth predecessor estimate, plus $O((\log W)^2/W^{3/2})$ for high powers. For $q>e^W$ use (4) here, and also use (4) at $x^{1/6}$ for the extra $\log x$ weight. We get
+\[
+ \sum_{q\le x,\ s>W}\frac{\tau(q)}{qs}\ll 1/W+1/\log x\ll1/W.           \tag{5}
+\]
+Fix $D$ and put $l=j-d_D-1\sim j$ uniformly, since $d_D\le\pi(Y)$. Choose $l$ smaller primes and one final prime as in the range paper with $a=F(D)$. The initial reciprocal sum is $b(D)U(1+O_C(\eta))$ since $\log\log E+\log(4l)=O_C(U\eta b(D))$. Keep the same conflict weight $w(r)$ but require $w(r)\le1/(j\lambda^3)$. By (5) this discards reciprocal mass $O(Uj\lambda^3/W)=O(U/\lambda^3)$. The subsequent choices cost at most $O(U/\lambda^3)$ together, and self-conflicts cost $O(U/W)$. At the last prime the initial count is $\gg b(D)Z/\log x$ and the lost fraction in units of $Z/\log x$ is $O(\lambda^{-3}+1/W)=o(b(D))$. The size conditions used there hold since $\log\log E=o(U)$, $\log F(D)=O(Y)$ and $l\le CU$. This gives at least a constant times
+\[
+ \frac{x}{\log x}\frac{b(D)}{F(D)}
+              \frac{(b(D)U(1-O_C(\eta)))^l}{l!}.
+\]
+Maximizing and absorbing $O(Y+\log\lambda)$ into $O_C(H)$ proves the lower bound.
+
+\paragraph{Upper bound.}
+Take $D=\gcd(M(m),L)$ for an index counted in (2). For $\ell\le Y$, both $\ell$ and $\ell-1$ divide $L$, so $\ell\mid m$ exactly when $\ell\mid F(D)$. Put
+$\mathcal B=\{q\in G_D:q>W,\ q\mid m\}$ and $v=|\mathcal B|\le j$. Write $m=Kn$, putting into $K$ the full powers of all prime factors at most $Y$ and of all members of $\mathcal B$.
+
+For $K>\sqrt x$ sum $x/K$ over numbers supported on $\mathcal P=\{p:p\le Y\}\cup G_L$. The bound is
+\[
+ x^{1-1/(2Y)}\prod_{p\in\mathcal P}(1-p^{-1+1/Y})^{-1}
+ \le x\exp(-\log x/(2Y)+O(\log\log Y)).
+\]
+Indeed $p^{1/Y}=O(1)$ and $\sum_{p\in G_L}1/p\ll1$. Discard also $m\le\sqrt x$. These errors are negligible uniformly since the maximum in (2) is at least $\exp(-O_C(j\log\lambda))$.
+
+Now $X=x/K\ge\sqrt x$ and $t=\omega(n)=j-d_D-v\ge1$. The allowed primes for $n$ satisfy the restrictions of the upper bound in the range paper. Including primes below $E$ and using the avoidance estimate, we obtain
+\[
+ \sum_{p\le X,\ p\ {\rm allowed}}1/(p-1)\le S=b(D)U(1+C_2\eta)
+\]
+for a sufficiently large constant $C_2$. The $\log n$ expansion in the proof of (9) there, restricted to $\omega(n)=t$, leaves exactly $t-1$ distinct primes after removing one exact prime power. The reciprocal sum over the remaining factors is at most $S^{t-1}/(t-1)!$ by ordering those primes and summing geometric series. The count is therefore
+\[
+ \ll\sqrt X+\frac X{\log X}\frac{S^{t-1}}{(t-1)!}.
+\]
+The square root term is absorbed since $S\gg U/\lambda$ and $t\le j$. With $l=j-d_D-1$,
+\[
+ \frac{S^{t-1}}{(t-1)!}\le \exp(O_C(H))\frac{(b(D)U)^l}{l!}(C_3\lambda)^v
+\]
+by $l/(b(D)U)\ll_C\lambda$. In summing $1/K$ the mandatory small primes cost $\prod_{\ell\mid F(D)}1/(\ell-1)\le1$. Summing the other choices costs at most $\prod_{q\in G_D}(1+C_3\lambda/(q-1))=\exp(O_C(\lambda))$. The $\exp(O(Y))$ possible divisors $D$ give (2).
+
+\paragraph{Passing back to a fixed layer.}
+All estimates in (2) hold with the same constants for $j\ge j_0(C)$ and $j\le CU$ once $x$ is large. Fix such a $j=k+1$ with $C=1$ and let $x\to\infty$. Only $d_D=1$ retains the highest power $U^{k-1}$ among the finitely many choices. Comparing (1) and (2) yields
+\[
+ \kappa_k=B_*(Y)^{k-1}\exp(O(H)),\quad
+ B_*(Y)=\max_{\substack{2\mid D\mid L_Y\\ F(D)\ {\rm a\ power\ of\ two}}} b(D).
+                                                                         \tag{6}
+\]
+
+\section*{A bound uniform over prime-power coverings}
+Suppose $F(D)$ is a power of two. Write
+\[
+ \mathcal H=\{h_\ell:h_\ell\le Y\},\qquad
+ B(t)=\prod_{\substack{h\in\mathcal H\\h\le t}}(1-1/\varphi(h)).
+\]
+The bases are distinct and $2\notin\mathcal H$. For every odd prime $q\le Y$ we have
+\[
+ h\nmid q-1\ (\forall h\in\mathcal H)
+       \ \Longrightarrow\ q-1\mid D\ \Longrightarrow\ q\in\mathcal H .    \tag{7}
+\]
+Indeed $q\mid D$ is impossible if $q-1\mid D$. We show $B(Y)\le(1+o(1))/\log\log Y$ uniformly over all such coverings.
+
+\paragraph{Small moduli.}
+Fix $1<c\le2$ and $0<\epsilon<1/4$ and put $\Delta_c(T)=\pi(cT)-\pi(T)$. For some $a\in(0,1/4)$, the number of primes in $(T,cT]$ with $h\nmid q-1$ for all $h\in\mathcal H$ up to $T^a$ lies between
+\[
+                   (1\pm\epsilon)B(T^a)\Delta_c(T).                    \tag{8}
+\]
+This uses only the prime power and distinct-base conditions. Split into groups $(T^{a/2^{i+1}},T^{a/2^i}]$, $i\ge0$, discarding empty groups. Each sum of $1/\varphi(h)$ is bounded by an absolute $C_0$ by Mertens' theorem and convergence for higher powers. In group $i$ use the even Bonferroni upper polynomial $U_i$ of degree $J+2i$ and the lower polynomial $L_i$ one degree below. For the simultaneous test the bounds are
+\[
+                 \prod_iU_i,\qquad
+                 \prod_iU_i-\sum_i(U_i-L_i)\prod_{j\ne i}U_j.
+\]
+Indeed telescope the difference between the upper product and the product of the true indicators, each between zero and $U_i$. In the independent model the expected gap per group is at most $C_0^{J+2i}/(J+2i)!$ and the exact group probability is at least $e^{-2C_0}$. Independence and summability make the relative error arbitrarily small for sufficiently large even $J$.
+
+Choose $a$ with $a\sum_{i\ge0}(J+2i)2^{-i}<0.4$. Every expanded modulus is at most $T^{0.4}$. Distinct bases give at most one subset per modulus in each product, hence coefficients $O(1+\log\log T)$ after summing. The \href{https://personal.science.psu.edu/rcv4/Bombieri.pdf}{Bombieri--Vinogradov theorem} at both endpoints replaces these counts by the independent probabilities times $\Delta_c(T)$ with total error $O(T/\log^4 T)$. Since $B(T^a)\gg1/\log T$, this proves (8).
+
+\paragraph{From small moduli to the full set.}
+Choose $0<b<\delta<a$. If
+\[
+                   \sum_{\substack{h\in\mathcal H\\T^b<h\le cT}}
+                             1/\varphi(h)\le\eta_0,                     \tag{9}
+\]
+then at least $(1-3\epsilon)B(cT)\Delta_c(T)$ primes avoid all the moduli, for suitable choices made below.
+
+For $T^a<h\le T^{1-\delta}$ write $q=hm+1$. For each $p\le T^b$ exclude $hm+1\equiv0\bmod p$, and also $m\equiv0\bmod p$ if $p\in\mathcal H$. The latter is necessary for a prime passing the small tests. The classes are distinct when both exist. For the single possible base dividing $h$ the first class disappears, changing the bound by at most an absolute factor. At two there is at most one class. Apply the grouped upper polynomial above to integers $m$, with local probabilities at most $2/p$. Group weights are bounded and the true group products are bounded below, since $2/p\le2/3$ for odd $p$. Choose $b$ small so the expanded modulus is at most $T^{\delta/3}$. The error from rounding is $O(\sum_{d\le T^{\delta/3}}2^{\omega(d)})=O(T^{\delta/3}\log T)$ per $h$. The product of local survivals is
+$\ll B(T^b)/\log(T^b)$ by Mertens' theorem, using $(1-2/p)/(1-1/p)=1-1/(p-1)$ and the bounded cost of dropping restrictions from higher powers. The rounding error is absorbed since $T/h\ge T^\delta$. The total loss in this range is therefore
+\[
+             \ll_{c,b}\eta_0 e^{2\eta_0} B(cT) T/\log T
+\]
+by (9) and $B(T^b)/B(cT)\le e^{2\eta_0}$.
+
+For $h>T^{1-\delta}$ higher powers cost $O_c(T^{(1+\delta)/2}\log T)$ by summing multiples in dyadic intervals. For prime $h$ write $q=lh+1$ with $l\le cT^\delta<T^a$. Then $l$ avoids every modulus in $\mathcal H$. We use the elementary upper sieve bound
+\[
+       \#\{p\le X:lp+1\ {\rm prime}\}\ll
+                  \frac{l}{\varphi(l)}\frac{X}{\log^2 X}
+                  \quad(p\ {\rm prime},\ X\ge3).
+\]
+For odd $l$ only $p=2$ could work. For even $l$ sieve the integer variable up to $X$ against the roots of $n(ln+1)$ at primes up to $X^\gamma$. The grouped upper polynomial with a fixed large even initial degree and a small absolute $\gamma$ has moduli at most $X^{1/3}$ and rounding error $O(X^{1/3}\log X)$. There are two roots except for primes dividing $l$, which have one. The product is $\ll(\log X)^{-2}\prod_{p\mid l}(1-1/p)^{-1}$ since $1-2/p\le(1-1/p)^2$. The $O(X^\gamma)$ small candidates are absorbed.
+
+Summing over $l$ now gives a loss
+\[
+ \ll \frac{T}{\log^2 T}\sum_{\substack{l\le cT^\delta\\
+                       h\nmid l\ (\forall h\in\mathcal H)}}1/\varphi(l)
+ \ll \delta B(cT^\delta)T/\log T .
+\]
+In the Euler product for the sum, retaining a prime gives $1+p/(p-1)^2$. Removing an odd prime introduces the factor $(1-1/(p-1))(1+O(p^{-2}))$, and the higher-power restrictions may be dropped at bounded cost. The implied constant is independent of $\delta$ for $T$ sufficiently large in terms of $\delta$. Fix $c,\epsilon,a$ as in (8), then take $\delta$ small, $b$ small and finally $\eta_0$ small. By (9), $B(cT^\delta)\le e^{2\eta_0} B(cT)$. The two losses are each at most $\epsilon B(cT)\Delta_c(T)$, proving the assertion.
+
+\section*{Summation and sharpness}
+Put $X(t)=1/B(t)$ and $V=\log\log Y$. If the total reciprocal totient sum exceeds $2\log V$, then $B(Y)\le V^{-2}$. Otherwise split the range in the variable $\log\log t$ into unit intervals, writing $(A,Z]$ for their preimages. Ignore a fixed initial segment and a possible incomplete last interval. Call a block good if
+\[
+              \sum_{\substack{h\in\mathcal H\\A^b<h\le Z}}
+                           1/\varphi(h)\le\eta_0.
+\]
+The extensions on the left have fixed length $|\log b|$ on this scale, so only $O_{b,\eta_0}(\log V)=o(V)$ blocks are bad. Partition a good block into intervals $(T,cT]$, discarding a last incomplete interval of reciprocal prime mass $O(1/\log A)$. By (7), the preceding lower bound and Mertens' theorem,
+\[
+ \sum_{\substack{h\in\mathcal H\\A<h\le Z}}1/\varphi(h)
+       \ge c^{-1}(1-3\epsilon)(1-o(1))B(Z)
+\]
+as $A\to\infty$, using $1/(cT)\ge1/(cq)$ on each interval. Multiply by $X(A)$ to bound $X(Z)-X(A)$ from below and use $X(A)B(Z)\ge e^{-2\eta_0}$. Summing, then taking $c\downarrow1$ and $\epsilon,\eta_0\downarrow0$ after $Y\to\infty$, gives $X(Y)\ge(1-o(1))V$ uniformly.
+
+For sharpness choose odd primes in increasing order from three, admitting $q$ exactly when no earlier admitted prime divides $q-1$. This is Golomb's set $G$ in \href{https://oeis.org/A100564}{A100564}. Remove from $L_Y$ all powers of primes in $G$. Then $\mathcal H=G\cap[1,Y]$ and $F(D)$ is a power of two, since any retained odd prime has a missing divisor of its predecessor. By \href{https://www.renyi.hu/~p_erdos/1961-10.pdf\#page=7}{Erd\H{o}s, (36)--(37)}, $B(Y)\sim1/V$.
+
+The omitted factors with $h_\ell>Y$ cost $o(1)$ in the logarithm. For fixed $C'>1$ and $Y<q\le Y^{C'}$ with $q-1\mid D$, the predecessor avoids the primes of $G$ up to $Y$. Apply (8) with $a<1/C'$ on dyadic intervals, using $B(T^a)\ll_{C'}1/V$. The reciprocal sum is $O_{C'}(1/V)$ by Mertens' theorem. The rest costs $O(e^{-C'/10})$ by (6) of the range paper. Let $C'$ tend to infinity after $Y$. Thus $b(D)\sim B(Y)$ and $B_*(Y)\sim1/V$. Substituting in (6), using $H=o(k)$ and $\log\log Y\sim\log\log k$, gives (3).
+\end{document}

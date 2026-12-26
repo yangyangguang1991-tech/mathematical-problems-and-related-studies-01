@@ -1,0 +1,42 @@
+{
+  "id": "PC-MPRS-01-076",
+  "title": "The preperiod of Euler zigzag numbers",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Digits and Diophantine approximation"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For each odd prime p and r at least d+1, the condition that the preperiod is at most r minus d depends only on r modulo phi(p^d). The full drop is eventually periodic. For 43 its least eventual period is 1806.",
+  "sources": [
+    {
+      "name": "ideosphere.ai",
+      "identifier": "updown-preperiod-v1.pdf",
+      "url": "https://ideosphere.ai/papers/updown-preperiod-v1.pdf#page=7"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2608.27058",
+      "url": "https://arxiv.org/abs/2608.27058"
+    },
+    {
+      "name": "oeis.org",
+      "identifier": "history",
+      "url": "https://oeis.org/history?seq=A000182"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

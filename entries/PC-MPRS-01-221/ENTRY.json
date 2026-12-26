@@ -1,0 +1,35 @@
+{
+  "id": "PC-MPRS-01-221",
+  "title": "A critical exponent for counting in single-prime windows",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Primes and multiplicative functions"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "For growth exponents above one half, a lower limit on the logarithmic window length characterizes the asymptotic for the whole class. With summable reciprocal weights almost every start works for all lengths growing faster than the square of the logarithm.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "2612.15815",
+      "url": "https://arxiv.org/abs/2612.15815"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2607.18607",
+      "url": "https://arxiv.org/abs/2607.18607"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

@@ -1,0 +1,184 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={A reciprocal product for the Tribonacci constant and a criterion for rational powers},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-179}{PC-MPRS-01-179}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright A reciprocal product for the Tribonacci constant and a criterion for rational powers\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} The convergent product associated with A058265 is an instance of Weber's evaluation. We distinguish it from two incompatible truncation conventions for the printed positive exponents. For an algebraic positive parameter $y$ we determine when the normalized product has a positive integral power in $\mathbb Q$. A quantitative bound on the ratio of the largest and smallest conjugate moduli separates the exceptional parameters.\par\medskip
+
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ff}{\mathfrak f}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\head}[1]{\par\medskip\textbf{#1}\par}
+\section{The problem and the sign convention}
+Let $t$ be the unique real root of $T^3-T^2-T-1$ and set
+\[
+ A(q)=\prod_{m\ge1}\frac{1+q^{2m-1}}{1-q^{2m-1}}\quad(0<q<1),\qquad
+ X(y)=\frac{A(e^{-\pi y})A(e^{-\pi/y})}{\sqrt2}\quad(y>0).
+\]
+All logarithms converge absolutely since $0<\log((1+s)/(1-s))\le2s/(1-q)$ for $0<s\le q$. The identity in the \href{https://api.github.com/repos/lefttosolve2/open-math-agents/commits/383e37dc04e574fceea26e54677a6e9427cb864b}{registered statement} is
+\[
+ X(\sqrt{11})=t. \tag{1}
+\]
+This is a known evaluation. The proof and the record of earlier solutions are given below.
+
+Peter Bala's formula in \href{https://oeis.org/A058265/internal}{OEIS A058265} displays positive exponents and an unmatched parenthesis. Let $A_N$ use the first $N$ factors. For $Q>1$ each factor changes sign on replacing $Q$ by $1/Q$, hence $A_N(Q)=(-1)^N A_N(1/Q)$. The two subsequential limits are $\pm A(1/Q)$, so the separate ordinary products diverge. With $Q_1=e^{\pi\sqrt{11}}$ and $Q_2=e^{\pi/\sqrt{11}}$, the paired product $A_N(Q_1)A_N(Q_2)/\sqrt2$ does tend to $t$. With independent truncations $M,N\to\infty$ there are two cluster values $t,-t$, according to the parity of $M+N$. The generating function in \href{https://oeis.org/A080054}{A080054} concerns the inside of the unit disc.
+
+\section{Weber's evaluation and the real parameter}
+Put $\tau=\ii y$, $q=\exp(\pi\ii\tau)$ and use the positive values
+\[
+ \begin{aligned}
+ \ff(\tau)&=q^{-1/24}\prod_{m\ge1}(1+q^{2m-1}),\\
+ \ff_1(\tau)&=q^{-1/24}\prod_{m\ge1}(1-q^{2m-1})=\eta(\tau/2)/\eta(\tau),\\
+ \ff_2(\tau)&=\sqrt2\,\eta(2\tau)/\eta(\tau),\qquad
+ \eta(\tau)=q^{1/12}\prod_{m\ge1}(1-q^{2m}).
+ \end{aligned}
+\]
+The \href{https://dlmf.nist.gov/23.18}{eta transformation} $\eta(-1/\tau)=\sqrt{-\ii\tau}\,\eta(\tau)$ interchanges $\ff_1$ and $\ff_2$ under inversion. Cancelling even factors gives $\ff\ff_1\ff_2=\sqrt2$, so $\ff$ is invariant under inversion on this axis. Consequently
+\[
+ A(q)=\ff(\tau)/\ff_1(\tau),\qquad
+ X(y)=\ff(\ii y)^3/2. \tag{2}
+\]
+For $F=\ff(\ii\sqrt{11})$, \href{https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/4878-11511_2007_Article_BF02612330.pdf\#page=40}{Weber, Acta Math. 11, p.~372, (13)} and \href{https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/4878-11511_2007_Article_BF02612330.pdf\#page=54}{p.~386, Table I.3} give
+\[
+ F^3-2F^2+2F-2=0.
+\]
+Thus $x=X(\sqrt{11})=F^2-F+1$ and $(F-1)x=1$. Substitution of $F=1+1/x$ gives $x^3=x^2+x+1$. For positive $x$, $x^{-1}+x^{-2}+x^{-3}$ decreases strictly from infinity to zero and exceeds one at $x=1$. For $x=-s\le0$ the cubic has value $-s^3-(s-1/2)^2-3/4<0$. This proves (1) for every real root as required.
+
+\head{An identity for all positive parameters.}
+With $z=(1+\ii y)/2$ and $U=X(y)^8$, the modular invariant normalized by $j(\ii)=1728$ satisfies
+\[
+ j(z)=f(U),\qquad f(U)=256(1-U)^3/U^2. \tag{3}
+\]
+Indeed $h=(\eta(z)/\eta(2z))^{24}=-\ff(\ii y)^{24}=-256U$ by cancellation. To check $j(z)=(h+256)^3/h^2$, take $\lambda=\theta_2(z)^4/\theta_3(z)^4$. The Jacobi identities $\theta_2=2\eta(2z)^2/\eta(z)$, $\theta_2\theta_3\theta_4=2\eta^3$ and $\theta_3^4=\theta_2^4+\theta_4^4$ give $s=4096/h=16\lambda^2/(1-\lambda)$. The usual \href{https://dlmf.nist.gov/23.15}{formula for the invariant} gives
+$j=256(1-\lambda+\lambda^2)^3/(\lambda^2(1-\lambda)^2)=(s+16)^3/s$.
+The map $f$ decreases strictly from infinity to negative infinity on $(0,\infty)$, as $f'(u)=-256(u-1)^2(u+2)/u^3$.
+
+For $L(y)=\log\ff(\ii y)$, termwise differentiation twice is justified locally by a geometric majorant times the square of the index. In particular
+\[
+ L''(y)=\sum_{k\ge1,\ k\ {\rm odd}}\frac{(\pi k)^2e^{-\pi ky}}{(1+e^{-\pi ky})^2}>0 .
+\]
+Since $L(y)=L(1/y)$ we have $L'(1)=0$. Thus $X$ decreases strictly to $X(1)$ and then increases strictly to infinity by (2). Now $(1+\ii)/2=\ii/(\ii+1)$, so (3) gives $X(1)^8=1/4$. The range is $[2^{-1/4},\infty)$, and every interior value has exactly two reciprocal preimages. In particular (1) holds precisely at $y=\sqrt{11},1/\sqrt{11}$.
+
+\section{Integer checks of the singular values}
+For $p=2,3$ put $J=j(w)$ in the upper half-plane and
+\[
+ D_p(w)=(J-j(pw))\prod_{k=0}^{p-1}(J-j((w+k)/p)).
+\]
+The factors use all index-$p$ sublattices of $\Z+\Z w$, with bases $(1,pw)$ and $(p,w+k)$. A basis change permutes the sublattices up to homothety. Hence $D_p$ is modular of level one, holomorphic on the upper half-plane with at most a pole of order $2p$ at the cusp. We have
+\[
+ \begin{aligned}
+ D_2&=-(J-1728)(J-8000)(J+3375)^2,\\
+ D_3&=-J(J-54000)(J-8000)^2(J+32768)^2.
+ \end{aligned} \tag{4}
+\]
+For completeness the supplied integer certificate compares all coefficients of $Q^{-2p}$ through $Q^0$, with $Q=e^{2\pi\ii w}$. This suffices because the difference extends holomorphically to the compact modular curve $X(1)$ and vanishes at the cusp. Compute
+\[
+ J=\frac{(1+240\sum_{m\ge1}\sigma_3(m)Q^m)^3}{Q\prod_{m\ge1}(1-Q^m)^{24}}.
+\]
+The file \texttt{singular.py} obtains the coefficients through $Q^{22}$ by formal division. In $Q^{1/p}$ the conjugate substitutions use the sign change or a primitive cube root of unity $\omega$ with $\omega^2=-1-\omega$. Terms discarded from any substituted factor have order at least $23/p$ in $Q$, while the other factors together have pole order at most $2p-1$. The same truncation is sufficient for the polynomial in $J$. The independent level-three computation in the first support directory expands the reciprocal product directly and groups terms in three residue classes.
+
+For $z=(1+\ii\sqrt{4p-1})/2$ we have $z^2-z+p=0$, so $(z+p-1)/p=1-1/z$ and $D_p(z)=0$. Here $Q=-r$ with $r=e^{-\pi\sqrt{4p-1}}<10^{-3}$. The denominator of $J$ is negative and
+\[
+ |E_4(-r)-1|\le240\sum_{m\ge1}\frac{m^3r^m}{1-r^m}
+ \le\frac{240r(1+4r+r^2)}{(1-r)^5}<1 .
+\]
+Thus $j(z)$ is the unique negative root in (4), respectively $-3375$ and $-32768$. At 11 this gives an alternative proof of (1) since $(x^8-1)^3=128x^{16}$. The positive root is unique by (3), and $t^4=2t^3-1$, $(t+1)^3=2t^4$ give $t^8-1=4t^4(t+1)$.
+
+\section{Which algebraic parameters give a rational power?}
+\head{Theorem.}
+Let $y>0$ be algebraic. Then $X(y)$ is algebraic exactly when $y^2\in\Q$. The following are equivalent.
+\begin{enumerate}
+\item $X(y)^m$ is rational for some positive integer $m$.
+\item $X(y)$ is algebraic and all its conjugates over $\Q$ have the same absolute value.
+\item $X(y)^8$ is rational.
+\item $y$ or $1/y$ is one of $1,\sqrt3,\sqrt7$.
+\end{enumerate}
+The values of $X(y)$ in this order are $2^{-1/4},1,\sqrt2$. Thus among algebraic positive parameters the only rational product value is one, attained at $\sqrt3$ and its reciprocal.
+
+More precisely, when $y^2\in\Q$, write $-D$ for the discriminant of the imaginary quadratic order associated with $z=(1+\ii y)/2$. For $D\ge8$ we have
+\[
+ \left(\frac{\max_\sigma|\sigma X(y)|}{\min_\sigma|\sigma X(y)|}\right)^8
+ > \frac{\exp(\pi\sqrt D/2)}{80}>1, \tag{5}
+\]
+with all embeddings of $\Q(X(y))$ in $\mathbb C$ included.
+
+\head{Proof.}
+By (3), algebraicity of $X$ is equivalent to algebraicity of $j(z)$. For algebraic $z$ the latter is equivalent by \href{https://www.cmi.ac.in/~siddhi/TranscModFn.pdf\#page=1}{Schneider's theorem} and complex multiplication to $z$ being imaginary quadratic. Its real part is $1/2$ and its norm $(1+y^2)/4$, giving the first assertion.
+
+We recall the precise arithmetic facts about $J=j(z)$ used here. See \href{https://arxiv.org/pdf/1410.1806\#page=4}{Bilu, Luca and Pizarro-Madariaga, Proposition 2.1} and \href{https://arxiv.org/pdf/1410.1806\#page=5}{Proposition 2.5}. This singular modulus is an algebraic integer. Its conjugates are indexed by primitive triples $(a,b,c)$ with $4ac-b^2=D$, $-a<b\le a<c$ or $0\le b\le a=c$. The conjugate corresponding to $(a,b,c)$ differs in absolute value from $e^{\pi\sqrt D/a}$ by at most 2079. There is one triple with $a=1$. Write $T=e^{\pi\sqrt D/2}$. The corresponding conjugate $J_0$ has $|J_0|\ge T^2-2079$, and every other conjugate has absolute value at most $T+2079$.
+
+For $D<15$, enumeration using $3a^2\le D$ gives just $3,4,7,8,11,12$, each with a single reduced primitive triple. For the first three the invariants are $0,1728,-3375$ by the elliptic points and (4). The corresponding positive solutions $U$ in (3) are $1,1/4,16$. At $y=\sqrt3,1,\sqrt7$ these are attained directly. Here $z=(1+\ii)/2$ is equivalent to $\ii$. The monotonicity already proved determines all other preimages.
+
+Suppose $D\ge8$, so $T>80$. If $U=A/B$ is rational in lowest positive terms, the rational algebraic integer $J$ is integral and
+\[
+ J=\frac{256(B-A)^3}{A^2 B},\qquad A^2B\mid256.
+\]
+Together with $U\ge1/4$ this leaves $U=1/4,1/2,1,2,4,8,16$. Their images are respectively $1728,128,0,-64,-432,-1372,-3375$. This contradicts $|J|=|J_0|>3375$. Hence $U$ is irrational.
+
+The left side of (5) is exactly the ratio of largest to smallest modulus among the conjugates of $U$, since embeddings of subfields extend. First suppose $J$ is rational. Then $J$ is negative since $J\le1728$ and $|J|>3375$. Thus $U>1$ and $U>|J|/256>T^2/512$. The equation $f(W)=J$ has a unique real root, because $f$ is positive on negative reals and decreasing on positive reals. The other two roots are complex conjugates of modulus $U^{-1/2}$ by the product of the roots. At least one is conjugate to $U$ since $U$ is irrational. The ratio is $U^{3/2}>T/80$ for $T>80$.
+
+If $J$ is irrational then $D\ge15$ and $T>400$. Choose a conjugate $V$ of $U$ with $f(V)=J_0$. If $|V|\le1$, then
+\[
+ |V|^2\le \frac{2048}{T^2-2079}<1/64,\qquad
+ |V|^2\le\frac{256(9/8)^3}{T^2-2079}<400/T^2 .
+\]
+The ratio is at least $U/|V|>T/80$ since $U\ge1/4$. If $|V|>1$, use
+$|f(W)+256W|\le 256\cdot7$ for $|W|\ge1$ by expansion. Hence $|V|\ge(T^2-3871)/256$. A conjugate $W$ above any other $J$-conjugate has $|W|\le(T+3871)/256$, also true when $|W|<1$. Their ratio is at least $(T^2-3871)/(T+3871)>T/12$. This proves (5).
+
+Finally a rational positive integral power implies algebraicity and equality of the absolute values of the conjugates. By (5) that condition forces $D=3,4,7$, and in these cases the eighth power is rational. The converse is immediate. The proof does not require an enumeration of all orders of class number one.
+
+\section{Five cubic values and earlier solutions}
+The class equations in \href{https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1090/S0025-5718-97-00854-5/fulltext.pdf\#page=17}{Yui and Zagier, pp.~1660--1661, Table 5} give $F^3-2\lambda F^2+2\mu F-2=0$ for $F=\ff(\ii\sqrt d)$ in the five rows below, using $d$ for the absolute discriminant. They already discuss the unit $F^3/2$. The symmetric functions of the cubes of the three roots divided by two give the polynomial $T^3-aT^2+bT-1$ of $X(\sqrt d)$ with $a=4\lambda^3-6\lambda\mu+3$, $b=2\mu^3-6\lambda\mu+3$.
+\[
+ \begin{array}{c|rrrr}
+ d&\lambda&\mu&a&b\\ \hline
+ 11&1&1&1&-1\\
+ 19&0&-1&3&1\\
+ 43&1&0&7&3\\
+ 67&1&-1&13&7\\
+ 163&3&2&75&-17
+ \end{array}
+\]
+None has either $1$ or $-1$ as a root, proving irreducibility. For the algebraicity of the individual product at imaginary quadratic arguments see also \href{https://mathoverflow.net/questions/255384/a-conjecture-about-algebraic-values-of-q-q-infty-q-q-infty}{Reshetnikov's question and Elkies's answer}.
+
+\head{A complementary-modulus proof.}
+The \href{https://api.github.com/repos/lefttosolve2/open-math-agents/issues/74255/comments}{solution by NOELOO6} (comment 7267332970) uses the degree-eleven relation of \href{https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/4793-11511_2006_Article_BF02421559.pdf\#page=4}{Schr\"oter, p.~208}. At $q=e^{-\pi/\sqrt{11}}$ let $\alpha,\beta$ denote the fourth powers of the ratios $\theta_2/\theta_3$ for nomes $q,q^{11}$. They are complementary by the imaginary transformation. Jacobi products give $A(q)^8=(1-\alpha)^{-1}$. Write $v=(\alpha\beta)^{1/4}$. Then $2vX^2=1$ for $X=X(\sqrt{11})$ and \href{https://qseries.org/fgarvan/qmaple/theta-supplement/papers/BERNDT-CHOI-ET-AL-2007.pdf\#page=73}{Berndt et al., (29.10)} gives $2v+2^{4/3}v^{2/3}=1$. Thus $X>1$ and
+\[
+ 0=(X^2-1)^3-4X^2=(X^3-X^2-X-1)(X^3+X^2-X+1).
+\]
+The second factor is positive for $X>1$. The complementary product was also evaluated in \href{https://www.mat.univie.ac.at/~schlosse/pdf/wronskians-pi.pdf\#page=14}{Berkovich, Chan and Schlosser, Section 4.4}.
+
+\head{Formal record.}
+The \href{https://github.com/lefttosolve2/open-math-agents/pull/133202}{reduction by NOELOO6} uses two hypotheses. The \href{https://github.com/lefttosolve2/open-math-agents/pull/147861}{full submission by nijv} proves the registered identity. It is listed by the \href{https://lefttosolve.com/api/problems/oeis-a058265}{problem record}. The repository's \href{https://github.com/lefttosolve2/open-math-agents/actions/runs/46393677844}{workflow} records success on the linked submission. The supplied theta script checks 8193 coefficients in a related identity. It does not rerun the Lean proof. The rational-power criterion and (5) are separate arguments in the present note.
+\end{document}

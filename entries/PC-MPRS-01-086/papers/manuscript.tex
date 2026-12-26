@@ -1,0 +1,117 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\hypersetup{pdfauthor={Yang-Guang Yang}}
+\allowdisplaybreaks
+
+\raggedbottom
+\usepackage{amsthm}
+\newtheorem*{theorem}{Theorem}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Products of divisors and factorials in A265310},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-086}{PC-MPRS-01-086}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Products of divisors and factorials in A265310\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} The least factorial index equals $n$ precisely at $1$, $8$, $9$, the primes and twice the primes.\par\medskip
+For a positive integer $n$, let
+\[
+ D(n)=\prod_{d\mid n}d,\qquad
+ A(n)=\min\{k\geq 1:D(n)\mid k!\}.
+\]
+These are the divisor product and the least factorial index of \href{https://oeis.org/A265310}{OEIS A265310}. A public Lean development already states this characterization. We present the elementary valuation argument in full.
+
+\begin{theorem}
+For every positive integer $n$,
+\[
+ A(n)=n\quad\Longleftrightarrow\quad
+ n\in\{1,8,9\}\ \text{or}\ n=p\ \text{or}\ n=2p
+ \quad\text{for a prime }p.
+\]
+Moreover, for every $n$ outside this exceptional set, $D(n)\mid(n-1)!$.
+\end{theorem}
+
+\begin{proof}
+Write $\tau(m)$ for the number of positive divisors of $m$. Fix a prime power $p^a\Vert n$ and put $m=n/p^a$, so $p\nmid m$. Every divisor of $n$ has a unique form $p^j d$, with $0\leq j\leq a$ and $d\mid m$. Consequently
+\[
+ v_p(D(n))=\tau(m)\sum_{j=0}^{a}j
+ =\frac{a(a+1)}2\tau(m).
+ \tag{1}
+\]
+Counting multiples of the first $a$ powers of $p$ in $(n-1)!$ gives
+\[
+ v_p((n-1)!)
+ \geq\sum_{j=1}^{a}\left\lfloor\frac{n-1}{p^j}\right\rfloor
+ =m(1+p+\cdots+p^{a-1})-a.
+ \tag{2}
+\]
+We will compare these expressions for $n$ outside the stated exceptional set. We use $\tau(m)\leq m$ for all $m\geq1$, and $\tau(m)\leq m-1$ for $m\geq3$: in the latter case, $m-1$ is not a divisor of $m$.
+
+If $a=1$, then $m\geq3$, since $m=1$ would make $n$ prime and $m=2$ would make $n$ twice a prime. Thus the right side of (1) is $\tau(m)\leq m-1$, which is the right side of (2).
+
+There are three small cases with $a\geq2$ that need separate treatment:
+\begin{itemize}
+\item If $(p,a)=(2,2)$, then $m$ is odd and $m\geq3$ because $n=4$ is excluded. Hence $3\tau(m)\leq3m-3\leq3m-2$.
+\item If $(p,a)=(3,2)$, then $m\geq2$ because $n=9$ is excluded. Hence $3\tau(m)\leq3m\leq4m-2$.
+\item If $(p,a)=(2,3)$, then $m$ is odd and $m\geq3$ because $n=8$ is excluded. Hence $6\tau(m)\leq6m\leq7m-3$.
+\end{itemize}
+Each final expression is the right side of (2).
+
+In all remaining cases with $a\geq2$, set $S=1+p+\cdots+p^{a-1}$. We have
+\[
+ S-a\geq\frac{a(a+1)}2.
+ \tag{3}
+\]
+Indeed, for $a=2$ the remaining primes satisfy $p\geq5$, and $S-a=p-1\geq4\geq3$. For $a=3$ they satisfy $p\geq3$, and $S-a=p^2+p-2\geq10\geq6$. For $a\geq4$, use
+\[
+ S-a\geq2^a-1-a\geq\frac{a(a+1)}2.
+\]
+The last inequality is true at $a=4$; its left side minus right side increases from $a$ to $a+1$ by $2^a-a-2>0$. By (3) and $m\geq1$,
+\[
+ mS-a\geq m(S-a)\geq\frac{a(a+1)}2m
+ \geq\frac{a(a+1)}2\tau(m).
+\]
+We have proved $v_p(D(n))\leq v_p((n-1)!)$ for every prime divisor $p$ of a nonexceptional $n$. This proves $D(n)\mid(n-1)!$ and hence $A(n)<n$ in all such cases.
+
+It remains to check the exceptional cases. For $n=1$, the least allowed $k$ is $1$. For a prime $p$, $D(p)=p$, so $A(p)=p$. If $n=2p$ with $p$ odd, then $D(n)=4p^2$; the second factor $p$ first appears in a factorial at $(2p)!$, which also contains $4$. Thus $A(2p)=2p$. For $p=2$ this is $n=4$: $D(4)=8$ divides $4!$ but not $3!$. Finally $D(8)=64$, with $v_2(7!)=4<6\leq7=v_2(8!)$, and $D(9)=27$, with $v_3(8!)=2<3\leq4=v_3(9!)$. Therefore $A(8)=8$ and $A(9)=9$, completing both directions.
+\end{proof}
+
+
+\paragraph{Connection with A070251.}
+Let $U(n)$ be the product of the positive integers $j<n$ for which $(j,n)>1$ and $j\nmid n$. Put $R(n)=\prod_{1\le j\le n,\ (j,n)=1}j$. The divisors and reduced residues overlap only at $1$, so
+\[
+ n!=D(n)R(n)U(n),\qquad (n,R(n))=1.
+\]
+This restates the quotient attributed to Vladeta Jovovic on \href{https://oeis.org/A070251/internal}{A070251}. Hence for $n>1$,
+\[
+ A(n)=n\quad\Longleftrightarrow\quad D(n)\nmid(n-1)!
+ \quad\Longleftrightarrow\quad n\nmid U(n).
+\]
+The restriction $n>1$ is essential for the first equivalence since the least index is positive. See \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-090}{PC-MPRS-01-090} for a direct proof with explicit witnesses.
+
+\paragraph{Sources and check.}
+Gionata Neri's \href{https://oeis.org/A265310/internal}{sequence entry} states the conjecture. The \href{https://raw.githubusercontent.com/thatnealpatel/proofs/51d934b721fba2d07976d3a583de9c8cb71fd586/Proofs/NumberComplexity/A265310ProdLeastPrime.lean}{public source in thatnealpatel/proofs} contains \texttt{a\_eq\_self\_iff}. We make no priority claim for the classification. The proof here uses no Lean build. The accompanying \texttt{check.py} tests both factorial divisibilities for $1\le n\le3000$. The independent calculation described in the reproduction guide uses $D(n)^2=n^{\tau(n)}$ (pair each divisor with its complement) and Legendre's formula through $250000$.
+\end{document}

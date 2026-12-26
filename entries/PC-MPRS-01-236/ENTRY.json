@@ -1,0 +1,42 @@
+{
+  "id": "PC-MPRS-01-236",
+  "title": "Optimal positive deviations for perturbations on an initial prime interval",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Primes and multiplicative functions"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "The analysis uses Buchstab's function when the small-prime deficit is concentrated on an initial interval, subject to a lower-order weighted perturbation.",
+  "sources": [
+    {
+      "name": "matwbn.icm.edu.pl",
+      "identifier": "aa4831.pdf",
+      "url": "https://matwbn.icm.edu.pl/ksiazki/aa/aa48/aa4831.pdf#page=26"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "9909190",
+      "url": "https://arxiv.org/pdf/math/9909190#page=7"
+    },
+    {
+      "name": "impan.pl",
+      "identifier": "83116",
+      "url": "https://www.impan.pl/shop/publication/transaction/download/product/83116"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

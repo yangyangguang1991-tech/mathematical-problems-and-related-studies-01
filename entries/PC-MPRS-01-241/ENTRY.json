@@ -1,0 +1,37 @@
+{
+  "id": "PC-MPRS-01-241",
+  "title": "Decay of the probability of distinct cycle lengths",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Probability and asymptotic laws"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For indices n from 31 onward, the normalized drop in distinct-cycle probability is smallest at 36. The maximizing index switches from 31 to 35 as the shift varies from zero to one.",
+  "sources": [
+    {
+      "name": "theoremdb.org",
+      "identifier": "P2540",
+      "url": "https://theoremdb.org/statements/P2540/"
+    },
+    {
+      "name": "Zenodo 24808620",
+      "identifier": "24808620",
+      "url": "https://zenodo.org/records/24808620"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

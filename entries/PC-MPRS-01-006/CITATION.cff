@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+type: dataset
+message: "Cite this work by author, entry identifier, title and version. Cite the original sources separately."
+title: "PC-MPRS-01-006 · Scale and real parameters for product-dominant sets of positive integers"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "For |C| at least six and |E| equal to four, finite real sets satisfy 2|C - E| >= |C + E| + |E + E|. For product-dominant positive integer sets the least possible maximum lies between 102 and 216 and the least diameter between 101 and 214. At rank at most two the minima are 216 and 214."
+url: "https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-006"

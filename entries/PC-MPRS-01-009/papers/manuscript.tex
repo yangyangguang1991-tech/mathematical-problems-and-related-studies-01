@@ -1,0 +1,268 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+\hypersetup{pdftitle={Divisor counts on progressions and seven conjectures of Merca},pdfauthor={Yang-Guang Yang}}
+\providecommand{\topic}[1]{\subsection*{#1}}
+\providecommand{\secname}[1]{\par\smallskip\textbf{#1}\par\nobreak}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Z}{\mathbb Z}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Divisor counts on progressions and seven conjectures of Merca},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-009}{PC-MPRS-01-009} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-214}{PC-MPRS-01-214}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Divisor counts on progressions and seven conjectures of Merca\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We determine the greatest common divisor of the values of a higher divisor function on an arithmetic progression with positive initial term and step. Two terms suffice to attain this greatest common divisor. We apply the formula and elementary divisor arguments to seven conjectures of Merca, proving five and giving infinitely many counterexamples to each of the other two.\par\medskip
+
+\topic{1. Results and sources}
+For positive $A,B$ we compute the gcd of the higher divisor function $d_k$ on $An+B$, $n\ge0$. Two terms suffice to witness the gcd. For $k=2$ this gives an elementary proof of the assertion in \href{https://arxiv.org/pdf/2112.05649v2\#page=3}{Craig and Merca, Corollary 1.2}. We give counterexamples to two intermediate statements of that preprint and a residue-sensitive minimum formula. Section 7 gives a related exact calculation for Euler's totient.
+
+For the conjecture numbers we use \href{https://doi.org/10.3390/axioms11070342}{Merca, \emph{Axioms} 11, 342}. Conjectures 1, 6 and 7 follow from the divisor gcd. Conjectures 3 and 5 hold. Conjectures 2 and 4 fail infinitely often. For each of the four residue classes in Conjecture 4 the proposed union has natural density $(7/8)\log 2$ in the index variable. Section 5 gives the second term and the density of the missing indices. We use the representatives in Definition 1 of the source throughout.
+
+\topic{2. Higher divisor functions}
+Let $k\ge2$ and let $d_k(n)$ count ordered factorizations of $n$ into $k$ positive integers. It is multiplicative with
+\[
+                   d_k(p^e)=H(e)=\binom{e+k-1}{k-1}.
+\]
+In particular $d_2=\tau$ counts positive divisors. Set
+\[
+ G=(A,B),\quad M=A/G,\quad b=B/G,\quad
+ D=\prod_{\substack{p^a\parallel A\\v_p(B)<a}}p^{v_p(B)},\qquad
+ \mathcal P=\{p:p^a\parallel A,\ v_p(B)\ge a\}.
+\]
+Here $(A,B)$ denotes the gcd and $a=a_p$ always refers to the exponent in $A$. The unit group modulo one is trivial. Put $c=B/D$. Then $(c,M)=1$. Let $d$ be the largest divisor of $k$ for which $c$ is a $d$th power modulo $M$. Equivalently, for each prime $\ell^s\parallel k$, take the largest $0\le j_\ell\le s$ such that $c$ is an $\ell^{j_\ell}$th power. Then $d=\prod_{\ell\mid k}\ell^{j_\ell}$. Indeed, for coprime $u,v$ the intersection of the $u$th and $v$th powers in an abelian group is the set of $uv$th powers, by B\'ezout's identity.
+
+\secname{Theorem 1}
+For every lower cutoff $n_0\ge0$,
+\[
+            \gcd_{n\ge n_0}d_k(An+B)=d_k(D)\frac{k}{d}.                 \tag{1}
+\]
+There exist two distinct indices beyond the cutoff whose values already have this gcd.
+
+\secname{Lower bound by divisibility}
+Each $N=An+B$ has a unique expression
+\[
+ N=D\prod_{p\in\mathcal P}p^{e_p}\,m,\qquad e_p\ge a_p,\quad(m,A)=1 .
+\]
+At the primes in $D$ the valuations are fixed since $v_p(B)<v_p(A)$. Conversely these conditions, $N/D\equiv c\bmod M$ and $N\ge B$ are sufficient, by checking each prime power in $A$.
+
+Fix $\ell^s\parallel k$. If $j_\ell<s$, at least one exponent $e$ of $N/D$ has $v_\ell(e)\le j_\ell$, since otherwise $c$ would be an $\ell^{j_\ell+1}$th power. The identity
+\[
+               H(e)=\frac{k}{e}\binom{e+k-1}{e-1}\qquad(e>0)
+\]
+gives $v_\ell(H(e))\ge s-j_\ell$. This proves the divisibility in (1).
+
+\secname{Two witnesses}
+For $0\le j\le s$ we have
+\[
+                    v_\ell(H(\ell^j))=s-j.
+\]
+Indeed the binomial factor in the preceding identity is $\prod_{i=1}^{\ell^j-1}(k+i)/i$ and each quotient is an $\ell$-adic unit. Moreover $H(u)\equiv H(v)\bmod m_0$ if $u\equiv v\bmod m_0(k-1)!$ for nonnegative integers $u,v$ and $m_0\ge1$. This follows by subtracting the two numerator polynomials.
+
+We need a common exponent $E$ such that $d\mid E$, $(E/d,\varphi(M))=1$ and $(H(E),k)=k/d$. Choose a positive solution to the following simultaneous congruences.
+\[
+ \begin{aligned}
+ E&\equiv\ell^{j_\ell}\pmod{\ell^{\max(s+1,v_\ell(k!))}}
+                           &&(\ell^s\parallel k),\\
+ E&\equiv 1\pmod q          &&(q\mid\varphi(M),\ q\ {\rm prime},\ q\nmid k).
+ \end{aligned}
+\]
+The first line fixes $v_\ell(E)$ exactly and preserves $H(E)$ modulo $\ell^s$, by the same polynomial argument with denominator $(k-1)!$. The second line ensures that raising a unit to $E/d$ is an automorphism modulo $M$. Thus the $E$th powers are precisely the $d$th powers.
+
+Take $e_p=a_p k!$ for $p\in\mathcal P$. Each $p$ is a unit modulo $M$ and $d\mid e_p$. Hence $c\prod_{p\in\mathcal P}p^{-e_p}$ has an $E$th root modulo $M$. By Dirichlet's theorem choose an arbitrarily large prime in that class as the base of $m=q^E$. Write $F=H(E)\prod H(e_p)$ for the contribution to $d_k(N)$ after removing $d_k(D)$. Since every $H(e_p)\equiv1\bmod k$, $(F,k)=k/d$.
+
+For the second term set $e_p'=a_p F(k-1)!$ and take $m$ to be an arbitrarily large prime congruent to $c\prod p^{-e_p'}$ modulo $M$. Now $H(e_p')\equiv1\bmod F$, so the contribution after removing $d_k(D)$ is congruent to $k$ modulo $F$. These two terms give the required gcd. Both prime choices can avoid all primes dividing $A$.
+
+\secname{The ordinary divisor function and Conjectures 1, 6 and 7}
+For $k=2$ the answer is $\tau(D)$ or $2\tau(D)$ according as $c$ is a square modulo $M$ or not. This is equivalent to testing $Ds^2\equiv B\bmod A$ for a solution, since at primes in $\mathcal P$ one can impose $p^{a_p}\mid s$ independently.
+
+Suppose $2^h\mid\tau(An+B)$ for all $n\ge0$, $h\ge1$. For $p^a\parallel A$ with $v=v_p(B)<a$, put $j=v_2(v+1)$. Then $\sum j\ge h-1$. If $j\ge1$ then $2j\le2^j\le v+1\le a$ and $j\le v$. Choose a total of $h-1$ primes with at most $j$ copies of each $p$. Their product $Q$ satisfies $Q\mid B$ and $Q^2\mid A$, with the empty product equal to one. This proves Conjecture 7. Setting $A=8\alpha,\ B=8\beta+r$ for odd $r$ makes $Q$ odd, hence $Q^2\mid\alpha$. This gives Conjecture 6 and, at $h=2$, Conjecture 1.
+
+\topic{3. The four sets of residue representatives}
+For $r\in\{1,3,5,7\}$ and an odd prime $p$, let $\B_{r,p}$ consist of the integers $0\le b<p^2$ with $4\mid\tau(8p^2n+8b+r)$ for every $n\ge0$. In this section $b$ is the representative. Write $N=8b+r$.
+
+\secname{Theorem 2}
+\[
+ b\in\B_{r,p}\quad\Longleftrightarrow\quad
+ p\parallel N\quad\text{and}\quad
+ \left(r\not\equiv p\bmod8\quad\text{or}\quad
+                       \left(\frac{N/p}{p}\right)=-1\right).             \tag{2}
+\]
+When $p\nmid N$ the progression contains infinitely many primes by Dirichlet's theorem. When $p^2\mid N$, it contains infinitely many $p^2q$ with prime $q\ne p$ in the class $N/p^2\bmod8$. Those terms have six divisors. When $p\parallel N$ every term has exactly one factor $p$. Thus divisibility fails precisely at terms $ps^2$ with $p\nmid s$. Such a term requires $p\equiv r\bmod8$ and $s^2\equiv N/p\bmod p$. Conversely those conditions give arbitrarily large odd $s$ by the Chinese remainder theorem. This proves (2) with infinitely many witnesses for each excluded representative.
+
+Among the $p$ choices with $p\mid N$, $N/p$ runs through all classes modulo $p$ once. Exactly $(p-1)/2$ are nonzero squares. Thus the cardinality is $(p-1)/2$ when $p\equiv r\bmod8$ and $p-1$ otherwise. This proves Conjecture 3. For $r=1$ the cubefree test on $p-1$ in Conjecture 2 fails at $p=109$. Conjecture 2 predicts 54, whereas (2) gives 108. Every prime $p\equiv109\bmod216$ gives the same discrepancy by a factor of two since $27\mid p-1$ and $p\equiv5\bmod8$. There are infinitely many.
+
+\secname{Conjecture 4}
+For $r=5$ take $b=15$. Then $N=125$ has four divisors but no prime of exponent one. More generally choose $\ell=17,3,5,7$ for $r=1,3,5,7$, respectively. For every $t\ge1$, $N=\ell^{4t+3}$ gives an omitted $b=(N-r)/8$ with $4\mid\tau(N)$. None is the exception $b=3$ removed for $r=3$. For that exception $N=27$ has no prime of exponent one either.
+
+\topic{4. A norm and Conjecture 5}
+For any integer $n$ put $N=8n+1$. For negative arguments here we use $\tau(N)=\tau(|N|)$. We have
+\[
+ n=t(t+1)/2-v^2\quad(t,v\in\Z_{\ge0})
+ \quad\Longleftrightarrow\quad
+  v_p(|N|)\ \text{is even for every }p\equiv3,5\bmod8 .                 \tag{3}
+\]
+The left side is equivalent to $N=x^2-2y^2$. Indeed reduction modulo eight forces $x$ odd and $y$ even, so $t=(|x|-1)/2,\ v=|y|/2$. For this reduction see also Robert Israel's program in \href{https://oeis.org/A295290/internal}{OEIS A295290}. For the prime case see \href{https://www.math.ttu.edu/~cmonico/research/Prime_sqrt2V3.pdf\#page=2}{Elia and Monico, Lemma 2.1}.
+
+For $p\equiv3,5\bmod8$ the supplementary law $(2/p)=-1$ implies that $p$ dividing the norm divides both coordinates. Repeating gives even valuation. For a prime $p\equiv1,7\bmod8$ take a square root of two modulo $p$. Evaluation there maps $\Z[\sqrt2]$ onto $\mathbb F_p$ with kernel of index $p$. This ring is Euclidean for the absolute norm. Rounding the two coefficients of a quotient gives an error $a+b\sqrt2$ with $|a|,|b|\le1/2$, hence $|a^2-2b^2|\le1/2$. A generator of the kernel therefore has absolute norm $p$, by the determinant of its multiplication matrix. Multiplying by $1+\sqrt2$ reverses the sign. Multiplying such generators and ordinary integers for the even powers gives (3).
+
+If $4\nmid\tau(|N|)$, then $|N|$ is a square or has only one prime of odd exponent, by the product formula for $\tau$. In the second case $|N|=ps^2$ forces $p\equiv1$ or $7\bmod8$, depending on the sign of $N$. In both cases (3) gives the required representation. This proves Conjecture 5 by contraposition. For the finer condition $\tau(n)\equiv2\bmod4$ see \href{https://oeis.org/A182358}{OEIS A182358}, including the prime-power description by Charles R. Greathouse IV.
+
+\topic{5. How many indices does the proposed union miss?}
+Let $U_r(x)$ count $0\le b\le x$ in the union of the $\B_{r,p}$ over odd primes. Let $L_r(x)$ count indices missing from that union but on Merca's proposed right side, excluding $3$ for $r=3$. Put
+\[
+ w(j)=
+ \begin{cases}
+ 0&j\text{ even or a square},\\
+ 1/2&j\equiv1\bmod8\text{ and nonsquare},\\
+ 1&j\equiv3,5,7\bmod8,
+ \end{cases}
+\qquad \mu_0=\tfrac7{16},\qquad
+ c_w=\lim_{z\to\infty}\left(\sum_{j\le z}\frac{w(j)}j-\mu_0\log z\right).
+\]
+The limit exists since $W(z)=\sum_{j\le z}w(j)=\mu_0 z+O(\sqrt z)$ by direct counting.
+
+\secname{Theorem 3}
+For each of the four $r$, with $C=2(\mu_0\log 8+c_w)$,
+\[
+ \begin{aligned}
+ U_r(x)&=\tfrac78(\log 2)x+C\frac{x}{\log x}+O(x/\log^2 x),\\
+ L_r(x)&=(1-\tfrac78\log 2)x-(C+\pi^2/4)\frac{x}{\log x}+O(x/\log^2x).
+ \end{aligned}                                                          \tag{4}
+\]
+The constants in the error estimates need not be effective.
+
+\secname{Counting by cofactors}
+Write $Y=8x+r$ and $8b+r=pj$. The representative condition $b<p^2$ is exactly $j<8p$, since $8b+r$ has least positive residue $r$ modulo eight. Thus $j<\sqrt{8Y}$ and $j/8<p\le Y/j$, with $p\equiv rj\bmod8$ and $j$ odd. There are $O(\sqrt Y)$ pairs with $p\mid j$ because then $j=pt$, $t<8$. Two different eligible primes $p,q$ for the same index satisfy $8b+r=hpq$ with $h<8$ and $p,q<\sqrt{8Y}$. The number of such pairs is $O(Y/\log^2 Y)$ by the prime number theorem. This bounds the overcount, since $m-1\le\binom m2$ for multiplicity $m\ge1$.
+
+For $j\not\equiv1\bmod8$ every remaining pair qualifies by (2). For $j\equiv1\bmod8$ the weight is $(1-(j/p))/2$, with $(j/p)$ the Legendre symbol. Squares contribute zero. We claim that
+\[
+ \sum_{\substack{j<\sqrt{8Y}\\j\equiv1\bmod8\\j\ {\rm nonsquare}}}
+ \ \sum_{\substack{j/8<p\le Y/j\\p\equiv r\bmod8}}
+                 \left(\frac jp\right)\ll Y/\log^3Y .                   \tag{5}
+\]
+
+\secname{The character estimate}
+For $j\le\log^{12}Y$, reciprocity gives $(j/p)=(p/j)$, a nonprincipal character in $p$ modulo $j$. The sum on reduced classes modulo $8j$ restricted to $p\equiv r\bmod8$ is zero by the Chinese remainder theorem. Apply the \href{https://mathworld.wolfram.com/Siegel-WalfiszTheorem.html}{Siegel--Walfisz theorem} at $Y/j$ with modulus at most $(\log(Y/j))^{14}$. The total of the errors over these classes and $j$ is $O(Y/\log^3Y)$, since the exponential decay absorbs any fixed power of $\log Y$. The short lower endpoints cost at most $O(\log^{24}Y)$.
+
+For the remaining range up to $Y^{2/5}$ use dyadic blocks $J<j\le2J$ clipped at the endpoints. Apply Cauchy--Schwarz in the prime variable, then extend the nonnegative sum of squares to all integers $1\le v\le Y/J$, using $(v/j)$ inside. In the expansion, for fixed $j_1,j_2$ the two intervals for $v$ intersect in an interval and the character is $(v/(j_1j_2))$. There are $O(J\log(2J))$ pairs with $j_1j_2$ square, by writing $j_i=d u_i^2$ with the same squarefree $d$ and summing $2J/d$. All other interval sums are $O(J\log(2J))$ by the P\'olya--Vinogradov inequality. To recall the bound in this case, for an odd nonsquare modulus $m=d s^2$ with $d$ squarefree the symbol is the primitive quadratic character modulo $d$ restricted to inputs coprime to $s$. Fourier inversion modulo $d$ gives $O(\sqrt d\log(2d))$ on any interval, since the nonzero Fourier sums have magnitude at most $\sqrt d$ by the prime quadratic Gauss sums and the Chinese remainder theorem, and the geometric sums are $O(d/\min(a,d-a))$ at frequencies $0<a<d$. Inclusion-exclusion at primes of $s$ costs at most $\tau(s)\le s$. The contribution of one block is consequently
+\[
+ \ll\left[\frac YJ\left(\frac YJ J\log(2J)+J^3\log(2J)\right)\right]^{1/2}
+ \ll Y\sqrt{\frac{\log(2J)}{J}}+\sqrt Y J\sqrt{\log(2J)}.
+\]
+Even summing the largest bound over $O(\log Y)$ blocks suffices.
+
+Finally, for $j>Y^{2/5}$ sum over primes $p\le Y^{3/5}$ first. For fixed $p$ the allowed $j$ form an interval in the progression $1\bmod8$ with squares deleted. The complete interval sum along that progression is $O(\sqrt p\log(2p))$ by the same bound after a linear change modulo $p$. Removing squares costs $O(Y^{1/4})$ per prime. Their total contribution and the character bound are $O(Y^{9/10}\log Y)$. This proves (5).
+
+\secname{Evaluating the main term}
+Apply the prime number theorem modulo eight with logarithmic error of arbitrary fixed order to both endpoints in the cofactor sum. The upper endpoints are at least $\sqrt{Y/8}$, so order four saves three logarithms after summation. Lower endpoints with $j<Y^{1/4}$ cost $O(Y^{1/2})$ by a trivial bound, and for the rest the same prime number theorem suffices. Thus
+\[
+ U_r(x)=\frac14\int_2^Y W(\min(8t,Y/t))\,\frac{dt}{\log t}
+                              +O(Y/\log^2Y).
+\]
+Split at $T=\sqrt{Y/8}$. Up to $T$ the integral before the factor $1/4$ is
+$8\mu_0\int_2^T t\,dt/\log t+O(T^{3/2})=\mu_0Y/\log Y+O(Y/\log^2 Y)$.
+Above $T$ the linear part gives
+\[
+ \mu_0Y\log(\log Y/\log T)
+        =\mu_0Y(\log2+\log8/\log Y)+O(Y/\log^2Y).
+\]
+For $E(u)=W(u)-\mu_0 u$, substitution $u=Y/t$ gives the remaining term
+\[
+  Y\int_1^{Y/T}\frac{E(u)}{u^2\log(Y/u)}\,du
+     =\frac Y{\log Y}\int_1^\infty\frac{E(u)}{u^2}\,du+O(Y/\log^2Y).
+\]
+Indeed $\log(Y/u)\gg\log Y$ on the interval, and $|E(u)|(1+\log u)/u^2$ is integrable. The omitted tail of the extended integral is $O((Y/T)^{-1/2})$. Partial summation gives $\int_1^\infty E(u)u^{-2}\,du=c_w-\mu_0$. Combining and replacing $Y$ by $8x+r$ proves the first formula.
+
+Finally $4\nmid\tau(8b+r)$ occurs only for squares and numbers $ps^2$ with $p\equiv r\bmod8$ and $s$ odd. Conversely all such $ps^2$ with $p\nmid s$ qualify. The extra cases $p\mid s$ contribute at most $\sum_p\sqrt{Y/p^3}=O(\sqrt Y)$. Thus the count of failures is
+\[
+   \sum_{s\ {\rm odd},\,s\le\sqrt Y}\pi(Y/s^2;8,r)+O(\sqrt Y)
+      =\frac{Y}{4\log Y}\sum_{s\ {\rm odd}}\frac1{s^2}+O(Y/\log^2 Y).
+\]
+For $s\le Y^{1/4}$ expand $1/\log(Y/s^2)$ with error $O(\log s/\log^2Y)$ and apply the prime number theorem. Larger $s$ cost $O(Y^{3/4})$. The series is $\pi^2/8$. Subtracting these failures and the union from the full interval gives the second formula, since the special exclusion of $b=3$ changes the answer by one at most.
+
+\topic{6. The minima for a general multiplicative function}
+The comparisons in this section concern \href{https://arxiv.org/pdf/2112.05649v2}{Craig and Merca, arXiv version 2}. The \href{https://doi.org/10.1007/s13398-022-01272-y}{journal record} identifies the published paper. We make no assertion that the same wording occurs in its final text. We use the notation of Section 2 again. With $G'=\gcd(G,M)$ as in the preprint, the following checks are independent of (1).
+
+\secname{Theorem 1.1 of that version}
+Take $A=12,B=3,f=\tau$ and the prime two. Every term is $3\bmod4$, hence a nonsquare, so its divisor count is even. At $n=0$ the valuation is one. In the notation on \href{https://arxiv.org/pdf/2112.05649v2\#page=2}{pages 2 and 3}, $G=3$, $A'=4$, $B'=G'=1$. The term $U_2$ has minimum zero at $n=5$, since $4n+1=21$ has one factor three and $\tau(3^2)=3$. The term $M_2$ has minimum zero at $n=0$, since $4n+1=1$. Together with the factor at $G'$ the formula gives zero. The two minima are incompatible.
+
+\secname{Corollary 3.1 of that version}
+The \href{https://arxiv.org/pdf/2112.05649v2\#page=5}{displayed upper bound} fails at $A=3^8,B=3^7$, where $G'=3$. It gives two, but $\tau(An+B)=8\tau(3n+1)$ has minimum two-adic valuation three. Separately take $A=15,B=2$. All terms are nonsquares modulo three, and $\tau(2)=2$. The minimum valuation is one, attaining the proposed bound. However the Jacobi symbol $(2/15)=+1$ since both local symbols equal $-1$. A positive Jacobi symbol at a composite modulus need not give a root.
+
+\secname{Keeping the classes together}
+Let $f$ be integer-valued and multiplicative with $f(1)=1$. For a prime $\ell$ write $v(z)=v_\ell(|z|)$, $v(0)=+\infty$. For $p\in\mathcal P$ let $o_p$ be its multiplicative order modulo $M$, interpreted as one if $M=1$. For $B\le A$ set
+\[
+ u_p(j)=\min_{\substack{e\ge a_p\\e-a_p\equiv j\bmod o_p}}v(f(p^e)),
+ \qquad w_0(t)=\min_{\substack{m\ge1,\ (m,A)=1\\m\equiv t\bmod M}}v(f(m)).
+\]
+Then
+\[
+ \min_{n\ge0}v(f(An+B))
+   =v(f(D))+\min_{0\le j_p<o_p}
+       \left(\sum_{p\in\mathcal P}u_p(j_p)
+                   +w_0\left(b\prod_{p\in\mathcal P}p^{-j_p}\right)\right). \tag{6}
+\]
+Indeed division by $G$ in the factorization of Section 2 gives exactly the constraint $m\prod p^{e_p-a_p}\equiv b\bmod M$. Fixing the $j_p$ determines the residue of $m$ and permits independent choices of the remaining exponents. A positive integer congruent to $B\bmod A$ is then at least $B$. Finite minima are attained by well-ordering, and the minimum of the empty set is infinity.
+
+For $B>A$ minimize also over $1\le h_p\le B$, imposing $\min(B,p^e)=h_p$ in $u_p$ and $m\ge\lceil B/(D\prod h_p)\rceil$ in $w_0$. This enforces $N\ge B$ exactly, since truncation only changes a factor already sufficient to reach $B$. The formula separates the congruences into finitely many combinations. For unrestricted $f$ the inner minima can still require infinite searches.
+
+\topic{7. A related gcd for Euler's totient}
+\href{https://arxiv.org/pdf/math/0409377v1\#page=2}{Venkataramana, Theorem 1} gives a bound of four for a primitive linear progression. See also \href{https://arxiv.org/pdf/1909.10808\#page=1}{Br\"udern and Soundararajan} on primitive polynomials and the unconditional linear case. The Dirichlet constructions in that earlier work already rule out a common odd prime for primitive progressions, as asked in \href{https://arxiv.org/pdf/2112.05649v2\#page=8}{Craig and Merca, Conjecture 2}. The odd part for arbitrary progressions is also stated in the \href{https://mathdb.com/p/xd9387ff2449/merca-s-conjecture-on-divisibility-of-divisor-sums-in-arithm}{community solution on MathDB}. We distinguish nonnegative indices from two-sided indices, and account for a nontrivial content $G$.
+
+Use $G,M,b$ from Section 2. Let $S$ be the set of odd primes dividing $G$ and prime to $M$, and $H$ the subgroup of units modulo $M$ generated by $S$. Write $C=bH$ and set $Z=\{1\}$ for $A$ even, $Z=\{1,2\}$ for $A$ odd.
+
+\secname{Theorem 4}
+For $n\ge0$ the gcd of $\varphi(An+B)$ is $\varphi(G)$ times the first applicable factor below.
+\begin{enumerate}
+ \item The factor is one if some $z\in Z$ has class in $C$ and either $S\ne\varnothing$ or $z\ge b$.
+ \item The factor is two if $4\nmid M$, or if $4\mid M$ and $C$ contains a square modulo $M$ or a class congruent to three modulo four.
+ \item Otherwise the factor is four.
+\end{enumerate}
+For $n\in\Z$, omitting zero arguments and evaluating $\varphi$ on absolute values, the factor is one if either sign of some $z\in Z$ lies in $C$, and two otherwise.
+
+\secname{Proof}
+For $m=b+Mn>0$ we have $(m,M)=1$ and
+\[
+ \varphi(Gm)/\varphi(G)=
+       \prod_{\substack{p^e\parallel m\\p\mid G}}p^e
+        \prod_{\substack{p^e\parallel m\\p\nmid G}}p^{e-1}(p-1).
+\]
+For each odd prime $\ell$ we may take $m$ to be a large prime outside $G$ avoiding the class one modulo $\ell$ if $\ell\nmid M$ or $b\not\equiv1\bmod\ell$. This uses the Chinese remainder theorem and Dirichlet's theorem. Otherwise take a product of distinct large primes congruent to $-1,-b$ respectively modulo $M$. Both avoid one modulo $\ell$. This proves the assertion on odd factors of the quotient.
+
+The quotient is odd precisely for $m=zu$ with $z\in Z$ and $u$ supported on $S$. Products of nonnegative powers from $S$ fill $H$ by finiteness. When $S\ne\varnothing$, any represented class can be reached with arbitrarily large $u$ by multiplying by powers representing one. When $S=\varnothing$, only $u=1$ works. This proves the first rule, including the cutoff. In the two-sided problem either sign of the class $b$ is available for positive $m$, with no lower bound other than one.
+
+If $4\nmid M$, take a large prime $m\equiv b\bmod M$ with $m\equiv3\bmod4$. The conditions are compatible even when $M$ is twice an odd number. For $4\mid M$ all $m$ are odd. A quotient of valuation one then requires $m=u q^e$, with $u$ supported on $S$, $q\nmid G$ prime and $q\equiv3\bmod4$. Thus $q^e\bmod M$ belongs to $C$. An odd exponent gives a class three modulo four and an even exponent gives a square. Conversely, for the first case choose a large prime in the indicated class. For the second take a square root, changing its sign to be three modulo four, and choose a large prime in that root class. Use exponent one or two respectively, and multiply by the needed $u$. In the remaining case $b\equiv1\bmod4$, so distinct large primes in the classes $-1,-b$ modulo $M$ give a quotient of valuation two. For two-sided indices one of $\pm b$ always admits the prime construction when $4\mid M$. This completes the proof.
+
+\secname{Why the index range matters}
+In the cited version of Venkataramana the introduction uses $\varphi(|ax+b|)$ and $x\in\Z$. For $(a,b)=(8,5)$ the conditions of case (2) of Theorem 1 would give four, yet $x=-1$ gives $\varphi(3)=2$. The progression with $x\ge0$ does give four. This affects that two-sided equality, while the bound by four remains valid.
+
+\topic{8. Reproducibility}
+The proofs do not depend on a search cutoff. The program \texttt{divisor\_gcd.py} uses both iterated divisor convolution and the explicit pair of witnesses in Section 2. It tests the final residues modulo $A$ directly. The program \texttt{merca.py} tests (2) by finite progression samples, compares prime and cofactor descriptions of the union, and checks (3) on positive and negative inputs. The program \texttt{phi\_gcd.py} tests both index ranges and extends short prefixes whose gcd is still too large. The entry includes commands and expected output.
+\end{document}

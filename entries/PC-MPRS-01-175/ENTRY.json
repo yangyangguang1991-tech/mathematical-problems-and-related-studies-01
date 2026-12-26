@@ -1,0 +1,32 @@
+{
+  "id": "PC-MPRS-01-175",
+  "title": "Squares at a power-of-two distance from two prescribed leading terms",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Integer dynamics and coalescence"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "The classification of W^2 + 2^k = (1 + 2^d)4^m - 2^(m+1) + 1 covers every even d and every integer d from 0 to 95. Only finitely many further solutions can occur over all larger odd d together. The highest power of two that finitely many fixed congruence tests can force to divide the product G_T is four.",
+  "sources": [
+    {
+      "name": "Zenodo 25061681",
+      "identifier": "said-duran-2026-qxr-balanced-merging.pdf",
+      "url": "https://zenodo.org/records/25061681/files/said-duran-2026-qxr-balanced-merging.pdf#page=8"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

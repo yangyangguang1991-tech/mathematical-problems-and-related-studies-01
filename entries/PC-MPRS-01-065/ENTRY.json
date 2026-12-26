@@ -1,0 +1,32 @@
+{
+  "id": "PC-MPRS-01-065",
+  "title": "The least counterexample exponent in Conjecture 26 of Oller and Grau",
+  "type": "Counterexample and analysis",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Digits and Diophantine approximation"
+  ],
+  "status": "Correction proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "The first failure of the squarefree digit-length bound occurs at exponent 2057, uniquely in base 2310. Through exponent 2309 there are 242 counterexamples over all squarefree bases.",
+  "sources": [
+    {
+      "name": "cs.uwaterloo.ca",
+      "identifier": "oller3.pdf",
+      "url": "https://cs.uwaterloo.ca/journals/JIS/VOL14/Oller/oller3.pdf"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "PC-MPRS-01-088",
+  "title": "Shiu's maximal order problem and A092427",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Divisibility and power sums"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "The only odd values of A092427 are 45, 212837625 and 638512875. The paper gives their complete index ranges, proves the leading constant one in Shiu's maximum problem and derives a second term for the maximum and the inverse threshold.",
+  "sources": [
+    {
+      "name": "OEIS",
+      "identifier": "A092427",
+      "url": "https://oeis.org/A092427/internal"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "PC-MPRS-01-006",
+  "title": "Scale and real parameters for product-dominant sets of positive integers",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Additive and multiplicative sets"
+  ],
+  "status": "Partially resolved",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For |C| at least six and |E| equal to four, finite real sets satisfy 2|C - E| >= |C + E| + |E + E|. For product-dominant positive integer sets the least possible maximum lies between 102 and 216 and the least diameter between 101 and 214. At rank at most two the minima are 216 and 214.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "1908.00057v3",
+      "url": "https://arxiv.org/pdf/1908.00057v3#page=13"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2608.22189v2",
+      "url": "https://arxiv.org/html/2608.22189v2"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py",
+  "extension": {
+    "title": "A four-point inequality for sums and differences",
+    "article": "extension/Note.pdf",
+    "proof": "extension/Note.tex",
+    "text": "extension/Note.md",
+    "program": "extension/verify006.py",
+    "expected": "extension/expected.txt",
+    "diameter": "extension/Widths.md",
+    "enumeration": "extension/widths.ps1"
+  }
+}

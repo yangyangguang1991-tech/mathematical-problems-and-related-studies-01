@@ -1,0 +1,35 @@
+{
+  "id": "PC-MPRS-01-188",
+  "title": "Counting individual ratios and their eventual ranks",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Modular geometry and special integrals"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "An expansion for joint level counts gives permanent ranks and collision probabilities. The paper certifies the leading five ratios for product one and encloses the leading constant at equality.",
+  "sources": [
+    {
+      "name": "math.colgate.edu",
+      "identifier": "j3proc.pdf",
+      "url": "https://math.colgate.edu/~integers/j3proc/j3proc.pdf#page=20"
+    },
+    {
+      "name": "math.colgate.edu",
+      "identifier": "n31.pdf",
+      "url": "https://math.colgate.edu/~integers/n31/n31.pdf#page=11"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

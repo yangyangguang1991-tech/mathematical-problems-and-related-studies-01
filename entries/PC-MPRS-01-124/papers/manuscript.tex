@@ -1,0 +1,118 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{173B49}
+\definecolor{accent}{HTML}{156C6B}
+
+\newcommand{\arsh}{\operatorname{arsinh}}
+\newcommand{\R}{\mathbb R}
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{mprs}{HTML}{195955}
+
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Five exponential terms and the real zeros in Problem 7},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-124}{PC-MPRS-01-124}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Five exponential terms and the real zeros in Problem 7\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We give a negative answer to \href{https://journals.msp.org/mscand/article/download/348/347/379#page=18}{Fr\"oberg and Shapiro, Problem 7}. Five exponential terms with fixed nonzero integer coefficients and fixed distinct real parts can have any prescribed positive number of simple real zeros on one fixed interval. We also give a counting formula on the full real axis and realize every even full-line count with fixed Gaussian integer coefficients.
+
+\section{An exact count on a fixed interval}
+For $N\ge1$ integral, put $\omega=100N$, $u=e^t$, $z=e^{i\omega t}$ and
+\[
+ F_N(t)=u^2 z^2+4u^{-2}z^2+2uz^3+4u^{-1}z^3-4.
+\]
+\textbf{Theorem 1.} There are exactly $N$ zeros on $[0,\pi/100]$, all simple. The minimal order of a constant-coefficient homogeneous differential equation annihilating $F_N$ is five.
+
+\textbf{Proof.}
+Set $X=uz$, $Y=2z/u$. Direct multiplication gives
+\[
+ (X+Y-2)(XY+X+Y+2)=X^2+Y^2+X^2Y+XY^2-4. \tag{1}
+\]
+The first factor never vanishes for real $t$ since $u+2/u\ge2\sqrt2$. The second divided by $z$ is
+\[
+ D(t)=4\cos(\omega t)+S(t),\qquad S(t)=u+2/u.
+\]
+On the specified interval $1\le u<\sqrt2$, so $2\sqrt2\le S(t)\le3$ and $|S'(t)|\le1$. The signs of $D(j\pi/\omega)$ alternate for $j=0,\ldots,N$. Every zero must lie where $|\cos(\omega t)|\le3/4$. Within each half-period this is one closed interval, and there $4\omega|\sin(\omega t)|\ge\sqrt7\,\omega>1$. Thus $D'$ has a fixed nonzero sign on that interval. Each open half-period has exactly one zero, simple and between the angles $j\pi+\pi/6$ and $j\pi+5\pi/6$.
+
+The five exponents $\lambda_j$ have distinct real parts $2,-2,1,-1,0$. Linear independence of the exponentials implies that $Q(d/dt)F_N=0$ only if $Q(\lambda_j)=0$ for every $j$. The product $\prod_j(s-\lambda_j)$ attains the minimal degree. \hfill$\square$
+
+\section{Counting on the entire line}
+For $\omega>0$ and $\psi\in\R$ put $\theta=\omega x+\psi$, $X=\sqrt2 e^x e^{i\theta}$ and $Y=\sqrt2 e^{-x}e^{i\theta}$. In (1) the first factor is again nonvanishing and the second divided by $e^{i\theta}$ is
+\[
+ D_{\omega,\psi}(x)=4\cos(\omega x+\psi)+2\sqrt2\cosh x.
+\]
+Let $A=\arsh 1=\log(1+\sqrt2)$ and
+\[
+ M(\omega)=\omega\,\arsh\frac{\omega}{\sqrt{1+\omega^2}}
+           +\arcsin\frac1{\sqrt{2(1+\omega^2)}}.
+\]
+\textbf{Theorem 2.}
+On the negative cosine half-period centered at phase $(2j+1)\pi$, write $d_j=(2j+1)\pi-\psi$ for $j\in\mathbb Z$. If $|d_j|<M(\omega)$ there are two simple zeros. Equality gives one double zero, and $|d_j|>M(\omega)$ gives none. All real zeros lie in $[-A,A]$.
+
+\textbf{Proof.}
+At a zero we need $\cosh x\le\sqrt2$ and negative cosine. On each negative half-period
+\[
+ D_{\omega,\psi}''(x)=-4\omega^2\cos(\omega x+\psi)+2\sqrt2\cosh x>0.
+\]
+Both endpoints have positive values. Define $h(x)=\arccos(\cosh x/\sqrt2)$ on $[-A,A]$. The function $D_{\omega,\psi}$ is negative somewhere on this half-period exactly when
+$|\omega x-d_j|<h(x)$ for some $|x|<A$. The open intervals of allowed $d_j$ have centers filling the interval $(-\omega A,\omega A)$ and each contains its center. Their union is connected and symmetric. Its upper endpoint is $\max_{|x|\le A}(\omega x+h(x))$. Using closed intervals instead gives the closure by compactness and continuity.
+
+Since $h'(x)=-\sinh x/\sqrt{1-\sinh^2 x}$, the unique maximizer satisfies $\sinh x_*=\omega/\sqrt{1+\omega^2}$. Substitution gives the formula for $M$. Strict convexity and positivity at the endpoints now give all three counts. At tangency the positive second derivative guarantees order exactly two. \hfill$\square$
+
+In particular $A\omega\le M(\omega)\le A\omega+\pi/4$. Counting the points of the translated lattice of spacing $2\pi$ shows that the number of zeros is $2A\omega/\pi+O(1)$ uniformly in the phase, whether or not multiplicity is counted.
+
+\section{Prescribing a full-line count}
+\textbf{Theorem 3.} For each integer $K\ge0$, some positive integer $m$ makes
+\[
+\begin{aligned}
+G_m(t)={}&2i\,e^{(2+2mi)t}+2i\,e^{(-2+2mi)t}\\
+&+(-2+2i)e^{(1+3mi)t}+(-2+2i)e^{(-1+3mi)t}-4
+\end{aligned}
+\]
+have exactly $2K$ real zeros, all simple. The coefficients and real parts are independent of $K$.
+
+\textbf{Proof.}
+Take $\omega=m$ and $\psi=\pi/4$ in Theorem 2. The choices $X=(1+i)e^t e^{imt}$ and $Y=(1+i)e^{-t}e^{imt}$ give precisely $G_m$ in (1). For $K=0$ choose $m=1$. We have $M(1)\le A+\pi/4<3\pi/4$, the least absolute phase distance.
+
+For $K\ge1$ take a nearest integer $m$ to $K\pi/A$. Then $m\ge3$, $|mA-K\pi|\le A/2<1/2$ and
+\[
+ 0<M(m)-mA<h(x_*)=\arcsin\frac1{\sqrt{2(1+m^2)}}<1/4.
+\]
+The last inequality follows from $\sin(1/4)>1/4-(1/4)^3/6>1/\sqrt{20}$. Thus $|M(m)-K\pi|<3/4<\pi/4$. The lattice $d_j=(2j+3/4)\pi$ has distance at least $\pi/4$ from either endpoint of $(-K\pi,K\pi)$. This interval contains exactly $K$ lattice points by its length and the absence of endpoints on the lattice. The same holds with endpoints $\pm M(m)$ and there is no tangency. Theorem 2 gives the result. \hfill$\square$
+
+\textbf{Odd counts.}
+For five terms and $2K+1$ distinct zeros, take $m$ nearest to $(K+1/2)\pi/A$. Then $K\pi<M(m)<(K+1)\pi$ by $A/2<\pi/4$. Choose $\psi=\pi-M(m)$ in Theorem 2. There are $K$ interior points of $M(m)+2\pi\mathbb Z$ and one lattice point at an endpoint. Thus there are $2K$ simple zeros and one double zero. Here the coefficients can depend on the phase.
+
+One way to obtain $2K+1$ simple zeros with fixed Gaussian integer coefficients is to use $(e^{4t}-1)G_m(t)$ with $m$ from Theorem 3. The origin contributes one new simple zero since $G_m(0)=-8+8i$. Translation of the exponents by 4 gives one coincident pair at $2+2mi$ whose coefficients cancel. Eight terms with distinct real parts remain. The first supplement gives a six-term construction with ordinary integer coefficients.
+
+\section{Relation to prior statements}
+The condition of distinct real parts makes every individual nontrivial sum have only finitely many real zeros. A single term dominates at each end of the line, and analyticity gives finiteness on compact intervals. Theorem 1 rules out a bound depending only on the order, even for solutions with only finitely many zeros. It therefore also contradicts the assertion of \href{https://staff.math.su.se/shapiro/Articles/RealZerosExpSums.pdf#page=2}{Novikov and Shapiro, Theorem 2}. Shapiro's \href{https://staff.math.su.se/shapiro/MainPubLatex.pdf#page=6}{publication list} identifies that manuscript as unfinished. The question is also discussed in \href{https://staff.math.su.se/shapiro/Articles/RealRoots.pdf}{Shapiro's note on real zeros}.
+
+The companion paper \texttt{related-102.pdf} treats four terms and states the algebraic hypotheses for a sharp multiplicity bound. With a transcendental frequency even four terms can have four simple zeros. The five-term construction here has Gaussian integer exponents. Our odd five-term construction uses a double zero. It does not classify the possible odd counts when every zero must be simple. The reproduction guide identifies the separate checks of the explicit examples and the phase counts.
+\end{document}

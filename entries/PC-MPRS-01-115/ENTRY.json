@@ -1,0 +1,42 @@
+{
+  "id": "PC-MPRS-01-115",
+  "title": "Integer zero sets in order four with two real characteristic roots",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Exponential sums and recurrence zeros"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "The recurrence has minimal order four and exactly two distinct nonzero real characteristic roots. The argument allows complex initial data and classifies exact integer zero sets.",
+  "sources": [
+    {
+      "name": "mathreports.ca",
+      "identifier": "zeros-of-a-real-linear-recurrence-of-degree-ngeq-4",
+      "url": "https://mathreports.ca/article/zeros-of-a-real-linear-recurrence-of-degree-ngeq-4/"
+    },
+    {
+      "name": "impan.pl",
+      "identifier": "83761",
+      "url": "https://www.impan.pl/shop/publication/transaction/download/product/83761#page=3"
+    },
+    {
+      "name": "journals.msp.org",
+      "identifier": "379",
+      "url": "https://journals.msp.org/mscand/article/download/348/347/379#page=18"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "PC-MPRS-01-141",
+  "title": "Sums of endpoint ratios and equality for finite interval families",
+  "type": "Correction",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Extremal problems for logarithmic measure"
+  ],
+  "status": "Correction proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For an open set in the unit interval avoiding the sum one, the paper bounds a sum of endpoint ratios and classifies equality for finitely many components.",
+  "sources": [
+    {
+      "name": "math.dartmouth.edu",
+      "identifier": "complexity12.pdf",
+      "url": "https://math.dartmouth.edu/~carlp/PDF/complexity12.pdf#page=29"
+    },
+    {
+      "name": "math.u-bordeaux.fr",
+      "identifier": "gauthier.pdf",
+      "url": "https://www.math.u-bordeaux.fr/~ybilu/algant/documents/theses/gauthier.pdf#page=69"
+    },
+    {
+      "name": "pure.mpg.de",
+      "identifier": "content",
+      "url": "https://pure.mpg.de/rest/items/item_3185527/component/file_3451085/content#page=25"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

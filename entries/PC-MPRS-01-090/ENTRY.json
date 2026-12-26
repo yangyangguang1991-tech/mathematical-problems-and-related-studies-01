@@ -1,0 +1,52 @@
+{
+  "id": "PC-MPRS-01-090",
+  "title": "Squarefree values in A070251",
+  "type": "Exposition",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Divisibility and power sums"
+  ],
+  "status": "Prior work",
+  "verification": [
+    "Expository argument",
+    "Computational checks"
+  ],
+  "summary": "The only squarefree values are 1 and 6. Further results determine the prime support, the gcd with the index and a prime interval criterion for powerful values. They also establish three comments on A074845.",
+  "sources": [
+    {
+      "name": "OEIS",
+      "identifier": "A070251",
+      "url": "https://oeis.org/A070251/internal"
+    },
+    {
+      "name": "lefttosolve.com",
+      "identifier": "oeis-a070251",
+      "url": "https://lefttosolve.com/p/oeis-a070251"
+    },
+    {
+      "name": "R. Chirivì, I. Del Corso and R. Dvornicich",
+      "identifier": "Selected Exercises in Algebra, Volume 1, Exercise 22(ii)",
+      "url": "https://doi.org/10.1007/978-3-030-36156-3"
+    },
+    {
+      "name": "R. Chirivì, I. Del Corso and R. Dvornicich",
+      "identifier": "Italian edition, Exercise 22(ii)",
+      "url": "https://doi.org/10.1007/978-88-470-3961-2"
+    },
+    {
+      "name": "Mathematics Stack Exchange",
+      "identifier": "Question 2457801",
+      "url": "https://math.stackexchange.com/questions/2457801/solving-taun-phin-n-for-n-in-mathbbn-ge-1"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

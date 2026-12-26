@@ -1,0 +1,248 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={The spectrum of geometric covers of arithmetic progressions},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-058}{PC-MPRS-01-058}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright The spectrum of geometric covers of arithmetic progressions\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We determine the extreme covering densities, separate the first two denominators, and prove a first-order asymptotic with constant $\log 2$ as the denominator grows. For irrational starts we find a finite correction to pairing, compute it effectively for algebraic inputs and realize every correction in each real quadratic field.\par\medskip
+
+\section*{Results}
+Dividing the arithmetic progression by its positive common difference gives $\alpha+i$, $i=0,1,\ldots$, with $\alpha>0$. Write $F_\alpha(n)$ for the least number of progressions $\{u q^j:j\ge0\}$, $u>0$, $q>1$, covering its first $n$ terms. Intersections and skipped indices are allowed. A zero initial term cannot be covered with these conventions. Omitting it gives the start 1.
+
+\textbf{Theorem.} The limit $\Gamma(\alpha)=\lim F_\alpha(n)/n$ exists. For a rational start $h/b$ in lowest terms it depends only on $b$, and we denote it by $\gamma_b$. We have
+\[
+ \gamma_1\le\frac38<\frac4{\pi^2}\le\gamma_2
+ \le\frac{14498}{33075}<\frac{693}{160\pi^2}\le\gamma_3,
+ \qquad \frac49<\gamma_b<\frac12\quad (b\ge4).
+\]
+Thus the minimum occurs precisely at positive integers and the next value at positive half-integers of denominator two. Irrational starts give exactly the maximum $1/2$, the sole accumulation point. More precisely,
+\[
+ b(1/2-\gamma_b)\sim \frac{3\log 2}{\pi^2}\prod_{p\mid b}\frac p{p+1}.
+\]
+For fixed irrational $\alpha$ there are only finitely many triples on common geometric progressions. If $\nu_\alpha$ is the largest size of a family of pairwise disjoint such triples, then $F_\alpha(n)=\lceil(n-\nu_\alpha)/2\rceil$ for all sufficiently large $n$. The correction is effective for algebraic inputs. Every nonnegative integer occurs as $\nu_\alpha$ on positive irrational algebraic integers in each real quadratic field.
+
+\section*{Integer targets in one residue class}
+Let $b\ge1$, $(h,b)=1$, and let $E_X$ consist of the positive integers at most $X$ congruent to $h$ modulo $b$. Its cardinality is $n_X=X/b+O(1)$. Removing or adjoining a fixed initial segment changes the minimum by at most its length.
+
+Consider all the assigned targets on a real geometric progression of ratio $q>1$. If there are at least two, let $g$ be the gcd of their exponent differences from the first. By B\'ezout's identity the ratio $q^g=A/B>1$ is rational, in lowest terms. If the extreme targets are $x$ and $x(A/B)^k$, then $B^k\mid x$, so all intermediate steps are integral. Both $A,B$ are units modulo $b$. The selected exponent differences after division by $g$ have gcd one. Since at each such difference the corresponding power of $A/B$ is one modulo $b$, we have $A\equiv B\bmod b$ and $A\ge b+1$. All intermediate terms are targets too. Conversely any such finite progression extends to a real one. In particular the two covering conventions agree for $b=1$.
+
+Assign each target to just one progression containing it. We may also work with overlapping sets. A family of $r$ progressions meeting the target set in a union of size $u$ has gain $u-2r$. Completing it by pairs and possibly a singleton costs $\lceil(n_X-u+2r)/2\rceil$. Maximizing gain over families with at least three targets per progression gives the exact minimum by this formula, since each remaining short progression covers at most two points. The empty family has gain zero.
+
+\paragraph{Finite reduction.}
+Fix an integer $K\ge\max(2,b)$ and restrict only the long progressions to reduced ratios supported on the primes at most $K$. Let $F_K$ and $F$ denote the restricted and ordinary minima for $E_X$. The reduction above permits this restriction to be stated directly in terms of finite integral progressions. A forbidden ratio has a prime $p>K$ with nonzero valuation. Along its progression the $p$-adic valuation is strictly monotone through nonnegative integers. At most two terms lie \emph{outside}
+\[
+ \mathcal B=\{m\le X:p^2\mid m\text{ for some prime }p>K\}.
+\]
+Keep those targets as one pair or singleton if present. Pair all uncovered targets globally. Consequently
+\[
+ 0\le F_K-F\le\lceil|\mathcal B|/2\rceil,\qquad
+ |\mathcal B|\le X\sum_{m>K}m^{-2}\le X/K .
+\]
+
+Put $M=\prod_{p\le K}p$, and let $S$ consist of all positive integers supported on these primes, including 1. Factor each target uniquely as $zs$, where $(z,M)=1$ and $s\in S$. Long restricted progressions stay in a single group $z$. For a unit class $v\bmod b$, let $G_v(t)$ be the maximum gain on the finite set of $s\in S$ with $s\le t$ and $s\equiv v\bmod b$. One may simply enumerate increasing progressions by their first two terms and last index, stopping on leaving the set. The intermediate-term property just proved ensures completeness. For $b=1$ there is one class. Thus
+\[
+ F_K=\left\lceil\frac{n_X-\sum_{z\le X,\ (z,M)=1}G_{hz^{-1}}(X/z)}2\right\rceil.
+\]
+For $1\le X/z<T$, cut the interval $[1,T)$ at the elements of $S$. On each resulting $[l,u)$ the local gains are constant. The number of $z$ in $(X/u,X/l]$ coprime to $M$ and in a prescribed unit class modulo $b$ is
+\[
+ X(1/l-1/u)\frac{\varphi(M)}{M\varphi(b)}+O_{K,b}(1).
+\]
+Indeed each block of length $\operatorname{lcm}(M,b)$ gives the same count for every unit class by the Chinese remainder theorem. Multiplication by $h$ and inversion permute the classes. Counting all possible pairs $(z,s)$ in the omitted part bounds its total gain divided by $X$ by
+\[
+ \sum_{s\in S}\min(T^{-1},s^{-1})
+ \le T^{-1/2}\prod_{p\le K}(1-p^{-1/2})^{-1}.
+\]
+This tends to zero for fixed $K$. Thus $F_K/n_X$ has a limit independent of $h$. The corresponding unrestricted ratio has upper and lower limits at most $b/(2K)$ apart for every $K$, hence has a limit $\gamma_b$, independent of $h$. The finite approximation
+\[
+ \frac12-\frac{b\varphi(M)}{2M\varphi(b)}
+ \sum_{[l,u)}(1/l-1/u)\sum_{v\ {\rm unit}\bmod b}G_v(l)
+\]
+overestimates $\gamma_b$ by at most $b/(2K)$ plus $b/2$ times the displayed tail bound. This gives a terminating algorithm for any prescribed positive error.
+
+\section*{Bounds for rational starts}
+Write $m=R(m)^2w$ uniquely with $w$ squarefree. The third and every later selected term of a reduced progression is divisible by $A^2$. Hence at most two targets with $R(m)\le b$ lie on any one progression. In a fixed unit class the relative density of squarefree integers is
+$\kappa_b=\prod_{p\nmid b}(1-p^{-2})$ by the Chinese remainder theorem and the tail estimate for $\mathcal B$. For $(s,b)=1$, writing $m=s^2w$ gives relative density $\kappa_b/s^2$ for $R(m)=s$. Therefore
+\[
+ L_b=\frac{\kappa_b}2\sum_{s\le b,\ (s,b)=1}s^{-2}
+ \ \le\gamma_b\le\frac12\left(1-\frac1{(b+1)^2}\right).
+\]
+For the upper bound keep maximal chains of ratio $b+1$ and length at least three. The gain of each is the number of terms from the third onward. They are exactly the targets divisible by $(b+1)^2$. Pair everything else. Since $\kappa_b\sum_{(s,b)=1}s^{-2}=1$, we have $0<1/2-\gamma_b\le1/(2b)$. There are infinitely many values and their only possible accumulation point is $1/2$.
+
+Let $r_b(m)$ be the largest divisor of $m$ coprime to $b$. By the Euler product,
+\[
+ 2\zeta(2)L_b=\sum_{r_b(m)\le b}m^{-2}\ge\sum_{m\le b}m^{-2}.
+\]
+For $b\ge5$ the last sum is at least $5269/3600$, giving $L_b>4/9$ by $\pi<22/7$. Directly $L_4=40/(9\pi^2)>4/9$ and $L_2=4/\pi^2>3/8$.
+
+\paragraph{Denominator two.}
+For odd targets first take the chains of ratio three as above. The remainder is $ev\le X$ with $e=1,3$, $(v,6)=1$ and $v>X/9$. In each layer take the maximal consecutive runs of length at least three with ratio $7/5$. Such a run of length $l$ gains $l-2$, its number of successive three-term windows. These windows are precisely
+\[
+ ed(25,35,49),\qquad(d,6)=1,\qquad X/225<d\le X/(49e).
+\]
+The density of $d$ coprime to six is $1/3$. Divide by the density $1/2$ of odd targets and halve the gain to obtain
+\[
+ \gamma_2\le\frac49-\frac13\left(\frac1{49}+\frac1{147}-\frac2{225}\right)
+ =\frac{14498}{33075}.
+\]
+
+\paragraph{Denominator three.}
+In the target class start with all $m$ having $R(m)=1,2$. For every squarefree $t\le X/25$ in the class with $5\nmid t$, remove $4t$ and insert $16t,25t$. The square part roots in question are $2,4,5$, respectively. Thus we add one net point per eligible $t$.
+
+If three retained points lay on one progression, the largest would have to be newly added, since $A\ge4$ divides its square part root. For $16t$ the ratio must be $4/1$, and $v_2(16t)\le5$ forces last exponent two. Its predecessors would be $t,4t$. For $25t$ the only ratio is $5/2$, and $v_5(25t)=2$ similarly forces $4t,10t$. Both possibilities use the deleted point. Among squarefree integers of the class, excluding multiples of 5 leaves the fraction $(1-1/5)/(1-1/25)=5/6$. Consequently
+\[
+ \gamma_3\ge\frac{\kappa_3}2\left(1+\frac14+\frac1{25}\frac56\right)
+ =\frac{693}{160\pi^2}>\frac{33957}{77440}>\frac{14498}{33075}.
+\]
+The strict comparisons use $\pi<22/7$ and cross multiplication.
+\section*{The first-order term as the denominator grows}
+We prove the sharper asymptotic
+\[
+ 1-2\gamma_b\ \sim\ \kappa_b\,\frac{\varphi(b)}{b^2}\log 2
+ \qquad(b\to\infty).
+\]
+All densities below are relative to $E_X$, taking $X\to\infty$ first at fixed $b$. Upper densities suffice for discarded sets. We use $\tau(m)=m^{o(1)}$ for the divisor count and $b/\varphi(b)=b^{o(1)}$. Indeed for each $\varepsilon>0$, $k+1\le p^{\varepsilon k}$ at every sufficiently large prime. For the finitely many others absorb the bounded ratios into a constant. Also $b/\varphi(b)\le 2^{\omega(b)}\le\tau(b)$, where $\omega$ counts distinct prime factors.
+
+\paragraph{Pairing the endpoints.}
+Discard all targets divisible by $A^3$ for some $A>b$ coprime to $b$. Their upper density is $O(b^{-2})$ by the convergent sum of $A^{-3}$, counting in the residue class with a total rounding error $O(X^{1/3})$. In any assignment of the remaining targets to progressions, a group of size at least three must now be exactly a triple with consecutive reduced exponents $0,1,2$. Indeed the last target is divisible by $A^k$ for final exponent $k$. The endpoints of a triple are $d B^2,d A^2$. Writing $d=w l^2$ with $w$ squarefree shows they have the same $w$ and their square roots of the square parts, $lB,lA$, are congruent modulo $b$.
+
+Thus for each fixed $w$ and each unit class of these roots we can use at most half the roots present, rounded down, as pairs. Pairing consecutive roots from the beginning attains this count if we temporarily ignore middle terms. This pairs $j$ with $j+b$ for
+\[
+ \mathcal J_b=\bigcup_{k\ge0}\{2kb<j\le(2k+1)b:(j,b)=1\}.
+\]
+In fact for any $j\in\mathcal J_b$ the candidate is
+\[
+ w\big(j^2,\ f(j),\ (j+b)^2\big),\qquad
+ f(j)=j(j+b),\qquad w\le X/(j+b)^2,\quad
+ w\equiv h j^{-2}\pmod b,\quad w\ \text{squarefree}.
+\]
+Its endpoints are unique across all candidates. Their pair count divided by $n_X$ tends to
+\[
+ P_b=\kappa_b\sum_{j\in\mathcal J_b}(j+b)^{-2}.
+\]
+For fixed $b$ the infinite sum follows by first cutting off $j$, since there are at most $X/(j+b)^2$ choices of $w$. Assign an optimal cover, delete the exceptional targets and count at most two points plus one per surviving triple. This proves $1-2\gamma_b\le P_b+O(b^{-2})$.
+
+For fixed $k$, the $k$th block contributes, after multiplication by $b^2/\varphi(b)$ and division by $\kappa_b$,
+\[
+ \int_{2k}^{2k+1}\frac{dx}{(1+x)^2}+o(1).
+\]
+Indeed inclusion-exclusion gives $t\varphi(b)+O(\tau(b))$ units in $(0,tb]$ for $0\le t\le1$. Each normalized block is bounded by $(2k+1)^{-2}$, so the limit after summing is $\sum_{k\ge0}(1/(2k+1)-1/(2k+2))=\log 2$.
+
+\paragraph{Avoiding the endpoints.}
+Fix a positive integer $L$ and take only $j\le Lb$. Discard $j<b^{4/5}$ and any $j$ with $R(j)$ or $R(j+b)$ exceeding $b^{1/5}$. This removes $O_L(b^{4/5})$ indices by summing counts of multiples of squares. Each index has relative weight at most $b^{-2}$. For the remaining $j$ discard $w$ with $(w,f(j))>b^{1/5}$. In its fixed unit class the proportion among all integers lost is at most $\tau(f(j))b^{-1/5}$ by summing over divisors, since $(f(j),b)=1$. Thus the total relative weight lost is $o(\varphi(b)/b^2)$. As $w$ is squarefree and $(j,j+b)=1$,
+\[
+ R(wf(j))\le R(j)R(j+b)(w,f(j))\le b^{3/5}.
+\]
+Every retained endpoint has square part root at least $b^{4/5}$. Hence no middle term is an endpoint.
+
+\paragraph{Distinct middle terms.}
+For $i\ne j$ write $g=(f(i),f(j))$. A coincidence $w f(j)=w' f(i)$ requires $f(i)/g\mid w$. We first remove all indices in pairs for which both reduced factors $f(i)/g,f(j)/g$ are at most $b^{1/10}$. There are at most $b^{1/5}$ possible quotients $r=f(i)/f(j)\ne1$. For each, the graph
+\[
+ i=-b/2+\sqrt{r(j+b/2)^2+(1-r)b^2/4}
+\]
+is strictly increasing and strictly convex or strictly concave for positive $j$. Its second derivative has the strict sign of $1-r$. In the square $[1,Lb]^2$ it contains $O_L(b^{2/3})$ lattice points. To see this, successive lattice points have distinct chord slopes, hence distinct integer difference vectors. At most $O(b^{2/3})$ vectors have length at most $b^{1/3}$. The sum of lengths is at most $2Lb$ by monotonicity, giving the same bound for longer vectors. Thus only $O_L(b^{13/15})$ indices need be discarded.
+
+For every remaining pair orient it so that $f(i)/g>b^{1/10}$, using either orientation in a tie. Delete the candidates for $j$ with $f(i)/g\mid w$. For fixed $j$ we bound the sum of $g/f(i)$ over these $i$. Group them by divisors $g$ of $f(j)$. Since $(b,g)=1$, the congruence $i(i+b)\equiv0\bmod g$ has $2^{\omega(g)}$ solutions modulo $g$. For $g\le b$ there are $O_L(b^{1+o(1)}/g)$ indices, each with $f(i)\ge b^{9/5}$. For $g>b$ there are $O_L(b^{o(1)})$ indices, each with $g/f(i)<b^{-1/10}$. Summing over $b^{o(1)}$ divisors gives a bound $O_L(b^{-1/10+o(1)})$ per $j$. Divisibility is independent of the prescribed class for $w$ because $(f(i),b)=1$. This removes relative weight $o(\varphi(b)/b^2)$ in total. A middle term at a fixed index already determines $w$, so none are repeated.
+
+The retained triples are pairwise disjoint. Complete them by arbitrary pairs. They prove the matching lower bound for $1-2\gamma_b$ up to the omitted blocks and $o(\varphi(b)/b^2)$ at fixed $L$. Letting $L$ tend to infinity proves the asymptotic.
+
+\paragraph{A second spectrum.}
+Since $\kappa_b\varphi(b)/b=(6/\pi^2)\prod_{p\mid b}p/(p+1)$, the accumulation set of $b(1/2-\gamma_b)$ along denominators tending to infinity is exactly
+\[
+ [0,3\log 2/\pi^2].
+\]
+Indeed $\log(1+1/p)$ tends to zero and its sum over primes diverges by Euler's product. Begin arbitrarily far out and take consecutive primes up to the first partial sum exceeding a specified positive number. The overshoots tend to zero. Taking products of the primes used realizes each interior value. Primes and primorials give the two endpoints.
+
+\section*{Finitely many triples for an irrational start}
+If a progression contains the terms with indices $i<j<k$, then for integers $0<u<v$,
+\[
+ (\alpha+j)^v=(\alpha+i)^{v-u}(\alpha+k)^u .
+\]
+This polynomial relation is nontrivial by substitution of $-j$. It excludes all transcendental starts. For algebraic irrational $\alpha$, choose a distinct conjugate $\zeta$, set $w=\zeta-\alpha$, $a=\operatorname{Re}w$, $c=|w|^2>0$ and write
+\[
+ s_i=\log(\alpha+i),\qquad H(s)=\log|e^s+w|.
+\]
+No $\zeta+i$ vanishes, since an irreducible polynomial of degree at least two has no integer root. Conjugate the identity, take absolute values and compare logarithms with the original identity. The three points $(s_i,H(s_i))$, $(s_j,H(s_j))$, $(s_k,H(s_k))$ are collinear. With $x=e^s$,
+\[
+ H''(s)=\frac{x(ax^2+2cx+ac)}{(x^2+2ax+c)^2}.
+\]
+Beyond any singularity this has eventually the strict sign of $a$ if $a\ne0$, and is positive if $a=0$. Strict convexity or strict concavity therefore rules out triples wholly in a fixed tail. Pairing gives the matching upper bound, so the limiting covering density is $1/2$.
+
+To go beyond this density statement, choose an index $I$ so that $H$ is smooth and $H''$ has a fixed strict sign on $[s_I,\infty)$. Each triple has $i<I$. For such $i$ put
+\[
+ K_i(s)=\frac{H(s)-H(s_i)}{s-s_i},\qquad
+ D_i(s)=(s-s_i)H'(s)-H(s)+H(s_i).
+\]
+Then $K_i'=D_i/(s-s_i)^2$ and $D_i'=(s-s_i)H''$. Hence $D_i$ is strictly monotone on the tail, and $K_i$ eventually is strictly monotone too. The equality $K_i(s_j)=K_i(s_k)$ bounds $j$. For each fixed $i,j$ the line through the two points meets the tail at most twice. This proves finiteness.
+
+Four terms on one progression would give four points on a common nonvertical line. Exponentiating twice the ordinate gives four distinct positive solutions of
+\[
+ x^2+2ax+c=Cx^\beta,\qquad C>0 .
+\]
+Three applications of Rolle's theorem force $\beta\in\{0,1,2\}$. Polynomial identity would then imply $\beta=2$ and $c=0$, a contradiction. For the first $n$ terms let $\nu_\alpha(n)$ be the maximum size of a disjoint family of triples. Assign targets to covering progressions. Each receives at most three, and at most $\nu_\alpha(n)$ receive three. Conversely take a maximum family and pair the rest. Thus
+\[
+ F_\alpha(n)=\left\lceil\frac{n-\nu_\alpha(n)}2\right\rceil.
+\]
+Finiteness makes $\nu_\alpha(n)$ eventually equal to $\nu_\alpha$.
+
+\paragraph{One exceptional triple.}
+Let $\alpha=(3+\sqrt{13})/2$, so $\alpha^2=3\alpha+1$. For $r=\alpha-2$ we have $\alpha r=\alpha+1$ and $\alpha r^3=\alpha+4$. Since $\zeta=(3-\sqrt{13})/2\in(-1,0)$, we have $H''(s)<0$ from $s_1$ onward. Every triple uses index zero. Writing $M_j=K_0(s_j)$ gives $M_1=M_4=m$. Strict concavity gives $M_2,M_3>m$ and $H'(s_4)<m$. Hence $D_0(s_4)<0$ and $D_0$ decreases thereafter, so $M_j$ strictly decreases from $j=4$. The only other possible triple is $0,2,3$. The absolute norms are $1,9,17$ and the required equality of positive powers of 9 and 17 is impossible. Thus the correction is zero for $n\le4$ and one thereafter.
+
+\section*{Realizing every correction}
+Fix a squarefree integer $d\ge2$ and $M\ge0$. For rational $0<x<\sqrt d$ put
+\[
+ X=\sqrt d+x,\qquad T=2x,\qquad N=x^2-d,\qquad h=-3N/T.
+\]
+The identity $X^2-TX+N=0$ gives $X^{-2}=(T/N)X^{-1}-1/N$, whence
+\[
+ \frac{(X+h)^3}{X^2}
+ = X+3h+\frac{3h^2+h^3T/N}{X}-\frac{h^3}N
+ = X+3h-\frac{h^3}N .
+\]
+Thus $\sqrt d$ plus each of $x,x+h,x+3h-h^3/N$ gives a triple at exponents $0,1,3$. The three rational functions are nonconstant, since the last two tend to infinity as $x\downarrow0$. Avoiding any finite set of previous coordinates therefore excludes only finitely many choices of $x$. Choose $M$ disjoint triples. Multiplying by a common denominator $D$ of the shifts gives $\nu_{D\sqrt d}\ge M$, with $D=1$ for an empty family. Deleting the first term of a sequence decreases the packing number by at most one. Since all triples eventually disappear, some $\alpha=D\sqrt d+j$ has $\nu_\alpha=M$. It is a positive irrational algebraic integer.
+
+For $d=2$, $x=1,1/2$ and $D=16$, the index triples are $(16,40,142)$ and $(8,92,1583)$. There is also local unboundedness. Replacing $D$ by $kD$ scales the indices and preserves all selected triples. The fractional parts of $kD\sqrt d$ are dense modulo one, also after any finite prefix. Subtracting a nonnegative integer from a sufficiently large such start can therefore place it in any prescribed open positive interval. This only prepends terms, preserving the lower bound $M$.
+
+\section*{Effective enumeration for algebraic inputs}
+Supply a minimal polynomial and a real isolating interval. All algebraic comparisons below can be performed by root isolation. Choose a conjugate $\zeta\ne\alpha$. Take $\alpha+I$ beyond every positive root of the numerator and denominator in the formula for $H''$. For each $i<I$,
+\[
+ D_i(s)\longrightarrow H(s_i)-s_i=\log\frac{|\zeta+i|}{\alpha+i},
+\]
+since $H(s)-s$ and $H'(s)-1$ are $O(e^{-s})$. The limit sign is an algebraic comparison. If it is zero, strict monotonicity already gives a strict constant sign on the tail. Otherwise search until $D_i(s_J)$ has the same strict sign as the limit, for $J\ge I$. Monotonicity then preserves that sign and $j<J$. For a zero limit take $J=I$.
+
+For a fixed pair $i<j$ let its line be $ms+c_0$. Compare $|\zeta+j|/(\alpha+j)$ with $|\zeta+i|/(\alpha+i)$ to decide the sign of $m-1$. If $m=1$, isolate the roots of
+$|x+w|^2=x^2|\zeta+i|^2/(\alpha+i)^2$, a nonzero polynomial equation because $c>0$. Otherwise $J_0(s)=H(s)-ms-c_0$ satisfies $J_0(s)/s,J_0'(s)\to1-m$. Search along the tail until $J_0$ and $J_0'$ both have the strict sign of $1-m$, allowing either sign. Since $J_0'$ is monotone there with this limiting sign, no later intersection is possible. For both searches enumerate candidate indices and precision bounds diagonally, using rational enclosures of logarithms. No test has to wait for separation at a point of exact equality.
+
+Finally put $r=(\alpha+j)/(\alpha+i)$ and $u=(\alpha+k)/(\alpha+i)$. We need $r=v^a,u=v^b$ with $v>1$ and coprime integers $0<a<b$. B\'ezout gives $v\in\mathbb Q(\alpha)$. Choose an integer $D\ge1$ with $Dr$ integral over $\mathbb Z$, and an integer $H_0\ge1$ bounding all conjugate moduli of $r$. Then $(Dv)^a=D^{a-1}(Dr)$ is an algebraic integer, so $Dv$ is one as well. Every conjugate modulus of $Dv$ is at most $DH_0$. Its minimal polynomial has degree at most $d_0=[\mathbb Q(\alpha):\mathbb Q]$ and coefficients bounded in modulus by $(1+DH_0)^{d_0}$. Enumerate those monic integral polynomials and their real roots $y>D$. Compute successive powers of $y/D$ up to the first exceeding $u$ and accept if both $r,u$ occur. Common exponent factors can always be absorbed into the ratio. This exact test and finite disjoint packing search compute the correction.
+
+\paragraph{Related results.}
+\href{https://arxiv.org/pdf/1311.4331v1\#page=2}{Sanna} poses the extremal constant problem and uses squarefree targets. The doubling and $7/5$ constructions for ordinary integers appear in the \href{https://mathoverflow.net/questions/173047/covering-a-set-with-geometric-progressions}{MathOverflow discussion} of Lucia and Sean Eberhard. For a sharper estimate at denominator one see \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-057}{PC-MPRS-01-057}. \href{https://doi.org/10.4171/RMI/1043}{Dubickas and Sha} study common translations of fixed tuples. \href{https://doi.org/10.3390/axioms15100765}{Drungilas and Dubickas} obtain balanced products with three factors on each side for quadratic numbers. Here three shifts vary independently but the middle term alone supplies one side of the identity. The lattice estimate above uses the classical distinct-slope argument for convex arcs.
+\end{document}

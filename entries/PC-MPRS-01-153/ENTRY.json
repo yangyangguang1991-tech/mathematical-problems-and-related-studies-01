@@ -1,0 +1,32 @@
+{
+  "id": "PC-MPRS-01-153",
+  "title": "Arithmetic progressions of remainders in Problem 14.3",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Integer dynamics and coalescence"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For an arithmetic progression of nonzero remainders at negative drift, an offset has a counted merger exactly when it is a multiple of the obstruction index. This includes every ternary table with multiplier two.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "2611.39424v1",
+      "url": "https://arxiv.org/pdf/2611.39424v1#page=113"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

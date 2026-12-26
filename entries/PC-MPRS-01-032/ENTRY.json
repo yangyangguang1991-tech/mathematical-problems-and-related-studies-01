@@ -1,0 +1,52 @@
+{
+  "id": "PC-MPRS-01-032",
+  "title": "Feasible prime factor counts in each unit class",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Carmichael numbers and pseudoprimes"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "One congruence decides the prescribed prime factor counts for sufficiently large length, uniformly in a polylogarithmic range of moduli. A second count confines all free prime factors to the same short interval.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "2504.09056v2",
+      "url": "https://arxiv.org/pdf/2504.09056v2#page=5"
+    },
+    {
+      "name": "math.colgate.edu",
+      "identifier": "aap15.pdf",
+      "url": "https://math.colgate.edu/~integers/aap15/aap15.pdf#page=1"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2612.15815v1",
+      "url": "https://arxiv.org/pdf/2612.15815v1#page=2"
+    },
+    {
+      "name": "github.com",
+      "identifier": "STATEMENTS.md",
+      "url": "https://github.com/scottdhughes/chowla-shifted-primes-lean/blob/v1.0.0/docs/STATEMENTS.md"
+    },
+    {
+      "name": "github.com",
+      "identifier": "Challenge.lean",
+      "url": "https://github.com/JENW1N/erdos1057-lean/blob/fd7bc2cac0e0518406be9eb6f07b29cb5239b0e3/standalone/Challenge.lean#L354470"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

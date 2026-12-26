@@ -1,0 +1,40 @@
+{
+  "id": "PC-MPRS-01-173",
+  "title": "Simultaneous first arrivals of consecutive integers at a target",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Integer dynamics and coalescence"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "The paper estimates simultaneous first arrivals from above at a target coprime to three. It counts ordered disjoint blocks with separate widths and prescribed congruences, for exact clocks and for a range of values of a linear statistic.",
+  "sources": [
+    {
+      "name": "hexagonmath.org",
+      "identifier": "2612.01860v1",
+      "url": "https://hexagonmath.org/2612.01860v1"
+    },
+    {
+      "name": "hexagonmath.org",
+      "identifier": "2610.00249v2",
+      "url": "https://hexagonmath.org/pdf/2610.00249v2"
+    },
+    {
+      "name": "DOI",
+      "identifier": "10.5281/zenodo.23269488",
+      "url": "https://doi.org/10.5281/zenodo.23269488"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

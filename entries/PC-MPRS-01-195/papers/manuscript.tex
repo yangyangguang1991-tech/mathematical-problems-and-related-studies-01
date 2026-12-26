@@ -1,0 +1,199 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Fourier phases and Hankel minors of the magnetic integral},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-195}{PC-MPRS-01-195}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Fourier phases and Hankel minors of the magnetic integral\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For the Hall-plate coefficients of Broadhurst and Zudilin we derive the cosine product of their Conjecture~5, including all prime powers. A paired exponential series gives an exact rounding rule and the logarithmic size of the error in the finite expansion. After removal of the alternating sign, consecutive ratios decrease strictly to $e^\pi$. All Hankel minors of order $k$ starting at index $n\ge512$ have sign $(-1)^{k-1}$ for $k\le 2n/3$, uniformly over the row and column spacings.\par\medskip
+
+\section*{1. The expansion and its scope}
+Put $q=e^{2\pi i\tau}$ and use the Dedekind eta function to define
+\[
+ V=(\eta(\tau)\eta(2\tau))^4,\qquad
+ \psi=64(\eta(2\tau)/\eta(\tau))^{24},\qquad
+ \phi=\frac{V}{2}\frac{\psi-1}{\psi+1}
+      =-\sum_{n\ge0}(n+\tfrac12)A(n)q^{n+1/2}.
+\]
+Here $\Im\tau>1/2$ in the Fourier series. Write $a_n=(-1)^n A(n)$,
+$\nu=n+1/2$, $X=\pi\nu$, $E(u)=(1-1/u)e^u$ and
+$B(u)=E(u)+E(-u)=2(\cosh u-\sinh(u)/u)$.
+Let $\mathcal S$ consist of 1 and the positive integers with every prime divisor congruent to 1 modulo 4.
+
+\textbf{Theorem 1.} Set $C(1,n)=1$ and $C(m,n)=0$ for $m\notin\mathcal S$.
+For $1<m\in\mathcal S$, let $q_j=p_j^{v_{p_j}(m)}$ run over the full prime powers dividing $m$.
+Choose any $0<r<m/2$ with
+$4(m/q_j)^2 r^2\equiv-1\pmod{q_j}$ for every $j$. Then
+\begin{equation}
+ C(m,n)=\prod_j 2\cos\left((2n+1-m)\pi r/q_j\right),\qquad
+ 2a_n=\sum_{m\in\mathcal S}C(m,n)B(X/m).
+ \tag{1}
+\end{equation}
+The series converges absolutely. The admissible $r$ are exactly the $2^{\omega(m)-1}$ representatives in this interval that give the stated coefficient for every $n$. For fixed $M\ge1$ let $s$ be the next member of $\mathcal S$ after $M$. Then
+\[
+ R_M=2a_n-\sum_{m\le M} C(m,n)E(X/m)
+      =O_M(e^{X/s}),\qquad
+ \lim_{n\to\infty}\frac{\log |R_M|}{n}=\frac{\pi}{s}.
+\]
+In particular the error is $o(e^{n\pi/M})$ in equation (8) of [1].
+
+The principal part, the orbit calculation, the cosine conjecture and a finite test through $160225$ are due to Broadhurst and Zudilin [1]. The numbering here follows the journal version. The distinct integrality conjecture is proved in [2]. The quadratic-form representation is known [3, p.~5], as is a general Fourier expansion [3, Proposition~6.1]. We give the normalization explicitly so that the divisors, signs and local inverse factors in (1) can be verified directly. The minor estimates below use only the first exponential and a uniform bound on the rest.
+
+\section*{2. Normalization of the quadratic-form sum}
+For odd $w$ and positive $m$ satisfying $2m\mid w^2+1$, put
+\[
+ d=\frac{w^2+1}{2m},\quad t_\pm=\frac{w\pm i}{2m},\quad
+ Q_{m,w}(\tau)=2m\tau^2-2w\tau+d,\quad
+ \epsilon_{m,w}=(-1)^{(m-w)/2}.
+\]
+Both $m$ and $d$ belong to $\mathcal S$ by reduction modulo 4 and the criterion for $-1$ to be a square at odd primes. Consider
+\begin{equation}
+ P(\tau)=-\frac{i}{2\pi^2}\sum_{m,w}\frac{\epsilon_{m,w}}{Q_{m,w}(\tau)^2} .
+ \tag{2}
+\end{equation}
+Replacing $\tau$ by $2\tau$ gives the forms $[8m,-4w,d]$ of discriminant $-16$ in the level-eight description of [3]. The middle coefficient is $-4$ or $4$ modulo 16 according as the sign is positive or negative.
+
+For $m\in\mathcal S$ the number $\rho(m)$ of admissible $w$ modulo $2m$ is $2^{\omega(m)}$. Indeed each odd prime power has two simple roots of $-1$ and each class modulo $m$ has one odd lift modulo $2m$. Extend $\rho$ by zero elsewhere. On any compact subset of the upper half-plane avoiding the poles, group $w=w_0+2mj$ with $0\le w_0<2m$. For all sufficiently large $m$, factoring $Q=2m(\tau-t_+)(\tau-t_-)$ bounds the absolute sum over $j$ by a constant times $m^{-2}\sum_j(1+j^2)^{-2}$. Each remaining group converges normally as well. Since $\sum_m\rho(m)m^{-2}\le\zeta(2)^2$, (2) converges locally normally there. At height $y\ge1$, use $\sum_{j\in\mathbb Z}((x-j)^2+y^2/4)^{-2}\ll y^{-3}$ uniformly in $x$ to obtain $P=O(y^{-3})$.
+
+For $T\tau=\tau+1$ and $W\tau=-1/(2\tau)$ the identities
+$Q_{m,w}(T\tau)=Q_{m,w-2m}(\tau)$ and
+$2\tau^2 Q_{m,w}(W\tau)=Q_{d,-w}(\tau)$ reverse the sign in both reindexings. Thus
+\[
+ P(T\tau)=-P(\tau),\qquad P(W\tau)=-4\tau^4P(\tau).
+\]
+The eta transformations give $V(T\tau)=-V(\tau)$, $V(W\tau)=4\tau^4V(\tau)$, $\psi(T\tau)=\psi(\tau)$ and $\psi(W\tau)=1/\psi(\tau)$. Hence $\phi$ transforms as $P$.
+
+The modular function $\psi=64\Delta(2\tau)/\Delta(\tau)$ on $X_0(2)$ has a simple zero at infinity, a simple pole at zero and no other zeros or poles. It therefore has degree one. At $\alpha=(1+i)/2$ we have $\psi=-1$ and, by [1, pp.~17--18],
+\[
+ \phi(\tau)=-\frac{i}{8\pi^2(\tau-\alpha)^2(\tau-\bar\alpha)^2}+O(1).
+\]
+Thus $\phi$ has only the orbit of this pole, and the $(1,1)$ term of (2) accounts for its entire principal part at $\alpha$. No other term has this pole.
+
+Each form $[2m,-2w,d]$ is primitive of discriminant $-4$. Reduction gives only $[1,0,1]$, since a reduced leading coefficient $a$ satisfies $3a^2\le4$. Consequently every such form is properly equivalent to $[2,-2,1]$. Both forms reduce to $Y^2$ modulo 2, so the lower left matrix entry must be even. This proves that all the upper poles of (2) belong to the same $\Gamma_0(2)$ orbit.
+
+For clarity, $T$, $WTW^{-1}$ and $-I$ generate $\Gamma_0(2)$. Right multiplication on a bottom row $(c,d)$ permits adding multiples of $c$ to $d$, then even multiples of $d$ to $c$. If $c\ne0$, reduce $|d|$ to at most $|c|/2$ and then $|c|$ to at most $|d|$. Here $d$ remains odd. This terminates at $c=0$. The transformation laws therefore cancel the principal parts throughout the orbit. The quotient $(\phi-P)/V$ is invariant under this group and holomorphic in the upper half-plane. At infinity the numerator tends to zero and is antiperiodic, hence is $O(q^{1/2})$ by its series in $q^{1/2}$. Since $V\sim q^{1/2}$ there, the quotient is bounded. Its oddness under $W$ gives boundedness at zero. Compactness makes the quotient constant and oddness makes it zero.
+
+\section*{3. The two poles and the local phases}
+Compute the coefficient $-\nu A(n)$ at height $y>1/2$. The signs from translating by $j$ in a fixed class of $w$ cancel those from $e^{-2\pi i\nu\tau}$. The length-one integrals unfold to the entire horizontal line. At $t_\pm$ the double and simple Laurent coefficients of the summand in (2) are $i\epsilon_{m,w}/(8\pi^2)$ and $\mp m\epsilon_{m,w}/(4\pi^2)$, respectively. After multiplication by the Fourier exponential the residues are
+\[
+ \frac{\epsilon_{m,w}}{4\pi^2}(\pi\nu\mp m)e^{-2\pi i\nu t_\pm}.
+\]
+Closing below multiplies their sum by $-2\pi i$. First let the vertical sides tend to infinity at fixed lower height, using fourth-power decay. Then let the lower side recede, using exponential decay. With $r'=(m-w)/2$ and $h=n-(m-1)/2$ we have
+\[
+ i(-1)^n\epsilon_{m,w}e^{-\pi i\nu w/m}=e^{2\pi i h r'/m}.
+\]
+Thus the paired contribution to $2a_n$ at $m$ equals $B(X/m)$ times
+$\sum_{4r'^2\equiv-1\bmod m} e^{2\pi i h r'/m}$, summed over distinct classes modulo $m$.
+
+Choose a square root $\lambda_j$ of $-1$ modulo $q_j$ and write $b_j=m/q_j$. By the Chinese remainder theorem the frequencies $r'$ are the independent sums of $b_j u_j$ with
+$u_j\equiv\pm\lambda_j(2b_j)^{-1}\pmod{q_j}$.
+Choose $r$ simultaneously congruent to one such choice of $u_j$ for each $j$. Summing over signs now gives precisely (1). Conversely, equality for every $n$ gives equality of the frequency multisets by finite Fourier inversion in $h$. Reducing them modulo each $q_j$ forces the same local choices. Pairing $r$ with $m-r$ halves the count. No cosine vanishes since each $q_j$ is odd. The least representatives for $m=65,1105,2017,160225,3453125$ are $7,216,894,2999,846$, respectively.
+
+\section*{4. Convergence, signs and recovery of integers}
+We have $0<B(u)\le e^u$ for $u>0$ by $1+u\le e^{2u}$ and the series
+$B(u)=\sum_{j\ge1}4ju^{2j}/(2j+1)!$. Thus
+$B(X/m)\le(s/m)^2 B(X/s)$ for $m\ge s$. This proves absolute convergence and bounds the tail by $O_s(e^{X/s})$. The finitely many $E(-X/m)$ decay for fixed $M$. Isolating the next term and using periodicity and nonvanishing of $C(s,n)$ gives $R_M e^{-X/s}=C(s,n)+o(1)$, proving the logarithmic limit. The unpaired infinite series with $E$ diverges. Along $m=5^j$ its terms do not tend to zero since $|C(m,n)|\ge 2\sin(\pi/(2m))\ge 2/m$ and $E(X/m)\sim-m/X$.
+
+Moreover,
+\[
+ \sum_{m>1}\frac{\rho(m)}{m^2}
+ =\prod_{p\equiv1\ (4)}\left(1+\frac{2}{p^2-1}\right)-1
+ \le\exp\left(\sum_{j\ge5}\frac{2}{j^2-1}\right)-1=e^{9/20}-1<1.
+\]
+Thus the first term dominates in (1), so $a_n>0$. For a rounding rule, each supported $m$ has $4\rho(m)$ ordered primitive representations as $x^2+y^2$ with signs, by unique factorization in $\mathbb Z[i]$. Each split prime power must go entirely to one conjugate factor and there are four units. The enclosing square gives
+$\sum_{m\le t}\rho(m)\le (2\sqrt t+1)^2/4\le9t/4$ for $t\ge1$.
+Partial summation gives $\sum_{m>M}\rho(m)m^{-2}\le9/(2M)$.
+Using $B(u)\le(2/3)u^2\cosh u$ term by term, the absolute tail is at most
+$3X^2\cosh(X/(M+1))/M$. This is less than one for $M=64(n+1)^2$, since $\pi^2<10$ and $\cosh(1)<2$. Multiply the partial sum by $(-1)^n/2$ and round to the nearest integer to recover $A(n)$ by [2].
+
+\section*{5. Signs for unrestricted spacings}
+\textbf{Theorem 2.} Let $a_n=(-1)^nA(n)$ as above. For strictly increasing lists of nonnegative integers $u_i,v_j$ of length $k$,
+\[
+ (-1)^{k-1}\det[a_{n+u_i+v_j}]_{i,j=1}^k>0
+ \quad(n\ge512,\ 1\le k\le 2n/3).
+\]
+This holds for $k=1,2$ at every $n\ge0$. The ratios $a_{n+1}/a_n$ decrease strictly to $e^\pi$.
+
+\textit{Proof.} Put $z=n+1/2$ and multiply each entry by $2e^{-\pi Z}$, where $Z=z+u_i+v_j$. This amounts to positive row and column scalings. By (1) and the estimate of Section 4 the result is
+\[
+ F_{ij}+D_{ij},\qquad F_{ij}=1-\frac{1}{\pi Z},\qquad
+ |D_{ij}|\le27 e^{-4\pi Z/5}.
+\]
+Indeed the supported terms after $1$ contribute at most $25 B(\pi Z/5)$ before exponential scaling, and $E(-\pi Z)\le 2e^{-\pi Z}$.
+
+Write $C_{ij}=1/(z+u_i+v_j)$, $S=kz+\sum_i(u_i+v_i)$ and let $\mathbf 1$ be the column of ones. The Cauchy determinant formula gives
+\[
+ \det C=\frac{\prod_{i<j}(u_j-u_i)(v_j-v_i)}{\prod_{i,j}(z+u_i+v_j)}>0,
+ \qquad
+ \det F=(-1/\pi)^k(1-\pi S)\det C.
+\]
+For the second identity use the determinant lemma and $\mathbf 1^\top C^{-1}\mathbf 1=S$. Indeed for $x=C^{-1}\mathbf 1$ the rational function $1-\sum_j x_j/(t+v_j)$ equals
+$\prod_i(t-z-u_i)/\prod_j(t+v_j)$ by its zeros and leading term. Compare the coefficients of $1/t$.
+
+For now assume $z\ge1$. Delete row $i$ and column $j$ together. The absolute ratio of the new determinant of $F$ to the old is bounded by $\pi$ times the corresponding ratio for $C$, since the factor $|1-\pi S|$ decreases, even for the empty minor. The latter ratio for $C$ is
+\[
+ Z\prod_{l\ne i}\frac{z+u_l+v_j}{|u_l-u_i|}
+   \prod_{l\ne j}\frac{z+u_i+v_l}{|v_l-v_j|}.
+ \tag{3}
+\]
+If every deletion ratio for $F$, multiplied by $|D_{ij}|$, is at most $\delta$, the relative error in the determinant is at most $e^{k^2\delta}-1$. Indeed, expand in entries of $D$. A choice of $\ell$ such entries in distinct rows and columns gives the complementary minor of $F$ up to sign. Bound the ratio by successive deletions and count at most $\binom{k}{\ell}^2\ell!\le k^{2\ell}/\ell!$ choices.
+
+For $k=2$ each product in (3) is at most $1+Z$. Hence for $n\ge5$ we may take
+$\delta=27\pi z(1+z)^2 e^{-4\pi z/5}$ by monotonicity in $z\ge5.5$.
+At $5.5$ we have $4\delta<1/2<\log 2$ even replacing the exponential by $e^{-12}$ in the upper bound. For $0\le n\le4$ the adjacent inequalities $a_{n+1}^2>a_n a_{n+2}$ follow from the eta product, which gives
+\[
+ (a_0,\ldots,a_6)=(1,44,1126,27096,640909,15036548,351245038).
+\]
+Thus the consecutive ratios decrease strictly. Their limit is $e^\pi$ by Theorem 1. Products of consecutive ratios of any fixed length also decrease strictly, giving every order-two inequality.
+
+For general $k$, suppose there are $a$ smaller and $b$ larger remaining row offsets than $u_i$. Integral spacing bounds the first product in (3) by
+\[
+ \frac{Z^a}{a!}\prod_{d=1}^b(1+Z/d)
+ \le 12^a e^{Z/12}\,3^b(3/2)^{Z+1}.
+\]
+The second factor uses the coefficient of $t^b$ in $(1-t)^{-Z-1}$ evaluated with weight $t^b$ at $t=1/3$. There is the same bound for columns with counts $a',b'$. Since $a+a'\le u_i+v_j=Z-z$ and $a+b,a'+b'\le k-1$, each weighted deletion ratio is at most
+\[
+ 27\pi Z\,e^{-4\pi Z/5+Z/6}(3/2)^{2Z+2}
+             3^{2(k-1)}4^{Z-z}.
+\]
+For $k\le 2n/3$ this is bounded by
+$200 Z\exp(-0.067 z-0.14(Z-z))$.
+Indeed $4\pi/5>2.512$, $\log(3/2)<0.406$, $\log 3<1.099$ and $\log4<1.387$. Thus $\delta=200z e^{-0.067z}$ suffices when $z\ge512$, and $k^2\delta\le200z^3e^{-0.067z}<1/2$ there. The determinant retains the sign of $\det F$ as required. \hfill$\square$
+
+\section*{Checks and references}
+The accompanying Python program expands the eta products, compares the root sets with direct enumeration for odd moduli through 400 and encloses (1) for eight indices through 18 using integer interval arithmetic with $m\le12000$. It bounds the tail using the Euler product of Section 4 truncated at $300000$ and $\exp(2/P)\le(1-2/P)^{-1}$ at that cutoff $P$. Exact determinants provide separate finite checks of Section 5. None of these samples establishes an infinite assertion.
+
+[1] D. Broadhurst and W. Zudilin, \href{https://doi.org/10.1017/S1446788718000186}{A magnetic double integral}, J. Aust. Math. Soc. \textbf{107} (2019), 9--25, especially pp.~15--18. See also \href{https://arxiv.org/abs/1708.02381}{the preprint}, Conjecture~2.
+
+[2] Y. Li and M. Neururer, \href{https://arxiv.org/pdf/1808.04157\#page=4}{A magnetic modular form}, Theorems 1.2 and 1.4 and the deduction after Theorem 1.4.
+
+[3] S. L\"obrich and M. Schwagenscheidt, \href{https://arxiv.org/pdf/2010.06297\#page=5}{Arithmetic properties of Fourier coefficients of meromorphic modular forms}, pp.~5 and 17.
+\end{document}

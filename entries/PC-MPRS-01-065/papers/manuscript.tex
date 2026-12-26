@@ -1,0 +1,108 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={The least counterexample exponent in Conjecture 26 of Oller and Grau},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-065}{PC-MPRS-01-065}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright The least counterexample exponent in Conjecture 26 of Oller and Grau\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} The squarefree-base bound for the digit length of the truncation error fails first at exponent $2057$, uniquely in base $2310$. We give a short certificate of failure and an exhaustive classification through exponent $2309$. A separate digit-agreement statement holds by prior work of Ayre.\par\medskip
+
+\section*{Two different digit questions}
+Let $Z_b(n)$ count the trailing zeros of $n!$ in base $b\ge2$. Put
+\[
+ D=\max_{p^r\parallel b}r(p-1),\qquad N=b^k,\qquad k\ge1.
+\]
+By Legendre's formula, with $s_p$ the base-$p$ digit sum,
+\[
+ v_p(n!)=\frac{n-s_p(n)}{p-1},\qquad
+ Z_b(n)=\min_{p^r\parallel b}\left\lfloor\frac{v_p(n!)}r\right\rfloor,
+ \qquad \vartheta(b)=\lim_{n\to\infty}\frac{Z_b(n)}n=\frac1D.
+\]
+Indeed $s_p(n)=O_p(\log(n+1))$ for fixed $p$. Following \href{https://cs.uwaterloo.ca/journals/JIS/VOL14/Oller/oller3.pdf\#page=4}{Oller-Marc\'en and Grau}, take the nonterminating expansion when there is a choice. Its first $k$ fractional digits form $T=\lceil N/D\rceil-1$. Put $\alpha=T-Z_b(N)$ and let $\ell$ be the number of base-$b$ digits of $k$.
+
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL14/Oller/oller3.pdf\#page=15}{Conjecture 26} asserts that for squarefree $b$, the number $\eta$ of digits of a positive $\alpha$ is at most $\ell$. Equivalently the proposed bound is $\alpha<b^\ell$. The zero case cannot be a counterexample. Conjecture 23 instead compares the digits of the two numerals $T$ and $Z_b(N)$ position by position. They are Conjectures 2 and 1 respectively in the \href{https://arxiv.org/pdf/1002.4175v1}{preprint}.
+
+\textbf{Theorem.} Among all squarefree bases $b\ge2$, the least positive exponent violating Conjecture 26 is $2057$. Its only base is $2310$. Through $k=2309$ there are 242 violating pairs, six in base $2145$ and 236 in base $2310$.
+
+\section*{A digit-sum criterion}
+If $b$ is squarefree, let $p$ be its largest prime factor and $u=b/p$. The largest prime minimizes $v_p(N!)$ by termwise comparison of the sums $\sum_{j\ge1}\lfloor N/p^j\rfloor$. As $D=p-1$ and $s_p(N)=s_p(u^k)$,
+\[
+ \alpha=\left\lfloor\frac{s_p(u^k)-1}{p-1}\right\rfloor .
+\]
+Indeed $T=\lfloor(N-1)/(p-1)\rfloor$ and $(N-s_p(N))/(p-1)$ is integral. In particular, for $d=b^\ell$, failure occurs precisely when $s_p(u^k)>d(p-1)$. An integer with at most $d$ base-$p$ digits cannot pass this test, so
+\[
+                       u^k\ge p^d
+\]
+is necessary.
+
+\paragraph{Two checkable witnesses.}
+Take $2310=2\cdot3\cdot5\cdot7\cdot11$, so $p=11$, $u=210$. For $k=2057$ and $k=2309$ the digit sums are $23250$ and $25700$ respectively, giving $\alpha=2324$ and $2569$. Both have two digits whereas both exponents have one. Ordinary floor truncation would increase each error by one because $10\mid N$. Direct reproduction needs only integer arithmetic.
+\begin{verbatim}
+for k, expected in [(2057, 23250), (2309, 25700)]:
+    n, total = 210**k, 0
+    while n:
+        n, r = divmod(n, 11)
+        total += r
+    assert total == expected
+    assert (total-1)//10 >= 2310
+\end{verbatim}
+For $k=2309$ the included certificate also records the full expansion of $210^{2309}$ in base 11, most significant digit first, with A standing for 10. Horner evaluation and repeated multiplication with carries verify all 5149 digits. The counts in order from 0 to 10 are
+\[
+ (444,472,465,487,498,488,446,466,441,481,461).
+\]
+The digit sum is their weighted sum, and a direct minimum over the five factorial valuations agrees.
+
+\section*{Exhaustion over all bases}
+Suppose $1\le k\le2309$ and put $d=b^\ell$, so $d/b\le k<d$ and $d\ge b$. The necessary power inequality excludes $u\le p$. It also implies
+\[
+ b\le d\le k\log_p u\le2309(\log_2 b-1).
+\]
+At $b=32768$ the right side is $32326$. Its derivative is less than one from there onward. Thus every possible base is below $32768$.
+
+The following loops describe the finite verification. All threshold comparisons can be made with integers.
+\begin{enumerate}
+\item Factor $2\le b<32768$ by trial division. Skip repeated prime factors and $b\le p^2$.
+\item For $d=b,b^2,\ldots$ put $L=d/b$ and $U=\min(d-1,2309)$. Stop if $L>U$ or $u^U<p^d$. The justification for early termination is given below.
+\item Find the first $k\in[L,U]$ with $u^k\ge p^d$ by binary search. For each exponent from there through $U$, compute the digit sum and retain exactly the pairs passing the strict test.
+\end{enumerate}
+When $U=d-1$, the integer $u$ is at least $p+1$ and $d\ge b=pu$. Hence $(u/p)^{d-1}\ge1+(d-1)/p>p$, so $u^U>p^d$. Thus a failed upper endpoint test has $U=2309$ and excludes all larger thresholds. The implementation also uses the sufficient rejection $U\operatorname{bitlength}(u)\le d(\operatorname{bitlength}(p)-1)$, which implies $u^U<p^d$ by powers of two.
+
+Exactly 186 bases and 55170 pairs reach the digit-sum test. The program groups digits into blocks of length $a$, using the largest $p^a\le200000$. Tabulating the digit sums below $p^a$ and adding them across blocks is exact because concatenation pads with zeros. The sorted list of all passing pairs is supplied. Its first two pairs $(k,b)$ are $(2057,2310)$ and $(2059,2310)$. The first in base $2145$ is $(2132,2145)$. This proves the assertions without claiming a smallest base over unbounded exponents.
+
+\section*{Why digit agreement is compatible with the counterexamples}
+\href{https://github.com/LuminaBench/solved-conjectures/tree/3095af08cf2189d8e494784f08906d47693f7c7d/solves/factorial-digit-agreement}{Luke Michael Ayre} proves Conjecture 23, including agreement above the last $\ell+1$ places. We recall the argument with a slightly sharper elementary deficit estimate. Choose $p^r\parallel b$ realizing the minimum for $Z=Z_b(N)$, and write $v_p(N!)=rZ+h$, $0\le h<r$. A prime realizing $D$ gives $DZ<N$. With $c=b/p^r$,
+\[
+ 0<N-DZ\le s_p(c^k)+(p-1)h
+ \le (p-1)(k\log_p c+r)
+ \le k(p-1)\log_p b\le k(b-1).
+\]
+The last inequality follows from monotonicity of $(x-1)/\log x$ on $x>1$. For $k>\ell+1$ set $B=b^{\ell+1}$ and write $N/B=Dq+v$ with $1\le v\le D$. Then $N-DZ<B$ gives $Z\ge Bq$, while $Z\le T<B(q+1)$. Thus both have quotient $q$ on division by $B$. For $k\le\ell+1$ the assertion is automatic. At our first counterexample $\ell+1=2$, so a two-digit difference is entirely consistent with this agreement theorem.
+\end{document}

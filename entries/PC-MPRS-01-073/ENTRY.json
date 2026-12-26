@@ -1,0 +1,42 @@
+{
+  "id": "PC-MPRS-01-073",
+  "title": "Rationality across bases for sums of three powers",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Digits and Diophantine approximation"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For the sum of three consecutive nth powers starting at n, form fixed-width blocks after stripping trailing zeros. The paper proposes transcendence of every nontrivial rational linear combination over powers of a common base, excluding the constant binary digit 1.",
+  "sources": [
+    {
+      "name": "Sagar Mandal",
+      "identifier": "Author profile",
+      "url": "https://www.researchgate.net/profile/Sagar-Mandal-2"
+    },
+    {
+      "name": "Sagar Mandal",
+      "identifier": "Preprint on last nonzero digits of a sum of three powers",
+      "url": "https://www.researchgate.net/publication/401857730_A_New_Transcendental_Number_Arising_from_the_Last_Non-Zero_Digits_of_nnn1nn2n"
+    },
+    {
+      "name": "Sagar Mandal",
+      "identifier": "Preprint on irrationality measures and powers with exponent kn+1",
+      "url": "https://www.researchgate.net/publication/402174974_On_irrationality_measures_and_transcendence_of_numbers_arising_from_the_digits_of_nkn1"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

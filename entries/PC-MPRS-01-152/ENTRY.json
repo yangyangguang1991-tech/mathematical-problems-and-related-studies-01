@@ -1,0 +1,32 @@
+{
+  "id": "PC-MPRS-01-152",
+  "title": "An optimal lower bound with at least three odd steps",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Integer dynamics and coalescence"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "With odd multiplier q at least five and at least three odd steps on each path, there are exactly four first balanced classes in total at z = 2m + 1, where m is the integer part of the base-two logarithm of q and z is the even count. The sharp minimum at every odd count and the separate minima for multipliers five and nine are determined.",
+  "sources": [
+    {
+      "name": "Zenodo 25061681",
+      "identifier": "said-duran-2026-qxr-balanced-merging.pdf",
+      "url": "https://zenodo.org/records/25061681/files/said-duran-2026-qxr-balanced-merging.pdf#page=8"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

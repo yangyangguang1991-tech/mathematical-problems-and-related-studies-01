@@ -1,0 +1,37 @@
+{
+  "id": "PC-MPRS-01-079",
+  "title": "Units digits in Conjecture 11 of Grau and Oller",
+  "type": "Exposition",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Digits and Diophantine approximation"
+  ],
+  "status": "Prior work",
+  "verification": [
+    "Expository argument",
+    "Computational checks"
+  ],
+  "summary": "The last nonzero base-b digit of n^n is eventually periodic precisely when b is two raised to a power of two. The classification is already public.",
+  "sources": [
+    {
+      "name": "hexagonmath.org",
+      "identifier": "2612.00695v1",
+      "url": "https://hexagonmath.org/pdf/2612.00695v1#page=2"
+    },
+    {
+      "name": "Zenodo 24454099",
+      "identifier": "24454099",
+      "url": "https://zenodo.org/records/24454099"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

@@ -1,0 +1,469 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Squares with five signed binary terms above the central exponent},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-177}{PC-MPRS-01-177}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Squares with five signed binary terms above the central exponent\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} Let $m,r,\ell$ be positive integers and $n=r+\ell$. We continue the classification in the accompanying main paper by studying
+\[
+           W^2=(2^m-1)^2+2^{\ell+2}(2^r-1),\qquad W>0.           \tag{1}
+\]
+We settle every even $n$. For odd $n=2a+1>2m$ we give a complete list through $a=10^{26}$, and a finiteness proof for the entire branch $a>m$ using the higher $abc$ inequality.
+
+\textbf{Theorem 1.} For even $n$ the full list of $(m,r,\ell,W)$ is
+\[
+ \begin{array}{c|c|c|c}
+ m&r&\ell&W\\\hline
+ m\text{ odd}&1&m&2^m+1\\
+ 1&a&a&2^{a+1}-1\\
+ 3&4&2&17\\
+ 5&8&2&71 .
+ \end{array}
+\]
+Here $a$ in the second row is any positive integer. The families intersect at $m=r=\ell=1$. The main paper gives the part with $n\le2m$ and a congruence lemma in Section 4 valid throughout. Sections 1--6 below handle $n=2a>2m$.
+
+\textbf{Theorem 2.} For $n=2a+1>2m$, the full list when $a\le10^{26}$ consists of $m=\ell=a$, $r=a+1$, $W=3\cdot2^a-1$ and
+\[
+ \begin{array}{r|rrr|r}
+ a&m&r&\ell&W\\\hline
+ 2&1&4&1&11\\
+ 4&2&6&3&45\\
+ 6&1&12&1&181\\
+ 6&2&11&2&181 .
+ \end{array}
+\]
+The family at $m=a$ holds without an upper bound. Along any infinite sequence of distinct further solutions,
+\[
+       a-m\to\infty,\qquad \ell\to\infty,\qquad
+                   (a-m+\ell)/a\to0.
+\]
+Sections 8 and 9 establish these asymptotic restrictions for a putative infinite sequence. Section 10 rules it out using the higher $abc$ inequality. Thus only finitely many solutions with $a>m$ exist. We cannot infer that the displayed list is exhaustive beyond the numerical cutoff.
+
+\section*{1. Even exponent and the separated family}
+Put $M=2^m$, $Z=2^a=HM$, $H=2^{a-m}$, $b=a-m+2$, $B=2^b=4H$, $L=2^\ell$. Suppose $a>m$. Thus $B\ge8$, and
+\[
+ W^2=4Z^2+(M-1)^2-4L,\qquad V(V+M-1)=Z^2-L,\quad V=(W-M+1)/2 .
+\]
+Then $0<V<Z$, $V+M-1<2Z$, and exactly one of the two factors is even, divisible by $L$. Hence $L\le Z$. If $W<2Z$, then
+$4Z-1\le4L-(M-1)^2\le4Z-1$, giving $M=2$, $L=Z$, the second family.
+
+Otherwise $W=2Z+j$ with $j\ge1$ odd and
+\[
+ j^2+BMj=M^2-2M+1-4L,\qquad j<M/B .                            \tag{2}
+\]
+Thus $m>b\ge3$. For $j=1$ we would have $M(M-B-2)=4L$. But $M-B-2\ge6$ is twice an odd number and cannot be a power of two. If $L\ge M/2$, then $j^2\equiv1\bmod M$ so one of $j-1,j+1$ is divisible by $M/2$, contrary to $1<j<M/B$. Hence $\ell\le m-2$.
+
+Let $x=j/M$, $f(X)=X^2+BX-1$ and $\alpha$ its positive root. Since $Bx=1-x^2-(2M+4L-1)/M^2>1/2$,
+\[
+ \frac1{2B}<x<\alpha<\frac1B,\qquad
+ \frac1B<\delta=M\alpha-j=\frac{2+(4L-1)/M}{B+\alpha+x}<\frac3B. \tag{3}
+\]
+
+\section*{2. Bounding both gaps}
+Use the Catalan numbers $C_i=\binom{2i}i/(i+1)$ and their generating function $C=1+zC^2$. Set $i=\lceil(m+b)/(2b)\rceil\ge2$, $e=(2i-1)b-m$, so $0\le e<2b$. We have
+\[
+ M\alpha=(M/B)C(-B^{-2})
+  =\sum_{\nu\ge1}(-1)^{\nu-1} C_{\nu-1}2^{m-(2\nu-1)b}.
+\]
+The ratio of consecutive magnitudes is less than $4/B^2$. For $e\ge2i$ the sum of the first $i-1$ terms is an even integer, the next term has magnitude at most $4^{i-1}2^{-e}\le1/4$, and $1/4+3/B<1$ contradicts oddness of $j$. Thus $e<2i$. For $b\ge2i+4$, multiplying the first $i$ terms by $2^e$ gives an integer. The scaled remainder has magnitude less than $C_i/B^2<1/B$, whereas $1/B<2^e\delta<3\cdot2^{2i}/B\le3/16$. The difference of that integer and $2^e j$ would have magnitude in $(0,1)$. Consequently
+\[
+                b<2i+4<m/b+7,\qquad b<\sqrt m+7.              \tag{4}
+\]
+
+Take $U=(j+1)/2$, $Q=M/2$, now $i=\lfloor(m-2)/\ell\rfloor\ge1$. Dividing (2) after substitution by four gives $U-U^2\equiv L\bmod Q$. Write
+\[
+ Q=dL^i,\quad 2\le d\le L,\qquad Z_0=\sum_{\nu=1}^{i}C_{\nu-1}L^\nu .
+\]
+As in Section 1 of the main paper, $U\equiv Z_0$ or $1-Z_0\bmod Q$. Since $0<U\le Q/B$, the case $i=1$ forces $U=L$. Substitution gives $B(2L-1)=M-2-4L^2/M$. Thus $4L^2/M$ is an integral power of two, but $2+2^s$ is never divisible by eight for $s\ge0$. Hence $2\ell\le m-2$.
+
+Let $s=C_{i-1}$, $t=C_{i-2}$. Suppose $L\ge64 B^2s^2$. For $c=s\bmod d$ in $[0,d)$ put
+\[
+ \eta=\sum_{\nu=1}^{i-1}C_{\nu-1}L^{\nu-i},\qquad
+ \eta_1=L\eta-t .
+\]
+Then $0<\eta<2s/L$, $0\le\eta_1<2s/L$. The representative $(c+\eta)L^i$ of $Z_0$ lies in $[L,Q)$. Since $x=(U-1/2)/Q$,
+\[
+ \begin{array}{c|ccc}
+ &D&J&Dx-J\\\hline
+ U\equiv Z_0,\ c>0&d&c&\eta-D/M\\
+ U\equiv Z_0,\ c=0&dL&t&\eta_1-D/M\\
+ U\equiv 1-Z_0&d&d-c&D/M-\eta .
+ \end{array}
+\]
+Thus $D/M\le1/L$, $|Dx-J|\le3s/L<1/4$ and $1\le J\le2s$. For the last bound in the third row use $J<d/B+1/4$, giving $d(1-1/B)<c+1/4\le s+1/4$. Now (3) gives $D<6Bs$. Since $0<J/D\le1$ and $B^2<B^2+4<(B+1)^2$, we obtain
+\[
+ 0<|D^2 f(J/D)|
+ \le 3D^2/M+(B+2)D\,|Dx-J|
+ \le (3+3s(B+2))6Bs/L<1 .
+\]
+The left side is an integer. Therefore $L<64B^2s^2$ and with $y=\sqrt m\ge10^{13}$,
+\[
+        \ell<6+2b+4i<6+2(y+7)+4m/\ell,\qquad \ell<4y .          \tag{5}
+\]
+
+\section*{3. The finite range and a logarithmic form}
+For $4\le m<10$ check $3\le b<m$, $1\le\ell\le m-2$ in (2), or test the square in Section 1 directly. There are no hits. For $10\le m\le10^{26}$, $r=2m+2b-4-\ell<4m$ and $2\ell\le m-2$ put all 23 forms of the main paper in $[1,7m]$. For example, $r-m-\ell-3\ge1$. Substitution in $ar+bm+c\ell+k$ with the coefficients in the table verifies the bounds, using $2m+2\le r+\ell<4m-4$. For an unlisted key $P\mid r$ is impossible. For listed keys we would need $12P\le49m^2$, again impossible. Both sets of checks are included in \texttt{rechecks/tables.py}.
+
+Assume $m>10^{26}$. Write
+\[
+ A=1+4H^2,\quad \varepsilon=2H+\sqrt A,\quad
+ u=AM-1+\sqrt A\,W,\qquad J=uu'=4(AL-H^2)
+\]
+with conjugation in the real quadratic field of $\sqrt A$. Then $\varepsilon$ is a unit of norm $-1$ with $B<\varepsilon<B+1/B$. Since $u>AM/2$, $L\le M/4$,
+\[
+ 0<u'=J/u<8L/M\le2,\quad u=2AM(1-\xi),\qquad
+ 0<\xi=(2+u')/(2AM)<1/M.                                      \tag{6}
+\]
+Choose positive integers $t,p$ with $p\ge b$, $2p+1<m$, $|\theta|\le1/100$, where
+\[
+ \begin{aligned}
+ \theta&=t\log_2\varepsilon-p,\quad N=\lfloor m/p\rfloor,\quad j=m-pN,\quad C=2^{j+1}A,\\
+ \gamma&=u\varepsilon^{-tN},\qquad v=\varepsilon^t/2^p,\qquad w=C/\gamma .
+ \end{aligned}
+\]
+Then $\gamma=C(1-\xi)2^{-N\theta}$ is an algebraic integer with $|\gamma'|=J/\gamma$. Hence $v^N/w=1-\xi$ gives
+$0<|N\log v-\log w|<2/M$ with logarithm below $-0.65m$.
+The absolute norms are $2^{-2p}$ and $C^2/J$. Every prime dividing $A>1$ is odd and coprime to $J$, so has positive valuation in the second norm alone. Taking norms thus proves multiplicative independence. Also $v\ne v'$. If $v>1$ we have $w>1$. If $v<1$, the positive integer
+$(2^p-\varepsilon^t)(2^p-(\varepsilon')^t)$ has second factor below $2^{p+1}$, so $1-v>2^{-2p-1}>\xi$ and $w<1$. Invert both numbers in the latter case.
+
+The algebraic integer coordinates $[\varepsilon^t:2^p]$ and $[C:\gamma]$ bound the heights of the two numbers or their inverses by
+\[
+\begin{aligned}
+ 2\operatorname{ht}(v)&\le(2p+|\theta|)\log 2,\\
+ 2\operatorname{ht}(w)&\le\log\max(C^2,2J)+N|\theta|\log2
+ \le(6p+\ell+6+N|\theta|)\log 2 .
+\end{aligned}
+\]
+Indeed $|\varepsilon'|<1$, $C\gamma\le C^2 2^{N|\theta|}$, $C|\gamma'|=J2^{N\theta}/(1-\xi)$, $C\le2^{3p}$, $2J<8AL$ and $A<B^2$.
+
+We use \href{https://www.impan.pl/shop/en/publication/transaction/download/product/82485#page=4}{M.\ Laurent, \emph{Linear forms in two logarithms and interpolation determinants II}, Acta Arith.\ 133 (2008), 328, Corollary 2 and Table 1}. For multiplicatively independent positive real algebraic numbers $\alpha_1,\alpha_2>1$ generating a real quadratic field, positive integer $N$, and absolute logarithmic Weil height $\operatorname{ht}$, take
+\[
+ a_i\ge\max\{\operatorname{ht}(\alpha_i),|\log\alpha_i|/2,1/2\},
+ \qquad b'=\frac{N}{2a_2}+\frac1{2a_1}.
+\]
+At table parameter 20 and degree 2, Laurent's $\log A_i$ are our $a_i$, and
+\[
+ \log|N\log\alpha_1-\log\alpha_2|
+ \ge-19.7\cdot16\,a_1a_2\max\{\log b'+0.38,10\}^2 .
+\]
+The height bounds also control $|\log\alpha_i|/2$ by considering the number or its inverse.
+
+\section*{4. The size of the leading gap}
+Take the adjusted bases as $\alpha_1,\alpha_2$. If $b\le\log_2 m$, put $T=200000$. By the pigeonhole principle applied to the fractional parts of $j\log_2\varepsilon$ for $0\le j\le T$, we can take $1\le t\le T$, $|\theta|\le1/T$. Since $B<\varepsilon<2B$,
+\[
+ b\le p\le T(\log_2m+1)+1<c y,\qquad c=1.8\cdot10^{-6}.
+\]
+Indeed $\log_2(10^{26})<87$ and the ratio of the bound to $y$ decreases thereafter. Take $a_1=0.72p$, $a_2=3p+1.5y+N/(2T)$. By (5), $p\ge3$ and $\log 2<0.7$ the height conditions hold. We have $b'<T+1$, $\log(T+1)+0.38<13$, so using $pN\le m$ gives
+\[
+ 0.65<19.7\cdot16\cdot13^2\cdot0.72
+             (c(1.5+3c)+1/(2T))<0.20 ,
+\]
+a contradiction.
+
+Thus $B>m$. Now set $t=1$, $p=b$. Then $2p+1<m$ by (4), $0<\theta<2/B^2$ and $N\theta<1$. Set $a_1=0.72b$, $a_2=3b+1.5y$. With $\rho=y/b$ we have $b'\le\rho$. For $\rho\ge10^5$ we get
+\[
+ 0.65\rho<19.7\cdot16\cdot0.72\cdot1.501(\log\rho+0.38)^2.
+\]
+At $10^5$ the right side is below $50000$, and $\rho/(\log\rho+0.38)^2$ is increasing there and thereafter. Thus $b>y/10^5$.
+
+Let $D=\lfloor b/2\rfloor$, $K=200010$. Since $10^{12}<N<10^5y$ and $\ell/(2b)<200000$,
+\[
+ K\log_2(16N)<200010\log_2(16\cdot10^5y)
+                          < y/(2\cdot10^5)-9<D-8.               \tag{7}
+\]
+The logarithm is below 64 at $10^{13}$ and the derivative of the middle expression stays below $1/(2\cdot10^5)$.
+
+\section*{5. Three competing series}
+Put $X=2^j$ so $M=XB^N$, $0\le j<b$. For $d=2b$, $z=2^{-d}$ and $R=(1+\sqrt{1+4z})/2$ we have $\varepsilon=BR$, $A=(1+4z)/(4z)$ and $H^2/A=1/(4(1+4z))$. The element $\gamma=u\varepsilon^{-N}$ belongs to $\mathbb Z[\sqrt A]$ since $\varepsilon^{-1}=\sqrt A-2H$, so $Y=(\gamma+\gamma')/2$ is integral. By (6) and the norm,
+\[
+ \gamma/2=AXR^{-N}(1-\xi),\qquad
+ \gamma'/2=\sigma(L-H^2/A)R^N/(X(1-\xi)),\quad \sigma=(-1)^N .
+\]
+With $F=(1+4z)R^{-N}$, $G=R^N$, $J_0=G/(1+4z)$ and integer $s\ge0$, let
+\[
+ U_s=2^{s+j+d},\quad V_s=2^{s-j+\ell+2},\quad C_s^*=2^{s-j}.
+\]
+Weights with negative exponents are allowed. We obtain
+\[
+ \begin{aligned}
+  2^{s+2}Y&=U_s F+\sigma V_s G-\sigma C_s^* J_0+{\cal E}_s,\\
+ {\cal E}_s&=-\xi U_s F+\frac{\sigma\xi}{1-\xi}(V_s G-C_s^*J_0).
+ \end{aligned}                                                    \tag{8}
+\]
+Denote the coefficients of $F,G,J_0$ by $f_i,g_i,c_i$. Since $R=1+zC(-z)$, $R^{-1}=C(-z)$, the series $R^{\pm1},(1+4z)^{\pm1}$ have integral coefficients bounded in magnitude by $4^i$. Assigning $i$ labelled objects to at most $N+1$ factors bounds every convolution, giving
+$|f_i|,|g_i|,|c_i|\le(16N)^i$.
+
+Lagrange inversion on $C-1=z(1+(C-1))^2$ gives $u_i=[z^i]C(z)^N=\frac N{N+2i}\binom{N+2i}i$. With $u_{-1}=0$,
+\[
+ f_i=(-1)^i(u_i-4u_{i-1}),\qquad
+ u_i/u_{i-1}=\frac{(N+2i-2)(N+2i-1)}{i(N+i)}>4\quad(1\le i\le6).
+\]
+Thus $f_i$ alternate in sign in this range. The sum of the $N$th powers of $R,1-R$ satisfies $P_N=P_{N-1}+zP_{N-2}$ with initial values $2,1$. Since $(1-R)^N$ has order $N$, induction gives, for $0\le i\le K$,
+\[
+ g_i=\frac{N}{N-i}\binom{N-i}i>0,\qquad
+ \frac{g_{i+1}}{g_i}=\frac{(N-2i)(N-2i-1)}{(i+1)(N-i-1)}
+                 \le\frac N{i+1}.
+\]
+Here $K+1<N/2$. Finally $c_0=1$, $c_{i+1}=g_{i+1}-4c_i$. Induction for $i=0,1,2$ gives
+\[
+ 0<c_i\le g_i,\qquad
+ \frac{c_{i+1}}{c_i}\ge\frac{g_{i+1}}{g_i}-4
+ \ge\frac{N-4i-2}{i+1}-4>\frac N{i+2}
+\]
+and $0<c_3\le g_3$ as well.
+
+\section*{6. Four truncations of the same identity}
+Choose $s\in\{0,D,2D,3D\}$ so that $s+j,s-j+\ell+2,s-j$ have least residues below $d-D$ modulo $d$. The circular distances between the shifts are at least $D$, so each expression removes at most one choice. The first omitted indices are
+\[
+ p_0=2+\lfloor(s+j)/d\rfloor,\qquad
+ k=1+\lfloor(s-j+\ell+2)/d\rfloor,\qquad
+ l=1+\lfloor(s-j)/d\rfloor .
+\]
+Then $2\le p_0\le3$, $0\le l\le1$, $l\le k\le200002$ and
+$U_s z^{p_0},V_s z^k,C_s^*z^l\le2^{-D}$. At $s_i=s+id$, $i=0,1,2,3$, each weight increases by $2^{id}$ and each first omitted index by $i$. Thus the same bounds hold. Put
+\[
+ I_i=U_{s_i}\sum_{\nu<p_0+i} f_\nu z^\nu
+       +\sigma V_{s_i}\sum_{\nu<k+i} g_\nu z^\nu
+       -\sigma C_{s_i}^*\sum_{\nu<l+i} c_\nu z^\nu .
+\]
+Sums start at zero. Retained terms are integral, with empty sums when $k+i$ or $l+i$ vanishes.
+
+By (7), $(16N)^K<2^{D-8}$ and $16Nz<1/256$. All three series have magnitude below two. For weight $U$ and first omitted index $a\le K$ the absolute tail is at most $Uz^a(16N)^a/(1-16Nz)<1/255$. Since $s_i<8b$, each weight is at most $2^{11b+\ell+2}$. Equations (4)--(6) and (8) give $|{\cal E}_{s_i}|<10\cdot2^{11b+\ell+2-m}<1/4$. Thus $|2^{s_i+2}Y-I_i|<1$, so equality $I_i=2^{s_i+2}Y$ holds in all four cases.
+
+Subtract $2^d I_i$ from $I_{i+1}$ and divide by $2^d$. The one extra term in each series gives
+\[
+ U_s z^{p_0}f_{p_0+i}+\sigma V_s z^k g_{k+i}
+                 -\sigma C_s^* z^l c_{l+i}=0 \qquad(0\le i\le2).
+\]
+Hence the three nonzero numbers
+\[
+              1-\frac{C_s^* z^l}{V_s z^k}\frac{c_{l+i}}{g_{k+i}}
+\]
+must alternate in sign. If $k=l$, the prefactor is $2^{-\ell-2}<1$, so all three are positive. If $k>l$, for $i=0,1$,
+\[
+ \frac{c_{l+i+1}}{c_{l+i}}>\frac N{l+i+2}\ge\frac N{k+i+1}
+                                  \ge\frac{g_{k+i+1}}{g_{k+i}} .
+\]
+The three numbers are strictly decreasing, again impossible. This proves Theorem 1.
+
+\section*{7. The odd branch and its finite classification}
+Reset $n=2a+1$, $Z=2^a$, $M=2^m$, $m\le a$ and $L=2^\ell$. We have
+\[
+ W^2=8Z^2+(M-1)^2-4L,\qquad V(V+M-1)=2Z^2-L,\quad V=(W-M+1)/2 .
+\]
+Then $0<V<\sqrt2 Z$, $V+M-1<3Z$. Exactly one factor is even and divisible by $L$, so $L\le2Z$. For $m=a$, $3Z-3<W<3Z$ gives $W=3Z-1$, $L=Z$, as claimed. For $m<a$, $V+M-1<(\sqrt2+1/2)Z<2Z$, so
+\[
+              \ell\le a,\qquad r=2a+1-\ell\ge a+1>m+1 .         \tag{9}
+\]
+
+Suppose $13\le a\le10^{26}$. In the main paper's congruence lemma only the keys with $r+\ell$ odd occur. The unlisted keys would force $P\mid r$. For a listed key, each of its two factors has magnitude at most $4a$, and $12P>16a^2$. Thus a factor must be zero. Reading the two tables using (9) shows that the only possibilities are $m=\ell$, or a key in
+\[
+        (4,1,1),\quad (6,2,3),\quad (4,3,1),\quad
+        (6,4,1),\quad (11,2,2)                                \tag{10}
+\]
+with $m$ equal to the middle digit itself. Here and below triples are in the order $(r,m,\ell)$. In particular the form $r-m-1$ cannot vanish. The script \texttt{tables.py} also checks the reduction.
+
+For the diagonal $m=\ell$ form a list starting with those of $r+\ell-1,r-\ell-1,r-1,r$ divisible by 12. If $(r,\ell)$ modulo 12 is $(0,\pm1)$, $(11,\pm2)$ or $(4,\pm1)$, append $r-12$, $r-11$ or $r-4$, respectively. There are at most three factors, as direct substitution modulo 12 shows. For each constant slice (10) with first digit $i$, use $r,r-i$, adjoining $r+1$ for $i=11$.
+
+\textbf{Additional congruence.} The product of the indicated factors, with empty product one, is divisible by the product $P_*$ of all 43 primes from 11 through 211. To verify this run \texttt{python -B rechecks/odd\_slices.py} from the entry directory with NumPy and gmpy2. At each prime $p$, independently for each of the five slices, start with all $p^2$ pairs $(r,\ell)$ modulo $p$ including $r=0$. Lift both coordinates to each successive period $dp$ of Section 4 of the main paper. Set the middle coordinate to $\ell$ or to the fixed value throughout. Use the same necessary square tests. At $d=12$, restrict to the indicated odd keys and remove exactly the pairs for which some listed factor vanishes modulo $p$. Both tests are invariant under every later lift. A counterexample must therefore survive. All 215 final arrays are empty, with 21301460 stage inputs in total. No exponent search to $10^{26}$ is needed.
+
+Since $r\ge14$, (9) ensures that all retained factors in the products are positive and at most $3a$. But
+$P_*>27\cdot10^{78}\ge(3a)^3$, impossible. For $2\le a\le12$ the same script squares the integer square root for each $1\le m<a$, $1\le\ell\le a$, giving exactly the four rows of Theorem 2. This proves its finite assertion.
+
+\section*{8. A restriction from the real place}
+Let a sequence of distinct solutions with $a>m$ tend to infinity. Necessarily $a\to\infty$. Put $h=a-m$ and write
+\[
+ A=1+2^{2h+3},\qquad J=1-4L,\qquad W^2=AM^2-2M+J .              \tag{11}
+\]
+Here $A$ is nonsquare. Indeed if $A=v^2$, $v-1,v+1$ are powers of two differing by two, so $v=3$ and $h=0$.
+
+We use Schlickewei's $p$-adic Subspace Theorem in the form of \href{https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf#page=1}{J.-H.\ Evertse, Theorem 1.1}. For a fixed basis of algebraic linear forms at each of $\infty,2$, primitive integer vectors whose product of absolute values over these forms and places is $O(\|\mathbf x\|_\infty^{-\delta})$, $\delta>0$, lie in finitely many proper rational subspaces. One may append generic forms at each place if needed, using the bound $O(\|\mathbf x\|_\infty)$ at infinity and $O(1)$ at 2. All applications below are to fixed forms after passage to a subsequence.
+
+Suppose $h\ge\epsilon a$ infinitely often for some $\epsilon>0$. Then $D=(M-1)^2-4L$ satisfies $D/(8Z^2)=O(Z^{-\eta})$ with $\eta=\min(2\epsilon,1)$. For fixed $k$ with $(k+1)\eta\ge2$,
+\[
+ W=\sqrt8\,Z\sum_{j=0}^k\binom{1/2}{j}\big(D/(8Z^2)\big)^j+O(Z^{-1}).
+\]
+Expand into finitely many terms $\sqrt2\,c_i2^{e_i}$ with $c_i\in\mathbb Q$ and $e_i=O(a)$ integral. All terms except the leading one are individually $O(Z^{1-\eta})$. Pass to a subsequence on which each pairwise difference of exponents is constant or tends to a signed infinity. This is possible successively for finitely many integer sequences. Combine terms differing by constants, discard zero coefficients and order the remaining powers from largest to smallest, starting with $Z$.
+
+Use coordinates $W,2^{e_1},\ldots,2^{e_s}$, the real error form $W-\sqrt2\sum_i c_i2^{e_i}$ and remaining coordinate forms at infinity, and all coordinate forms at 2. Powers of two cancel in the product and $W$ is odd, so the product is $O(Z^{-1})$. A common power of two makes the vector integral and primitive without changing the product. Its maximum norm is $Z^{O(1)}$, giving a fixed rational relation infinitely often. If the coefficient of $W$ is nonzero, division by $Z$ contradicts $W/Z\to\sqrt8$. Otherwise the largest power with nonzero coefficient dominates all following powers. This proves $h=o(a)$.
+
+\section*{9. The other exponent and two fixed-parameter cases}
+Suppose $\ell\ge\delta a$ infinitely often for some $\delta>0$. From (9), (11) and $V(V-1)\equiv-L\bmod M$ we obtain
+\[
+ W/M=\sqrt A+O(1/M),\qquad
+ V\equiv U\ \text{or}\ 1-U\bmod M,\qquad
+ U=\sum_{j=1}^{\lfloor(m-1)/\ell\rfloor}C_{j-1}L^j.
+\]
+The first error is uniform because $|W^2-AM^2|=O(Z)$ and $W+\sqrt A M\gg Z$. The empty sum also works when $\ell\ge m$. Now $W=2V+M-1$, so $\sqrt A$ differs by $O(1/M)$ from an integer of magnitude $O(2^h+1)$ plus a bounded number of terms $\pm2C_{j-1}2^{j\ell-m}$. Pass to a subsequence with fixed length and convergent normalized gaps $(m-j\ell)/a$. Drop the terms with positive limiting gaps. The resulting rational $p/q$ has $|p|,q\le2^{o(a)}$, $q>0$, and approximates $\sqrt A$ with error $O(2^{-ca})$ for some $c>0$. This contradicts $1\le|p^2-Aq^2|$ since $A=2^{o(a)}$. Thus $\ell=o(a)$.
+
+If $h$ is fixed on a subsequence, use $(W,M,1)$ with real error form $W-\sqrt A M+1/\sqrt A=O(L/M)$ from (11), retaining the other coordinates and all coordinates at 2. The product is $O(L/M)=2^{-a+o(a)}$. A fixed rational relation contradicts $W/M\to\sqrt A$.
+
+If $\ell$ is fixed, $J\equiv1\bmod8$ has a square root $e$ in $\mathbb Q_2$ by Hensel's lemma. Choose its sign on a subsequence with $W\equiv e\bmod4$. Then $W-e+M/e$ has 2-adic absolute value at most $2/M^2$ for large $m$, by subtracting $(e-M/e)^2$ from (11) and using $\nu_2(W+e-M/e)=1$. With this error form at 2, the other two coordinate forms there and all coordinates at infinity, the product is $O(Z/M^2)=2^{-a+o(a)}$. In any fixed rational relation on $(W,M,1)$ pass to the 2-adic limit $W\to e$, $M\to0$. Since $J<0$ and $e$ is irrational over $\mathbb Q$, all coefficients vanish. These contradictions prove the remaining unconditional assertions.
+
+\section*{10. Finiteness from the four-term height inequality}
+We show that the odd branch with $a>m$ has only finitely many solutions in total. This result does not provide an exhaustive numerical cutoff.
+
+\textbf{The external input.}
+Use the theorem \texttt{sharp\_higher\_abc} of OpenAI, in the
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/ComparatorChallenges/SharpHigherABC.lean}{four-term specialization of its formal statement}.
+See also the \href{https://math.mit.edu/~drew/abc/logs/SharpHigherABC.lean}{statement checked by A.\ Sutherland} and the
+\href{https://math.mit.edu/~drew/abc/}{verification report, SharpHigherABC}. We use the following consequence. There are a nonzero homogeneous polynomial $P\in\mathbb Q[X,Y,Z]$ and a constant $C$ such that, for primitive integer tuples $(x,y,z,w)$ with nonzero coordinates, sum zero and $P(x,y,z)\ne0$,
+\[
+ \log\max(|x|,|y|,|z|,|w|)
+ \ \le\ \tfrac32\log\operatorname{rad}(|xyzw|)+C .
+\]
+Here $\operatorname{rad}$ is the product of the distinct prime divisors. To obtain this statement set $n=3$, $\epsilon=1/2$, the degree bound and cost parameter both equal to one, and both fields equal to $\mathbb Q$. The ratio field has degree one. The ramification charge vanishes and the field cost is one. At each prime the minimum coordinate valuation is zero by primitivity, so the local height contribution is zero. The valuations fail to be all equal exactly at primes dividing the product. At infinity the height uses the largest absolute coordinate. The exceptional polynomial is evaluated on the first three entries, and is fixed before the tuple is chosen. The formal checks cited above concern the external theorem. We give the application here.
+
+\textbf{Avoiding the exceptional locus.}
+Suppose that infinitely many distinct solutions exist. Along such a sequence Sections 8 and 9 give $M=2^m\to\infty$, $\log(A|J|)=o(\log M)$ and $A|J|\to\infty$. Take
+\[
+              (x,y,z,w)=(AM^2,-2M,J,-W^2).
+\]
+Their sum vanishes by (11). None vanishes and they are primitive because $J$ is odd and $2M$ is a power of two.
+
+Clear the denominators of $P$ and denote its degree by $D$. Group its monomials $c_{ijk} X^iY^jZ^k$ by the weight $s=2i+j$. The coefficient of $M^s$ after substitution is the integer
+\[
+ C_s=\sum_{2i+j=s}c_{ijk}A^i(-2)^jJ^k
+   =(-2)^s J^{D-s}
+      \sum_{2i+j=s}c_{ijk}(AJ/4)^i,\qquad i+j+k=D.
+\]
+The second expression is read in $\mathbb Q$ even if $D<s$. In a fixed group the index $i$ determines $j$ and $k$. Each nonempty group therefore gives a nonzero polynomial in $AJ/4$ inside the sum. In the group of largest weight $s_0$ it is eventually nonzero since $|AJ|\to\infty$. Consequently $|C_{s_0}|\ge1$ eventually. All $|C_s|$ are at most $M^{o(1)}$ by the first expression. The terms of lower weight have total modulus $O(M^{s_0-1+o(1)})$, or are absent. This proves $P(x,y,z)\ne0$ eventually, without computing $P$.
+
+\textbf{Conclusion.}
+We have $\log W=(1+o(1))\log M$ by (11). Thus
+\[
+ \log\operatorname{rad}(|xyzw|)\le\log(2A|J|W)
+       =(1+o(1))\log M,
+ \qquad \log|x|\ge2\log M.
+\]
+The height inequality would give $2\le3/2+o(1)$. This proves finiteness. The exceptional polynomial and the height constant are not evaluated, and the preceding use of the Subspace Theorem is ineffective. The argument cannot exclude an additional isolated solution above the computed range.
+
+\section*{10A. Alternative deductions from two other height bounds}
+Section 10 did not require the following two inputs. Either would also imply that only finitely many solutions with $a>m$ exist. Only the stated specializations are needed. All logarithms in this section are natural.
+
+\textbf{Moving forms.} Assume the bound for squarefree binary quartics over $\mathbb Q$ in \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L188-L197}{OpenAI, \emph{The abc conjecture}, Theorem B}, at loss $1/2$. For the primitive form
+\[
+          \Phi(X,Y)=XY(AX^2-2XY+JY^2)
+\]
+and the point $[M:1]$ this gives
+$\tfrac32\log M\le\log\operatorname{rad}(MW^2)+O(1+\log\max(A,|J|))$.
+Here $\Phi$ has distinct roots since $AJ<0$, and its value is $MW^2$. The logarithm of the radical, the product of distinct primes, is at most $\log(2W)$. Along a hypothetical infinite sequence Sections 8--9 give $m=a-o(a)$, $\log\max(A,|J|)=o(a)$ and $\log W=a\log2+O(1)$, a contradiction. A bound with a separate unspecified constant for each form would not suffice.
+
+\textbf{Fixed marked line.} Alternatively assume the bounded-degree inequality of \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L252-L266}{OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang}, Theorem A} for $\mathbb P^1_{\mathbb Q}$ marked at $0,1,\infty$, with degree bound four, the standard model, no excluded finite primes, and both height bundles represented by $\mathcal O(1)$. This asks that outside a fixed finite set,
+\[
+ \tfrac12 \operatorname{ht}(P)\le
+ \frac{\log|\operatorname{Disc} F|}{[F:\mathbb Q]}+N^{(1)}(P)+O(1),
+       \qquad F=\mathbb Q(P).
+\]
+Here $\operatorname{ht}$ is the absolute logarithmic projective height, and $N^{(1)}$ sums log norms of primes of contact once each, divided by the field degree.
+
+Put $d=\sqrt A>0$, $e=\sqrt J$, $K=\mathbb Q(d,e)$ and
+\[
+ s=AM-1,\quad u=s+dW,\quad u'=s-dW,\quad
+ u_0=-1+de,\quad u_1=-1-de,\quad P=u/u_0.
+\]
+Equation (11) gives $uu'=u_0u_1=1-AJ=N$ and $(u-u_0)(u-u_1)=2AMu$. Thus $P$ avoids the three marks. Outside primes above $2AN$, the algebraic integers $u,u_0,u-u_0$ are units, so $P,1-P$ are units also in $F$. The sum of residue degrees over any rational prime is at most $[F:\mathbb Q]$. Consequently $N^{(1)}(P)\le\log(2AN)=o(a)$. The quartic order with basis $1,d,e,de$ has trace matrix $\operatorname{diag}(4,4A,4J,4AJ)$. The root discriminant of $F$ is bounded by that of $K$, hence by $4\sqrt{A|J|}$, with logarithm $o(a)$. In the two embeddings with $d>0$ one has $u>AM/2$ and $|u_0|=\sqrt N$, so
+$\operatorname{ht}(P)\ge\tfrac12\log(AM/(2\sqrt N))$. This grows at least linearly with $a$. In particular a fixed finite exceptional set cannot contain these points indefinitely, giving a contradiction.
+
+\textbf{What was checked.} The two reductions refer to the cited written statements. The \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/383.md}{scope note} and \href{https://math.mit.edu/~drew/vojta/}{A.\ Sutherland's verification record} distinguish formal challenge checking from comparison with the mathematical statements. All checks in that Vojta report passed for its specified revision. We have not independently certified equivalence of every formal definition to the hypotheses above. Neither conditional argument shows that the four rows exhaust the unbounded odd branch.
+
+\section*{11. Consequence for two odd steps}
+For a first balanced merger with exactly two odd steps per word, write $b=\lfloor\log_2 q\rfloor$, $Q=2^b$. For odd $q\ge5$ with $b\le10^{26}$, the complete list consists of Mersenne multipliers and $21,51,91$. Here is a direct deduction. First odd positions have the form $(m,0)$ or $(0,m)$ with $m\ge1$. For second positions $(u,\ell)$ the word identity in the main paper gives
+\[
+       2^u-2^\ell=qD,\qquad D=q+1-2^m\ \text{or}\ q-1+2^m,
+\]
+respectively. The second positions differ at a first merger. A negative $D$ is impossible since $u>m$ in the first case and $2^u$ cannot divide $2^m-q-1$ there. Thus $\ell=\nu_2(D)$, $u>\ell$. In the first case positivity gives $m\le b$. In the second we need $\ell>m$, which forces $m=\nu_2(q-1)\le b$. Hence $2^u\le(q+1)D<8Q^2$ and $u\le2b+2$.
+
+Putting $r=u-\ell$, we have $qD=2^\ell(2^r-1)$ and $|q-D|=2^m-1$. Thus $W=q+D$ satisfies (1). Use $q=(W+2^m-1)/2$ in the first case and $q=(W-2^m+1)/2$ in the second. Filter the lists by odd $q\ge5$ and $u>m$ in the first case or $\ell>m$ in the second. This yields the following positions, each giving a first merger by the word identity.
+\[
+\begin{array}{c|cc}
+ q&\text{left}&\text{right}\\\hline
+ 2Q-1&(b,2b+1)&(0,b)\\
+ 2Q-1&(0,2b+2)&(1,b+1)\\
+ 21&(4,7)&(0,1)\\
+ 21&(0,9)&(2,3)\\
+ 51&(5,10)&(0,2)\\
+ 91&(1,13)&(0,1)
+\end{array}
+\]
+The first Mersenne row here has $m=b$, $a=b$ in Theorem 2, and the second has $m=1$, $a=b+1$ in Theorem 1. A further multiplier outside this table must come from the odd branch with $u=2a+1$, $a>10^{26}$ and $m<a$. In that case $2^a<q<2^{a+1}$ since $2^a=Z$, $M\le Z/2$, $L\le Z$ and $W^2=8Z^2+(M-1)^2-4L$. Hence $a=b$ which proves the claimed cutoff. Along any infinite sequence of further multipliers, $q/2^b\to\sqrt2$ by Sections 8--9. These deductions concern only first mergers with two odd steps.
+
+\section*{12. Six further diagonals excluded at every height}
+The finite sieve can be combined with a second application of Laurent's bound. We show that any further odd solution with $a>10^{26}$ must satisfy
+\[
+                              a-m\ge7.                            \tag{12}
+\]
+Assume $1\le h=a-m\le6$, and use (9)--(11). Write $y=\sqrt m>9.9\cdot10^{12}$. Since $L\le Z$ and $33\le A\le32769$, we have
+\[
+ |W/M-\sqrt A|\le\frac{2+4\cdot2^h}{\sqrt A M}<2/M,\qquad
+          \operatorname{dist}(\sqrt A,\mathbb Z)>1/365 .
+\]
+The second inequality follows by taking the difference of squares with a nearest integer. For $\ell\ge m$, $V\equiv0,1\bmod M$ would give distance below $3/M$, impossible. Otherwise set $i=\lfloor(m-1)/\ell\rfloor$, $M=dL^i$, $s=C_{i-1}$. The two residues of Section 9 imply for some integer $K$ that
+\[
+                    |\sqrt A-K\mp2s/d|\le7s/(dL).
+\]
+Indeed the terms of lower degree have sum below $2sL^i/L$, and $3/M\le3/(dL)$ accounts for the two errors. Hence $d\le4000s$ by the distance bound. If $L>2^{25}s^2$, then
+\[
+ 1\le|Ad^2-(Kd\pm2s)^2|\le 365\cdot 7sd/L<1.
+\]
+Thus $\ell\le25+4m/\ell$ and $\ell<3y$.
+
+For these six $A$ the following pairs give $x^2-Az^2=1$ by direct multiplication.
+{\small
+\[
+\begin{array}{r|r|r}
+ A&x&z\\\hline
+ 33&23&4\\
+ 129&16855&1484\\
+ 513&13771351&608020\\
+ 2049&28661728361680464688535&633186135065525829476\\
+ 8193&1886651874989012856218131710948511447&20843483080810098101013521971548916\\
+ 32769&1230387735336711409021454551&6796892469265810560546420
+\end{array}
+\]
+}
+Use $\varepsilon=x+z\sqrt A$ in Section 3, keeping $u=AM-1+\sqrt A\,W$ but replacing its norm by $J_*=1-A+4AL$. Then $0<J_*<4AL$, $(A,J_*)=1$, so $0<u'<8L/M<1$, $0<\xi<1/M$ in (6). With $T=200000$ the pigeonhole argument gives $1\le t\le T$, $|\theta|\le1/T$ and
+\[
+ 3\le p\le123T+1<c y,\qquad c=2.5\cdot10^{-6},
+\]
+since $4<\log_2\varepsilon<123$. Also $A<2^{2p}$ since $\varepsilon>2\sqrt A$. Thus $C=2^{j+1}A\le2^{3p}$, $2J_*<8AL$, and the independence, inversion and height estimates of Section 3 apply unchanged. In particular the same $a_1=0.72p$, $a_2=3p+1.5y+N/(2T)$ of Section 4 work. Laurent's inequality gives
+\[
+ 0.65<19.7\cdot16\cdot13^2\cdot0.72
+       (c(1.5+3c)+1/(2T))<0.25 ,
+\]
+a contradiction. In particular any further multiplier from Section 11 must have
+$q/2^b<(\sqrt{8+2^{-14}}+2^{-7})/2<1.419$.
+
+For any such multiplier there is at most one first class with two odd steps. Indeed $u=2b+1$, and the order of two modulo $q$ is at least $b+1$ and divides $u-\ell\le2b$. Therefore $u-\ell$ is that order, fixing $\ell$ and $D$. The sign of $q-D$ determines the orientation and its magnitude determines $m$. The word bijection then gives only one residue class.
+
+\textbf{Individual solutions.} In $x^2-D_0=2^v$ put $D_0=(2^m-1)^2-2^{\ell+2}$. The two isolated even rows give $D_0=33,945$. The four odd rows give $-7,-23,-7,-7$, respectively. The resulting pairs $(W,r+\ell+2)$ are all in \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa38/aa3844.pdf#page=11}{F.\ Beukers, \emph{On the generalized Ramanujan--Nagell equation I}, Acta Arith.\ 38, Table I, p.\ 408}. The last two odd rows give the same pair $(181,15)$ with different initial solutions $(2^m-1,\ell+2)$.
+\end{document}

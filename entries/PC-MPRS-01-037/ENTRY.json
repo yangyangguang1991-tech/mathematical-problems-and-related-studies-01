@@ -1,0 +1,52 @@
+{
+  "id": "PC-MPRS-01-037",
+  "title": "Limit points of the totient ratio with restricted prime factors",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Carmichael numbers and pseudoprimes"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For each compatible pair of progressions the limit points of the totient ratio form an interval. Its upper endpoint is the totient ratio of the forced divisor. We count the products with ratios in any fixed open interval meeting this range.",
+  "sources": [
+    {
+      "name": "OEIS",
+      "identifier": "A002997",
+      "url": "https://oeis.org/A002997"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2504.09056v2",
+      "url": "https://arxiv.org/pdf/2504.09056v2#page=6"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2504.09056v2",
+      "url": "https://arxiv.org/pdf/2504.09056v2#page=54"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A100564",
+      "url": "https://oeis.org/A100564"
+    },
+    {
+      "name": "DOI",
+      "identifier": "10.5281/zenodo.21856041",
+      "url": "https://doi.org/10.5281/zenodo.21856041"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

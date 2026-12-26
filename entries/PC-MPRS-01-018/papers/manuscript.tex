@@ -1,0 +1,150 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Candidate counts for three searches of Webster and Webster},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-018}{PC-MPRS-01-018}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Candidate counts for three searches of Webster and Webster\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We compute the common exponential rate of three complete traversals at fixed logarithmic excess. At zero excess the rate lies strictly between $0.3485$ and $0.3486$. Almost all candidates at the exponential scale come from levels that the three methods share. The bound predicted from full-length products alone misses these levels.\par\medskip
+
+\section*{Counting convention}
+We use the tree and stopping rules of \href{https://arxiv.org/pdf/2611.21013v1\#page=3}{J. Webster and S. Webster, Sections 2.1--2.2}. A nonroot node is an increasing list of $j\le R$ odd primes with cyclic product $d$ and last prime $Q$. Equivalently,
+\[
+ (d,\varphi(d))=1,\qquad dQ^{R-j}\le B .
+\]
+The list condition includes distinctness. Indeed all prefixes inherit cyclicity and satisfy the corresponding size test since replacing later primes by the current maximum only decreases the product. The size test alone need not guarantee a full extension.
+
+Each traversal starts at the root and visits all children until its stopping rule applies. Count one per node, including the root, and one for each term actually tested in a terminal progression. Method N continues to depth $R$. Method P stops at depth $R-1$. Method W stops at $R-j\le2$ or earlier if $d\lambda(d)>B$, with $\lambda$ the Carmichael function. At such a terminal node of P or W test integers $v$ in increasing order subject to
+\[
+ Q<v\le B/d,\qquad dv\equiv1\bmod\lambda(d).
+\]
+A success ends that progression only. Use the full test that $dv$ is a Carmichael number of length $R$. For P, testing primality alone can accept an invalid term. At $d=15$ the first progression term is $v=7$, but $6\nmid14$, so $105$ fails. Even checking cyclicity as well would not suffice. For example $d=15$, $v=23$ gives $dv\equiv1\bmod4$, yet $22\nmid14$, so $345$ fails Korselt's criterion. For a final prime one needs $v-1\mid d-1$. The upper and lower estimates below are unchanged by an earlier break within such a progression.
+
+\paragraph{Repeated reports.}
+In \href{https://arxiv.org/pdf/2611.21013v1\#page=4}{Algorithm 1}, the aggregate cofactor is required to exceed $Q$. Its individual prime divisors need not do so. At $R=4$, $B=41041=7\cdot11\cdot13\cdot41$, W reports this minimum from the three pairs $(d,v)=(77,533),(91,451),(143,287)$. The three nodes pass their size tests and the products pass Korselt's criterion. The accompanying search confirms that none of these progressions stops earlier. The uniqueness of a full sorted path does not imply uniqueness of such reports. Retaining just reports with all cofactor primes larger than $Q$ would select the sorted path. Our counts follow the displayed progression rule, including duplicate reports. No claim about the authors' implementation is needed.
+
+\section*{Rate}
+Write $T_i$ for these three counts, $P=p_R$ for the $R$th prime and $\vartheta(P)=\sum_{p\le P}\log p$. Suppose $\log B=\vartheta(P)+\beta R+o(R)$ with fixed $\beta\ge0$. Set
+\[
+ g(s)=\frac{\sin(\pi/s)}{\pi/s},\quad
+ c(\beta)=\inf_{s>1}s(\beta-\log g(s)),\qquad
+ A(s)=\int_0^1\log(1+x^{-s})\,dx .
+\]
+Here $A$ is used for $s\ge0$ and $c(0)=0$ by passage to infinity. Define
+\[
+ F_\beta(z)=\inf_{s\ge0}\{zA(s)-s(1+\log z-\beta)\},\qquad
+ \Gamma(\beta)=\max\left(c(\beta),\sup_{0<z\le1}F_\beta(z)\right).
+\]
+\textbf{Theorem.} For each $i$,
+\[
+ \log T_i=(\Gamma(\beta)+o(1))R.
+\]
+When $\beta=0$ we have $0.3485<\Gamma(0)<0.3486$ and $|T_i-T_j|\le\exp(o(R))$. These estimates for a given cutoff use classical results. For the application to the unknown minimum $S_R$ we use the additional inputs of \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-015}{PC-MPRS-01-015}.
+
+\section*{Upper bound}
+If $Q\ge P$ then $dP^{R-j}\le B$. For $s>1$, $w=g(s)^s\le1$, each such node contributes at least one to
+\[
+ U_s=B^sP^{-sR}w^{-R}\prod_p(1+w(P/p)^s).
+\]
+Indeed the term of the subset has the extra factor $w^{j-R}\ge1$. The squarefree calculation in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-038}{PC-MPRS-01-038}, included locally, gives the bound $c(\beta)$ for the upper rate after taking the infimum.
+
+For $Q<P$ fix $Q$. Since $\sum_{p\mid d}\log(Q/p)\ge R\log Q-\log B$, the number of nodes is bounded for every $s\ge0$ by
+\[
+ \exp(-s(R\log Q-\log B))\prod_{p\le Q}(1+(Q/p)^s).
+\]
+There are fewer than $R$ choices. Along a subsequence realizing the upper limit choose the most numerous class and pass to a further subsequence with $Q/P\to z$. If $z=0$, $2^{\pi(Q)}=\exp(o(R))$ suffices. Otherwise divide the logarithm by $R$ and apply the prime number theorem, using $\vartheta(P)/R=\log P-1+o(1)$. The limit of the bound is $zA(s)-s(1+\log z-\beta)$, since the singularity at zero is integrable by writing the integrand as $-s\log x+\log(1+x^s)$ and summing dyadically. Take the infimum only after this limit.
+
+If $d\lambda(d)>B$ the progression has at most one term. Every other progression is at depth $j=R-1$ or $R-2$. Each such node has at most $2(B/d)^s$ terms. Summation over the nodes at that depth costs at most $2(wP^s)^{R-j}U_s$ by expansion. The prefactor is polynomial for each fixed $s$, giving the same upper rate bound.
+
+\section*{Nodes common to all three methods}
+Fix $0<z\le1$, set $Z=zP$ and $v=1+\log z-\beta$. Use only primes $p\le Z$ exceeding $y=R/(\log R)^3$ with $p-1$ supported on primes through $y$. By (S) in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-015}{PC-MPRS-01-015} these omit $o(R)$ primes. Every subset has cyclic product $d$ and
+$\log\lambda(d)\le\pi(y)\log Z=O(y)$.
+Set $f_s(x)=(1+x^s)^{-1}$, $H(t)=-t\log t-(1-t)\log(1-t)$. Differentiating and using the entropy identity gives
+\[
+ A'(s)=\int_0^1 f_s(x)\log(1/x)\,dx,\quad
+ \int_0^1 H(f_s(x))\,dx=A(s)-sA'(s).
+\]
+The derivative increases strictly from $1/2$ to $1$. We have $v\le z$, with equality only at $\beta=0,z=1$, in which case $F_0(1)=0$ by dominated convergence applied to $\log(1+x^s)$. Otherwise the minimum defining $F$ is finite and attained. Take $s$ just above a minimizing point, giving $zA'(s)>v$ and $z\int H(f_s)$ arbitrarily close to $F_\beta(z)$, also when the minimum is at zero.
+
+Discard a sufficiently short interval at the origin and divide the rest into finitely many intervals. In each take the fraction of primes specified by the interval average of $f_s(p/Z)$, using the average in the real variable $x=p/Z$ and rounding to the nearest integer count. On an interval $I$ the number available is $(z|I|+o(1))R$. The right endpoints give lower sums for $\log(1/x)$, so by using a sufficiently fine mesh,
+\[
+ \sum_{p\mid d}\log(Z/p)\ge R\log Z-\log B+\epsilon R
+\]
+for some fixed $\epsilon>0$. Thus $dZ^{R-j}\le B e^{-\epsilon R}$. For a nonempty prefix of length $i$ with product $d_i$ and last prime $Q_i$, the remaining $j-i$ primes are at least $Q_i$, and $Q_i\le Z$. Hence $d_iQ_i^{R-i}\le dZ^{R-j}\le B e^{-\epsilon R}$. Also $\log\lambda(d_i)\le\pi(y)\log Z=O(y)=o(R)$. Since $d_i\le d$, we have $d_i\lambda(d_i)<B$ for large $R$. The chosen depth is below $R-2$ since the limiting selected fraction is strictly less than one. These nodes are reached by all methods. Stirling's formula and concavity give the required entropy bound on their number.
+
+For $\beta>0$ also use the cyclic lower construction in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-038}{PC-MPRS-01-038} with a strictly smaller positive excess. Its primes are bounded by $UP$ for fixed $U$, are larger than $y$, and have $y$-smooth predecessors. Delete the three largest primes. Each prefix of what remains passes the size test with exponential room and has $\log\lambda=O_U(y)$, so is reached by all methods. The multiplicity loss is $O_U(R^3)$. Letting the smaller excess tend to $\beta$ proves the lower rate $c(\beta)$ and completes the rate formula.
+
+\section*{The critical window}
+Suppose $\Delta=\log B-\vartheta(P)=o(R)$. At any node with $d\lambda(d)>B$ we have $Q^{R-j}<\lambda(d)\le d\le Q^j$, so $j>R/2$. Put $l=R-j$. If $l>0$ and $l\ge\Delta$, comparison with the product of the first $j$ primes gives
+\[
+ l\log Q\le\log B-\log d\le l\log P+\Delta,
+ \quad Q\le eP .
+\]
+The primes $p\mid d$ with $P^+(p-1)\le y$ contribute at most $\pi(y)\log(eP)=O(y)$ to $\log\lambda(d)$. For the other primes, (S) in the local minimum proof with cutoff $eP$ gives $O(R\log\log R/\log R)$ terms of size $O(\log R)$. As $Q\ge p_j\gg P$, the inequality $l\log Q<\log\lambda(d)$ yields in all cases
+\[
+ l\ll R\log\log R/\log R+\max(\Delta,0)=o(R).
+\]
+All differences in node sets therefore occur in the final $o(R)$ levels, including the ordinary terminal levels. For $Q\ge P$ the upper rate is $c(0)=0$. For $Q<P$ there are at most $\sum_{l\le o(R)}\binom Rl=e^{o(R)}$ nodes there by the binomial bound. The progression terms from the two ordinary terminal levels have upper rate zero by the earlier bound, and there is at most one per earlier threshold leaf. Hence $|T_i-T_j|\le e^{o(R)}$. Also a single reported integer has at most $e^{o(R)}$ reporting leaves in W, since each prefix leaves out only $o(R)$ of its $R$ prime factors and is determined by the omitted subset.
+
+\paragraph{Existence of threshold leaves.}
+For the average in \href{https://arxiv.org/pdf/2611.21013v1\#page=4}{Webster and Webster, Definition 2.2}, we also show nonemptiness when $S_R\le B$ and $\Delta=o(R)$. Choose a Carmichael number $N\le B$ of length $R$. All but $o(R)$ primes through $P/2$ divide $N$ since each omission costs at least $\log2$ in the excess formula. We claim
+\[
+ \sum_{p\mid N}1/(p-1)=O(1).
+\]
+For $p\le P^{1/5}$ dividing $N$, if the sum were at least $1/4$ we could take a subset with sum $S$ between $1/4$ and $3/4$, as $N$ is odd. Count primes through $P/2$ equal to one modulo any prime of the subset. The first two inclusion-exclusion terms and \href{https://ford126.web.illinois.edu/sieve2023.pdf\#page=35}{Bombieri--Vinogradov} give at least
+$(S-S^2/2)\operatorname{li}(P/2)-o(R)$ such primes, since all single and pair moduli are distinct and at most $P^{2/5}$. Cyclicity omits every such prime, a contradiction. The range from $P^{1/5}$ to $P^2$ has bounded reciprocal sum by Mertens' theorem, and larger factors cost $O(R/P^2)$.
+
+Write $T$ for the first $R-7$ factors of $N$ multiplied together and $x=(B/T)^{1/7}$, so every prime of $T$ is at most $x$. Fix a sufficiently large constant $C$ as specified below. If $x\le P^C$, then $\lambda(T)>P^{7C}$ eventually. Indeed $\lambda(T)$ has at least $R-7$ distinct divisors $p-1$, whereas any $v\le P^{7C}$ has $O_C(P^{1/2})$ divisors by the elementary divisor bound $\tau(v)\ll_\epsilon v^\epsilon$ with $\epsilon=1/(14C)$. Thus $T\lambda(T)>B$, and along the path to $T$ the first threshold is reached before the last two levels.
+
+Suppose $x>P^C$. There are $\gg x/\log x$ primes in $(x/2,x]$ avoiding $1\bmod p$ for every $p\mid T$. To see this first use only $p\le P^2$. The product of $1-1/(p-1)$ over these factors is bounded below by a fixed positive constant by the preceding reciprocal bound and $p\ge3$. Truncate inclusion-exclusion at a sufficiently large fixed odd order $k$. The gap from the full main product is at most $(\sum_{p\mid T}1/(p-1))^{k+1}/(k+1)!$, less than half that constant. Choose $C>6k+10$. All products of up to $k$ primes used are at most $P^{2k}<x^{1/3}$. Bombieri--Vinogradov at $x$ and $x/2$ makes the total error $o(x/\log x)$, and the prime number theorem supplies the empty term. Larger factors cost at most $R(x/P^2+1)=o(x/\log x)$ since $\log x=O(R\log R)$.
+
+Choose four of these primes $q_i$ outside $T$ with $(q_i-1,q_j-1)\le x^{1/10}$ for $i\ne j$. Each earlier choice forbids at most $\tau(q_i-1)(x^{9/10}+1)=o(x/\log x)$ integers by summing over divisors above $x^{1/10}$. Set $d=T\prod_i q_i$. Its factors are mutually compatible. In particular a prime above $x/2$ cannot divide an even positive predecessor below $x$. We have $d\,P^+(d)^3\le Tx^7=B$ and
+\[
+ \lambda(d)\ge
+ \frac{\prod_i(q_i-1)}{\prod_{i<j}(q_i-1,q_j-1)}
+ \gg x^{4-6/10}> 16x^3
+\]
+eventually, the first inequality following prime power by prime power. As $d>Tx^4/16$, this gives $d\lambda(d)>B$. Along the sorted path to $d$ there is a threshold leaf at depth at most $R-3$. A threshold leaf here is a visited node satisfying the stopping test, whether or not its progression has a success.
+
+\section*{A rational certificate for the constant}
+For $z\le1/2$ take $s=0$, giving $F_0(z)\le(\log2)/2$. On the intervals with endpoints
+$0.500,0.549,0.570,0.777,1.000$, respectively use $s=0.53,0.60,0.84,6$. By convexity in $z$ it suffices to bound $zA(s)-s(1+\log z)$ at both endpoints of each interval. They are all below $0.3486$. For the lower bound use $z=0.5522$, $s=0.587$. Then $zA'(s)>1+\log z$ and $z(A(s)-sA'(s))>0.3485$. The strict inequality in the first test permits the entropy construction above.
+
+The included program \texttt{gamma.py} verifies these inequalities by rational arithmetic. For $t>0$ integrate the alternating logarithm series and the geometric series to obtain
+\[
+ A(t)=t+\sum_{j\ge1}\frac{(-1)^{j-1}}{j(1+jt)},\qquad
+ A'(t)=1-\sum_{j\ge1}\frac{(-1)^{j-1}}{(1+jt)^2}.
+\]
+The two partial sums through 999 and 1000 bracket each value. For $x=(1-z)/(1+z)$, truncate $-\log z=2\sum_{j\ge0}x^{2j+1}/(2j+1)$ after $j=12$, with error at most $2x^{27}/(27(1-x^2))$.
+
+\section*{Comparison with the heuristic}
+For $B=S_R$ or the first doubling bound in $[S_R,2S_R)$, the minimum estimate gives $\Delta=o(R)$. For doubling from the product of the first $R$ odd primes the number of passes is $O(1+R)$. Each earlier pass has the same upper majorants with the last cutoff substituted, and the final pass supplies the lower bound. For the indicated final search the average remaining length over threshold leaves is defined and is $o(R)$. Thus the agreement of the three logarithms in \href{https://arxiv.org/pdf/2611.21013v1\#page=12}{Heuristic 3.16} holds for the stated counts. Its proposed upper rate $c((\log S_R-\vartheta(P))/R)+o(1)$ tends to zero by monotonicity and the defining infimum. The positive lower rate above contradicts that part of the heuristic. This conclusion concerns the specified traversal, without additional pruning, and makes no estimate of elapsed time.
+\end{document}

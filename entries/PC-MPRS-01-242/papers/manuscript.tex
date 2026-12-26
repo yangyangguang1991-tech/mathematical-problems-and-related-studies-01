@@ -1,0 +1,616 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Three lattice expansions for record sums and the Dickman law},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-242}{PC-MPRS-01-242}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Three lattice expansions for record sums and the Dickman law\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We compare a record sum, the corresponding compound Poisson sum and a sampled Dickman density in absolute mass. A moving sign change, a clipping threshold and a second moving sign change produce distinct oscillatory terms. We derive a joint limit law and applications to transport and mixed Poisson approximation.\par\medskip
+
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\M}{\mathcal M}\newcommand{\F}{\mathcal F}\newcommand{\T}{\mathbb T}
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\den}{\operatorname{den}}
+\newcommand{\PP}{\mathbb P}\newcommand{\E}{\mathbb E}
+\newcommand{\Bper}{\mathcal B}
+\newcommand{\osc}{\mathcal R}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\section*{1 \quad The three errors}
+Let $T_n=\sum_{j=1}^n jZ_j$ and $Y_n=\sum_{j=1}^n jX_j$, with independent Bernoulli $Z_j$ and Poisson $X_j$, both of mean $1/j$. Let $D_*$ have density $c\rho$, where $c=e^{-\gamma}$, $\rho=1$ on $[0,1]$, $\rho=0$ on the negative axis and $u\rho'(u)=-\rho(u-1)$ for $u>1$ with continuous matching at 1. Put $\beta=\log 2$, $\ell=\beta-1/2$, $h=1/n$. Write $T,Y,R$ for the two mass functions and the grid $R_m=ch\rho(mh)$. Set
+\[
+ v_n=\|T-R\|_1,\qquad w_n=\|T-Y\|_1,\qquad z_n=\|Y-R\|_1.
+\]
+All three sums run over nonnegative integers, include zero and use full absolute mass. In particular $R$ is unnormalized. Constants in the displays are specified in Sections 3--15. Write $\|x\|_{\Z}$ for distance to the nearest integer.
+
+\textbf{Theorem 1.} As $n\to\infty$, with $\eta=\{na+\sigma\}$,
+\begin{align}
+ nv_n={}&C_V+hD_V+h^2\big[\log n+E_V-(-1)^n/2 \notag\\
+ &\hspace{31mm} +cK'(r)\|nr+\tau\|_{\Z}^2\big]+O(h^3\log^3 n),\tag{1}\\
+ nw_n={}&C_W-2A_0\sqrt h+h(c\log n/4+D_W)\notag\\
+ &+h^{3/2}\left[\tfrac{5A_0}{12}+2A_0^3\left(2Y_*-\tfrac{25}6+\tfrac{\pi^2}3
+  +\tfrac94 |g|^2-\osc(X_*+4-Y_*)\right)\right]\notag\\
+ &+O(h^2\log^3 n), \tag{2}\\
+ nz_n/c={}&Y_0+hY_1+h^2[Y_2+P_0\eta(1-\eta)]+O(h^3).\tag{3}
+\end{align}
+Here $A_0=\sqrt{c/2}$, $X_*=\sqrt n/A_0$, $Y_*=\log X_*+\gamma$. The function $\osc$ has least period 6. In particular the leading coefficients of $v_n,w_n,z_n$ are approximately $3.1172771,3.5607690,0.4662169$. The corrections detect three different transitions, near $nr$, $\sqrt{2n/c}$ and $na$.
+
+\section*{2 \quad The input and two other metrics}
+\textbf{Theorem 2.} There is a coupling in which $T_n/n$ is a conditional expectation of $D_*$. For every $n\ge1$,
+\[
+ \sup_{\operatorname{Lip}(f')\le1}|\E f(T_n/n)-\E f(D_*)|=\frac1{4n}.
+\]
+For $\lambda>0$ write $Q_\lambda(U)$ for the law of a Poisson variable of random mean $\lambda U$. Then
+\[
+ \TV(Q_\lambda(T_n/n),Q_\lambda(D_*))\le\frac{\lambda^2(1+e^{-\lambda})}{4n}.
+\]
+The small-$\lambda$ leading coefficient is sharp for every fixed $n$. Sections 17--21 and Appendices A--B give proofs and first-order equivalents for ordinary $W_1$ and for these mixed laws at every fixed intensity. Here $\TV$ denotes half the absolute mass of a difference of probability laws.
+
+\subsection*{Input from the companion note [I]}
+The bundled study \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-246}{PC-MPRS-01-246} supplies the leading estimates, coefficient transfer and boundary signs. With the infinite product understood inside the unit disk, put
+\[
+ G(z)=\prod_{j\ge1}(1+z^{j+1}/j),\quad zG(z)=\sum_{m\ge0} b_m z^m
+ =\frac c{1-z}+d(z),\quad d_m=b_m-c.
+\]
+We use [I, Sections 3--12], in particular
+\[
+ D=d(1)=-c\beta,\quad d(-1)=-1-c/2,\quad
+ S=\sum|d_m|=\frac{67832089}{76744800}+\frac72c.
+\]
+One has $(-1)^m d_m>0$ except at $0,1,2,3,4,14,20,21$, where it is negative. The finite part of that proof is accompanied by an integer and rational certificate. The constants from [I] are
+\[
+ C_V=S+c\left(2\int_1^r K(u)\,du-\ell\right),\qquad
+ C_W=S+c(1+2\beta^2-\beta).
+\]
+In particular the order of $v_n$ disagrees with the logarithmic equivalent in [BT, Theorem 1.1]. A short independent upper bound is included in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-245}{PC-MPRS-01-245}. Neither this comparison nor the expansions depend on the arithmetic refinement in Section 16. Finite-product checks are illustrative. Section 20 also uses an interval certificate to enclose the example at unit intensity.
+\section*{3 \quad Uniform signs and the range of validity}
+Put $h=1/n$, $u=mh$, and use coefficients indexed from zero, extended by zero to the left. Write $t_m=n\PP(T_n=m)$, $y_m=n\PP(Y_n=m)$ and
+\[
+ \begin{split}
+ p_m&=[z^m]P,\quad P=\exp\sum_{j=1}^n z^j/j,\quad y_m=ne^{-H_n}p_m,\\
+ f_m&=2[z^m]\prod_{j=3}^n(1+z^j/(j-1)),\quad t_m=(f_{m-1}+f_{m-3})/2.
+ \end{split}
+\]
+Let $A=(1-u)\rho'/2$, $J=\int_1^2\rho(u-v)\,dv/v^2$, and put
+\[
+ K=A-\beta\rho'-J,\quad K_P=\rho/2-\beta\rho'-J,\quad
+ H=A-\rho/2,\quad V=K+2\rho'.
+\]
+Use $\rho'=0$ on $[0,1]$ for sampled values. Here $H_n$ denotes a harmonic number, distinct from the function $H$.
+For any fixed $\epsilon>0$ and $L>1$ there is a fixed exponent $D$ such that, uniformly on $1+\epsilon\le u\le L\log n$,
+\begin{equation}
+ \begin{pmatrix}p_m\\ f_m\\ t_m\\ y_m\end{pmatrix}
+ =
+ \begin{pmatrix}1\\ c\\ c\\ c\end{pmatrix}\rho(u)
+ +h\begin{pmatrix}A\\ cV\\ cK\\ cH\end{pmatrix}(u)
+ +O\big(h^2(1+u)^D\rho(u)\big).
+ \tag{4}
+\end{equation}
+The factor $\rho(u)$ in the error will allow us to locate signs even for very small probabilities.
+
+\subsection*{Initial compact interval}
+For $p_m$ use [I, (6)]. In [I, Sections 4--5] replace $zG$ by $G_f=2G/(1+z^2)$ and $d$ by $d^f=G_f-c/(1-z)$. The same root expansion applies with the initial factor removed, giving $d^f_m=O((1+m)^{-2})$, and $d^f(1)=c(2-\beta)$ by differentiation. For $B=(1-z)P-1$, put $E^f=(d^f-d^f(1))/(1-z)$. Its coefficients are $O(\log(m+2)/(m+1)^2)$ by the leading alternating term. Now
+\[
+ d^fB=d^f(1)B+E^f(1-z)B.
+\]
+In $(1-z)B$ the site $n+1$ is $-1/(n+1)$ and every other site is $O(h^2)$ since $B_k=-p_{k-n-1}/k$ for $k>n$. Thus the second term is pointwise $O_\epsilon(h^2)$ above $1+\epsilon$. There $B_m=h\rho'(u)+O(h^2)$.
+
+\section*{4 \quad From compact intervals to growing ones}
+In the same product expansion $f=(c+(1-z)d^f)P e^\Delta$, the term $e^\Delta-1$ is $Q+O_{\ell^1}(h^2)$ with
+\[
+ Q=\sum_{j>n}j^{-2}(-z^j+z^{2j}/2),\qquad \|Q\|_\infty=O(h^2).
+\]
+Indeed this follows by expanding $\Delta=\sum_{j>n}(z^j/j-\log(1+z^j/(j-1)))$ in coefficient norm. Since $\|P\|_\infty=1$, $\|(1-z)P\|_1=2$ and $\|p-\rho\|_1=O(1)$ on the grid, all its contributions reduce to $c(\rho*Q)_m+O(h^2)$. The two rectangle sums give $-chJ(u)+O(h^2)$ by bounded variation of $\rho(u-at)/t^2$ on $t\ge1$ for $a=1,2$. This proves (4) for bounded $u\ge1+\epsilon$, using the two shifts for $t$ and the harmonic expansion for $y$.
+
+\subsection*{A local recurrence for the product}
+For $u\ge8$ the following estimates are uniform up to $L\log n$. Differentiation gives $uf_m=(\mathcal L f)_m$, where the operator is convolution with
+\[
+ h\sum_{j=3}^n\frac{jz^j}{j-1+z^j}.
+\]
+The operator for $p$ is simply convolution with $h\sum_{j=1}^n z^j$. Put $s_m=c(\rho+hV)(u)$ for $u\ge4$, and $s_m=f_m$ below 4. We claim, for some fixed $B_0$,
+\[
+ |us_m-(\mathcal Ls)_m|\ll h^2(1+u)^{B_0}\rho(u).                 \tag{5}
+\]
+Write $\mathcal P(u)$ for an unspecified fixed polynomial bound in $1+u$, allowed to increase. From the Dickman integral identity one has
+\[
+ \rho(u-v)\le (2u)^{2v+1}\rho(u)\quad(0\le v\le u,\ u\ge 1).
+\]
+Indeed a half-step costs at most $2u$, integrating over the first half of $[u-1,u]$, and values below 1 are constant. Consequently each derivative needed below, up to order two for $\rho,V$ on $[u-2,u]$, is $O(\mathcal P(u)\rho(u))$ by the delay equation. Also $|s_k|\ll\mathcal P(kh)\rho(kh)$ for $k\ge0$ since $f_k\le 2t_{k+1}\le 2b_{k+1}$ by coefficient positivity.
+
+\section*{5 \quad Consistency and a comparison bound}
+The useful exact identity, with $x=z^j$, is
+\[
+ \frac{jx}{j-1+x}=x+\frac{x(1-x)}j+\frac{x(1-x)^2}{j(j-1+x)}.
+\]
+To bound the last term, expand the denominator geometrically. The second difference at indices $m-(l+a)j$, $a=0,1,2$, $l\ge1$, costs at most
+\[
+ C(l+2)^2(jh)^2(2u)^{2(l+2)jh+1}\mathcal P(u)\rho(u).
+\]
+If $(l+2)jh\le2$ use the second derivative. Otherwise the prefactor $(l+2)^2(jh)^2$ exceeds 1 and direct bounds suffice. The geometric coefficient is $1/(j(j-1)^l)$. For all large $n$,
+\[
+ \frac{(2u)^{2jh}}{j-1}\le 3/4\qquad(3\le j\le n)
+\]
+by splitting at $\sqrt n$. Summing over $l$ and $j$ with the factor $h$ gives the right side of (5).
+
+For the linear term use trapezoidal summation, omitting the first two sites. For the second term use a rectangle sum for $(\rho(u-x)-\rho(u-2x))/x$, extended by continuity at zero. Its derivative is bounded by the same polynomial times $\rho(u)$ by integrating $\rho'$ over the shifts. The $hV$ part in this second term costs $O(h^2\mathcal P(u)\rho(u))$. The coefficient of $ch$ in $\mathcal Ls$ is therefore
+\[
+ \int_{u-1}^u V+\frac{\rho(u-1)-\rho(u)}2
+ -2\rho(u)+\beta\rho(u)-\int_1^2\frac{\rho(u-v)}v\,dv.
+\]
+It equals $uV(u)$ by the identities for $\rho,A$ in [I, Section 4], since $u\rho'-\int_{u-1}^u\rho'=-\rho(u)$ and $uJ-\int_{u-1}^u J=\int_1^2\rho(u-v)\,dv/v$. This proves (5). The simpler recurrence for $p$ gives (5) with $s=\rho+hA$ by exactly the linear term without omissions.
+
+\subsection*{Comparison}
+Take $W(u)=(1+u)^D\rho(u)$ with $D\ge\max(1,B_0)$. For $u\ge8$, the linear part $h\sum_{j=1}^n W(u-jh)$ is at most $(u-\eta)W(u)$ for a fixed $\eta>0$ and large $n$. Indeed $h\sum \rho(u-jh)=u\rho(u)+O(h\mathcal P(u)\rho(u))$, and at least half the mass has $jh\ge1/2$, where the polynomial ratio is at most $1-1/(2+2u)$.
+
+\section*{6 \quad The three sign changes}
+The remaining coefficients of $\mathcal L$ applied in absolute value to $W$ cost $O(h\log(2n)\mathcal P(u)W(u))=o(W(u))$. For the $x(1-x)/j$ term sum $1/j$ and use the bounded shifts. For the last term use the same geometric bound as in Section 5 with the second difference replaced by the sum of absolute values. Thus induction in $m$, starting on $[4,8]$ and with no error below 4, yields $|f_m-s_m|\le C h^2 W(u)$ by (5) for sufficiently large $C$. For $p$ use the analogous definition with exact values below 4. Taking the two shifts and expanding $ne^{-H_n}$ proves (4) (increasing $D$ if needed).
+
+For $u\ge3$, [I, Section 7] gives $K\le-\ell\rho(u-1)/(u(u-1))$, $\ell=\beta-1/2$. In the integral there for $J-\rho/2$ use $1/t\ge1/u+(u-t)/u^2$ to get $K_P\le-\rho(u-1)/(2u^2)$. Also $2H\ge(1-2/u)\rho(u-1)$ for $u\ge2$, strictly at 2 by the integral identity. These bounds dominate the errors in (4). On bounded intervals above one the respective zeros of $K,K_P,H$ are $r,2,a$, where
+\[
+ \ell+(r/2-2-\ell)\log(r-1)=0,\quad 2<r<3,\qquad
+ a\log a=1,\quad 1<a<2.
+\]
+All are simple in the sense of linear separation on both sides, by [I, Section 7] and $2H=\log u-1/u$ on $(1,2]$. Thus the signs are fixed up to $L\log n$ except within a bounded number of indices of each zero. Beyond that range the total contribution to the scaled sums is $O(n^{1-L})$ by the uniformly bounded exponential moments of $T_n/n,Y_n/n$ and factorial decay of $\rho$.
+
+\subsection*{At the first edge}
+For $m=n+k$, $1\le k\le\epsilon n$, inversion of a single omitted factor gives $t_m=b_m-\sum_{j=n+1}^m b_{m-j}/(j-1)$. Hence
+\[
+ t_m-c\rho(u)=-h\sum_{i<k}d_i+O(h^2(1+k)).
+\]
+Here the harmonic sum differs from $\log u$ by $O(kh^2)$. Every displayed partial sum is bounded away from zero on the negative side. Check indices through 4 directly, then use the total positive mass $(S-c\beta)/2$ less the negative masses at $0,2,4,5$. Thus $t_m-c\rho(u)>0$ for small fixed $\epsilon$ and large $n$. In the same range $y_m-c\rho(u)<0$ by $p_m=1-H_m+H_n$, since the difference between the harmonic increment and $\log u$ is $O(\epsilon h)$ whereas $ne^{-H_n}=c(1-h/2+O(h^2))$. Thus $t_m-y_m>0$ here as well.
+
+\section*{7 \quad Two moments at the first endpoint}
+Set $e_j=\sum_{m\le j}d_m-D$ and $e(z)=\sum e_jz^j=(d(z)-D)/(1-z)$. We shall use
+\[
+ \begin{split}
+ e_j&=\frac{(-1)^j}{2j^2}+O(j^{-3}\log^2 j),\\
+ \sum e_j&=ce,\qquad \sum je_j=cf,\qquad e(-1)=(-1+c\ell)/2,\\
+ B&=3\log3-4\beta-\tfrac12,\quad C=22\beta-\tfrac{27}2\log3-\tfrac38,\\
+ e&=(\beta^2-\beta-B)/2,\qquad
+ f=\beta/3+B/2+C/3-\beta(\beta+B)/2+\beta^3/6.
+ \end{split}
+\]
+The first estimate follows by summing (6) in Section 8. The cubic terms there have nonconstant frequencies. In particular the two tails beyond $J\ge2$ of the sums for $ce,cf$ are $O(J^{-2}\log^2 J)$ and $O(J^{-1}\log^2 J)$ by partial summation, and
+$\sum_{j\le J}j^2e_j=O(\log^3 J)$. This last estimate remains valid with a bounded weight of uniformly bounded variation.
+
+For $V_0=(1-z)zG(z)$ set $z=e^{-t}$, $0<t<1$. Logarithmic differentiation and geometric summation give
+\[
+ z(\log V_0)'=\sum_{j\ge1}\frac{z^j(1-z^j)}{j-1+z^j}
+ =\sum_{k\ge1}t^k\int_{[0,1]^k}
+          \frac{dx}{\exp(t(1+\sum_i x_i))-1}.
+\]
+Indeed $(1-z^j)/j=t\int_0^1 e^{-jtx}\,dx$. Terms with $k\ge4$ cost $O(t^3)$ as $t\downarrow0$, using $(e^y-1)^{-1}\le1/y$. The first three integrals of $(1+\sum x_i)^{-1}$ are $\beta,3\log3-4\beta,22\beta-27(\log3)/2$ by successive integration. Thus the right side is $\beta+Bt+Ct^2+O(t^3)$. Integrate with respect to $-t$, exponentiate and substitute $t=-\log(1-q)$, $q=1-z$. This gives
+\[
+ V_0=c(1-\beta q+e q^2-f q^3+O(q^4)).
+\]
+Since $V_0=c+q d(z)$, Abel's theorem and the preceding convergence bounds identify the moments. Evaluation at $-1$ uses the value in Section 2.
+
+\section*{8 \quad Three residue classes in the tail}
+Let $\omega=e^{2\pi i/3}$, $g=G(\omega)$, $r_j=6\Re(\omega^{1-j}g)$, $y=\log m+\gamma$. Then
+\begin{align}
+ d_m&=\frac{(-1)^m}{m^2}+\frac{(-1)^m(8-2y)+r_m}{m^3}
+       +O(m^{-4}\log^2m).\tag{6}
+\end{align}
+On the odd class $m\equiv j\bmod 6$, $j=1,3,5$, for constants $\sum_j s_j=0$,
+\[
+ |d_m|=m^{-2}+(8-2y-r_j)m^{-3}
+ +(3y^2-38y+85-2\pi^2+s_j)m^{-4}+O(m^{-5}\log^3m).
+ \tag{7}
+\]
+We give the details since the quadratic in $y$ will cancel. Use the finite-order local expansions of [I, Sections 8--9] through degree four. In $[z^N]G$, $N=m-1$, the pole at 1 gives $c$. The cubic roots contribute $r_m/N^3$ and a mean-zero ternary term at order $N^{-4}$, from the first logarithm in $z^3\operatorname{Li}_3(z^3)/3$ and its analytic multiplier. At primitive fourth roots the factor $1+z^2$ delays the contribution to $N^{-5}$. Only $-1$ remains at the orders needed.
+
+\subsection*{The regular coefficient at $-1$}
+Set $F(t)=\log G(-e^{-t})$, $l=\log t$, $\sigma_j=(-1)^{j+1}$, $v_j=e^{-(j+1)t}$. Then $F(0)=0$ by pairing factors and
+\[
+ F'=-\sum_{j\ge1}(1+1/j)\sigma_j v_j+\sum_{j\ge1}v_j^2/j+
+ B_*(t),\qquad B_*=\sum_{j\ge1}\frac{v_j^2(1-\sigma_jv_j)}{j(j+\sigma_jv_j)}.
+\]
+The first two terms sum to $-l-1/2-2\beta+t(9/4+3\beta+2l)+o(t)$ by geometric and logarithmic series. In $B_*$ replace the denominator by $j^2$ to get
+\[
+ e^{-2t}\operatorname{Li}_2(e^{-2t})+e^{-3t}\operatorname{Li}_2(-e^{-3t})
+ =\tfrac12\zeta(2)+t(2l+5\beta-2-\tfrac12\zeta(2))+o(t).
+\]
+The derivatives of the differences of summands are uniformly $O(j^{-2})$. At zero they equal $-1/j^2$ for odd $j$ and $8/j+5/j^2-8/(j-1)-4/(j-1)^2$ for even $j$.
+
+\section*{9 \quad Coefficient transfer and absolute tails}
+Their sum is $-8\beta-5\zeta(2)/2$ and $B_*(0)=2\beta$. Thus
+\[
+ F'=-l-\tfrac12+t(4l+\tfrac14-3\zeta(2))+o(t).
+\]
+In the local expansion the log terms through degree three in $F$ are $(-t+2t^2-14t^3/3)l$ from the second and fourth powers of the logarithmic product. Integration gives the ordinary terms $t/2+A_2t^2$, $A_2=-7/8-\pi^2/4$. The singular terms of $\exp F$ through degree three are
+\[
+ -tl+t^2(l^2/2+3l/2)+t^3(-l^3/6-7l^2/4-(91/24+A_2)l).
+\]
+For a root of unity $\xi$ use $t=-\log(z/\xi)$ locally. Through $N^{-4}$ the transfer of $t^j\log^q t$ for $1\le j\le3$ is
+\[
+ \xi^{-N}\partial_\alpha^q\left(N^{-1-\alpha}/\Gamma(-\alpha)\right)_{\alpha=j}.
+\]
+Indeed for $w=1-z/\xi$, $t^\alpha/w^\alpha=1+\alpha w/2+\alpha(3\alpha+5)w^2/24+O(w^3)$.
+In the binomial gamma ratio the two correction coefficients for $w^\alpha$ are $\alpha(\alpha+1)/2$ and $\alpha(\alpha+1)(\alpha+2)(3\alpha+1)/24$. Substitution cancels both orders. From
+\[
+ \frac1{\Gamma(-j-\epsilon)}=(-1)^{j+1}j!\epsilon
+ \exp\big((H_j-\gamma)\epsilon-(\zeta(2)+H_j^{(2)})\epsilon^2/2+O(\epsilon^3)\big)
+\]
+with $H_j^{(2)}=\sum_{i\le j}i^{-2}$, the contribution at $-1$ divided by $(-1)^N$ is, for $y'=\log N+\gamma$,
+\[
+ -N^{-2}+(2y'-6)N^{-3}+(-3y'^2+32y'-62+2\pi^2)N^{-4}.
+\]
+The next order has log degree at most three after transfer by the gamma zero. Replacing $N$ by $m-1$ proves (6)--(7). In particular by the eventual signs, the mean-zero product $(-1)^m r_m$ and integral summation,
+\[
+ \sum_{m>n}|d_m|=h+h^2(3-\gamma-\log n)+O(h^3\log^2 n). \tag{8}
+\]
+Here $\sum_{m>n}m^{-2}=h-h^2/2+O(h^3)$, and the integral of $(8-2\log t-2\gamma)/t^3$ from $n$ to infinity supplies the other terms.
+
+\section*{10 \quad A prefix through the second transition}
+Put $B_N=\sum_{m=0}^N(t_m-c\rho(mh))$. Uniformly for $u=Nh$ on compact subintervals of $(2,3)$ we claim
+\[
+ B_N=D+c\int_1^u K(v)\,dv+ch b_1(u)+ch^2 b_2(u)+O(h^3\log^3 n).\tag{9}
+\]
+Here $b_i(u)$ are functions, distinguished by their argument from the coefficients in Section 2. With $l=\log(u-1)$, $k(u)=l/u$, $\alpha=1+\beta$, put
+\begin{align*}
+ b_1(u)={}&\frac{5u}{24}-\frac76+\frac{7/6+\beta/2}{u}
+ +\left(\frac{u}{12}-\frac{\alpha}{2}+\frac{2+9\beta}{6u}\right)l+\frac{e(l-1)}u,\\
+ b_2(u)={}&\frac{3u-12-7\beta}{24}+\frac{3+16\beta}{24(u-1)}
+  -\frac{1+13\beta}{12u(u-1)}+\frac{5+17\beta}{12u^2}\\
+ &+\left(-\frac{\alpha}{12}+\frac{1+13\beta}{12u^2}\right)l
+  +e\left(\frac1{2(u-1)}-2k'(u)\right)
+  -f\left(\frac1{u^2}+k'(u)\right).
+\end{align*}
+Let $F_0(j)=c(j+1-\beta)+e_j$ for $j\ge0$, zero otherwise. The exact prefix of $t$ is
+\[
+ F_0(N)-\sum_{j>n}\frac{F_0(N-j)}{j-1}
+ +\frac12\sum_{j,k>n}\frac{F_0(N-j-k)}{(j-1)(k-1)}
+ +\frac12\sum_{j>n}\frac{F_0(N-2j)}{(j-1)^2}.
+\]
+This follows by expanding the reciprocals of the omitted factors through degree two in those factors. Even with repetition three omitted parts cannot fit. The affine terms give $c(N+1-\beta-S_1+S_2+S_d)$, with
+\begin{align*}
+ S_1&=(N-\beta)(H_{N-1}-H_{n-1})-(N-n),\\
+ S_2&=\sum_{w=2n}^{N-2}(N-\alpha-w)(H_{w-n}-H_{n-1})/w,\\
+ S_d&=\tfrac12\sum_{j=n}^{\lfloor N/2\rfloor-1}(N-2j-\alpha)/j^2.
+\end{align*}
+The ordered double sum collapses by $1/(i(w-i))=(1/i+1/(w-i))/w$.
+
+\section*{11 \quad Endpoint calculations}
+In $S_2$ take $v=w/n$, $l_v=\log(v-1)$, $R_1=(1+(v-1)^{-1})/2$ and $R_2=(1-(v-1)^{-2})/12$. The summand is $\sum_{j=0}^3h^j\Phi_j+O(h^4)$, where
+\begin{align*}
+ \Phi_0&=(u/v-1)l_v,&\Phi_1&=(u/v-1)R_1-\alpha l_v/v,\\
+ \Phi_2&=(u/v-1)R_2-\alpha R_1/v,&\Phi_3&=-\alpha R_2/v.
+\end{align*}
+Summation of a smooth $\phi$ is $h^{-1}\int_2^u\phi+Q_0\phi+hQ_1\phi+h^2Q_2\phi+O(h^3)$, by Euler--Maclaurin with the last two terms removed. Here
+\[
+ Q_0\phi=\frac{\phi(2)-3\phi(u)}2,\quad
+ Q_1\phi=\frac{13\phi'(u)-\phi'(2)}{12},\quad Q_2\phi=-\frac{\phi''(u)}2.
+\]
+For $S_d$ use the same formula for summation with upper endpoint $u/2$ shifted down by $(1+\theta)h$, $\theta=\{N/2\}$, on the two functions $(u-2v)/(2v^2)$ and $-\alpha/(2v^2)$ with respective multipliers $h,h^2$. The coefficients of $h$ in $S_1,S_2,S_d$ in that order are
+\[
+ \begin{gathered}
+ (u-1/u)/12-\beta(1-1/u)/2,\\
+ (u-2)/24+\left(u/12-\alpha/2+(5+18\beta)/(12u)\right)l,\\
+ (u-2)/4-\alpha(1-2/u)/2.
+ \end{gathered}
+\]
+At $h^2$, $-S_1$ gives $\beta(1-u^{-2})/12$ and $S_2$ gives
+\begin{align*}
+ &\int_2^u\Phi_3+Q_0\Phi_2+Q_1\Phi_1+Q_2\Phi_0\\
+ &\quad=\frac{u-1-3\alpha}{24}+\frac{16\alpha-13}{24(u-1)}
+ +\frac{1-13\alpha/12}{u(u-1)}+\left(-\frac\alpha{12}+\frac{13\alpha/12-1}{u^2}\right)l.
+\end{align*}
+The $h^2$ coefficient of $S_d$ is
+\[
+ \frac{u-1}{12}-\frac\alpha4+
+ \frac{\alpha(1+2\theta)-2\Bper_2(1+\theta)}{u^2},\qquad
+ \Bper_2(x)=x^2-x+1/6.
+\]
+The numerator in the fraction is $3\alpha/2-13/12-(-1)^N\ell/2$.
+
+\section*{12 \quad Cancellation and the rounding rule}
+Put $E=ce,F=cf$ and $\epsilon=(-1)^N$. In the exact prefix in Section 10 the four residual terms from $e_j$ in order are, up to $O(h^3\log^3 n)$,
+\begin{align*}
+ &\epsilon h^2/(2u^2),\qquad -hE/u-h^2(F+E)/u^2,\\
+ &hE k(u)+h^2(E/[2(u-1)]-(F+2E)k'(u)),\qquad
+ h^2(E+\epsilon e(-1))/u^2.
+\end{align*}
+Indeed the single term uses $1/(N-1-j)$ and the ordered term uses $(H_{w-n}-H_{n-1})/w$ at $w=N-2-j$. Expand both through linear order in the shift, with the quadratic remainder a smooth bounded weight times $h^3(1+j)^2$. The partial summation estimates in Section 7 apply since the upper cutoffs are proportional to $n$. The diagonal selects one parity of $j$ and uses $\sum_{j\le n}j|e_j|=O(\log n)$. The three terms proportional to $\epsilon$ cancel exactly.
+
+The sampled prefix divided by $c$ is
+\[
+ h^{-1}\int_0^u\rho+(1+\rho(u))/2+h(1+\rho'(u))/12+O(h^3).
+\]
+Apply Euler--Maclaurin separately on each unit interval. The jump at 1 supplies the 1 in $1+\rho'(u)$. The same remainder holds at infinity since through order four the piecewise derivatives have summable bounds by the delay equation and factorial decay. Collecting terms gives (9). For clarity, the two leading orders can be identified directly from [I]'s first-order summable estimate, first for rational $u$ along its exact grids and then by continuity.
+
+\subsection*{Proof of (1)}
+Set
+\[
+ \tau=-b_1'(r)/K'(r),\quad D_V=-1+c/12+2cb_1(r),\quad
+ E_V=\gamma-3+2cb_2(r)-c\,b_1'(r)^2/K'(r).
+\]
+Within bounded distance of $nr$, differencing (9) gives
+$t_m-c\rho(mh)=ch^2 K'(r)(m-nr-\tau-1/2)+O(h^3\log^3n)$.
+Take $N$ nearest to $nr+\tau$. By Section 6, with $L=6$, any incorrectly assigned site costs at most this error, also at a tie. Hence
+\[
+ nv_n=\sum_{m\le n}|d_m|+2B_N-B_n-B_\infty+O(h^3\log^3 n).
+\]
+Use (8), $B_n=D+e_n$, $B_\infty=-c/2-ch/12+O(h^3)$ and complete the square in the Taylor expansion of (9). This gives (1), with $D_V\simeq-0.93300491$ and $\tau\simeq-0.62991716$.
+
+\section*{13 \quad Comparing the two random sums}
+Let $\delta=c-ne^{-H_n}=c(h/2-5h^2/24)+O(h^3)$ and
+\[
+ L_n=\sum_{m\le2n}(t_m-y_m),\quad
+ M(\delta)=\sum_{d_m<0}\min(\delta,|d_m|).
+\]
+Through $n$ the difference is $d_m+\delta$, and beyond $n$ one has $|d_m|<\delta$ for large $n$ by (6). Since the total signed difference vanishes, Section 6, allowing $O(1)$ sites of size $O(h^2)$ near $2n$, gives
+\[
+ nw_n=2L_n+S-D-2M(\delta)+O(h^2).
+\]
+Indeed we add twice the negative mass through $n$ to twice the signed prefix. At most one omitted factor fits through $2n$. Thus for $m\le2n$,
+\[
+ t_m-y_m=d_m+\delta-\sum_{j=n+1}^m
+ \left(\frac{d_{m-j}}{j-1}+\frac{c}{j(j-1)}+\frac{\delta}j\right).
+\]
+With $H_*=H_{2n}-H_n=\beta-h/4+O(h^2)$, interchange summations to obtain
+\begin{align*}
+ L_n={}&D+e_{2n}-D(H_*+h/2)-\sum_{j=0}^{n-1}\frac{e_j}{2n-1-j}\\
+ &+((2n+1)\delta-c)(1-H_*)+n\delta\\
+ ={}&c(\beta^2-\beta+1/2)+ch(\beta/6-1/8-e/2)+O(h^2\log n).
+\end{align*}
+Here $\sum_{j<n}|je_j|=O(\log n)$ and $\sum e_j=ce$.
+
+\subsection*{An increasing number of clipped sites}
+The sign exceptions add five even sites and remove three odd sites from the negative set. Each fixed nonzero deviation is eventually clipped. Hence
+\[
+ M(\delta)=2\delta+\sum_{\substack{m\ge1\\m\ \mathrm{odd}}}\min(\delta,|d_m|).
+\]
+Set $x=\delta^{-1/2}, y=\log x+\gamma, b_j^*=8-2y-r_j$. On each odd class $j\bmod6$ use the explicit part of (7) as a smooth function $f_j(v)$, replacing $m$ by $v$ and its logarithm accordingly. All sites through $x/2$ are clipped by (7) and the absence of zero deviations. Above that point the replacement costs a total $O(x^{-4}\log^3 x)$ by the Lipschitz property of the minimum.
+
+\section*{14 \quad The six-periodic correction}
+For $v\ge x/2$ the functions decrease strictly for large $x$. Their cutoffs satisfy
+$q_j=x+b_j^*/2+O(x^{-1}\log^2 x)$ by Taylor expansion of $f_j(q_j)=\delta$.
+Let $\theta_j=\{(q_j-j)/6\}$. There are $q_j/6+1-j/6-\theta_j$ clipped sites in this class. Euler--Maclaurin with offset $1-\theta_j$ gives for the sum beyond $q_j$
+\[
+ \tfrac16\int_{q_j}^\infty f_j+(\theta_j-1/2)\delta
+ -3\Bper_2(\theta_j) f_j'(q_j)+O(x^{-4}).
+\]
+The remainder is uniform by $|f_j''(q_j)|+\int_{q_j}^\infty|f_j'''|=O(x^{-4})$. The constant endpoint terms cancel over the three classes. Integrating the log powers gives, up to $O(x^{-4}\log^3 x)$,
+\[
+ \delta q_j+\int_{q_j}^\infty f_j=
+ \frac2x+\frac{b_j^*-1}{2x^2}
+ +\frac{y^2-12y+73/3-2\pi^2/3+s_j/3-(b_j^*)^2/4}{x^3}.
+\]
+The negative square comes from $\int_x^{q_j}(\delta-f_j)$ and cancels the quadratic logarithm. Put
+\[
+ \osc(u)=6\sum_{j=1,3,5}\Bper_2\left(\left\{\frac{u-j-r_j/2}{6}\right\}\right).
+\]
+The periodic polynomial is Lipschitz, so the phases may use $x+b_j^*/2$ even across a tie. Since $\sum r_j=0,\ \sum r_j^2=54|g|^2$, we find
+\[
+ M=\frac1x+\frac{15/4-y/2}{x^2}
+ +\frac{-2y+25/6-\pi^2/3-9|g|^2/4+\osc(x+4-y)}{x^3}
+ +O(x^{-4}\log^3 x).
+\]
+Substitute $1/x=A_0\sqrt h(1-5h/24+O(h^2))$. This proves (2) with
+\[
+ D_W=c(-\beta^2/2-11\beta/12+3\log3/2+3\gamma/4-17/4).
+\]
+Grouping the factors of $G(\omega)$ in threes gives ratios
+$(k-\omega/3)(k+1+\omega/3)/((k+1/3)(k+2/3))$, $k\ge0$. Gamma reflection gives $g=\cosh(t)/\sqrt3-i\sinh(t)$, $t=\pi/(2\sqrt3)$. The three derivative jumps of $\osc$, counted with multiplicity modulo 6, could have a smaller period only at equal spacing 2. Yet two locations differ by $2-3\sqrt3 e^{-t}/2\in(0,2)$.
+
+\section*{15 \quad Poisson versus the sampled density}
+Let $a\log a=1$, $a>1$. Define
+\[
+ \sigma=\frac{(a-1)(3a+2)}{12(a+1)},\quad P_0=\frac{a+1}{2a^2},\quad
+ \eta=\{na+\sigma\}.
+\]
+The constants in (3) are
+\[
+ Y_0=\frac{2a^2-3a+2}{2a},\quad Y_1=-\frac{2a^2-5a+4}{12a},\quad
+ Y_2=-\frac{(a-1)(a+2)(3a^2-9a-10)}{288a^2(a+1)}.
+\]
+Put $G_m=A_np_m-\rho(mh)$, $A_n=ne^{\gamma-H_n}<1$. The differences are negative through $n$. Their increments from $m$ to $m+1$ for $n\le m<2n$ equal $\log(1+1/m)-A_n/(m+1)>0$. Near $u=a$,
+\begin{align*}
+ G_m&=h L_1(u)+h^2L_2(u)+O(h^3),\quad L_1=(\log u-1/u)/2,\\
+ L_2&=-1/8+1/(4u)+1/(12u^2)-5\log u/24.
+\end{align*}
+Since $L_1'(a)=P_0$ and $L_2(a)=-P_0\sigma$, take $M=\lfloor na+\sigma\rfloor$ as the last negative site with $O(h^3)$ cost in the scaled sum. There is at most one ambiguous site, at distance $O(h)$ from $na+\sigma$. Positivity on $[2,3]$ follows from (4) for large $n$ and then propagates forever by the recurrence for $p_m$, since the left rectangle sum for decreasing $\rho$ dominates its integral.
+
+With $u=Mh,\ l=\log u$, the exact prefix of $p$ is $2M-n+1-(M+1)(H_M-H_n)$. Its first four coefficients, starting at $h^{-1}$, are
+\[
+ Z_0=2u-1-ul,\quad Z_1=(1+u)/2-l,\quad
+ Z_2=1/2-5/(12u)-u/12,\quad Z_3=(u^{-2}-1)/12.
+\]
+Multiply by $A_n=1-h/2+5h^2/24-h^3/16+O(h^4)$ and subtract $Z_0/h+1-l/2+h(1-1/u)/12$ for the density. Write the result as $C_0(u)+hC_1(u)+h^2C_2(u)+O(h^3)$. By differentiation $C_0'(a)=0$, $C_0''(a)=P_0$, $C_1'(a)=P_0(1/2-\sigma)$. Substituting $u=a+h(\sigma-\eta)$ and subtracting twice this prefix from $-1/2-h/12+O(h^3)$ gives (3).
+
+\section*{16 \quad Joint limiting laws}
+Remove the explicit nonoscillating terms in (1)--(3) and divide by $h^2,h^{3/2},h^2$ respectively. The vector of residuals has a limiting empirical distribution, obtained by substituting
+\[
+ (nr,na,n/2)\bmod1\longmapsto (U,V,J),\qquad
+ (X_*+4-Y_*)\bmod6\longmapsto W.
+\]
+Here $(U,V,J)$ has Haar probability on the closure in $\T^3$ of the cyclic group generated by $(r,a,1/2)$, and $W$ is independent and uniform on $[0,6)$. Thus the three limiting expressions are
+\[
+ cK'(r)\|U+\tau\|_{\Z}^2-\tfrac12\cos(2\pi J),\qquad
+ -2A_0^3\osc(W),\qquad P_0\{V+\sigma\}(1-\{V+\sigma\}).
+\]
+In particular the last two are independent. Indeed $a=e^{1/a}$ is transcendental by Hermite--Lindemann, so $V$ is uniform, independently of parity. To check the joint law use characters. Linear phases alone give precisely the Haar assertion by geometric summation. For a nonzero frequency of $W$ the phase in cycles is $\theta n+k(X_*+4-Y_*)/6$, $k\ne0$. Its consecutive differences are eventually monotone with deviation from $\theta$ of magnitude asymptotic to $|k|/(12 A_0\sqrt n)$. The exponential sum to $N$ is $O_{\theta,k}(\sqrt N)$ by telescoping the consecutive exponential differences against $(e^{2\pi i\Delta}-1)^{-1}$, whose supremum and total variation on the final monotone range are $O_{\theta,k}(\sqrt N)$. All the displayed observables are continuous on the tori.
+
+\subsection*{An arithmetic consequence of the complex Schanuel bound}
+By [S, Theorem 1.1] in dimensions two and three, $a,\beta,r$ are algebraically independent. Indeed $1/a=\log a$ and $\beta$ are rationally independent by transcendence of $a$, so the bound gives independence of $a,\beta$. Put $q=\log(r-1)=\ell/(\beta+3/2-r/2)$. If $q=b/a+d\beta$ with $b,d\in\Q$, then $r-1=a^b2^d$ is algebraic over $\Q(a)$. Hence $\beta$ is transcendental over $\Q(a,r)$. Clearing the denominator gives
+\[
+ d\beta^2+\left(\frac ba+\frac{d(3-r)}{2}-1\right)\beta+\frac{b(3-r)}{2a}+\frac12=0.
+\]
+Comparison of coefficients gives $d=0$ and then $b/a=1$, which is impossible. Apply the bound to the triple $1/a,\beta,q$, whose exponentials are $a,2,r-1$. Because $q$ is rational in $\beta,r$, transcendence degree at least three for the six numbers proves the assertion. Thus the orbit closure is $\T^2\times\{0,1/2\}$ and all three residuals are independent in the limit with this input. The preceding Haar law holds independently of [S].
+
+\section*{17 \quad A projection for arbitrary partitions}
+Let $\Pi$ have endpoints $0=x_0<x_1<\cdots<x_N=1$, lengths $\Delta_i=x_i-x_{i-1}$ and $s(\Pi)=\sum_i\Delta_i^2$. Take a Poisson process with intensity $dt/t$ on $(0,1]$. The sum of its points is finite almost surely by its mean 1, and has the law of $D_*$. Indeed its Laplace transform is
+\[
+ \phi(s)=\exp\int_0^1 (e^{-st}-1)\,dt/t.
+\]
+Equivalently this is the transform of $c\rho$, by $u\rho(u)=\int_{u-1}^u\rho$ for $u>0$, which gives $s\phi'=(e^{-s}-1)\phi$, $\phi(0)=1$.
+
+\subsection*{Keeping only occupancy}
+For the regular grid this coupling is exactly the occupancy construction in [ABT, (6.2)--(6.3)] after rescaling. Let $I_i$ indicate that $(x_{i-1},x_i]$ is occupied and $R_i$ be the sum of its points. Then the indicators are independent with probabilities $\Delta_i/x_i$, including certainty in the first cell. Since $\E R_i=\Delta_i$ and $R_i=0$ on an empty cell,
+\[
+ X_\Pi:=\sum_i x_i I_i=\E[D_*\mid I_1,\ldots,I_N],\qquad
+ \E(D_*-X_\Pi)^2=\tfrac12s(\Pi).
+\]
+The latter follows by subtracting $\sum_i\Delta_i x_{i-1}$ from $\int_0^1t\,dt$. Refining the partition enlarges the information. In particular $X_\Pi\le_{\rm cx}X_{\Pi'}\le_{\rm cx}D_*$ for every refinement $\Pi'$ by conditional Jensen.
+
+Taylor's formula with Lipschitz derivative cancels the linear term by conditioning. The supremum over $\operatorname{Lip}(f')\le1$ of the absolute expectation difference is exactly $s(\Pi)/4$, attained by $f(x)=x^2/2$. Between the two nested grids it is $(s(\Pi)-s(\Pi'))/4$ by the same argument. The regular grid uniquely minimizes the first error for fixed $N$ by Cauchy--Schwarz. There $X_\Pi$ has law $T_N/N$.
+
+For any event $E$ on the counts, $f(x)=\PP(\mathrm{Pois}(\lambda x)\in E)$ satisfies $|f''|\le 2\lambda^2$ by the second forward difference of its indicator. Hence the mixed total variation is at most $\lambda^2 s(\Pi)/2$. For $E=\{1\}$, expand $\lambda x e^{-\lambda x}$ through order two. The difference is $\lambda^2s(\Pi)/2+O_\Pi(\lambda^3)$ as $\lambda\downarrow0$, proving sharpness. Appendices A--B give the improved regular-grid bound of Theorem 2.
+
+\section*{18 \quad The sawtooth in ordinary transport}
+Write $X=T_n/n$ and set
+\[
+ Q(u)=-\ell\rho(u)+\int_1^2(1/v-1/2)\rho(u-v)\,dv,\quad u\ge0.
+\]
+Then $\int_0^\infty Q=0$, $Q(0)=-\ell$, and $Q'=K$ a.e. by differentiating the convolution with its endpoint included. For the two distribution functions we have, in $L^1(du)$ on the positive half-line,
+\[
+ n(F_X(u)-F_{D_*}(u))=c[Q(u)+(1/2-\{nu\})\rho(u)]+O_{L^1}(h).\tag{10}
+\]
+On $[0,2]$ sum [I, (7)] through $m=\lfloor nu\rfloor$. The integrated tails $e_m$ cost $O(h)$ by Section 7. The rectangle sum for $K$ costs $O(h)$ by bounded variation, and the trapezoidal rule for $\rho$ leaves the endpoint $1/2$ at zero and the displayed sawtooth at $u$. Combine $D+c/2=-c\ell$.
+
+Above 2 sum from the right. Integrating the absolute accumulated errors in (4) costs $O(\sum_{mh\ge2}mh\,h^2(1+mh)^D\rho(mh))=O(h)$. Beyond $6\log n$ use the exponential moment bound of Section 6, also valid with a linear weight by increasing the exponential parameter. The endpoint errors in the two quadratures have the same integrated order. Indeed for each full cell the errors in the scaled $\rho$ trapezoid and the $hK$ rectangle are bounded by $h$ times the cell variations of $\rho'$ and $K$ respectively. Each occurs over length at most its right endpoint, and the first moments of both variations are finite. The fractional cell costs at most $O(h)$ in integral by integrability of the local suprema of $|\rho'|,|K|$.
+
+\subsection*{An explicit finite integral}
+In a cell freeze $Q,\rho$ at the left endpoint, at total cost $O(h)$ by bounded variation. Since $Q\ge-\ell\rho>-\rho/2$, the mean absolute value over the sawtooth is $Q+(\rho/2-Q)_+^2/\rho$. Integrating (10) gives
+\[
+ W_1(X,D_*)=\frac{C_1^*}{n}+O(n^{-2}),\qquad
+ C_1^*=c\int_0^\infty\frac{(\rho/2-Q)_+^2}{\rho}\,du
+ \simeq0.355505262.
+\]
+
+\section*{19 \quad The bounded derivative constraint}
+For the endpoint of the integral let $R_*=\rho/2-Q$. It equals $\beta$ through 1, and $\beta+(u-1)/2-(1+\beta)\log u$ on $[1,2]$, decreasing to a positive value. On $[2,2.3]$,
+\[
+ u R_*'=-\beta+(2+\beta-u/2)\log(u-1)<0.
+\]
+For $u\ge2$, convexity of $\rho$ on $[u-1,u]$ gives $\rho(u-1)\ge(2u-1)\rho(u)$ by the trapezoidal bound on $u\rho(u)$. Thus $R_*\le(\beta-\ell(2u-1))\rho(u)$, negative from $2.3$ onwards. This proves uniqueness of the cutoff (about $2.06175$).
+
+\subsection*{Both $f$ and $f'$ are 1-Lipschitz}
+Denote the resulting supremum of the absolute expectation difference by $d_{1,1}$ as in [BG]. Put $B_0^*(x)=-\int_0^x Q(t)\,dt$. We obtain
+\[
+ d_{1,1}(X,D_*)=\frac{c}{n}\int_b^{b+2} B_0^*(x)\,dx+O(n^{-2}),\qquad
+ B_0^*(b)=B_0^*(b+2),\quad b>0. \tag{11}
+\]
+The leading constant is about $0.19834$. Since $Q'=K$, $Q$ increases on $(1,r)$, then decreases to zero, and starts at $-\ell$. Hence $Q$ changes sign exactly once, at $t_0$, and $B_0^*$ is positive on $(0,\infty)$ with a single peak at $t_0$. The equation for $b$ has exactly one solution by the two strict monotonicities, since the endpoints must straddle the peak.
+
+Integration by parts in (10) gives, up to sign, the functional $c\int f'Q+O(h)$ on the $n$ scale. The mean-zero sawtooth costs $O(h)$ uniformly by the variation bound on $f'\rho$. Maximize the positive functional. For fixed $f'(t_0)$ its pointwise optimal extension is
+$\max(-1,\min(1,x-t_0+f'(t_0)))$, smallest to the left and largest to the right. Integration by parts gives the integral of $B_0^*$ over the rising segment intersected with $[0,\infty)$. Sliding this segment of length 2 gives the stated endpoint rule. The leading constant is strictly less than $c\int B_0^*=1/4$. For the last identity use $c\int xQ(x)\,dx=\int_1^2(1-v/2)\,dv$ from the convolution in Section 18.
+
+\section*{20 \quad All fixed mixing intensities}
+Write $\nu=c(-\ell\,\delta_0+K(u)\,du)$, with $K=0$ below 1. The first two signed moments (degrees zero and one) vanish by $Q'=K$ and $\int Q=0$. For $k\ge0$ let
+\[
+ b_k(\lambda)=\int e^{-\lambda u}\frac{(\lambda u)^k}{k!}\,d\nu(u),\qquad
+ C(\lambda)=\sum_{k\ge0} (b_k(\lambda))_+.
+\]
+Then for each fixed $\lambda>0$,
+\[
+ \TV(Q_\lambda(X),Q_\lambda(D_*))=C(\lambda)/n+O_\lambda(n^{-2}).\tag{12}
+\]
+In fact (10) proves this uniformly over all events on the counts. For their Poisson transforms $f$, $|f'|\le\lambda$ and $|f''|\le2\lambda^2$ as in Section 17. Thus integration against $f'\rho$ eliminates the sawtooth to order $O_\lambda(h)$ and $-c\int f'Q=\int f\,d\nu$, as asserted.
+
+\subsection*{Exactly which terms are positive}
+The signs of $\nu$ are negative at zero, positive on $(1,r)$ and negative beyond $r$. Subtract the line joining the values of a strictly convex test function at 0 and $r$. The remaining integral against $\nu$ is strictly negative when finite. Thus $b_0<0$ and $\int u^k\,d\nu<0$ for $k\ge2$. For $k\ge1$ the sign of $b_k$ is that of
+\[
+ I_k(\lambda)=\int_1^\infty u^k e^{-\lambda(u-r)}K(u)\,du.
+\]
+This increases strictly from zero for $k=1$ or a negative value for $k>1$ to $+\infty$. Put $\lambda_1=0$ and let $\lambda_k$ be the unique zero for $k>1$. Since $I_{k+1}<r I_k$, the thresholds are strictly increasing. They diverge since for any fixed $\lambda$ a compact interval to the right of $r$ eventually dominates the positive part by its larger powers. Thus $C(\lambda)$ is exactly the finite sum over $\lambda_k<\lambda$. At $\lambda=1$ the positive indices are $1,2,3$ and $C(1)=0.08417530681724374789\ldots$ by the interval certificate. Each threshold $k\ge2$ produces a corner because its zero is simple.
+
+\section*{21 \quad Transition asymptotics and sources}
+With $p=k+1$ one has
+\[
+ \lambda_k=p/r+\frac{K''(r)}{2K'(r)}+O(1/p).
+\]
+Indeed the sign is that of $\E K(G)$ for $G$ gamma with shape $p$ and rate $p/r+d$. For bounded $d$ its mean is $r-dr^2/p+O(p^{-2})$, its second moment about $r$ is $r^2/p+O(p^{-2})$ and the third signed and fourth moments about $r$ are $O(p^{-2})$ by the gamma moment formula. Outside a fixed neighborhood of $r$ the tails with any fixed power are exponentially small by the gamma transform. Taylor expansion to degree three therefore gives $r^2(K''(r)/2-dK'(r))/p+O(p^{-2})$. Bracketing with fixed $d$ first and then varying $d$ proves the estimate.
+
+Moreover $C(\lambda)$ is strictly increasing, since binomial thinning from a higher intensity strictly contracts the absolute signed mass by mixing the opposite signs at 0 and 1 into site 0. It tends to $c\int_1^r K$ by testing $1\le k<\lambda r$ and applying dominated convergence, with the reverse inequality by contraction. For the certificate at 1, the generating function of the $b_k$ is $\phi(s)L(s)$ at $s=\lambda(1-z)$, where
+\[
+ 2L(s)=e^{-s}-1+s-\int_0^1(1-e^{-su})^2\,du/u^2.
+\]
+Indeed expand $\sum_{j=1}^n\log(1+h g_s(jh))$ for $g_s(v)=(e^{-sv}-1)/v$. Trapezoids on the linear term and rectangles on the quadratic give $\log\phi(s)+hL(s)+O(h^2)$ uniformly on compact complex sets. Identification for real $s>0$ follows from (10) and extends analytically.
+
+\subsection*{Sources and qualifications}
+{\small
+[I] \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-246}{Record sums and the error in the Dickman local limit}. [BT] R. de la Bret\`eche and G. Tenenbaum, \href{https://doi.org/10.1007/s10986-021-09529-6}{Lithuanian Math. J. 61 (2021)}, pp. 302--303. See also the \href{https://tenenb.perso.math.cnrs.fr/PPP/Dickman-distr.pdf}{author version}, p. 2.
+
+[ABT] R. Arratia, A. Barbour and S. Tavar\'e, \href{https://www.columbia.edu/cu/simontavare/STpapers-pdf/ABT06.pdf}{A tale of three couplings}, pp. 44--45.
+[BG] C. Bhattacharjee and L. Goldstein, \href{https://arxiv.org/pdf/1706.08192}{Theorem 1.1 (13)} gives $3/(4n)$ in their smaller class. F. Daly, \href{https://alea.impa.br/articles/v23/23-26.pdf}{ALEA 23 (2026)}, pp. 669--672. The mixing variable $\lambda X$ is bounded and nondegenerate for $n>1$, hence fails the infinite divisibility condition of Theorem 3.2. Section 17 proves a stronger version of Proposition 3.4 directly. Appendices A and B justify (3.6) as well.
+
+[S] OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{Schanuel's conjecture, Theorem 1.1}. See the \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md}{OpenAI formalization scope, item 382}. See also \href{https://math.mit.edu/~drew/schanuel/}{A. Sutherland's check of the formal statements}. The report distinguishes challenge verification from the correspondence with the paper. We use the stated bound only in the last part of Section 16. We did not replay the Lean proof.}
+
+\section*{A \quad Recovering the Stein-factor inequality}
+We give a separate verification of \href{https://alea.impa.br/articles/v23/23-26.pdf}{Daly (2026), p. 672, (3.6)} including the Stein factor. The direct proof in Section 17 already gives a factor-five improvement on the numerical coefficient in Proposition 3.4. Keep $X=T_n/n$, let $Z$ have distribution $Q_\lambda(D_*)$, and take a uniform index $I$ independent of the Bernoulli variables $Z_j$. Let $U$ be uniform on $[0,1]$. With $M$ as defined below we prove
+\[
+ \TV(Q_\lambda(X),\mathcal L(Z))
+ \le \frac{\lambda^2(1+e^{-\lambda})}{4n}\le \frac{\lambda^2 M}{2n}
+ \le\lambda^2 M\,W_1((1-Z_I)I/n,U).
+\]
+The last step is the difference of means. In the published deduction the cited Theorem 3.2 requires infinitely divisible mixing variables. For $n>1$, $\lambda X$ has positive variance and bounded support. In a sum of $m$ iid summands each support would have diameter $O(1/m)$, forcing total variance $O(1/m)$. Hence an independent justification is needed.
+
+\subsection*{A lower bound on the Stein factor}
+Put $\Phi(t)=\E t^Z$, $p_j=\PP(Z=j)$, and $Y'\sim Q_\lambda(U)$. Then $\Phi'/\Phi=\lambda\E t^{Y'}$. The Stein equation for an event indicator $g$ is
+\[
+ \lambda\E f_g(k+1+Y')-k f_g(k)=g(k)-\E g(Z),\qquad f_g(0)=0.
+\]
+Use the bounded solutions and $M=\sup_g\sup_{k\ge0}|f_g(k+1)-f_g(k)|$ as in Daly, (2.4) and Lemma 3.1. For $k\ge1$ write $Tf(k)=(\lambda/k)\E f(k+1+Y')$ and $a(k)=(\E g(Z)-g(k))/k$. The unique bounded solution there is $\sum_{j\ge0}T^j a$, since $\|T^j\|_\infty\le\lambda^j/j!$. Averaging at $Z$ using the identity for $\Phi'$ forces the equation at zero as $p_0>0$. For $g=\mathbf1_{\{1\}}$ one has for $k\ge1$
+\[
+ f_g(k)=p_1\int_0^1t^{k-1}/\Phi(t)\,dt-\mathbf1_{\{k=1\}}.
+\]
+This bounded solution follows by integrating the derivative of $t^k/\Phi(t)$, using $p_1/p_0=\lambda\PP(Y'=0)=1-e^{-\lambda}$ at $k=0$. Therefore
+\[
+ M\ge f_g(2)-f_g(1)\ge1-p_1/(2p_0)=(1+e^{-\lambda})/2.
+\]
+
+\section*{B \quad A density from the convex order gap}
+Let $C(t)=\E(t-D_*)_+-\E(t-X)_+\ge0$. It also equals the difference of the expectations of $(D_*-t)_+$ and $(X-t)_+$, so its integral on $[0,\infty)$ is $1/(4n)$. Give $V$ density $4nC$. Twice integrating the derivative of the Poisson transform of an event gives
+\[
+ \TV(Q_\lambda(X),\mathcal L(Z))\le\frac{\lambda^2}{2n}\E R(\lambda V),\qquad
+ R(y)=\tfrac14\|\Delta^2\mathrm{Pois}(y)\|_1.
+\]
+Here the mass vector is extended by zero and differenced on $\Z$. Indeed the supremum over events of a signed measure of mass zero is half its absolute mass. For $y\le1$, $R(y)\le\|\Delta\mathrm{Pois}(y)\|_1/2=e^{-y}$ by monotonicity from site zero. For $y\ge1$ convolution contracts, so $R(y)\le R(1)=3/(4e)<0.3$ by summing the negative entries at 1 and 2. With $a_*=7/10$, convexity on $[0,1]$ and monotonicity of the exponential give
+\[
+ R(\lambda t)\le1-(1-e^{-\lambda})\min(t,a_*).
+\]
+It remains to show $\E\min(V,a_*)\ge1/2$.
+
+\subsection*{A uniform truncated moment}
+Use the regular partition in Section 17 and put $X_i=x_i I_i$. Define $C_i$ just as $C$ for $R_i,X_i$ and give $V_i$ density $4n^2 C_i$. These are probability densities by the cell variance gaps. Replacing $X_i$ by $R_i$ successively shows that $V$ is the uniform mixture of
+$\sum_{j<i} R_j+\sum_{j>i}X_j+V_i$, with $V_i$ independent of the sums. Drop $V_i$, use conditional Jensen for the increasing concave truncation, and then restore $R_i$ at cost at most $\E R_i=1/n$. Thus for $n\ge17$,
+\[
+ \E\min(V,a_*)\ge a_*-ca_*^2/2-1/n\ge27383/54400>1/2
+\]
+using $c<9/16$. For $1\le n\le16$ write $a=a_*$. Since $C(t)=ct^2/2-\sum_{j=1}^n b_j(t-j/n)_+/n$ on $[0,a]$ and $b_1=1$,
+\[
+ \E\min(V,a)=a-4n\int_0^a(a-t)C(t)\,dt
+ \ge a-\frac{9na^4}{96}+\frac23(a-1/n)_+^3.
+\]
+For $n\le8$ the first two terms exceed $0.519$. For $9\le n\le16$ the bound decreases since $2a^2/81<9a^4/96$, and exceeds $0.512$ at 16. This proves the inequality.
+
+\end{document}

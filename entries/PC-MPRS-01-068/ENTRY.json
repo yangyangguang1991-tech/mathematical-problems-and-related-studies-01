@@ -1,0 +1,32 @@
+{
+  "id": "PC-MPRS-01-068",
+  "title": "Irrationality exponents for last nonzero digits",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Digits and Diophantine approximation"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For extraction radix r at least three and integer evaluation base B at least two the exponent is max(2,r/2). For r at least five the normalized lower limit is r - 1. The single decimal digit of the sum of three powers has exponent five with normalized lower limit 90.",
+  "sources": [
+    {
+      "name": "dresden.academic.wlu.edu",
+      "identifier": "lnzd2.pdf",
+      "url": "https://dresden.academic.wlu.edu/files/2017/08/lnzd2.pdf#page=9"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

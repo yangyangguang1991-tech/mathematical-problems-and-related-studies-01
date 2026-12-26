@@ -1,0 +1,42 @@
+{
+  "id": "PC-MPRS-01-077",
+  "title": "The spectrum of least periods for polynomial exponents",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Digits and Diophantine approximation"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For a prime-power base and fixed width the paper identifies the possible least periods as the polynomial exponent varies.",
+  "sources": [
+    {
+      "name": "Chea Luke Berg",
+      "identifier": "Self-powers, Hexagon 2612.00695v1",
+      "url": "https://hexagonmath.org/2612.00695v1"
+    },
+    {
+      "name": "Grau and Oller-Marcén",
+      "identifier": "Conjecture 11",
+      "url": "https://doi.org/10.4134/BKMS.2014.51.5.1325"
+    },
+    {
+      "name": "B. Sobolewski",
+      "identifier": "Theorems 2.7 and 2.8",
+      "url": "https://doi.org/10.1007/s11139-023-00710-8"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

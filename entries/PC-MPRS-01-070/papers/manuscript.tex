@@ -1,0 +1,226 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Last-digit series with cubic and quadratic weights},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-070}{PC-MPRS-01-070}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Last-digit series with cubic and quadratic weights\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For the last nonzero decimal digit raised to the third power modulo ten we compute the irrationality exponent and the critical constant. For the second power we give an equivalent rational orbit problem and a finite bound for the exponent. The orbit must pass several independent obstructions before it can enter the exceptional set.\par\medskip
+
+\section*{1. Results}
+Let $d(n)$ be the final decimal digit after deletion of the trailing zeros of $n\ge1$. For $e=2,3$ put $w_e(n)=d(n)^e\bmod10$ in least residues and
+\[
+ F_e(X)=\sum_{n\ge1}w_e(n)X^{-n},\qquad
+ G_e(X)=F_e(X)-5/(X-1).
+\]
+For an irrational $\xi$, $\mu(\xi)$ is the supremum of $s$ such that $|\xi-p/q|<q^{-s}$ for infinitely many reduced fractions with $q>0$. Rational translations and nonzero rational scalings preserve $\mu$ because the denominator changes by at most a fixed factor in each direction.
+
+\textbf{Theorem.} For every integer $B\ge2$ both $F_e(B)$ are transcendental and
+\[
+      \mu(F_3(B))=45/22,\qquad
+      2\le\mu(F_2(B))\le2+10^{-33}.
+\]
+The square-weight exponent is independent of $B$. It equals two if and only if the orbit in Section 5 avoids three specified rational numbers. The latter question remains open here. We give the critical constant for the cubic case in Section 3.
+
+In particular consider $n^{P(n)}$ for $P\in\mathbb Z[X]$ positive at positive integers. When $P(0)\equiv e\bmod4$, its last nonzero digit at $n=100m$ equals $w_e(m)$. Indeed $10$ is squarefree and positive powers modulo ten depend on the exponent modulo four even for nonunits. At other positions the digit depends only on $n\bmod100$. Therefore the decimal concatenation differs by a rational from $F_e(10^{100})$. See \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-067}{PC-MPRS-01-067} for the other two residue classes and the shared cubic calculation. The underlying digit sequence is \href{https://oeis.org/A065881}{A065881}.
+
+For either weight let $a_n=w_e(n)-5$. The identities $a_{10n}=a_n$ and $a_{10n+j}=a_j$ for $1\le j\le9$ give
+\[
+ G_e(X)=\frac{A_e(X)}{D(X)}+G_e(X^{10}),\qquad
+ D(X)=1+X^2+X^4+X^6+X^8,\quad
+ A_e(X)=\frac{\sum_{j=1}^9 a_j X^{10-j}}{X^2-1}.
+\]
+The numerator vanishes at both signs of one, so $A_e$ is a polynomial.
+
+\section*{2. Proof of the cubic exponent}
+Write $w=w_3$, $F=F_3$, $g=G_3$, and abbreviate $A=A_3$. Thus
+\[
+ D(X)=1+X^2+X^4+X^6+X^8,\qquad
+ A(X)=\frac{\sum_{j=1}^9(w(j)-5)X^{10-j}}{X^2-1}.
+\]
+The nine centered coefficients are $-4,3,2,-1,0,1,-2,-3,4$. Thus $A$ is integral, $g(X)=A(X)/D(X)+g(X^{10})$, and neither $\Phi_5$ nor $\Phi_{10}$ divides $A$, as one checks by division. Define
+\[
+ P=-12X^3+17X^2-32X+25,\qquad Q=3X^4-2X^3+8X^2-2X+3.
+\]
+The first ten coefficients give $g-P/Q=-(37/3)X^{-10}+O(X^{-11})$. The polynomials are coprime. In terms of the uncentered function the numerator over $(X-1)Q$ is $(X-1)P+5Q$, with coefficients $(-10,47,-9,19,3)$ in ascending order.
+
+The product denominator at scale $Y=B^{10^m}$ gives the following estimate. At this scale form the principal fraction by replacing $g(Y)$ with $P(Y)/Q(Y)$, keeping the sum of $A(W_i)/D(W_i)$ for $W_i=B^{10^i}$, $0\le i<m$. Its reduced denominator is $Y^{44/9+o(1)}$, and the unreduced product is $\ll_B Y^{44/9}$. Indeed $\prod_{i<m}W_i^8=B^{-8/9}Y^{8/9}$ and the product of the correction factors $D(W_i)/W_i^8$ converges to a positive limit. Two distinct $D(W_i)$ have gcd dividing $D(1)=5$ and their gcd with $Q(Y)$ divides $Q(1)=10$, since $D(W_i)\mid W_i^{10}-1$. The gcd within each summand is bounded by its polynomial resultant. For summands $a_i/b_i$ the total loss from the product denominator is bounded by
+\[
+              \prod_i\gcd(a_i,b_i)\prod_{i<j}\gcd(b_i,b_j)^2.
+\]
+To see this, reduce the common numerator modulo each $b_i$ and multiply the gcd bounds. The logarithmic loss here is $O(m^2)$. Thus the principal fractions prove irrationality and give exponent at least $10/(44/9)=45/22$.
+
+Here is an independent certificate of the upper bound. For $K=(X-1)F-1$ the coefficients at $X^{-j}$ are $w(j+1)-w(j)$ for $j\ge1$. For $52\le d\le480$ omit $149,150,151$ and their translates by $100,200,300$. For each remaining $d$, the leading Hankel determinants of this sequence of sizes $d-1,d$ are both nonzero modulo 10007. The calculation in \texttt{cubic.py} uses one elimination on the square matrix of order 480, recording the prefix pivot columns. The first $u$ rows have pivots precisely in the first $u$ columns exactly when the leading minor of size $u$ is nonsingular.
+
+Take a monic denominator of degree $d-1$ for $K$ by requiring the coefficients of $X^{-1}$ through $X^{-(d-1)}$ in the product to vanish. Use the polynomial part as numerator. The first determinant gives existence and uniqueness. The second makes the next error coefficient nonzero since a zero would give a kernel vector of length $d$. Thus the error has exact order $2d-1$. Passing to $g=(K-4)/(X-1)$ gives order $2d$ and a denominator $(X-1)Q_{d-1}(X)$. Lift by adding the earlier centered sum. Its denominator divides $Y-1$ before combining with the approximant. The combined denominator is $\ll Y^d$ and after reduction is $\gg Y^{d-1}$ since modulo $Q_{d-1}(Y)$ the common numerator reduces to the numerator for $K$ up to fixed coefficient clearing. The numerator and $Q_{d-1}$ are coprime, since a cancellation would allow a different monic multiplier to restore the degree and violate uniqueness. Their nonzero resultant bounds the loss.
+
+Put $s=45/22$ and $x=\log q/\log Y$. For an approximant of denominator $\ll Y^h$ and error $O(Y^{-t})$ the comparison interval is $(h/(s-1),t-h)$. On a compact subinterval, spacing minus the error gives $|g(B)-p/q|\gg1/(qY^h)$ for every different fraction. Multiplying this by $q^s$ gives a bound tending to infinity. The two principal fractions at $Y^{10},Y^{100}$ have $(h,t)=(440/9,100),(4400/9,1000)$ respectively. Between them insert $(h,t)=(d,2d)$ for the 417 retained degrees. Their intervals cover $[48,480]$ with strict overlap. Indeed the intermediate intervals are $(22d/23,d)$, increasing by one degree except for jumps of four after $148,248,348,448$. Every large denominator can be put in $[48,480]$ on the logarithmic scale by a choice of $m$. Compactness permits uniform separation from both endpoints of a selected interval. All auxiliary coincidences have divergent normalized error since $2d/(d-1)<s$. Thus only the principal fractions can have bounded normalized error, and their exponents tend to $s$. This proves the upper bound. Roth's theorem gives transcendence, and adding $5/(B-1)$ preserves the exponent.
+
+\section*{3. The cubic critical constant}
+Let $s=45/22$ and $K(B)=\liminf_{q\to\infty}q^s\min_{p\in\mathbb Z}|F_3(B)-p/q|$.
+For $5\nmid B$ the answer is zero. For $5\mid B$ put $g_0=\gcd(A(B),D(B))$ and let $e_B$ be two if $B$ is odd and one otherwise. Then
+\[
+ K(B)=\frac{37}{3}
+ \left(\frac{3(B-1)B^{-8/9}}{e_Bg_0}
+ \prod_{i\ge0}\frac{D(B^{10^i})}{B^{8\cdot10^i}}\right)^{45/22}.
+\]
+Indeed any sequence of reduced fractions giving bounded normalized error must eventually consist of the translated principal fractions by Section 2, since rational translations have bounded effect on reduced denominators. Using unreduced representations cannot decrease the lower limit. For bounded reduced denominators, multiples with growing denominators have divergent normalized errors.
+
+If $5\nmid B$ then $W_i\equiv1\bmod5$ for $i\ge2$. Thus $5\mid D(W_i)$ and using the lcm in place of the product saves at least $5^{m-O(1)}$ in the denominator. This proves the zero case. If $5\mid B$, the $D(W_i)$ are odd and prime to five. By the gcd argument in Section 2 they are pairwise coprime and prime to $Q(Y)$. Also
+\[
+     |\operatorname{Res}(A,D)|=5^4 11^2,\qquad
+     |\operatorname{Res}(P,Q)|=2^2 3^9.
+\]
+These are determinants of the Sylvester matrices, checked in \texttt{maps.py}. For $i\ge1$ the residue $W_i\bmod11$ is zero or one, so $D(W_i)$ is one or five modulo eleven. The only reduction at shallow levels is $g_0$. For odd $Y$ we have $Q(Y)\equiv2\bmod4$ and $P(Y)$ is even. For even $Y$ the denominator is odd. If $3\mid B$ then $P(Y)\equiv1\bmod3$. Otherwise $Y\equiv1\bmod3$ for $m\ge1$ and $Q(Y)\equiv1\bmod3$. Thus the exact loss in $P(Y)/Q(Y)$ is $e_B$.
+
+The gcd of $B-1$ with any $D(W_i)$ divides five and with $Q(Y)$ divides ten. Since $5\nmid B-1$ and the possible factor two in $Q(Y)$ has been removed, the reduced denominators of all summands including $5/(B-1)$ are pairwise coprime. Their product is the exact denominator
+\[
+          (B-1)Q(Y)\prod_{i<m} D(W_i)/(e_Bg_0).
+\]
+Use $Q(Y)\sim3Y^4$ and the error equivalent $(37/3)Y^{-10}$ to obtain the formula.
+
+\section*{4. Square weights and Hankel matrices}
+Take $a_n=w_2(n)-5$. Let $H_n=(a_{i+j+1})_{0\le i,j<n}$, with empty determinant one. Write $z_n=\mathbf1^{\mathsf T}H_n^{-1}\mathbf1$, $X_n=15z_n$ when the inverse exists, and $z_0=0$. Set
+\[
+ v=(0,-4,-1,4,1,0,1,4,-1,-4),\quad K_{ij}=v_{(i-j)\bmod10},\quad
+ J_{ij}=\mathbf1_{i+j=9},\qquad 0\le i,j<10.
+\]
+Grouping $H_{10n}$ by residues of the two indices gives
+\[
+     J\otimes H_n+(KJ)\otimes\mathbf1\mathbf1^{\mathsf T}.
+\]
+Indeed $i+j+1$ is a multiple of ten exactly on the antidiagonal of the residue block. The matrices $K,J$ commute by the symmetry of $v$ and $K\mathbf1=0$. Direct expansion or the Fourier eigenvalues gives
+\[
+       \det(I+zK)=(1-45z^2)^2(1-125z^2)^2 .
+\]
+For rational $z$ this never vanishes. By the determinant lemma, invertibility of $H_n$ implies invertibility of $H_{10n}$. The inverse applied to the all-ones column is ten copies of $H_n^{-1}\mathbf1$, so $z_{10n}=10z_n$.
+
+Suppose now $H_n,H_{n+1}$ are nonsingular. Regard $H_n$ as a Gram matrix on polynomials of degree below $n$ with bilinear form $\langle X^i,X^j\rangle=a_{i+j+1}$. Let $\pi_n$ be monic of degree $n$ orthogonal to all lower degrees. Set $h_n=\det H_{n+1}/\det H_n$ and $\rho_n=\pi_n(1)$. Adjoining this basis vector gives
+\[
+       \langle\pi_n,\pi_n\rangle=h_n,\qquad
+       z_{n+1}-z_n=\rho_n^2/h_n .
+\]
+The vector of ones here represents evaluation at one. For $1\le s\le5$ let $L_s(z)$ be the upper left block of size $s$ in $(I+zK)^{-1}KJ$.
+
+\paragraph{Adding coordinates.}
+In each residue class use the lower monomials and then $\pi_n$. Write $U$ for the ten columns representing evaluations at one on the ten lower spaces, thus $U=I_{10}\otimes\mathbf1_n$. With $M=H_{10n}$ in the grouped order, we have $U^{\mathsf T}M^{-1}U=z_nJ(I+z_nK)^{-1}$ by multiplication. After eliminating the lower spaces, the Schur complement on the ten new coordinates and their residual evaluation vector are
+\[
+ S=h_nJ+\rho_n^2(I+z_nK)^{-1}KJ
+     =h_n(I+z_{n+1}K)(I+z_nK)^{-1}J,\qquad \rho_n\mathbf1 .
+\]
+Indeed the cross matrix is $\rho_n U KJ$ and the lower-space correction to the evaluation vector vanishes since $K\mathbf1=0$. For $H_{10n+s}$ retain the first $s$ new coordinates. The principal block of $J$ there is zero, so the Schur complement is $\rho_n^2L_s(z_n)$. Thus invertibility requires and suffices that $\rho_n\ne0$ and $L_s(z_n)$ be invertible. In that case
+\[
+     z_{10n+s}=10z_n+\mathbf1^{\mathsf T}L_s(z_n)^{-1}\mathbf1.
+\]
+
+\paragraph{Deleting coordinates.}
+In $H_{10(n+1)}$ delete the last $s$ new coordinates. In the inverse matrix their block is the corresponding block of
+\[
+ S^{-1}=h_n^{-1}J-(\rho_n/h_n)^2(I+z_{n+1}K)^{-1}KJ.
+\]
+Reversing the deleted order gives $-(\rho_n/h_n)^2L_s(z_{n+1})$. The vector at these coordinates after applying the inverse is $(\rho_n/h_n)\mathbf1$. The complementary minor identity gives the same invertibility test with $z_{n+1}$. Subtracting the quadratic form of this inverse block's inverse on that vector gives
+\[
+     z_{10(n+1)-s}=10z_{n+1}+\mathbf1^{\mathsf T}L_s(z_{n+1})^{-1}\mathbf1 .
+\]
+Indeed for any inverse split into retained and deleted blocks, eliminating its deleted block gives the inverse of the original retained block. This also justifies the sign in the last display.
+
+\section*{5. A reachability criterion}
+Set $R_0(X)=10X$ and $R_s(X)=10X+15\mathbf1^{\mathsf T}L_s(X/15)^{-1}\mathbf1$ for $1\le s\le5$. The preceding recursion reads $X_{10n\pm s}=R_s(X_n)$ wherever the indicated addition or deletion is valid. Here are the maps in ascending coefficient order, with zeros retained.
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}
+\toprule $s$&numerator&denominator\\ \midrule
+1&$(225,-600,-250,200,25)$&$(-60,-8,20)$\\
+2&$(-1350,9900,-450,-6200,150,1100,50)$&$(765,-102,-405,-4,51,10,5)$\\
+3&$(675,0,-350,0,75)$&$(51,0,-22,0,3)$\\
+4&$(150,50)$&$(11,5)$\\
+5&$(25)$&$(2)$\\ \bottomrule
+\end{tabular}
+\end{center}
+Among rational arguments, the union of singularities of $L_s$, poles of the maps and ties $R_s=R_{s-1}$ is
+\[
+                   \mathcal B=\{-1,1,-11/5\}.
+\]
+For a finite check let $E$ select the first $s$ columns of the identity. Compute
+\[
+ h_c(X)=\det\begin{pmatrix}15I+XK&15KJE\\-E^{\mathsf T}&c\mathbf1\mathbf1^{\mathsf T}\end{pmatrix}
+               \quad(c=0,1).
+\]
+By the Schur complement $R_s=10X+15(h_1-h_0)/h_0$. Both determinants have degree at most ten and $h_0$ at most $10-s$. After clearing the displayed denominators the identities have degree at most 17. The script \texttt{maps.py} verifies them at 19 integers and checks rational roots of the relevant polynomials by the rational root theorem.
+
+\textbf{Equivalence.} All $H_n$ are nonsingular if and only if every finite path from zero under $R_0,\ldots,R_5$ avoids $\mathcal B$, stopping at the first hit. Indeed start with $H_0,H_1$ and $z_1=-1/4$. If all paths avoid the set, enlarge the interval $[0,N]$ of verified indices to $[0,10N]$, preserving the inequality of adjacent $z$ values. This ensures $\rho_n\ne0$ for every parent pair. Addition and deletion cover both halves, agreeing at their midpoint since $R_5$ is constant. Adjacent values differ by the no-tie condition applied to the same parent. Conversely, if all matrices are nonsingular then the addition with $s=1$ forces every $\rho_n\ne0$. Thus every adjacent pair of $z$ values differs and all $L_s$ are invertible at all parent arguments. Every composition can be realized by the nonnegative indices $n\mapsto10n+s$, which proves avoidance.
+
+
+\section*{6. The exponent criterion and the finite bound}
+The formal Laurent series $G_2$ is irrational. A rational series with coefficients in a finite alphabet is eventually periodic by the linear recurrence of the coefficients. For any candidate period $b$ and large $j$, the coefficient at $10^j h+b$ is independent of $h$, whereas that at $10^j h$ varies with $h$.
+
+The denominator degrees of the continued fraction convergents at infinity are precisely the orders of the nonsingular Hankel matrices, including zero. Here are details. If order $u$ is nonsingular, solve the $u$ linear equations for a monic degree-$u$ denominator $Q$ with product $QG_2$ having no terms of degrees $-1,\ldots,-u$. Its polynomial part $P$ gives error $O(X^{-2u-1})$. A common divisor would contradict uniqueness by replacing that factor after cancellation. This is a convergent, since comparison with the convergent of greatest denominator degree at most $u$ forces the cross determinant to have negative degree. Indeed for consecutive degrees $d,d'$ the error at the first has exact order $d+d'$ by the continued fraction determinant and the leading term of the next complete quotient. Conversely, for a convergent with degrees $u,v$ at this and the next step, a kernel vector at $u$ would give polynomials $R,S$, $0\ne R$ of degree below $u$, with $\deg(RG_2-S)\le-u-1$. The polynomial $RP-QS=Q(RG_2-S)-R(QG_2-P)$ would again have negative degree, impossible by coprimality.
+
+A missing index yields adjacent degrees $u,v$ with $v\ge u+2$. Lift the degree-$u$ fraction from $Y=B^{10^m}$ as in Section 2. Its error is asymptotic in absolute value to a positive constant times $Y^{-u-v}$, and its denominator is at most a fixed multiple of $Y^{u+8/9}$. This rules out a rational value by spacing and gives
+\[
+             \mu(G_2(B))\ \ge\ \frac{u+v}{u+8/9}>2 .
+\]
+If every matrix is nonsingular, \href{https://arxiv.org/pdf/1503.02797\#page=6}{Bugeaud, Han, Wen and Yao, Theorem 2.1} gives exponent two. Indeed $f(z)=\sum_{n\ge1}a_n z^{n-1}$ is analytic on the unit disc, with integer coefficients and
+\[
+ f(z)=\frac{\sum_{j=1}^9a_j z^{j-1}}{1-z^{10}}+z^9 f(z^{10}).
+\]
+The denominator and multiplier are nonzero on the required orbit and $G_2(B)=f(1/B)/B$. This proves the equivalence in Section 1.
+
+The set $(-\infty,-50]\cup[2,\infty)$ is forward invariant. For each of $X=2+t,-50-t$ with $t\ge0$, compare the signs of the denominator and of the numerator minus twice the denominator, coefficient by coefficient. They agree weakly with strictly matching constant signs, except for $R_0$ on the negative ray which preserves that ray directly. The program \texttt{square\_bound.py} checks these identities and all other paths through length 34 with outward rounding on the mesh $2^{-544}$. It removes an interval only when it lies entirely in the invariant region, or merges identical enclosures at the same level. An initial zero loop can be deleted. The program checks all denominator signs and separates every enclosure from all three exceptional points.
+
+For the induction of Section 5 the initial interval $[0,1]$ uses paths of length at most one. In expanding $[0,10^{j-1}]$ to $[0,10^j]$, only the parents need to avoid the exceptional set, and they use paths of length at most $j$. Consequently all orders through $T=10^{34}$ are nonsingular. Each such order remains nonsingular after multiplication by any power of ten. The resulting sequence of orders has limiting upper ratio at most $\eta=1+10/T$, using every integer from $T/10$ to $T$ at each scale. Thus \href{https://arxiv.org/pdf/1503.02797\#page=12}{Bugeaud, Han, Wen and Yao, Theorem 4.1} gives transcendence and the unconditional bound $(1+\eta)\eta^2<2+6\cdot10^{-33}$.
+
+For the sharper bound apply \href{https://arxiv.org/pdf/2411.10733\#page=24}{A. Rajchert, Theorem 3.13} to the Laurent series $G_2$ and the affine equation of Section 1. It is irrational as a series, converges at every integer $B\ge2$ and the two polynomials multiplying $G_2(X)$ and $G_2(X^{10})$ after clearing denominators are both $D(X)$, positive on the entire orbit. The exponent is one plus the limiting upper ratio of consecutive convergent degrees. This ratio is independent of $B$ and at most $\eta$, since inserting further orders cannot increase the upper ratio. This proves the stated bound. The first bound uses only the published determinant theorem.
+
+\section*{7. Restrictions on a first hit}
+In the complement of the invariant region $R_5$ is still immediately absorbed. So is $R_3$, since its denominator and its numerator minus twice that denominator are positive quadratics in $X^2$ with negative discriminants. A path from zero using only $R_0,R_4$ either stays at zero or reaches $R_4(0)=150/11$. Thus any first hit has a last occurrence of $R_i$ for $i=1$ or $2$, followed only by $R_0,R_4$.
+
+\textbf{Proposition.} After that last occurrence, at least four occurrences of $R_4$ are necessary. This assertion allows arbitrarily long strings of $R_0$ between them.
+
+The enclosed note \texttt{support-01.txt} treats zero and one occurrence by local tests and quadratic reciprocity. Its two-adic calculation also shows that if at least one $R_4$ occurs then the initial run of $R_0$ just after $R_i$ has length $r=2$ for $i=1$, or $r=0$ for $i=2$. For $j=2,3$ occurrences we must therefore exclude
+\[
+ R_0^{k_1}R_4R_0^{k_2}R_4\cdots R_0^{k_j}R_4 R_0^r R_i(x)=b,
+ \qquad x\in\mathbb Q,\quad b\in\mathcal B,\quad k_a\ge0 .
+\]
+The rightmost operation acts first. The program \texttt{exclusion.py} lists the primes used, checks primality and verifies good reduction on the projective line. Indeed $R_i$ has no common zero of its two homogeneous forms, and the remaining maps have nonzero determinants modulo the selected primes.
+
+For a prime $p$, reduce each $k_a$ modulo the order $d$ of ten. Starting at $b$, divide by $10^{k_1}$ and apply $S_4(y)=(11y-150)/(50-5y)$, then do the same with $k_2,\ldots,k_{j-1}$. After a final division by $10^{k_j}$, the resulting projective point must belong to the image of $R_4R_0^rR_i$. We compute this image by enumeration for small primes. For larger primes, if $F,G$ give the combined map and the target is $[u:v]$, test the leading coefficient of $vF-uG$ for a root at infinity, then test for a finite root by the gcd with $X^p-X$.
+
+Begin with all exponent vectors modulo one. At each stage lift every surviving vector modulo $m$ to all its lifts modulo $\operatorname{lcm}(m,d)$ and impose this test. Thus the sieve never discards a possible integer vector, irrespective of its size. For $j=2$ the list is empty at modulus 180. For $j=3$ the counts at the end of the first prime list, modulo 2520, are
+\[
+\begin{array}{c|rr}
+ b & i=1 & i=2\\\midrule
+ 1&1&0\\
+ -1&2&1\\
+ -11/5&0&0
+\end{array}
+\]
+and every lift is excluded by modulus 5040. This proves the proposition. The bound on the exponent in Section 6 does not rely on any assumption about the subsequent paths.
+\end{document}

@@ -1,0 +1,42 @@
+{
+  "id": "PC-MPRS-01-144",
+  "title": "The optimal ratio with lower endpoint at least one third",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Extremal problems for logarithmic measure"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "The proposed optimal ratio is evaluated explicitly for lower endpoints from one third onward, with equality classified separately in the relevant ranges.",
+  "sources": [
+    {
+      "name": "pure.mpg.de",
+      "identifier": "content",
+      "url": "https://pure.mpg.de/rest/items/item_3185527/component/file_3451085/content#page=26"
+    },
+    {
+      "name": "westcoastnumbertheory.org",
+      "identifier": "wcnt-problems-2002.pdf",
+      "url": "https://westcoastnumbertheory.org/wp-content/uploads/2018/02/wcnt-problems-2002.pdf#page=4"
+    },
+    {
+      "name": "math.dartmouth.edu",
+      "identifier": "complexity072805.pdf",
+      "url": "https://math.dartmouth.edu/~carlp/PDF/complexity072805.pdf#page=29"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

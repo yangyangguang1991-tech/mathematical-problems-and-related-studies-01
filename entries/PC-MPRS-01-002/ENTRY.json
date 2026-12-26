@@ -1,0 +1,42 @@
+{
+  "id": "PC-MPRS-01-002",
+  "title": "Coprime odd abundant numbers and consecutive abundant powers",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Additive and multiplicative sets"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "With the smaller integer at most 10^22, the proposed least gap for a coprime odd abundant pair is 1297781794732 and is attained uniquely.",
+  "sources": [
+    {
+      "name": "OEIS",
+      "identifier": "A094268",
+      "url": "https://oeis.org/A094268/internal"
+    },
+    {
+      "name": "oeis.org",
+      "identifier": "history",
+      "url": "https://oeis.org/history?seq=A094268"
+    },
+    {
+      "name": "ams.org",
+      "identifier": "S0002-9947-2018-07132-X.pdf",
+      "url": "https://www.ams.org/journals/tran/2018-370-08/S0002-9947-2018-07132-X/S0002-9947-2018-07132-X.pdf#page=62"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "PC-MPRS-01-203",
+  "title": "Colored partitions and overpartitions",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Partitions and combinatorial identities"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "We extend the threshold identity for overpartitions to a polynomial identity in the number of choices for each first copy. A weighted local limit gives the leading term for a fixed number of missing sizes.",
+  "sources": [
+    {
+      "name": "github.com",
+      "identifier": "22535",
+      "url": "https://github.com/the-omega-institute/trureturing/pull/22535"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

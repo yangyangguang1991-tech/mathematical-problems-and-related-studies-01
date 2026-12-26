@@ -1,0 +1,193 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage{geometry}
+\usepackage{microtype,xcolor,fancyhdr,xurl}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine]{hyperref}
+\hypersetup{pdftitle={Exact shift discrepancies for decimal self-powers},pdfauthor={Yang-Guang Yang}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ord}{\nu}
+\newcommand{\dd}{\mathop{\rm dens}}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Exact shift discrepancies for terminal blocks of decimal self-powers},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-059}{PC-MPRS-01-059}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Exact shift discrepancies for terminal blocks of decimal self-powers\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} Remove all trailing zeros from $n^n$ and retain the final $k$ decimal
+places. On a fixed dilation of the indices, the resulting word has three
+symbols. We compute the natural density of disagreements with each of
+its positive shifts. After removing common powers of ten from the shift,
+the only possible densities are $14/45$, $41/45$ and $44/45$.
+The same formula applies to the digit immediately to the left of the last
+nonzero digit on the progression $100,200,\ldots$. This gives a direct
+proof of a known irrationality result and clarifies a choice of shift in
+one version of the argument.
+\par\medskip
+\noindent\textbf{Keywords.} Self-powers, digit sequences, natural density,
+$p$-adic valuations. \quad\textbf{MSC 2020.} 11A63, 11B05.
+
+\section{The discrepancy formula}
+For a positive integer $x$ put $L(x)=x/10^{\min(\ord_2(x),\ord_5(x))}$, where
+$\ord_p(x)$ is the exponent of $p$ in $x$. Let $B_k(n)$ be the least
+nonnegative residue of $L(n^n)$ modulo $10^k$, with leading zeros
+allowed. Define
+\[
+ M_k=10^{\max(2,k)},\qquad b_k(r)=B_k(M_k r)\quad(r\ge1).
+\]
+We compare whole blocks, so a disagreement means inequality of residues.
+For a set $E$ of positive integers, $\dd E$ denotes the limit of
+$|E\cap[1,X]|/X$ when it exists.
+
+\begin{theorem}\label{th:main}
+Let $h\ge1$ and write $h=10^m H$, where $10\nmid H$. For every $k\ge1$,
+\[
+ \dd\{r:b_k(r+h)\ne b_k(r)\}
+ =\frac{10^{-m}}{45}
+ \begin{cases}
+ 14,&2\mid H,\\
+ 41,&\gcd(H,10)=1,\\
+ 44,&5\mid H .
+ \end{cases}
+\]
+\end{theorem}
+
+The normalization by $M_k$ matters. The formula concerns a specified
+subsequence of the self-powers. It does not assert these frequencies for
+unrestricted consecutive indices.
+
+\begin{lemma}\label{lem:sign}
+For each $k$ the block $b_k(r)$ encodes exactly the sign of
+$\ord_2(r)-\ord_5(r)$. In order of positive, zero and negative sign, the
+residue pairs modulo $(2^k,5^k)$ are $(0,1)$, $(1,1)$ and $(1,0)$.
+\end{lemma}
+\begin{proof}
+Write $n=M_k r$ and $u=L(n)=L(r)$. Then $L(n^n)=u^n$.
+For $p=2,5$, a multiple of $p$ raised to $n$ vanishes modulo $p^k$
+since $n\ge k$. A unit raised to $n$ gives $1$ modulo $p^k$ by Euler's
+theorem, since $\varphi(2^k)=2^{k-1}$ and
+$\varphi(5^k)=4\cdot5^{k-1}$ both divide $M_k$. Removing the common
+power of ten gives the three cases, distinct by the Chinese remainder theorem.
+\end{proof}
+
+\section{Proof of Theorem~\ref{th:main}}
+Put $s(r)=\operatorname{sgn}(\ord_2(r)-\ord_5(r))$. If $10^m\nmid r$,
+at least one of the two valuations is less than $m$. Every valuation less
+than $m$ is unchanged by adding $h$, and each valuation at least $m$
+stays at least $m$. Thus $s(r+h)=s(r)$. For $r=10^m t$ we compare
+$s(t+H)$ with $s(t)$, so the density for $H$ must be multiplied by
+$10^{-m}$.
+
+We use probabilities for natural densities. Conditions on the two
+coordinates $(t,t+H)$ at a fixed prime are treated jointly. Conditions
+at distinct primes are independent by the Chinese remainder theorem for
+finite residue sets. These calculations pass to unbounded valuations:
+the upper density of integers for which either coordinate is divisible
+by $2^J$ or $5^J$ is at most $2(2^{-J}+5^{-J})$. This also proves
+existence of all limits below.
+
+\paragraph{Even $H$ with $5\nmid H$.}
+If neither coordinate is a multiple of five, equal parity implies equal
+signs. Otherwise exactly one coordinate, say $x$, has $\ord_5(x)=j\ge1$.
+For odd $x$ its sign is negative and the other sign is zero. For even $x$
+the other sign is positive. In either case the signs differ precisely
+when $\ord_2(x)\le j$. Each of the two choices of $x$ contributes the
+same density, giving
+\[
+ 2\sum_{j\ge1}\frac4{5^{j+1}}\bigl(1-2^{-j-1}\bigr)
+ =\frac85\left(\frac14-\frac1{18}\right)=\frac{14}{45}.
+\]
+
+\paragraph{Odd $H$.}
+Let $e$ be the even coordinate and $o$ the odd coordinate. Conditional
+on either parity of $t$, we have
+$\Pr(\ord_2(e)=j)=2^{-j}$ for $j\ge1$.
+If $5\nmid H$, agreement is possible only when both signs vanish:
+$5\mid o$ would force $5\nmid e$, giving opposite signs. Thus agreement
+is equivalent to $\ord_5(e)=\ord_2(e)\ge1$, and has density
+\[
+ \sum_{j\ge1}2^{-j}\frac4{5^{j+1}}=\frac4{45}.
+\]
+If $5\mid H$, both coordinates are divisible by five or neither is.
+In the latter case the signs are positive and zero. In the former case
+the odd sign is negative, and agreement requires
+$\ord_5(e)>\ord_2(e)$. Its density is
+\[
+ \sum_{j\ge1}2^{-j}5^{-j-1}=\frac1{45}.
+\]
+Taking complements gives the two remaining discrepancies.
+\hfill$\square$
+
+\section{The adjacent digit}
+Let $d(n)=\lfloor B_2(n)/10\rfloor$. Here a zero between two nonzero
+digits counts as a digit. For $n=100r$ the three blocks of
+Lemma~\ref{lem:sign} are $76,01,25$, respectively, so their tens digits
+$7,0,2$ distinguish all three signs.
+\begin{corollary}
+The discrepancy formula of Theorem~\ref{th:main} holds for the word
+$r\mapsto d(100r)$. In particular $\sum_{n\ge1}d(n)10^{-n}$ is irrational.
+\end{corollary}
+\begin{proof}
+An eventual period $h$ of the full digit sequence would also be an
+eventual period of this subsequence, by iterating the shift one hundred
+times. Its discrepancy would vanish. The theorem rules this out, and
+every decimal expansion of a rational number is eventually periodic.
+\end{proof}
+
+\paragraph{Relation to earlier work.}
+Chu~\cite{chu} proves the stronger conclusion of transcendence.
+The discrepancy calculation above concerns the frequency of
+disagreements. The corollary recovers only the irrationality step.
+In the text of Lemma~2.4 in the author copy~\cite{copy}, the shift
+$400\lambda$ is used for a putative period $\lambda$. The asserted
+parity of the last nonzero digit of $10^j+400\lambda$ does not follow
+from the size condition alone. Indeed, for $\lambda=25$ and $j\ge5$
+the sum is $10^4(10^{j-4}+1)$, whose last nonzero digit is $1$.
+This tests the arithmetic inference alone. It makes no assertion that
+$25$ is a period.
+
+For a direct qualitative repair, take the shift
+$C=100(\lambda+1)!$ used by Dresden~\cite[p.~6 of the author version]{dresden}
+for the last nonzero digit. The exponent of two in $(\lambda+1)!$
+exceeds that of five by Legendre's formula, already strictly in the
+first summand. Choose $10^j>C$ past the onset of periodicity, with
+$j\ge2$. Adding $10^j$ leaves the last nonzero digit of $C$ unchanged
+and even. Thus $d(10^j+C)=7$ whereas $d(10^j)=0$. Since $\lambda\mid C$,
+this is impossible.
+
+\begin{thebibliography}{9}
+\bibitem{chu} H. V. Chu, A new transcendental number from the digits
+of $N^N$, \emph{Quaestiones Mathematicae} \textbf{44} (2021), 1455--1461.
+\href{https://doi.org/10.2989/16073606.2020.1804476}{doi:10.2989/16073606.2020.1804476}.
+\bibitem{copy} H. V. Chu, \href{https://www.researchgate.net/publication/345365948_A_new_transcendental_number_from_the_digits_of_NN}{author copy of the preceding paper},
+Lemma~2.4. The \href{https://arxiv.org/abs/1908.03855}{arXiv preprint}
+has a different presentation.
+\bibitem{dresden} G. Dresden, Two irrational numbers that give the last
+non-zero digits of $n!$ and $n^n$, \emph{Mathematics Magazine}
+\textbf{74} (2001), 316--320.
+\href{https://arxiv.org/pdf/1904.10274v1\#page=6}{Corrected author version, Theorem~2}.
+\end{thebibliography}
+\end{document}

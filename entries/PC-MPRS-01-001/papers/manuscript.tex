@@ -1,0 +1,194 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,mathtools,fancyhdr,microtype,xcolor,hyperref,xurl}
+\usepackage{geometry}
+\definecolor{ink}{HTML}{154F52}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,pdfauthor={Yang-Guang Yang},pdftitle={Simultaneous sum and product dominance}}
+
+\raggedbottom\allowdisplaybreaks
+\widowpenalty=8000\clubpenalty=8000
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\G}{\mathbb F_p^\times}
+\newcommand{\reff}[2]{\href{#1}{#2}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\hypersetup{hidelinks}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={More sums than differences and more products than quotients in the same set},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \mbox{\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-001}{PC-MPRS-01-001}}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright More sums than differences and more products than quotients in the same set\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We give 61 nonzero integers with 1,300 sums, 1,299 differences, 667 products and 666 quotients. The construction starts with a set invariant under negation and reciprocation. Adjoining one point creates one new sum and one new product, leaving the differences and quotients unchanged. Using the classification of small sum-dominant sets, we bound the least cardinality over the reals between 10 and 61. We also give a sharp exclusion bound for subsets of positive arithmetic progressions of length at most 32.
+\par\medskip
+
+\section{A signed construction}
+For a finite set $A$ in the multiplicative group of a field, write
+$A+A,A-A,AA,A/A$ for the images of $A\times A$ under the four operations. Equal inputs are allowed. Call $A$ \emph{simultaneously dominant} if
+\begin{equation}
+ |A+A|>|A-A|,\qquad |AA|>|A/A|. \label{dom}
+\end{equation}
+Chu \cite{chu} asks whether such a subset of $\R\setminus\{0\}$ exists. Bloom \cite{bloom} asks the question for positive integers. These have different domains.
+
+\begin{thm}\label{main}
+There is a set of $61$ nonzero integers satisfying \eqref{dom}. In each inequality the difference is one.
+\end{thm}
+\begin{proof}
+Write $T^{-1}=\{1/t:t\in T\}$ and take
+\[
+\begin{split}
+ T=\{&1/4,3/10,1/3,5/14,3/8,8/21,5/9,4/7,\\
+     &3/5,5/8,9/14,5/7,7/9,4/5,20/21\}.
+\end{split}
+\]
+The sets $T,-T,T^{-1},-T^{-1}$ are disjoint. Their union $B$ excludes $2$ and satisfies $B=-B=B^{-1}$. Put $H=B+B$ and $J=BB$. Direct rational arithmetic gives
+\begin{equation}
+ 2+B\subseteq H,\qquad 2B\subseteq J,\qquad 4\notin H\cup J,\qquad
+ |H|=1299,\quad |J|=666. \label{certificate}
+\end{equation}
+Here is a complete check of these finite assertions.
+\begin{small}
+\begin{verbatim}
+from fractions import Fraction as F
+T = set(map(F, ("1/4 3/10 1/3 5/14 3/8 8/21 5/9 4/7 "
+                "3/5 5/8 9/14 5/7 7/9 4/5 20/21").split()))
+V = T | {1/t for t in T}
+B = V | {-t for t in V}
+H = {u+v for u in B for v in B}
+J = {u*v for u in B for v in B}
+assert len(B) == 60 and 2 not in B
+assert {2+b for b in B} <= H and {2*b for b in B} <= J
+assert 4 not in H and 4 not in J and (len(H), len(J)) == (1299,666)
+\end{verbatim}
+\end{small}
+Since $H=-H$ and $J=J^{-1}$, we also have $-2+B\subseteq H$ and $\tfrac12 B\subseteq J$. Thus $A=B\cup\{2\}$ satisfies
+\[
+ A+A=H\cup\{4\},\quad A-A=H,\quad AA=J\cup\{4\},\quad A/A=J.
+\]
+Indeed $B-B=H$, $B/B=J$, and the two diagonal values $0,1$ already occur in these sets. Multiplying $A$ by $2520$ clears all denominators. This scales sums and differences by $2520$, products by $2520^2$, and leaves quotients unchanged.
+\end{proof}
+
+The individual representations $2+b=u+v$ and $2b=st$ for all $b\in B$ are in \file{witness.json}. Their checker is \file{witness.py}. The integer set contains both signs. Translation to positive integers need not preserve the multiplicative collisions, so this argument leaves Bloom's question undecided. The positive rational and positive integer versions are equivalent by common scaling.
+
+\section{A sharp obstruction for short progressions}
+\begin{thm}\label{ap}
+Let $C$ be a subset of a single arithmetic progression of at most 32 positive real numbers. If $|C+C|>|C-C|$, then $|C/C|-|CC|\ge14$. Equality occurs for
+\[
+ C=\{2,3,5,6,10,12,15,18,19,20\},
+\]
+whose four cardinalities in the order of \eqref{dom} are $36,35,45,59$.
+\end{thm}
+\begin{proof}
+A constant progression is impossible. Order the progression increasingly and divide by its positive common difference. The resulting set is $x+E$ with $x>0$ and $0\in E\subseteq\{0,\ldots,31\}$. The additive inequality depends only on $E$. By the integer classification \cite{heg}, $n=|E|\ge8$.
+
+Two distinct unordered pairs with equal products have no common index. Ordering the four indices, with multiplicities, shows that the two outer factors must pair together by strict monotonicity. Thus
+\[
+ (x+i)(x+\ell)=(x+j)(x+k),\qquad i<j\le k<\ell.
+\]
+The coefficient $i+\ell-j-k$ cannot vanish, since two pairs with the same sum and product are equal. This forces the positive rational shift
+\begin{equation}
+ x=\frac{jk-i\ell}{i+\ell-j-k}. \label{shift}
+\end{equation}
+
+Write $h$ for the number of collisions, counting each unordered pair of distinct product representations. Initially we count $n(n+1)/2$ unordered products and $n(n-1)+1$ quotients, the diagonal quotients being identified. Each further equality of distinct quotient representations gives, by cross multiplication, an equality of two distinct unordered products. Conversely each product collision accounts for at most four such pairs of quotient representations, by the choices of one factor on each side. Identifying a whole class loses at most its number of pairwise identifications. Therefore
+\[
+ |CC|-|C/C|\le -\tfrac12(n-1)(n-2)+4h .
+\]
+In particular $h=0$ gives at most $-21$. It suffices to test the shifts in \eqref{shift} with $8h\ge(n-1)(n-2)-28$.
+
+The following finite procedure is implemented in \file{Intervals.cs}.
+\begin{enumerate}
+\item Precompute all positive shifts in \eqref{shift} on the full index interval and label equal reduced fractions identically. There are $1,208$ distinct shifts.
+\item Start with $\{0\}$ and add new indices in increasing order, visiting each of $2^{31}$ supports once. Maintain masks for sums and positive differences. When appending $i$, add $i+e$ for all $e$ in the enlarged set and $i-e$ for the old indices. The largest sum is 62, so each mask fits in 64 bits. Count a zero difference and twice the number of distinct positive differences. Exactly $962,522$ supports satisfy the additive inequality.
+\item For each such support count the quadruples of \eqref{shift} by shift label. After the preceding cutoff $566,375$ support--shift pairs remain. For $x=a/b$ in lowest terms count distinct products of the integers $a+bi$, and count reduced ratios smaller than one. Twice the latter count plus one is the quotient count. Here $a\le31^2$ and $b\le62$, so each product is below $2884^2$. The maximum product count minus quotient count is $-14$.
+\end{enumerate}
+The example above attains the bound. The additive support count also agrees with the difference of the two corresponding counts for intervals of lengths 32 and 31 in \href{https://oeis.org/A222807}{OEIS A222807}, since the second count removes the supports omitting zero.
+\end{proof}
+
+\section{Small cardinalities and characteristic}
+\begin{thm}\label{small}
+No field admits a simultaneously dominant set of fewer than eight nonzero elements. For cardinalities eight and nine the following are necessary and sufficient conditions. Containment means subfield containment.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Characteristic & Eight elements & Nine elements\\
+\midrule
+$3$ & Contains $\F_{81}$ & Contains $\F_{27}$ or $\F_{81}$\\
+$5$ & Impossible & Contains $\F_{25}$\\
+$23$ & Always & Always\\
+$29$ & Impossible & Always\\
+All others, including zero & Impossible & Impossible\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{thm}
+In particular, for the real, rational and signed integer versions the least cardinality lies in $[10,61]$.
+
+\begin{proof}
+The input is the additive classification of Herrmann \cite{herr}, Theorems 1.1--1.5. The supplement \emph{Simultaneous dominance in small characteristic} gives the elementary cases through size four, the exceptional families through size seven and the full calculation with two and three independent parameters. In particular it treats extensions of the prime field, even of infinite degree. We give the remaining steps here.
+
+For a one-parameter additive model, scaling reduces the set to $t+E$, with $E$ in the prime subfield. In characteristic zero, the integer templates apply also to arbitrary fields. Indeed the additive group generated by the elements is a free abelian group of finite rank. A map to $\Z$ preserving all pair-sum equalities and inequalities is obtained by substituting sufficiently large successive powers of one integer for a basis. Pick two distinct elements, and consider the ratios of all differences to their difference. If the set is not contained in an affine rational line, vary the integral map while preserving the finite list of sum comparisons. At least one normalized difference takes infinitely many values, since it is the ratio of two nonproportional linear forms on integral vectors outside a finite union of hyperplanes. This contradicts the finite list of integer affine types in \cite{heg,pw}. In detail, all difference ratios from the finitely many templates form a finite set. Excluding each of the corresponding linear equations is possible by the same power substitution. Hence the original set lies on an affine rational line, and clearing denominators gives the asserted model. Equality of differences is also preserved because it is a pair-sum equality.
+
+For an unordered pair $(u,v)$ from $E$ the product after translation is $t^2+(u+v)t+uv$. Without collisions the difference between product and quotient counts is $-(n-1)(n-2)/2$. Every nontrivial collision forces
+\[
+ t=(u'v'-uv)/(u+v-u'-v').
+\]
+The denominator cannot vanish for two different pairs giving equal products. Thus a successful one-parameter shift belongs to the prime subfield. In characteristic zero \file{prime\_roots.py} enumerates all collision shifts, discards sets containing zero and finds maximum differences $-11$ for size eight and $-12$ for size nine.
+
+For $p>47$ the same ten templates suffice by \cite{herr}. Their diameters $D$ are at most 25, so $p\ge53>2D$. Nonzero denominators stay nonzero. Pairs of equal sum cannot give an additional product equality because the entries are still distinct modulo $p$. For reduced roots $a/b\ne c/d$, a merger can occur only at a prime divisor of $ad-bc$, with $0<|ad-bc|\le4D^3$. Unless two roots merge, the entire equivalence relation on product representations is unchanged at that root, and so is the one on quotients by cross multiplication. A rational root already giving a zero input stays inadmissible. The program factors these nonzero determinants and directly tests the $181,626$ valid merged translates, counted separately by model. None satisfies both inequalities.
+
+For $p\le47$ the program \file{SmallPrime.cs} sends an ordered pair of distinct elements to $0,1$ by an affine map, enumerates all such normalized supports, then tests every translate of each sum-dominant support that avoids zero. The affine normalization is used only for the additive test. Restoring all translates and allowing nonzero scaling exhausts the original sets. At $p=23$ there are 22 sets of size eight and 66 of size nine, forming one and three scaling orbits. At $p=29$ there are 112 sets of size nine in four orbits. No other prime-field cases occur. The extension-field analysis in the supplement completes the proof.
+\end{proof}
+
+\section{Reduction of the signed examples}
+For every prime $p\ge23$ a simultaneously dominant subset of $\G$ exists of size $\min\{61,(p-3)/2\}$. The same holds with 65 in place of 61. In particular size 61 is attainable precisely for primes $p\ge127$, and size 65 precisely for primes $p\ge137$.
+
+To see the upper restriction, choose a missing nonzero difference $d$ and arrange the field cyclically in steps of $d$. Selected points cannot be adjacent. A set of $(p-1)/2$ points would have all cyclic gaps equal to two except one gap of three. It would be an arithmetic progression, with as many differences as sums. This gives $|A|\le(p-3)/2$ for odd $p$. For the exclusion below 23, \file{countsmall.py} tests all $166,443$ nonempty normalized subsets containing $1$ across the primes below 23. Every nonempty set can be scaled to contain $1$.
+
+For sufficiency put $L=2520$, $U=LB$, $x=2L$ and $E=U\cup\{x\}$. The reduction of \eqref{certificate} remains valid if we exclude prime divisors of
+\[
+ L,\quad e,\quad e-e',\quad 2x-u-v,\quad x^2-uv,
+ \qquad e,e'\in E,\ e\ne e',\quad u,v\in U.
+\]
+Indeed these exclusions keep all inputs distinct and nonzero, and exclude the two new values from the old sum and product sets. Negation and the map $u\mapsto L^2/u$ still preserve $U$. The representations in \eqref{certificate} reduce directly. No preservation of the other cardinalities is needed.
+
+The file \file{uniform.json} specifies both templates and the exceptional cases. The checker \file{uniform.py} verifies the same identities for each template before factoring the exclusions. For size 61 there are 135 exceptional primes, the largest 2521. For size 65 the corresponding figures are 98 and 769. In each case take the union of the exceptional primes at least 23 with all primes $23\le p<2|E|+3$. For the resulting 127 and 90 primes respectively, the file gives explicit sets, tested by direct formation of all four images. This completes the construction.
+
+\section{Scope and references}
+The positive-integer question remains separate. The prime-field question is posed in \cite{shetty}. The additive classifications used above do not give the multiplicative tests. The companion note on prime fields, \mbox{\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-007}{PC-MPRS-01-007}}, proves the sharp maximum for every feasible prime. The source material available for the thesis of A. Shetty does not suffice for a priority comparison.
+\begin{thebibliography}{9}
+\bibitem{chu} H. V. Chu, \href{https://arxiv.org/pdf/1908.00057v3\#page=13}{On sets with more products than quotients}, Rocky Mountain J. Math. 50 (2020), Section 6. \href{https://doi.org/10.1216/rmj.2020.50.499}{Journal article}.
+\bibitem{bloom} T. Bloom, \href{https://arxiv.org/pdf/1406.3558v13\#page=32}{CANT problem 2014.3.2}, in \emph{Combinatorial and Additive Number Theory Problem Sessions}.
+\bibitem{heg} P. V. Hegarty, \href{https://arxiv.org/abs/math/0611582}{Some explicit constructions of sets with more sums than differences}, Acta Arith. 130 (2007).
+\bibitem{pw} D. Penman and M. Wells, \emph{On sets with more restricted sums than differences}, \href{https://math.colgate.edu/~integers/n57/n57.pdf\#page=23}{Theorem 22 on nine-element sets}, Integers 13 (2013), A57.
+\bibitem{herr} Y. Herrmann, \href{https://arxiv.org/html/2608.22189v2}{A classification of small MSTD sets in arbitrary fields}, Theorems 1.1--1.5.
+\bibitem{shetty} A. Shetty and B. R. Shankar, \href{https://jangjeonopen.or.kr/public/upload/1730504359-pjms27-4-\%20\%2818\%29.pdf}{When sets can or cannot be product-dominant}, Proc. Jangjeon Math. Soc. 27 (2024), 743--752, Section 7.
+\end{thebibliography}
+\end{document}

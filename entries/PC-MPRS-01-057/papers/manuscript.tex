@@ -1,0 +1,197 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={The covering slope of A309095},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-057}{PC-MPRS-01-057}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright The covering slope of A309095\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} The inverse geometric covering function has a computable limiting slope $\lambda$. We show that $\lambda>2.7284078$, refuting the proposed value $e$. A shorter proof by hand already gives $2.71853$. We also identify Sanna's first infimum as $1/\lambda$ and give explicit truncation errors.\par\medskip
+
+\section*{Conventions and the limiting constant}
+Let $F(N)$ be the minimum number of finite geometric progressions of positive integers covering $1,\ldots,N$. Rational ratios and intersections are allowed. Reversing a decreasing progression and trimming endpoints loses nothing. Singletons may be used. Set
+\[
+ a(n)=\max\{N:F(N)\le n\}.
+\]
+This is \href{https://oeis.org/A309095/internal}{OEIS A309095}. In the
+\href{https://math.stackexchange.com/questions/1385991/what-is-known-about-the-minimal-number-fn-of-geometric-progressions-needed-t}{Math Stack Exchange discussion}, Dmitry Kamenetsky compared $F(N)$ with $N/e$ after reporting upper bounds of 362 and 3620 for $N=1000$ and $10000$. Rob Pratt later reported optimal counts in the comments, correcting his second count to 3620. Neither computation is needed here.
+\href{https://sites.math.rutgers.edu/\string~zeilberg/expmath/NeilS19.pdf\#page=42}{Sloane's slide on A309095} states the conjecture on the inverse slope.
+
+For an arithmetic progression with first term $v>0$ and difference $d>0$, divide by $d$ and put $\alpha=v/d$. Let $F_\alpha(n)$ be the minimum number of real geometric progressions $\{u q^k:k\ge0\}$ with $u>0$, $q>1$ covering $\alpha,\ldots,\alpha+n-1$. The first constant of \href{https://arxiv.org/pdf/1311.4331v1\#page=2}{Sanna} is the infimum of $\liminf F_\alpha(n)/n$ over the arithmetic progressions. Including a zero start literally would require infinite cost, or one may omit the zero and take $\alpha=1$. Neither convention changes the infimum.
+
+\textbf{Theorem.} All the indicated lower limits are limits and
+\[
+ C_1=\lim_{N\to\infty}F(N)/N=\gamma_1,\qquad
+ \lambda=\lim_{n\to\infty}a(n)/n=1/\gamma_1>2.7284078.
+\]
+Here $\gamma_b$ denotes the density for any positive rational start of reduced denominator $b$. We give an effective representation of $C_1$. The explicit rational bounds below do not purport to evaluate it in closed form.
+
+\section*{Integer targets in one residue class}
+Let $b\ge1$, $(h,b)=1$, and let $E_X$ consist of the positive integers at most $X$ congruent to $h$ modulo $b$. Its cardinality is $n_X=X/b+O(1)$. Removing or adjoining a fixed initial segment changes the minimum by at most its length.
+
+Consider all the assigned targets on a real geometric progression of ratio $q>1$. If there are at least two, let $g$ be the gcd of their exponent differences from the first. By B\'ezout's identity the ratio $q^g=A/B>1$ is rational, in lowest terms. If the extreme targets are $x$ and $x(A/B)^k$, then $B^k\mid x$, so all intermediate steps are integral. Both $A,B$ are units modulo $b$. The selected exponent differences after division by $g$ have gcd one. Since at each such difference the corresponding power of $A/B$ is one modulo $b$, we have $A\equiv B\bmod b$ and $A\ge b+1$. All intermediate terms are targets too. Conversely any such finite progression extends to a real one. In particular the two covering conventions agree for $b=1$.
+
+Assign each target to just one progression containing it. We may also work with overlapping sets. A family of $r$ progressions meeting the target set in a union of size $u$ has gain $u-2r$. Completing it by pairs and possibly a singleton costs $\lceil(n_X-u+2r)/2\rceil$. Maximizing gain over families with at least three targets per progression gives the exact minimum by this formula, since each remaining short progression covers at most two points. The empty family has gain zero.
+
+\paragraph{Finite reduction.}
+Fix an integer $K\ge\max(2,b)$ and restrict only the long progressions to reduced ratios supported on the primes at most $K$. Let $F_K$ and $F$ denote the restricted and ordinary minima for $E_X$. The reduction above permits this restriction to be stated directly in terms of finite integral progressions. A forbidden ratio has a prime $p>K$ with nonzero valuation. Along its progression the $p$-adic valuation is strictly monotone through nonnegative integers. At most two terms lie \emph{outside}
+\[
+ \mathcal B=\{m\le X:p^2\mid m\text{ for some prime }p>K\}.
+\]
+Keep those targets as one pair or singleton if present. Pair all uncovered targets globally. Consequently
+\[
+ 0\le F_K-F\le\lceil|\mathcal B|/2\rceil,\qquad
+ |\mathcal B|\le X\sum_{m>K}m^{-2}\le X/K .
+\]
+
+Put $M=\prod_{p\le K}p$, and let $S$ consist of all positive integers supported on these primes, including 1. Factor each target uniquely as $zs$, where $(z,M)=1$ and $s\in S$. Long restricted progressions stay in a single group $z$. For a unit class $v\bmod b$, let $G_v(t)$ be the maximum gain on the finite set of $s\in S$ with $s\le t$ and $s\equiv v\bmod b$. One may simply enumerate increasing progressions by their first two terms and last index, stopping on leaving the set. The intermediate-term property just proved ensures completeness. For $b=1$ there is one class. Thus
+\[
+ F_K=\left\lceil\frac{n_X-\sum_{z\le X,\ (z,M)=1}G_{hz^{-1}}(X/z)}2\right\rceil.
+\]
+For $1\le X/z<T$, cut the interval $[1,T)$ at the elements of $S$. On each resulting $[l,u)$ the local gains are constant. The number of $z$ in $(X/u,X/l]$ coprime to $M$ and in a prescribed unit class modulo $b$ is
+\[
+ X(1/l-1/u)\frac{\varphi(M)}{M\varphi(b)}+O_{K,b}(1).
+\]
+Indeed each block of length $\operatorname{lcm}(M,b)$ gives the same count for every unit class by the Chinese remainder theorem. Multiplication by $h$ and inversion permute the classes. Counting all possible pairs $(z,s)$ in the omitted part bounds its total gain divided by $X$ by
+\[
+ \sum_{s\in S}\min(T^{-1},s^{-1})
+ \le T^{-1/2}\prod_{p\le K}(1-p^{-1/2})^{-1}.
+\]
+This tends to zero for fixed $K$. Thus $F_K/n_X$ has a limit independent of $h$. The corresponding unrestricted ratio has upper and lower limits at most $b/(2K)$ apart for every $K$, hence has a limit $\gamma_b$, independent of $h$. The finite approximation
+\[
+ \frac12-\frac{b\varphi(M)}{2M\varphi(b)}
+ \sum_{[l,u)}(1/l-1/u)\sum_{v\ {\rm unit}\bmod b}G_v(l)
+\]
+overestimates $\gamma_b$ by at most $b/(2K)$ plus $b/2$ times the displayed tail bound. This gives a terminating algorithm for any prescribed positive error.
+
+\section*{Taking the infimum}
+If a progression contains the terms with indices $i<j<k$, then for integers $0<u<v$,
+\[
+ (\alpha+j)^v=(\alpha+i)^{v-u}(\alpha+k)^u .
+\]
+This polynomial relation is nontrivial by substitution of $-j$. It excludes all transcendental starts. For algebraic irrational $\alpha$, choose a distinct conjugate $\zeta$, set $w=\zeta-\alpha$, $a=\operatorname{Re}w$, $c=|w|^2>0$ and write
+\[
+ s_i=\log(\alpha+i),\qquad H(s)=\log|e^s+w|.
+\]
+No $\zeta+i$ vanishes, since an irreducible polynomial of degree at least two has no integer root. Conjugate the identity, take absolute values and compare logarithms with the original identity. The three points $(s_i,H(s_i))$, $(s_j,H(s_j))$, $(s_k,H(s_k))$ are collinear. With $x=e^s$,
+\[
+ H''(s)=\frac{x(ax^2+2cx+ac)}{(x^2+2ax+c)^2}.
+\]
+Beyond any singularity this has eventually the strict sign of $a$ if $a\ne0$, and is positive if $a=0$. Strict convexity or strict concavity therefore rules out triples wholly in a fixed tail. Pairing gives the matching upper bound, so the limiting covering density is $1/2$.
+
+For $\alpha=h/b$ in lowest terms we obtain $E_X$ after multiplying by $b$ and adjusting a fixed prefix. To see that $\gamma_1\le\gamma_b$, write every integer uniquely as $dm$ with $d$ supported on the primes dividing $b$ and $(m,b)=1$. For fixed $d$ cover the unit classes of $m\le N/d$ separately, then multiply the covers by $d$. For $d\le D$ the total cost is $\gamma_b$ times the number of these integers, up to $o_D(N)$. The remaining integers have proportion at most $\sum_{d>D}1/d$ over the indicated support. This tail tends to zero by a finite Euler product. Thus $C_1=\gamma_1$, since pairing always gives $\gamma_1\le1/2$.
+
+The valuation at any prime of the numerator of a reduced ratio greater than one shows that at most two targets on a progression are squarefree. Their density $6/\pi^2$ follows by excluding prime squares up to $K$ and then using the bound on $\mathcal B$. Thus $\gamma_1\ge3/\pi^2>0$. This elementary lower bound has been sharpened in the \href{https://mathoverflow.net/questions/173047/covering-a-set-with-geometric-progressions}{MathOverflow discussion}. Monotonicity and the eventual inequalities $(\gamma_1-\varepsilon)N\le F(N)\le(\gamma_1+\varepsilon)N$ give
+\[
+ \lfloor n/(\gamma_1+\varepsilon)\rfloor\le a(n)\le n/(\gamma_1-\varepsilon)
+\]
+for fixed $0<\varepsilon<\gamma_1$ and sufficiently large $n$. This proves the inverse limit.
+
+\section*{A hand calculation excluding the conjectured slope}
+Use the doubling chains starting at odd $m$ and ending at or before $N$, keeping those of length at least three. As in Lucia's construction on MathOverflow, the total gain is $\lfloor N/4\rfloor$ because the terms from the third onward are exactly the multiples of four. This gives $\gamma_1\le3/8$. Sean Eberhard used additional progressions of ratio $7/5$. We combine several ratios.
+
+The unused integers are $em\le N$ with $e=1,2$ and odd $m>N/4$. Within each layer $e$ process the ratios $a/b$ in table order. A candidate window
+\[
+ ed(b^2,ab,a^2),\qquad d\text{ odd},\qquad 1/(4b^2)<d/N\le1/(ea^2)
+\]
+uses only remaining vertices of that layer. Block every vertex of every candidate of each earlier ratio, even candidates that were themselves blocked. For the current ratio join unblocked consecutive vertices along its chains, taking each maximal run of length at least three. The predecessor and successor are unique when present. A run of length $l$ gains $l-2$, exactly its number of three-term windows, so overlapping windows of the same ratio count correctly.
+
+For an earlier ratio $A/B$, a collision between $t\in\{b^2,ab,a^2\}$ and $T\in\{B^2,AB,A^2\}$ needs an earlier odd multiplier $dt/T$. This forbids multiples of $T/\gcd(t,T)$ on
+\[
+ T/(4B^2t)<d/N\le T/(eA^2t).
+\]
+Cut at those endpoints and discard redundant multiples. In the table $E=\{121,143,169\}$, the interval is left open and right closed, and $D$ lists forbidden divisors. Its contribution for width $h$ is
+$h\sum_{J\subseteq D}(-1)^{|J|}/(2\operatorname{lcm}J)$, using $\operatorname{lcm}\varnothing=1$.
+\begin{center}\small
+\begin{tabular}{ccccc}\toprule
+ $e$ &Ratio& Left endpoint&Right endpoint& $D$ \\\midrule
+1& $13/11$ & $1/484$ & $1/169$ & $\varnothing$ \\
+1&$7/5$&$1/100$&$1/49$&$E$\\
+1&$9/7$&$1/196$&$1/180$&$\{25,35\}\cup E$\\
+1&$9/7$&$1/180$&$49/8100$&$\{5\}\cup E$\\
+1&$9/7$&$49/8100$&$7/900$&$\{5,49\}\cup E$\\
+1&$9/7$&$7/900$&$1/100$&$\{5,7\}\cup E$\\
+1&$9/7$&$1/100$&$1/81$&$\{1\}$\\
+1&$5/3$&$1/36$&$5/147$&$\{5,7,27\}\cup E$\\
+1&$5/3$&$5/147$&$1/25$&$\{7,25,27\}\cup E$\\
+2&$13/11$&$1/484$&$1/338$&$\varnothing$\\
+2&$9/7$&$1/196$&$1/162$&$E$\\
+2&$7/5$&$1/100$&$1/98$&$\{9,49\}\cup E$\\\bottomrule
+\end{tabular}\end{center}
+The seven contributions in order, grouping equal ratios within each layer, are
+\[
+ \frac{315}{163592},\ \frac{25551}{5010005},\ \frac{50768}{28014525},\
+ \frac{718768}{165540375},\ \frac{73}{163592},\
+ \frac{14195}{27054027},\ \frac{21376}{245490245}.
+\]
+Their sum is $4718531351/331411830750$.
+
+For $(r,30030)=1$ and $675\le N/r<900$ add $r(243,405,675)$. No term is divisible by 11 or 13. The only possible $7/5$ window meeting these points ends at $1323r$. The $9/7$ window $r(147,189,243)$ starts below $N/4$, and $r(245,315,405)$ was blocked by $r(225,315,441)$. The latter $9/7$ window still blocked the proposed $5/3$ window. A preceding overlapping $5/3$ window would require $5\mid r$, and the next one ends at $1125r$. These checks exhaust the possibilities by dividing each point by $b^2,ab,a^2$. Different $r$ have different parts coprime to 30030. The extra gain per integer is $(192/1001)(1/675-1/900)=16/225225$. Hence
+\[
+ \gamma_1\le\frac{487633596383}{1325647323000},\qquad
+ \lambda>2.71853>e .
+\]
+For the last comparison bound $e$ above by $\sum_{k=0}^{12}1/k!+14/(13\cdot13!)<2.718282$.
+
+\section*{Two finite constructions}
+\paragraph{Smooth prefixes.}
+Take $K=11$, $T=6001$ in the group decomposition. The 424 smooth integers below $T$ give 424 intervals with the sentinel $T$. On each prefix try full progressions, selecting one with most newly covered points until fewer than three can be added in one step. For reproducibility, generate the full lines on $S\cap[1,6000]$ by coprime smooth $a>b$ with $a^2\le6000$, omitting simultaneous perfect powers with a common exponent greater than one. Start at each smooth multiple of $b^2$ not divisible by $a$, retain lines of at least three terms and clip to the prefix. Break ties by the larger full incidence mask, with bit zero at 1 and successive bits in increasing order. Keep the doubling construction when better and throughout $N/z\ge T$. If $d_l$ is the improvement in gain over doubling, 398 intervals have $d_l>0$. Direct summation gives
+\[
+ \gamma_1\le\frac38-\frac{\varphi(2310)}{4620}\sum_{[l,u)}d_l(1/l-1/u)
+ =\frac{9895362316082174489}{26912379882655575000},
+ \qquad\lambda>2.71969 .
+\]
+No prefix optimality is needed. The use of smooth groups has a precedent in \href{https://www.nathanmcnew.com/PrimitiveSets2.pdf}{McNew's work} on sets avoiding progressions.
+
+\paragraph{Disjoint chains.}
+Keep the doubling chains as before. Put $M'=\prod_{p\le31}p$ and group the remaining integers by their part $r$ coprime to $M'$. For $t=N/r<100001$ list the windows before multiplication by $r$ in increasing lexicographic order of $(e,a,b,d)$,
+\[
+ ed(b^2,ab,a^2),\qquad eda^2\le t<4db^2,
+\]
+where $e=1,2$, $1\le b<a\le31$ are odd and coprime, and $d$ is odd and supported on the primes at most 31. There are 5202 windows active somewhere in the range. Their endpoints clipped at 100001, together with 1 and 100001, give 2499 intervals $[l,u)$. A greedy sweep accepts a candidate if all its vertices are free. Write $m_0$ for its gain on the active windows.
+
+Next extend each active window by all possible consecutive steps with the same ratio, listing the window and every extension. Each extension requires its last three terms to be an active window. Try three greedy sweeps in decreasing order of length. Resolve ties by the original window order, by increasing lexicographic order of terms and by decreasing lexicographic order of terms, respectively. Write $m_1$ for the best gain among these and the original sweep. On 2415 intervals $m_1>m_0$. Since groups are disjoint, each choice gives an upper bound
+\[
+ U_i=\frac38-\frac{\varphi(M')}{2M'}\sum_{[l,u)}m_i(l,u)(1/l-1/u)
+\]
+for $\gamma_1$. The two exact sums are
+\[
+ \begin{aligned}
+ U_0&=\frac{308769262140412152456726832059140992227652198301}
+ {841460157614645536293278816982636637192948875000},\\
+ U_1&=\frac{938267639610326223143544078737904699707149707483438179}
+ {2559976761891508959001651024742726389242019941259125000}.
+ \end{aligned}
+\]
+Cross multiplication gives $1/U_0>2.72520$ and $1/U_1>2.7284078$. The latter bound holds even when all the finite progressions must be disjoint, since the unused terms can be paired separately.
+
+\paragraph{Scope and verification.}
+The accompanying scripts recompute the table, the smooth prefixes and both interval sweeps using integer and rational arithmetic. For covering with additional restrictions see \href{https://doi.org/10.22405/2226-8383-2024-25-5-237-243}{Ashrapov and Dergach}. For the distribution over starting points see \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-058}{PC-MPRS-01-058}. No result from that entry is needed here.
+\end{document}

@@ -1,0 +1,282 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Consecutive primes with a sparse set of forbidden factors},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-229}{PC-MPRS-01-229}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Consecutive primes with a sparse set of forbidden factors\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We force bounded runs of consecutive primes in a fixed progression while excluding a varying selection of shifts at each prime in a set $\mathcal G$ of forbidden factors. A vanishing reciprocal sum on each fixed power interval suffices. We prove the relative error estimate by grouping the local factors after Fourier inversion.\par\medskip
+
+\providecommand{\G}{\mathcal G}\providecommand{\ind}{\mathbf 1}
+\providecommand{\dd}{\,\mathrm d}\providecommand{\PP}{\mathbb P}
+
+\section*{A criterion for runs}
+Fix $r\ge1$ and a set $\G$ of primes $>r+1$ such that
+\[
+       \sum_{\substack{g\in\G\\ y^c<g\le y}}\frac1g=o(1)
+                 \qquad(0<c<1\text{ fixed},\ y\to\infty).              \tag{1}
+\]
+Fix a finite set $\mathcal T$ of nonzero integers. At each $g\in\G$ choose $r$ shifts $T_g\subseteq\mathcal T$ giving distinct nonzero classes modulo $g$. Call a prime $P$ eligible if $g\nmid P-t$ whenever $g\in\G$ and $t\in T_g$. Fix a modulus $d\ge1$ and a unit $a\bmod d$ such that $a\not\equiv t\bmod g$ whenever $g\mid d$, $g\in\G$, $t\in T_g$. Put $V(y)=\prod_{g\le y,\,g\in\G}(1-1/g)$.
+
+\textbf{Theorem.} For each $m\ge2$ there are fixed $k,H$ such that the number of starts in $[x,2x]$ of runs of $m$ consecutive ordinary primes, all eligible, all congruent to $a\bmod d$ and of diameter at most $H$, is
+\[
+                           \gg \frac{x}{(\log x)^k}V(x)^{kr}.               \tag{2}
+\]
+All constants may depend on the fixed data. The lower bound diverges by Mertens. Avoidance is tested separately at each prime. In particular $T_g$ need not be constant.
+
+Partial summation shows (1) whenever $\#\{g\in\G:g\le y\}=o(y/\log y)$. Even the union of the prime intervals $[2^{2^j},2^{2^j+1}]$ for all sufficiently large integers $j$ satisfies (1). Indeed only $O_c(1)$ such intervals occur and each contributes $O_c(1/\log y)$ by the prime number theorem. At the right endpoints the relative counting density is bounded away from zero.
+
+As an application take $r=1$, $T_g=\{1\}$ and the greedy sequence of Golomb [1,2] starting at 3, each next term the least larger prime avoiding 1 modulo all preceding terms. The estimate of Erd\H{o}s [2] implies (1). Eligibility for primes above 2 is equivalent to acceptance, since every prime divisor of $P-1$ is less than $P$. See the \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-226}{Golomb paper} for the direct argument under a quantitative sparsity bound. The result here does not need the other paper.
+
+\section*{1. The tuple and the additional conditions}
+Fix $\alpha=1/512$ and $z=x^\alpha$. By (1), for every fixed $b>0$,
+\[
+ \sum_{\substack{g\in\G\\ \min(x^b,3x)<g\le\max(x^b,3x)}}1/g=o(1),
+ \qquad V(x^b)\sim V(z)\sim V(x).                                        \tag{3}
+\]
+Indeed the interval is contained in a fixed power interval with a slightly smaller lower exponent. This also applies to any subset of $\G$.
+We use a smooth multidimensional Selberg weight as in Maynard and Polymath8b [4,5]. We give the evaluations because ordinary prime cluster results alone do not guarantee eligibility.
+
+Fix $k$ sufficiently large as specified in Section 2. Write $D_0=\max(\{0\}\cup\{|t|:t\in\mathcal T\})$. Choose an integer $w>\max(d,10k(1+|\mathcal T|)(1+D_0))$ and put $h_i=(i-1)w!$, $1\le i\le k$, $H=h_k$. Write
+\[
+                L_i(n)=n+h_i,\qquad B_{it}(n)=n+h_i-t,\quad t\in\mathcal T.
+\]
+All $k(1+|\mathcal T|)$ constants are distinct. Choose a modulus $W$ and one residue $\nu\bmod W$ as follows.
+\begin{itemize}
+\item Prescribe $n\equiv a\bmod d$. For $p\le w$ not dividing $d$ prescribe any nonzero class avoiding $T_p$ if $p\in\G$, and $1$ otherwise. Since $d\mid w!$ and $p\mid w!$, all $L_i$ meet the same tests there.
+\item For $w<p\le H+2D_0$ avoid the roots of all $L_i$ and, for $p\in\G$, all $B_{it}$ with $t\in T_p$. Fewer than $p$ classes are excluded.
+\item For each $0\le j\le H$ other than the $h_i$, choose a different prime $P_j>H+2D_0$ outside $\G$ and prescribe $n\equiv-j\bmod P_j$. There are infinitely many choices by (1) and Mertens. No $L_i$ vanishes there. Choosing outside $\G$ allows even $j=h_i-t$.
+\end{itemize}
+Take $W$ to be the least common multiple of these moduli. The Chinese remainder theorem now gives $\nu$. Every intervening position outside the tuple is composite for large $x$, as in consecutive-prime constructions [6,7]. All $L_i$ are units modulo $W$. For $p\nmid W$ all constants remain distinct modulo $p$.
+
+For $x<n\le2x$ in the chosen class, let $A(n)$ indicate $p\nmid B_{it}(n)$ for each $p\in\mathcal P$, $t\in T_p$ and $1\le i\le k$, where
+\[
+             \mathcal P=\{g\le z:g\in\G,\ g\nmid W\},\qquad
+             P_z=\prod_{p\in\mathcal P}(1-kr/p)\asymp V(x)^{kr}.            \tag{4}
+\]
+The comparison follows from (3), the finite set dividing $W$ and the convergence of $\sum_p p^{-2}$. Throughout, sums over $n$ are restricted to this interval and class.
+
+\section*{2. Choice of a smooth weight}
+Fix $\theta=1/8$, $R=x^\theta$, and write $\mathcal S=\{\mathbf t\ge0:\sum_i t_i\le1\}$. For a real smooth function $f$ compactly supported in the interior of $\mathcal S$, extended by zero, let
+\[
+ I=\int f^2,\qquad J_i=\int_{\mathbf t_{\hat i}\ge0}
+           \left(\int_0^\infty f(\mathbf t)\dd t_i\right)^2\dd\mathbf t_{\hat i}.
+\]
+We choose $k,f$ so that $I>0$ and $\theta\sum_i J_i>mI$. Here is a direct version of the product test in [4,5]. Set $T=\sqrt k$, $a=\log k$, $u(v)=\ind_{[0,T]}(v)/(1+av)$, and first take $f=\ind_{\mathcal S}\prod_i u(kt_i)$. Put $D=\int u^2=T/(1+aT)$ and $E=\int u=\log(1+aT)/a$. Then
+\[
+ I\le k^{-k}D^k,\qquad
+ J_i\ge k^{-k-1}D^{k-1}E^2
+       \PP\{Y_1+\cdots+Y_{k-1}\le k-T\},
+\]
+where the independent $Y_j$ have density $u^2/D$. The event leaves the whole inner interval $[0,T/k]$ available. Their mean is
+\[
+ \frac{\log(1+aT)+(1+aT)^{-1}-1}{a^2D}\longrightarrow \tfrac12.
+\]
+Markov's inequality bounds the probability below by $1/3$ for large $k$, while $E^2/D\sim(\log k)/4$. This suffices. Approximation in $L^2(\mathcal S)$ preserves the strict inequality because integration in one coordinate has operator norm at most one. We may therefore choose the indicated smooth $f$.
+
+On the nonnegative orthant set $F(\mathbf t)=\int_{v_i\ge t_i} f(\mathbf v)\dd\mathbf v$. It extends to a smooth compactly supported function on $\mathbb R^k$ by the same integral and a smooth cutoff on the negative side. Put
+\[
+ w(n)=\left(\sum_{d_i\mid L_i(n),\,1\le i\le k}
+       \mu(d_1)\cdots\mu(d_k)
+       F\left(\frac{\log d_1}{\log R},\ldots,\frac{\log d_k}{\log R}\right)\right)^2.
+\]
+Each tuple has $\prod d_i\le R$. Our evaluations, with $\vartheta(t)=\ind_{t\ {\rm prime}}\log t$, are
+\[
+ \sum_n w(n)A(n)=N(I+o(1)),\qquad
+ \sum_n w(n)A(n)\vartheta(L_i(n))=N\log R\,(J_i+o(1)),                    \tag{5}
+\]
+where $N=c_W xP_z/(\log R)^k$ and the same $c_W>0$ works throughout. Also, for fixed $0<\eta<1/32$,
+\[
+ \sum_n w(n)A(n)\sum_{i=1}^k\sum_{p\le x^\eta,\,p\mid L_i(n)}1
+                  \le N\big(O(\eta^2)+o(1)\big),                         \tag{6}
+\]
+with the $O$ constant independent of $\eta$.
+
+\section*{3. Progressions before Fourier inversion}
+Let $\epsilon=0$ for the first sum in (5), and $\epsilon=1$ for the second with prime coordinate $i$. Let $D$ be all coordinates in the first case and all except $i$ in the second. On the prime support $d_i=e_i=1$ in the square since $L_i>R$. The arguments of $F$ in that coordinate are set to zero.
+
+At each $p\in\mathcal P$ the excluded condition is a union of $kr$ classes. Group these primes by $x^{\alpha/2^{s+1}}<p\le x^{\alpha/2^s}$, $s\ge0$. For each nonempty group use adjacent Bonferroni polynomials $U_s,L_s$ of orders $J_s=2+2s$ and $J_s-1$ in the events of hitting an excluded class at a prime. Upper and lower bounds for $A$ are
+\[
+      \prod_s U_s,\qquad \prod_s U_s-\sum_s(U_s-L_s)\prod_{j\ne s}U_j .
+\]
+Indeed each group indicator lies between $L_s$ and $U_s$ and is nonnegative. Telescope the product difference against the exact indicators. Use both bounds before expanding the nonnegative weight. Each modulus from these events is at most $x^{8\alpha}$ since $\sum_sJ_s2^{-s}=8$. Expand the square with tuples $\mathbf d,\mathbf e$. Incompatible classes give zero. All variable factors are squarefree and coprime to $W$, which can contain prime powers. At every $p\nmid W$ a divisor condition can occur in only one coordinate, in either tuple or both. It cannot coexist with an excluded class. All classes remaining for $L_i$ in the prime sum are units.
+
+For each compatible assignment we get a single progression with modulus $M\le WR^2x^{8\alpha}$. In (6) we insert one further prime $p\le x^\eta$ and may have $M\le WR^2x^{8\alpha} x^\eta$. Both are $\le x^{1/3}$ for large $x$. The main terms per progression are $x/M$ and $x/\varphi(M)$ respectively. The absolute multiplicity at $M$, including a possible marked divisor in (6), is bounded by $O(C_1^{\omega(M)})$ for a fixed $C_1$. This follows by choosing at each prime its coordinate and one of three divisor patterns, or one of the excluded roots. The mark has at most $k\omega(M)$ choices. A selected subset can occur in a correction term only for a group filled to its truncation order, so the multiplicity bound absorbs these choices too.
+
+The integer counting errors therefore total $O(x^{1/3}\log^{O(1)}x)$ by the divisor bound on average. For primes use the Bombieri--Vinogradov theorem [8]. If $E(M)$ is the largest error for the weight $\vartheta$ on $(x+h_i,2x+h_i]$ over reduced classes, then
+\[
+ \sum_{M\le x^{1/3}} E(M)\ll_A x(\log x)^{-A},\qquad
+ E(M)\ll x\log x/M.
+\]
+The first bound permits fixed shifts of endpoints. The cost of removing prime powers from the von Mangoldt weight is $O(\sqrt x\log^2 x)$ per modulus. Cauchy--Schwarz and $\sum_{M\le x} C_1^{2\omega(M)}/M\ll(\log x)^{O(1)}$ give arbitrary log savings after weighting.
+
+
+\subsection*{Completing the main terms}
+We first evaluate the progression main terms with all group products formally completed. Only the truncated polynomials are used for actual progression errors. Section 4 justifies completion in the main terms with relative error tending to zero, including a version for the bound in (6).
+\section*{4. The common local factor}
+For $\mathbf u\ge0$ use the representation
+\[
+ F(\mathbf u)=\int_{\mathbb R^k}\psi(\boldsymbol\xi)
+      \exp\left(-\sum_j(1+i\xi_j)u_j\right)\dd\boldsymbol\xi,
+\]
+where $\psi$ is Schwartz by Fourier inversion. Use independent frequencies $\boldsymbol\xi,\boldsymbol\xi'$ for the two copies, put $s_j=(1+i\xi_j)/\log R$, $s'_j=(1+i\xi'_j)/\log R$ and
+\[
+ C_{p,j}=-p^{-s_j}-p^{-s'_j}+p^{-s_j-s'_j},\qquad
+ Z_{p,j}=\frac{(1-p^{-1-s_j})(1-p^{-1-s'_j})}{1-p^{-1-s_j-s'_j}}.
+\]
+We extend the divisor sums over all tuples before integrating. The inverse transform vanishes outside the original support. Absolute convergence for fixed $x$ follows from $\sum_p p^{-1-1/\log R}<\infty$. The three terms of $C_{p,j}$ correspond to the divisor patterns in Section 3. Apart from $x/W$ or $x/\varphi(W)$ the main term is the integral against $\psi(\boldsymbol\xi)\psi(\boldsymbol\xi')$ of the product with factors
+\[
+ K_p=\begin{cases}
+ 1,&p\mid W,\\[2pt]
+ 1+\dfrac{\sum_{j\in D}C_{p,j}-kr\ind_{p\in\mathcal P}}{p-\epsilon},
+             &p\nmid W.
+ \end{cases}
+\]
+For $p\nmid W$, dividing by $(1-kr/p)^{\ind_{p\in\mathcal P}}\prod_{j\in D} Z_{p,j}$ leaves $1+O_{k,r}(p^{-2})$ uniformly in the frequencies. This follows by expanding to first order, since $|p^{-s_j}|\le1$. For fixed frequencies the limit of this quotient is
+\[
+               \frac{1-(k+kr\ind_{p\in\G})/p}
+                 {(1-kr/p)^{\ind_{p\in\G}}(1-1/p)^k}.                   \tag{7}
+\]
+For the prime mode the numerator before normalizing is $(p-k-kr\ind_{p\in\G})/(p-1)$, and one fewer $Z$ occurs. This gives exactly (7) again. At $p\mid W$ the limit after removing $\prod_{j\in D}Z_{p,j}$ is $(1-1/p)^{-|D|}$. Thus the constant in (5), including the exterior factor, is
+\[
+                 c_W=\frac1W\left(\frac W{\varphi(W)}\right)^k
+                   \prod_{p\nmid W}\frac{1-(k+kr\ind_{p\in\G})/p}
+                    {(1-kr/p)^{\ind_{p\in\G}}(1-1/p)^k}>0.
+\]
+This computation explains why the sieve for $kr$ extra classes preserves the variational ratio, even when $P_z$ tends to zero.
+
+\subsection*{Uniform control of the two truncations}
+At a prime $p\in\mathcal P$ put $H_p=1+\sum_{j\in D} C_{p,j}/(p-\epsilon)$. The choice of $w$ gives $|H_p|>1/2$. In the Fourier integral the two local alternatives are $H_p$ for omission of the event and $-kr/(p-\epsilon)$ for its inclusion, as a divisor condition cannot coexist with that event. Factor out $H_p$ and write $a_p=kr/((p-\epsilon)H_p)$, so $|a_p|\le 3kr/p<1/2$. For a marked root in (6) remove its prime from the groups and keep its special factor separately. No division by that factor is required.
+
+Put $B_s=\sum_{p\text{ in group }s}3kr/p$. By Mertens the $B_s$ are uniformly bounded, and for fixed $s$ they tend to zero by (1). The completed group factor after extraction is $\prod(1-a_p)$, of absolute value at least $\exp(-2B_s)$. The relative error for either truncated polynomial is at most
+\[
+                e_s=\exp(2B_s)\sum_{j\ge J_s} B_s^j/j!.
+\]
+These bounds have a summable majorant independent of $x$ by factorial decay. Hence $\sum_s e_s=o(1)$. The product errors are bounded by $\exp(\sum e_s)-1$ and the correction sum by $2\exp(\sum e_s)\sum e_s$. This proves a uniform multiplicative $1+o(1)$ at the integrand level, also with any one prime removed. The integrable bounds below give the corresponding additive errors after integration. This argument preserves the common local factor without requiring a rate in (1).
+
+\section*{5. The integrals and the small factors}
+Each extracted product equals
+\[
+ \prod_p Z_{p,j}=
+ \frac{\zeta(1+s_j+s'_j)}{\zeta(1+s_j)\zeta(1+s'_j)}.
+\]
+After multiplication by $\log R$ it tends to
+\[
+       \frac{(1+i\xi_j)(1+i\xi'_j)}{2+i\xi_j+i\xi'_j}.                    \tag{8}
+\]
+For $\|\boldsymbol\xi\|+\|\boldsymbol\xi'\|\le\sqrt{\log R}$ the Laurent expansion at $1$ bounds the scaled ratio by $O((1+|\xi_j|)(1+|\xi'_j|))$. Outside that range absolute convergence bounds each scaled ratio by $O((\log R)^4)$, using the Dirichlet series also for $1/\zeta$. Rapid decay then makes the discarded integrals negligible. The other factors in Section 4 are uniformly bounded after normalization, so the passage to the limit is justified.
+
+Represent the denominator in (8) by integrating $\exp(-(2+i\xi_j+i\xi'_j)t)$ for $t\ge0$. The numerator differentiates both copies of $F$ in that coordinate, with the signs cancelling. Thus the limiting integral is
+\[
+    \int_{[0,\infty)^{|D|}}
+      \left(\Big(\prod_{j\in D}\partial_{t_j}\Big)F
+         (\mathbf t_D,\mathbf 0_{D^c})\right)^{\!2}\dd\mathbf t_D,
+\]
+where the product denotes a mixed derivative. This is $I$ for all coordinates and $J_i$ if $i$ is omitted. The extracted factors are $(\log R)^{-k}$ and $(\log R)^{1-k}$ respectively. This proves (5).
+
+\subsection*{Inserting a small prime}
+To prove (6) fix $p\le x^\eta$, $p\nmid W$, and impose $p\mid L_j(n)$ in the integer sum. On this root none of the other forms vanishes. Instead of $K_p$ the local factor is now
+\[
+            \frac{1+C_{p,j}}p=\frac{(1-p^{-s_j})(1-p^{-s'_j})}p.
+\]
+Normalize this factor by exactly the same factors as in Section 4, whose inverses here are bounded. No division by the complex number $K_p$ is necessary. The inequality $|1-e^{-u}|\le|u|$ for $\Re u\ge0$ and Mertens give
+\[
+ \sum_{p\le x^\eta}\frac{|1-p^{-s_j}|\,|1-p^{-s'_j}|}p
+   \ll \frac{(1+|\xi_j|)(1+|\xi'_j|)}{(\log R)^2}
+            \sum_{p\le x^\eta}\frac{(\log p)^2}{p}
+   \ll \eta^2(1+|\xi_j|)(1+|\xi'_j|).
+\]
+The bounds for the remaining product are unchanged, and these polynomial factors are integrable against the rapidly decreasing transforms. Sections 3 and 4 control the errors uniformly with the mark. Primes dividing $W$ are impossible. This proves (6).
+
+\section*{6. Counting candidates and sieving the tail}
+Let $P(n)$ count the primes among the $L_i(n)$. Since $\log L_i(n)=\log x+O(1)$, (5) gives $\sum_n w(n)A(n)(P(n)-m+1)\gg N$. Choose $\eta>0$ sufficiently small, then fix it. By (6), discarding all $n$ for which some $L_i(n)$ has a prime divisor $\le x^\eta$ leaves a positive multiple of $N$, since $P(n)\le k$. Each remaining $L_i$ has at most $2/\eta$ prime factors with multiplicity. Consequently $w(n)\ll_{k,F,\eta}1$, by bounding the number of squarefree divisors. Dropping nonpositive terms, we obtain
+\[
+ \gg S,\qquad S=\frac{x}{(\log x)^k}V(z)^{kr},                               \tag{9}
+\]
+distinct $n$ passing $A$, with all $L_i$ free of small factors and at least $m$ of them prime. The boundedness of the weight here permits the rest of the proof to use unweighted upper bounds.
+
+\subsection*{An elementary upper sieve used twice}
+Suppose an interval of length $M\ge x^\lambda$, with fixed $\lambda>0$, has at most $d$ forbidden roots at each prime $p\le x^b$, where $d$ is fixed. Omit all primes $p\le2d$. If the number of roots at $p$ is $a_p$, the number left is
+\[
+                    \ll_d M\prod_{2d<p\le x^b}(1-a_p/p)                  \tag{10}
+\]
+for sufficiently small fixed $b=b(d,\lambda)>0$ or any smaller fixed exponent. Group the primes by $(x^{b/2^{j+1}},x^{b/2^j}]$, $j\ge0$. Each group has $\sum a_p/p\le C_d$ by Mertens. In each group take the even Bonferroni upper polynomial of degree $J+2j$ for a large fixed even $J$. Each is nonnegative, and the product majorizes survival. Its value under independent residues is at most a constant times the product in (10). Indeed each group product is $\ge e^{-2C_d}$ and the gap to the previous odd truncation is at most $C_d^{J+2j}/(J+2j)!$. These relative errors are summable.
+
+Choose $b$ with $b\sum_{j\ge0}(J+2j)2^{-j}<\lambda/2$. Every modulus is then at most $x^{\lambda/2}$ and occurs for a unique subset of primes. Total rounding error is at most $\sum_{u\le x^{\lambda/2}} d^{\omega(u)}\ll x^{\lambda/2}\log^{O_d(1)}x$. This is negligible by Mertens, proving (10). An additional fixed finite list of omitted primes costs only a fixed constant. We use this freedom for the nonzero differences of fixed shifts.
+
+\section*{7. Removing the remaining forbidden divisors}
+Fix $i$ and $t\in\mathcal T$. Set $\G_t=\{p\in\G:t\in T_p\}$ and $V_t(y)=\prod_{p\in\G_t,\,p\le y}(1-1/p)$. Write $B_{it}(n)=pl$ if $p\in\G_t$, $p>z$, divides it. For the candidates in (9), $B_{it}$ is positive for large $x$. Fix $0<\delta<1/4$ temporarily.
+
+\subsection*{The range $z<p\le x^{1-\delta}$}
+For fixed $p$ use $l$ as variable in an interval of length $x/p\ge x^\delta$. For primes $q\le x^b$, $b<\eta$ small enough in (10), exclude roots of the $k$ forms $L_j$. For $q\in\G$ up to $Z=\min(z,x^b)$ also exclude the roots of the $kr$ forms $B_{ju}$ with $u\in T_q$. Outside a fixed initial segment all roots are distinct since $n=pl-h_i+t$ is an invertible change modulo $q$ for $q\ne p$. Omitting $q=p$ costs only a bounded factor. By (10) and Mertens there are at most
+\[
+                   O_\delta\!\left(\frac{x\,V(Z)^{kr}}{p(\log x)^k}\right)
+\]
+possibilities. Here $V(Z)\sim V(z)$ by (3). Summing over $p$ gives $o_\delta(S)$ by (3).
+
+\subsection*{The range $p>x^{1-\delta}$}
+Now $l\le L=3x^\delta$ and $l$ has no divisor in $\G_t$ up to $z$, by $A(n)$ and the conditions at $W$. Fix such an $l$. Relax $p$ to an integer variable, requiring it to be free of primes up to $x^{b_0}$. The full interval corresponding to $x<n\le2x$ has length $x/l\ge x^{1/2}$, so take $b_0<\eta$ in (10) for $\lambda=1/2$, independently of $\delta$. Write $Z_0=\min(z,x^{b_0})$. Sieve $p$ itself and the $k$ forms $lp+h_j-h_i+t$. At each $q\in\G$ up to $Z_0$ also impose the $kr$ restrictions for $lp+h_j-h_i+t-u$ with $u\in T_q$.
+
+For $q\nmid l$ outside the fixed exceptional primes these give $k+1$ ordinary roots and $kr-\ind_{q\in\G_t}$ extra roots at the indicated primes. Indeed, the shifts differ by nonzero fixed integers except that the last list duplicates the root for $p$ precisely at $j=i,u=t$ when $t\in T_q$. Discard primes dividing $l$ at cost $O((l/\varphi(l))^D)$ with fixed $D$. By expanding the local factors to first order with relative errors $1+O_{k,r}(q^{-2})$, (10) gives
+\[
+                 \ll \frac{x\,V(Z_0)^{kr}}{l(\log x)^{k+1}V_t(Z_0)}
+                        \left(\frac l{\varphi(l)}\right)^D.              \tag{11}
+\]
+The constant is independent of $\delta$.
+\section*{8. Conclusion and sources}
+Put $Y=\min(z,L)$. The reciprocal sum needed in (11) satisfies
+\[
+ \sum_{\substack{l\le L\\ g\nmid l\ (g\le z,\ g\in\G_t)}}
+          \frac1l\left(\frac l{\varphi(l)}\right)^D
+ \le\prod_{\substack{q\le L\\q\notin\G_t\ {\rm or}\ q>z}}
+          \left(1+\frac{(1-1/q)^{-D}}{q-1}\right)
+ \ll_D V_t(Y)\log L.
+\]
+Each allowed Euler factor is $(1-1/q)^{-1}(1+O_D(q^{-2}))$. For fixed $\delta$, (3) gives $V_t(Y)/V_t(Z_0)\to1$ and $V(Z_0)/V(z)\to1$. Thus the loss is $O(\delta S)$ with constant independent of $\delta$ for sufficiently large $x$. Taking a limsup as $x\to\infty$ and then letting $\delta\downarrow0$, the loss for this pair is $o(S)$. There are at most $k|\mathcal T|$ pairs.
+
+For each remaining $n$, every prime among the $L_i(n)$ is eligible. Every position outside the tuple between $n$ and $n+H$ is composite by the construction in Section 1. The first $m$ primes in the interval are consecutive ordinary primes in the prescribed class modulo $d$. A given start has at most $k$ representations as $n+h_i$. Discarding at most $H+1$ possible $n$ at the right endpoint places the start in $[x,2x]$. Equations (3) and (9) now prove (2). \hfill$\square$
+
+\subsection*{Attribution and scope}
+[1] S. W. Golomb, \href{https://doi.org/10.7146/math.scand.a-10445}{Sets of primes with intermediate density}, Math. Scand. 3, 264--274. The printed volume is dated 1955.
+
+[2] P. Erd\H{o}s, \href{https://doi.org/10.1017/S144678870002632X}{On a problem of G. Golomb}, J. Austral. Math. Soc. 2 (1961), 1--8. The question immediately precedes the generalization on p.~8. The proof above makes no use of (47).
+
+[3] R. Agrawal, \href{https://arxiv.org/abs/2611.06798}{Unit fraction representations using shifted Golomb primes}, 2026, Theorems 1.2--1.4. The recent progression theorem is not needed here.
+
+[4] J. Maynard, \href{https://arxiv.org/abs/1311.4600}{Small gaps between primes}, especially the variational construction. \quad
+[5] D. H. J. Polymath, \href{https://arxiv.org/abs/1407.4897}{Variants of the Selberg sieve, and bounded intervals containing many primes}, Sections 3--6.
+
+[6] W. D. Banks, T. Freiberg and C. L. Turnage-Butterbaugh, \href{https://arxiv.org/abs/1311.7003}{Consecutive primes in tuples}. \quad
+[7] P. Pollack and L. Thompson, \href{https://arxiv.org/abs/1405.4444}{Arithmetic functions at consecutive shifted primes}.
+
+[8] R. C. Vaughan, \href{https://personal.science.psu.edu/rcv4/Bombieri.pdf}{The Bombieri--Vinogradov theorem}, Section 1. The argument uses its classical range and does not require any new zero-free region.
+
+\end{document}

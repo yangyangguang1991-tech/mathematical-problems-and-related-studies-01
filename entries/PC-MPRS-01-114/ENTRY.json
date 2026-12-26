@@ -1,0 +1,37 @@
+{
+  "id": "PC-MPRS-01-114",
+  "title": "Independence of analytic root times for two exponential polynomials",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Exponential sums and recurrence zeros"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "Distinct simple zeros of two exponential polynomials with mixed base signs are algebraically independent as analytic functions of the coefficients and slopes. For m such branches the generic rank is the smaller of m and N + k - 2.",
+  "sources": [
+    {
+      "name": "annals.math.princeton.edu",
+      "identifier": "p03",
+      "url": "https://annals.math.princeton.edu/1971/93-2/p03"
+    },
+    {
+      "name": "impan.pl",
+      "identifier": "91275",
+      "url": "https://www.impan.pl/shop/en/publication/transaction/download/product/91275#page=1"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

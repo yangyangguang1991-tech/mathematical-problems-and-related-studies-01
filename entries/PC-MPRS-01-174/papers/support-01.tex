@@ -1,0 +1,689 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+\hypersetup{pdftitle={Expanding branches and sparse witnesses for counted coalescence},pdfauthor={Yang-Guang Yang}}
+\providecommand{\E}{\mathbb E}
+\providecommand{\Z}{\mathbb Z}
+\providecommand{\topic}[1]{\subsection*{#1}}
+\providecommand{\secname}[1]{\par\smallskip\textbf{#1}\par\nobreak}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Expanding branches and sparse witnesses for counted coalescence},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-163}{PC-MPRS-01-163}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Expanding branches and sparse witnesses for counted coalescence\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For generalized Collatz maps with expanding nonzero branches, we give sufficient conditions under which the divisibility obstruction completely characterizes the offsets admitting a counted merger. The conditions use an arithmetic progression contained in the set of nonzero remainders and a bound on the largest circular gap.\par\medskip
+
+Let $L\ge4$ and $m>L$ be coprime. Take $r_0=0$, $r_j\equiv-mj\bmod L$ and $F(x)=(m^{[j\ne0]}x+r_j)/L$ at $j=x\bmod L$. Put
+\[
+ P=\{r_1,\ldots,r_{L-1}\},\qquad
+ d=\gcd\big((L-1)r_1,r_2-r_1,\ldots,r_{L-1}-r_1\big)_{\perp Lm}.
+\]
+The subscript removes powers of primes dividing $Lm$. Call an offset admissible if $d$ divides it. A counted merger for offset $C$ means that some integers $x,x+C$ reach the same iterate at the same time with equal numbers of nonzero steps.
+
+\secname{Arithmetic subset theorem}
+Suppose $P$ contains $a+g\{0,\ldots,s-1\}$, $g>0$, $\gcd(g,L)=1$. Let $\Delta$ be the largest circular gap in the points $m^{-1}j\bmod L$, $0\le j<s$, on a circle of length $L$. The offsets admitting counted mergers are exactly $d\Z$ if either
+\[
+ \begin{array}{ll}
+ \mathrm{(I)} & 2\Delta\le s,\qquad m\Delta+s-1<L(s+1),\\
+ \mathrm{(II)} & m=L+1,\qquad 3s=2L+1.
+ \end{array}
+\]
+Section 6 gives an additional boundary criterion. The other remainders need only satisfy the branch congruences.
+
+For a full arithmetic progression, $s=L-1$, the step is a unit modulo $L$ and $\Delta=2$. Condition (I) holds when $L\ge5$ and $2m+L-2<L^2$. At $L=4,m=5$ use (II). In particular these cover all expanding progressions with negative drift $m^{L-1}<L^L$. For $L=4$ the coprimality condition excludes six and $7^3>4^4$. For $L\ge5$, $(2-2/L)^{L-1}\ge(8/5)^{L-1}>L$ by induction starting at five, so $m\le2L-3$. The contracting case is treated separately in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-153}{entry PC-MPRS-01-153}. The expanding theorem is independent of that proof.
+
+For the source problem see \href{https://arxiv.org/pdf/2611.39424v1\#page=113}{Petojevi\'c and Tamura (PT), Problem 14.3}. Their \href{https://arxiv.org/pdf/2611.39424v1\#page=104}{Corollary 13.40} covers signed scalings of the canonical table. In the progression case these include $H=0,-Lg$ in $P=H+g\{1,\ldots,L-1\}$. We allow all $L\mid H$. Sections 7--12 include sparse sets without any four-term progression, and Sections 13--18 concern ternary families with multiplier four or five. The probability section gives the signed version of the finite criterion. The finite-word arguments do not assume negative drift.
+
+\topic{1. Words and states}
+For a word $w$ of length $n$ with $q$ nonzero steps,
+\[
+ L^n F^n(x)=m^q x+A(w),\qquad
+ A(w)=\sum_{t=0}^{n-1}L^t m^{q_{>t}}r_{w_t},
+\]
+where $q_{>t}$ counts nonzero steps after $t$. Each $L^t r_{w_t}$ at a nonzero step is $r_1$ modulo $d$, so $A(w)\bmod d$ depends only on $q$. Thus at a tie the difference $D$ satisfies $L^nD\equiv m^qC\bmod d$. This preserves admissibility and proves necessity. Conversely, if equal-length words $w,v$ with the same count have $A(w)-A(v)=m^qC$, then $C$ admits a merger. Each word prescribes a unique class modulo $L^n$ and the identity puts these classes exactly $C$ apart. See \href{https://arxiv.org/pdf/2611.39424v1\#page=106}{PT, Propositions 13.37 and 13.43}.
+
+At count gap $k\ge0$ let $y=m^k x+D$ be the upper path, with $x$ the lower path. After any length $n$ prefix, adding $L^nt$ to the starting value changes the current lower endpoint by $m^qt$ without changing the prefix. Hence its next residue can be prescribed freely, as can any finite word for that coordinate. With $p,r$ the two branch remainders, our transitions for $k=0,1$ are
+\[
+\begin{array}{c|l|l}
+ &\text{branches and gap}&LD'\\\hline
+ T_k&\text{both nonzero, gap unchanged}&mD+r-m^kp\\
+ Z&\text{both zero, gap unchanged}&D\\
+ U&\text{lower zero, rise from a tie}&mD+r\\
+ V&\text{upper zero, fall to a tie}&D-p .
+\end{array}
+\]
+For these rows $D'\in\Z$ is equivalent to compatibility of the two branches by reduction modulo $L$. Put $G=g_{\perp m}$ and $u=g/G$. For an arithmetic subset of at least two terms $d\mid G$. A grid fixes $D\bmod g$ and has spacing one in $X=D/g$. Each point may have its own prefix. Modular fractions always use unit denominators. The order modulo one is taken as one.
+
+\topic{2. Growth on level one}
+Write $A=a/g$, $\lambda=m/L>1$ and $I=\{0,\ldots,s-1\}$. Starting at a level-one point, take all $T_1$ images using digits $i,j\in I$ for the two remainders $a+gi,a+gj$. All outputs share one grid since $LD'\equiv mD+(1-m)a\bmod g$. We have
+\[
+                       LX'=m(X-i)+(1-m)A+j .
+\]
+Suppose the input points have endpoints $l_n,h_n$, span $W=h_n-l_n$ and adjacent gaps at most $s$. A singleton qualifies. The values $z=X-i$ fill the grid interval $[l_n-s+1,h_n]$. For any $z$ exactly one $j\bmod L$ makes $gX'$ integral. Its residue decreases by $m$ per step of $z$. Thus retaining $j\in I$ selects a translate of the reflected circular set in the theorem. The extreme losses are at most $\Delta-1$ each.
+
+Under (I) retained inputs increase strictly in output order since $m>s-1$. The new gaps are integers at most $(m\Delta+s-1)/L<s+1$. The retained span is at least $W+s+1-2\Delta$, giving
+\[
+ W'\ge\lambda W+\frac{m(s+1-2\Delta)-(s-1)}L>\lambda W .
+\]
+Both endpoints satisfy $x_{n+1}=\lambda x_n+O(1)$, so the normalized endpoints converge by a geometric series, to $\ell_*,h_*$ with $h_*-\ell_*>0$. Section 5 proves the same conclusion under (II), after a finite initial path.
+
+Dropping with $V$ gives $LX'=z-A$. It selects one point per $L$ from the filled grid interval for $z$, hence a progression of differences with step $g$ and endpoints $g l_n/L+O(1),g h_n/L+O(1)$. Take a closed interval $[B_1,B_2]$ of positive length inside $(g\ell_*/L,gh_*/L)$, strictly on one side of zero. For large $n$ every integer
+\[
+               D'\in\lambda^n(B_1,B_2),\qquad D'\equiv b_n\bmod g
+\]
+is reachable, where $Lb_n\equiv D-a\bmod g$ for the common class just before the fall.
+
+\topic{3. Merger targets in every admissible class}
+For any $d\mid b$ there exist offsets admitting mergers in $b\bmod g$ of arbitrarily large magnitude and either prescribed sign, provided $d\mid G$.
+
+Choose $k>q\ge1$ with $L^k\equiv m^q\equiv1\bmod G$. In two length-$k$ words use $q-1$ initial common nonzero symbols. Use different last symbols at position $q$, or delay $r_1$ from position $q$ to $q+1$ on one side, numbering from one. Fill unused positions with zeros. The constant differences include
+\[
+                       L^{q-1}(r_i-r_j),\qquad L^{q-1}(1-L)r_1 .
+\]
+Modulo $G$ these generate the subgroup of multiples of $d$, by the gcd definition and $d\mid G$. Concatenating blocks adds their differences modulo $G$, since the two weights are $m^q,L^k$. Swapping words negates the difference. Thus equal-length prefixes with common count $q_0$ and length $n_0$ give a difference $E\equiv b\equiv m^{q_0}b\bmod G$.
+
+Take $C_0>0$ with $L^{C_0}\equiv1$ modulo $G$ and each prime $p\mid m$, also modulo four if $m$ is even. Set $e_p=\nu_p(L^{C_0}-1)$ and take $t\ge1$ with $t\nu_p(m)\ge\nu_p(r_1)+e_p$ for every such prime. Append $t-1$ common nonzero symbols and a final $r_1$, delayed on one side by $C_0h$ steps, padding with zeros. Either sign is possible in
+\[
+            E'=m^t E+\epsilon r_1 L^{n_0+t-1}(L^{C_0h}-1).
+\]
+Require the second term to equal $m^t(m^{q_0}b-E)$ modulo $m^{q_0+t}u$. After cancellation at $p$ and division by units, $L^{C_0h}$ must equal a prescribed class congruent to one modulo $p^{e_p}$, at precision $p^v$ with $v=\nu_p(m^{q_0+t}u)-\nu_p(r_1)\ge e_p$. The binomial expansion gives $\nu_p(L^{C_0h}-1)=e_p+\nu_p(h)$, using $e_2\ge2$ at two. Thus powers of $L^{C_0}$ cover all $p^{v-e_p}$ such classes. The periods in $h$ are pairwise coprime. The Chinese remainder theorem permits arbitrarily large $h$. Modulo $G$ the target holds automatically. Hence $E'/m^{q_0+t}$ is an integer congruent to $b\bmod g$ and admits a merger by Section 1. Choose the sign of $\epsilon r_1$ as desired.
+
+\topic{4. Hitting a target exactly}
+From a nonzero admissible offset remove factors of $L$ by $Z$, then rise by $U$. After the finite initialization, the level-one class evolves by $D\mapsto(mD+(1-m)a)/L\bmod g$, so $b_n$ is eventually periodic. Choose a progression of large $n$ with $b_n=b$. At a tie admissibility persists, so $d\mid b$. Choose a merger target $C_*\equiv b\bmod g$ of the sign of $B_1,B_2$. Write $\beta_1<\beta_2$ for their absolute values in increasing order.
+
+We need $\lambda^n\beta_1<|C_*|L^p<\lambda^n\beta_2$ with $p$ a nonnegative multiple of $R=\operatorname{ord}_g(L)$. The number $\log_L\lambda$ is irrational, since otherwise positive powers of $m,L$ coincide. The rotation $n\log_L\lambda$ is dense modulo $R$ along every infinite arithmetic progression and every tail, by the irrational rotation theorem. Thus it meets
+\[
+         (\log_L(|C_*|/\beta_2),\ \log_L(|C_*|/\beta_1))\bmod R
+\]
+for arbitrarily large $n$, making $p$ positive. The reached difference $C_*L^p$ has class $b$. Take $p$ steps $Z$, then append a merger word for $C_*$ using the free tail of Section 1. A zero initial offset already agrees.
+
+\topic{5. The boundary $m=L+1$, $3s=2L+1$}
+Write $L=3b+1$, $s=2b+1$. Since the subset omits residue zero, $A\bmod L$ lies in $[1,b]$. In Section 2 the retained points satisfy $j\equiv-z\bmod L$, $0\le j\le2b$. Each run has length $2b+1$ and ends at residue zero, with $b$ deletions between runs. Output gaps are one within a run and $b+2\le s$ across a gap.
+
+If $W<2b$ the $W+2b+1$ inputs retain at least $W+2$ points. For fewer than $L$ inputs at most $b$ are deleted, and otherwise a full period retains at least $2b+1$. For $W>2b$ at most $b$ points are lost at each extreme, leaving span at least $W$ and at least one gap crossing. Each crossing adds one to the span, so it increases strictly.
+
+At $W=2b$, a stall requires both losses to equal $b$ and a single complete retained run. The output then consists of $2b+1$ consecutive points. For a consecutive input of center $B$ the $z$ interval runs from $B-3b$ to $B+b$. Stalling requires $B\equiv0\bmod L$. Write $B=Lv$. The retained run $[Lv-2b,Lv]$ gives new center $B'=(L+1)v-A-b$. If $B'\not\equiv0\bmod L$ the next span increases. Otherwise $v\bmod L$ lies in $[b+1,2b]$. Return to the choice at the original center $B$ and take $Z$ on level one to obtain $X'=v$. From this singleton both endpoints of $[v-2b,v]$ are retained and cross one gap, giving span $2b+1$.
+
+Once $W>2b$, the retained span is at least $W$ and the endpoint bounds give $W'-2b\ge\lambda(W-2b)$. Restart the iteration there. This yields the positive normalized width used in Sections 2 and 4.
+
+\topic{6. The size of the arithmetic subset}
+Let $m=L+c$, $1\le c\le s$. The required $j$ decreases by $c$ modulo $L$ per unit step. While $j$ lies in the deleted range $[s,L-1]$ this decrease never wraps. The longest deleted run starts at $L-1$, giving $\Delta=1+\lceil(L-s)/c\rceil$. If $2\Delta\le s$ the second condition in (I) follows from $m<2L$ and $s-1<L$.
+
+\secname{An additional boundary criterion}
+Suppose $2\Delta=s+1$, write $s=2b+1$ and $L=s+(b-1)c+r$ with $1\le r\le c$. Assume that
+\[
+                    [s-2c+1,\ s-2c+2r-1]\cap c\Z=\varnothing .
+\]
+This holds in particular for $r=1$ and $c\ge2$ since $\gcd(L,c)=1$. Then the arithmetic subset theorem still holds.
+
+Indeed between successive retained $z$ the output distance equals the input distance plus the number of wraps in the decreases of $j$. There is at most one wrap, so the output gap is at most $b+2\le s$. Each extreme loss is at most $b$. Thus the span cannot decrease, and equality requires losses $b$ on both sides and no wrap between retained endpoints. In the latter case every intervening point is retained. Let $j_0,j_1$ be the first and last retained digits. Immediately before the first block of $b$ deletions the digit is less than $c$, and the final deletion has digit $j_0+c\ge s$. Therefore $s-c\le j_0\le L+c-1-(b+1)c=s-c+r-1$. At the other end $j_1<c$ and $j_1+L-bc\ge s$, so $j_1\ge c-r$. This puts $cW=j_0-j_1$ in the excluded interval. Hence the span increases strictly until $W>(s-1)/c$, after which $W'-(s-1)/c\ge\lambda(W-(s-1)/c)$ by Section 2. The same exact target argument applies.
+
+For example $L=14,m=17,s=7$ gives $b=3,r=1,\Delta=4$ and $17^{13}<14^{14}$. The new criterion applies although $2\Delta>s$.
+
+For $L=7,m=9$ take $P=\{1,2,3,4,5,6+7t\}$, $t\in\Z$. The first five digits have $\Delta=2$ and $d=1$. Here $9^6<7^7$ and $t\ge0$ ensures positivity. More generally for $t\ge c\ge3$ take $L=ct+1$, $m=L+c$, $s=2t+2$. Then $\Delta\le t+1$, so it suffices to fix $1,\ldots,s$ and choose the other representatives freely. For $L>e^c$ the inequality $(L-1)\log(m/L)<c<\log L$ ensures negative drift. Letting $c$ grow and choosing sufficiently large $t$ makes the required proportion $(2/c)(1+1/t)$ tend to zero. Taking each new representative greater than twice the preceding maximum prevents additional three-term progressions.
+
+\topic{7. A criterion for arbitrary digit sets}
+Continue with $m=L+c$, $c\ge1$. Suppose $P$ contains $a+gS$ where $g>0$, $\gcd(g,L)=1$ and $S$ is a finite integer set. Put
+\[
+ H=S-LS,\quad H_r=H\cap(r+m\Z),\qquad
+ U_0=\max_r\min H_r,\qquad V_0=\min_r\max H_r .
+\]
+Require every $H_r$ nonempty. Let $Q$ be the largest of zero and the missing counts $(v-u)/m-1$ between successive $u<v$ in each $H_r$. At level one preselect a lower digit $i$ and track $z=X-i$. Under $T_1$,
+\[
+              Lz'=mz+(1-m)A+j-Li',\qquad j,i'\in S .
+\]
+Retain exactly the outputs with $gz'$ integral. The next preselected $i'$ imposes no further restriction since $gX'=gz'+gi'$.
+
+\secname{Interval criterion}
+Suppose that from every single level-one point the set $X-S$ generates in finitely many rounds an interval of consecutive grid points of width $W$ satisfying
+\[
+                        W\ge Q,\qquad c(W+2)>U_0-V_0 .
+\]
+Then the offsets admitting mergers are exactly $d\Z$.
+
+Indeed from $l+\{0,\ldots,W\}$ the numerators, after subtracting $ml+(1-m)A$, include $H+m\{0,\ldots,W\}$. Within each class modulo $m$ all gaps are filled, so the union covers every integer in
+\[
+             [U_0-m+1,\ V_0+m(W+1)-1].
+\]
+One in $L$ passes the integrality test. Allowing at most $L-1$ lost at each end, the output width satisfies
+\[
+ W'\ge(mW+V_0-U_0+2c)/L,\qquad
+ W'+2-(U_0-V_0)/c\ge\lambda(W+2-(U_0-V_0)/c).
+\]
+Retain just the guaranteed interval. The width grows with positive normalized limit and the endpoints still evolve by multiplication by $\lambda$ with bounded errors. Drop using $LX'=z-A$. The class of $D$ modulo $g$ before the drop follows the same deterministic recurrence as in Section 2. Even if $d\mid g$ was unknown, start from $C=d$. Two consecutive points after dropping differ by $g$ and are both admissible. Hence $d\mid g$, so $d\mid G$ and Sections 3 and 4 apply.
+
+\topic{8. A bound in terms of the number of missing digits}
+Suppose $S\subseteq\{0,\ldots,m-1\}$ and put $h=m-|S|$. Then $h\ge c+1$ as $S$ has distinct residues modulo $L$ and omits at least one. Either condition below suffices for the conclusion of Section 7.
+\[
+             L\ge4h-2c+2,\qquad\text{or}\qquad L=4h-2c+1,\ c\ge3.
+\]
+We give a direct interval argument.
+
+\secname{Covering lemma}
+Let $J\subseteq\{0,\ldots,W\}$ be missing $k$ integers. If $B=2h-c+k\le\min(W,L-2)$ then $H+mJ$ contains all integers in
+\[
+                   [-m(L-1)+mB,\ L-1+m(W-B)] .
+\]
+For such an integer $n$ seek $N=n-mt$ in $[-m(L-1),L-1]$. The allowed real interval for $t$ is
+\[
+              [(n-L+1)/m,\ (n+m(L-1))/m]\cap[0,W].
+\]
+The first interval has length greater than $L-1$, its left endpoint is at most $W-B$ and its right endpoint at least $B$. Even after clipping, at least $B+1$ consecutive integers remain. For those choices $N$ takes distinct residues modulo $L$. At most $h-c$ lack a representative $j\in S$. Each surviving $j$ gives $i'=(j-N)/L\in[0,m-1]\cap\Z$ by the bounds on $N$. The $i'$ are distinct, since repetition would make two $j$ differ by a nonzero multiple of $m$. Thus at most $h$ more fail $i'\in S$ and at most $k$ fail $t\in J$. A surviving choice gives $n=j-Li'+mt$.
+
+\secname{Iteration}
+Starting with $l+J$, translate the covered interval and keep one point per $L$. Its length between endpoints is $L-1+m(W+L-2B-1)$, giving width
+\[
+                     W'\ge\lfloor\lambda(W+L-2B-1)\rfloor .
+\]
+Put $B_*=2h-c$. Initially $l=X-(m-1)$, $J=m-1-S$, $W=m-1$ and $B=B_*+h$. Both cases give $B\le\min(m-1,L-2)$ and $W+L-2B-1=2L-3B_*-2\ge B_*$. Subsequent intervals have $k=0$ and $B=B_*$. In the first case $W'>\lambda W$. In the second case $W'\ge\lambda W-1$ with $W\ge B_*=(L-1)/2>L/c$. Thus $W'-L/c\ge\lambda(W-L/c)$. In both cases the normalized width has a positive lower bound. As in Section 7, retain the guaranteed interval and use its endpoint bounds, the drop and the exact target argument.
+
+\topic{9. Sparse sets with no four-term arithmetic progression}
+Take $m=L+c$, $\gcd(L,m)=1$, $1\le c=o(m)$. We call a set four-term-free if it contains no strictly increasing four-term arithmetic progression.
+
+\secname{Sparse table theorem}
+For every sufficiently large parameter along such a sequence there is a four-term-free $S\subseteq[1,L-1]\cap\Z$ of size $m^{1/2+o(1)}$ such that every table containing $S$ among its nonzero remainders has $d=1$ and admits every integer offset. Here and below a size assertion of this form is an upper bound. If $c\le m/(\log m)^3$, the bound is
+\[
+                         O\big(\sqrt m\,(\log m)^4\big).
+\]
+This includes all sufficiently large expanding tables of negative drift since $c<L(\exp(\log L/(L-1))-1)=O(\log L)$. One can fill the other classes with positive representatives, each greater than twice the previous maximum. This adds no three-term progression and keeps the whole table four-term-free.
+
+Use Section 7 with $a=0,g=1$. Let $B=\lfloor m/12\rfloor$. We impose two groups of requirements.
+
+\secname{Pairs}
+For every $r\bmod m$ and every interval of $B$ consecutive integers in $[0,m-1]$, some $v$ in the interval satisfies
+\[
+                   v\in S,\qquad (r+Lv)\bmod m\in S .
+\]
+Every $H_r$ is then nonempty. The first and last intervals give $V_0>U_0$ for large $m$. As $v$ increases by one, $(r+Lv)\bmod m-Lv$ stays fixed or decreases by $m$. Thus $Q\le B-1$.
+
+\secname{Paths}
+Choose an integer $h\ge2$ as specified below. For every integer initial level-one difference $X$ modulo $L^{h-1}$ and every integer
+\[
+                         -5m^2/4\le n\le-3m^2/4
+\]
+require the following representation. Write $X_0=Y_0=X$ and for $1\le t<h$ set
+\[
+   j_t=(-m(X_{t-1}-i_t))\bmod L,\quad
+   X_t=\lceil m(X_{t-1}-i_t)/L\rceil,\quad
+   Y_t=\lceil mY_{t-1}/L\rceil .
+\]
+Put $x=X_{h-1}-Y_{h-1}$ and
+\[
+           b=(n+Lv)\bmod m,\qquad u=x-\lfloor(n+Lv)/m\rfloor .
+\]
+We require $i_t,j_t,v,b,u\in S$. A change of $X$ by $L^{h-1}q$ changes both $X_t,Y_t$ by $m^tL^{h-1-t}q$ and preserves the digits and $x$. The last step, with digits $u,b$ and preselected $v$, gives
+\[
+                   Lz_h=mY_{h-1}+n .
+\]
+Every $n$ making $z_h$ integral therefore works. This gives a consecutive interval of width at least $m/3$ for large $m$, as required in Section 7. There are $O(m^2)$ pair requirements and at most $2m^{h+1}$ path requirements.
+
+The path condition itself requires $|S|^{2h+1}\ge L^{h-1}(m^2/2-1)$. Each digit tuple determines $X\bmod L^{h-1}$ by the first $h-1$ branch congruences and then determines $n$. For $h=2$ this costs at least order $m^{3/5}$. Increasing $h$ removes that fixed exponent restriction.
+
+\topic{10. Candidate counts and intersections}
+All logarithms are natural. For large $m$ put
+\[
+ h=\left\lfloor\min\left\{\frac{\log m}{10\log\log m},
+                \left(\frac{m}{c+1}\right)^{1/3}\right\}\right\rfloor,\qquad
+ k=2h+1,\qquad \mu=(\log m)^4.
+\]
+Thus $h\to\infty$ and $h^2(c+1)=o(m)$. For one path requirement choose independent integer parameters in the box
+\[
+ i_t\in[m/(50(h-1)),m/(10(h-1))]\quad(t<h),\qquad
+                         v\in[19m/50,13m/25].
+\]
+Let $T$ denote the number of points of this box. Its side lengths are $N\asymp m/h$ in the first $h-1$ coordinates and $N_v\asymp m$ in the last. The error from rounding in $x$ is $O(h(m/L)^h)=o(m)$, and $(m/L)^h=1+o(1)$. Consequently
+\[
+      x=-\sum_{t<h}i_t+o(m),\qquad 0.13m-o(m)\le u\le0.85m+o(m).
+\]
+The estimates are independent of the initial residue even when its representative is very large.
+
+\secname{Screening a path}
+Use an ordered tuple with pairs $(i_t,j_t)$, the pair $(v,b)$ and the last digit $u$. When $c=1$ and $j_t=i_t$ identically in $i_t$ for the given prefix, replace the second coordinate of this pair by $i_t+1$ in the sampling tuple only. The actual path still uses $j_t=i_t$. Conditional on the preceding parameters the second coordinate determines $i_t$, since it is either this proxy or the restriction of a permutation modulo $L$. For $c=1$ the choice of proxy depends only on the prefix. Similarly $b$ determines $v$ modulo $m$.
+
+All but $o(T)$ tuples have every digit in $[1,L-1]$ and distinct, and are four-term-free. Here are the counts.
+\begin{itemize}
+\item At each ordinary pair at most one parameter produces residue zero for $j_t$. For $b$ at most $c+1$ choices are out of range. At a pair with $c>1$, equality of the two coordinates costs at most $\gcd(c-1,L)\le c-1$ choices. For $c=1$ the proxy prevents equality. Equalities between different ordinary pairs cost at most one choice in the later pair when the earlier parameters are fixed. The same reasoning applies to a comparison with $v$ or $b$. Equality $v=b$ costs at most $\gcd(L-1,m)\le c+1$ choices.
+\item With earlier parameters fixed, $u$ as a function of $v$ takes each value at most twice because $L/m>1/2$. With $v$ fixed it strictly decreases in the last ordinary parameter $i_{h-1}$. This bounds all coincidences involving $u$, including comparison with $v$ or $b$.
+\item In a putative progression without $u$, fix all parameters except the last pair involved. At least two entries remain fixed and determine the other entries for each ordering. Each varying coordinate determines its parameter. In a progression with $u$ and at most one of $v,b$, vary $v$, leaving at least two entries fixed. If both $v,b$ occur, hold them fixed and vary $i_{h-1}$, using the strict change in $u$.
+\end{itemize}
+The total excluded fraction is $O(h^2(c+1)/m+h^5/m)=o(1)$ by summing these bounds over positions and orders. Different box points give different ordered tuples. In particular we do not pay a factorial cost for forgetting their order.
+
+\secname{A uniform intersection bound}
+Group the first $2h$ positions into $h$ pairs as above. Agreement with specified values in at least one position of each of $j$ specified pairs leaves at most $T(C h/m)^j$ box points for an absolute $C$. Process the parameters in their order. A prescribed coordinate in a pair allows at most one value, even when earlier parameters have several choices. If $u$ is also specified and $j<h$, the bound improves to $2T(C h/m)^{j+1}$ provided both coordinates in each of the $j$ pairs are fixed. Indeed if $v$ is free use its at most two choices at the end. If $v$ is fixed, keep all other free parameters except the last free $i_t$ fixed. The later first coordinates are prescribed. Each map $z\mapsto\lceil m(z-i)/L\rceil$ is strictly increasing on integers, so $u$ strictly decreases in $i_t$ and determines it.
+
+For one pair requirement of Section 9, at least $B-2(c+1)$ choices have both digits in $[1,L-1]$. Each digit occurs in at most two of the pairs since $L$ is a unit modulo $m$. Greedy selection gives at least $m/100$ disjoint candidates, counting an equal-coordinate pair as a singleton.
+
+\topic{11. Simultaneous representations}
+Independently for each position among the $k$ tuple positions and each digit in $[1,L-1]$, mark the digit in that position with probability
+\[
+                p=(\mu/T)^{1/k},\qquad q=kp .
+\]
+Let $R$ consist of digits marked in at least one position. Membership of different digits is independent, with common probability between $p$ and $q$. By $T=N^{h-1}N_v$ and the side lengths,
+\[
+ mp^2\asymp h\,\exp\!\left(\frac{\log m+2\log\mu-3\log h}{2h+1}\right)
+       \gg h(\log m)^5,\qquad q=m^{-1/2+o(1)}.                           \tag{4}
+\]
+Indeed $\log T=h\log m-(h-1)\log h+O(h)$. At $h=\lfloor\log m/(10\log\log m)\rfloor$ the exponential is comparable to $(\log m)^5$. For smaller $h$ the lower bound follows from $2\log\mu-3\log h\ge0$ and $\log m/(2h+1)\ge5\log\log m-o(1)$.
+
+\secname{Avoiding a small set}
+Fix a path requirement and any forbidden digit set $F$ of size $O(h^3)$. Discard tuples meeting $F$ in any position. By the single-position counts (including the bound on $u$) the additional loss is $O(k|F|h/m)=o(1)$ as a fraction of the box. Each surviving tuple succeeds if all its digits are marked in their prescribed positions. The expected number of successes is $(1-o(1))\mu$.
+
+Two tuple events share random variables only for equal digits in equal positions. Let $\Gamma$ be the sum of joint probabilities over distinct ordered tuples sharing such a variable. For a fixed first tuple, suppose exactly $j\ge1$ ordinary or final pairs have at least one agreement and $u$ does not agree. There are at most $\binom hj 3^j$ patterns. The second tuple has at most $2j$ agreements, so this contribution divided by $T^2p^{2k}$ is at most the sum over $1\le j\le h$ of
+\[
+                    \binom hj (3Ch/(mp^2))^j .
+\]
+If $u$ agrees and some touched pair has only one agreement, the same bound applies since the total is still at most $2j$. If $u$ agrees and every touched pair agrees fully, $j=h$ would give identical tuples. For $0\le j<h$ use the improved intersection count, giving at most
+\[
+            \frac{2Ch}{mp}\sum_{j=0}^{h-1}\binom hj(Ch/(mp^2))^j .
+\]
+These estimates give
+\[
+           \Gamma\ll\mu^2(h^2/(mp^2)+h/(mp))=o(\mu)
+\]
+by (4) and $h=O(\log m/\log\log m)$. The bounds are uniform in the requirement and $F$.
+
+For completeness the probability of no success is at most $\exp(-(1-o(1))\mu+\Gamma)$. Order the events. For the current event $A$ let $D$ mean failure of earlier events with disjoint variable sets from $A$. Then $D$ is independent of $A$ and decreasing. For any earlier overlapping event $B$, forcing all marks in $A\cap B$ to occur can only decrease the chance of $D$, so $\Pr(A\cap B\mid D)\le\Pr(A\cap B)$. Subtract these joint probabilities from $\Pr(A)$ and divide by the conditional probability of the remaining failures given $D$, at most one. This gives a lower bound of $\Pr(A)-\sum_B\Pr(A\cap B)$ for the success probability conditional on all preceding failures, also valid if negative. Multiply the resulting failure bounds using $1-y\le e^{-y}$. This is the elementary no-event estimate underlying Janson's inequality.
+
+Fix any constant $C_1$. Union over all path requirements and all $F$ of size at most $C_1 h^3$ costs $\exp(O_{C_1}(h^3\log m))=\exp(o(\mu))$. Thus with probability tending to one every such requirement has a successful tuple avoiding any such $F$. Greedily excluding all digits already used gives any specified constant times $h^2$ disjoint successful tuples per requirement, by choosing $C_1$ large enough.
+
+\secname{Pair requirements}
+Use the disjoint candidates in Section 10. Call a pair successful if its members belong to $R$. Their success indicators are independent. The mean $\nu$ of their sum $Z$ is at least $mp^2/100$. Since $\E(2^{-Z})\le e^{-\nu/2}$, $\Pr(Z<\nu/2)\le\exp(-(1-\log2)\nu/2)$. By (4) this is $o(m^{-3})$.
+
+\topic{12. Removing four-term progressions}
+Delete every digit lying in a four-term progression in $R$, leaving $S$. Two specified distinct digits lie together in at most six progressions. With probability tending to one every digit lies in at most $D_*=200$ selected progressions. Otherwise ten through some digit can be chosen disjoint away from it, since each choice excludes at most $3\cdot6$ others. The failure probability is $O(m(mq^3)^{10})=o(1)$.
+
+Given disjoint successful candidates damaged by the deletion, assign one selected progression $E$ meeting each such candidate $C$. Under the degree bound each digit occurs in at most $1+4D_*$ unions $C\cup E$. Each union has at most $k+3$ digits. Thus from $s_0$ damaged disjoint candidates at least $s_0/M$ disjoint unions can be extracted, with $M=(k+3)(1+4D_*)$. We use the degree bound only for this deterministic extraction.
+
+Fix one requirement. Sum over candidate and progression pairs that meet, weighting each by the probability of candidate success and selection of all digits of $E$. Write $A$ for this sum. The probability of $r$ disjoint successful unions is at most $A^r/r!$ by expanding the ordered sum and using independence on disjoint digit sets, before any conditioning.
+
+For paths, the total weight of candidate successes before including $E$ is at most $\mu$. For each candidate $O(km)$ progressions meet it in one digit, adding three new digits. At most $O(k^2)$ meet it in two or more, adding at least one since the candidate is four-term-free. Thus
+\[
+                      A\ll\mu(km q^3+k^2q)=m^{-1/2+o(1)} .
+\]
+Take $r=4(h+2)$ and first obtain $rM=O(h^2)$ disjoint successful candidates as in Section 11. The probability that a requirement loses all such candidates under the degree bound is at most $A^r/r!$ apart from the previously bounded failure to have enough candidates. Even after multiplication by $2m^{h+1}$ this tends to zero.
+
+For pairs use only the fixed disjoint subfamily. Here $A\ll\nu(mq^3+q^2)$. With $r=\lfloor\nu/(2M)\rfloor$, (4) gives $r\gg(\log m)^5$. Thus $(eA/r)^r=o(m^{-3})$ also after allowing for the growth of $M=O(h)$. The union bound gives simultaneous survival in both groups with probability tending to one.
+
+Finally $\E |R|\le mq$. With probability at least half, $|R|\le2mq$. Hence some outcome satisfies all requirements and this size bound. Equation (4) gives $mq=m^{1/2+o(1)}$, and when $c\le m/(\log m)^3$ it gives $mq=O(\sqrt m\,h^{3/2}(\log m)^{5/2})$. This proves the sparse table theorem.
+
+\topic{13. Ternary tables with delayed cancellation}
+Set $L=3$, $m=4$ or $5$, $k\ge1$, $N=9^k$, $K=m^k$, $\sigma=\pm1$. For $T=3^h$ put
+\[
+                  a=TN+2\sigma K,\qquad b=TN+4\sigma K .
+\]
+These are distinct nonzero residues modulo three, so assign them uniquely according to $r_j\equiv-mj\bmod3$.
+
+\secname{Ternary theorem}
+For each $0\le h\le6$, all integers admit counted mergers when $m=4$ and exactly the even integers do when $m=5$. We give a direct proof for $h=0,1$ and a finite certificate for $2\le h\le6$. A separate multiround argument in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/blob/v1.0.0/entries/PC-MPRS-01-163/papers/support-01.pdf}{the second paper of entry 163} treats a larger range.
+
+Both remainders are odd, with $\gcd(a,b)=1$ and $d=\gcd(2a,b-a)_{\perp 3m}=2_{\perp 3m}$. For $m=5$ the parity changes precisely at nonzero steps, giving necessity. For $m=4$ a simultaneous nonzero step is possible by avoiding two input residues and makes the difference even. We may therefore use differences $2X$. Both remainders are positive for $\sigma=1$ or $h\ge1$. With $\sigma=-1,h=0$ the three cases $(m,k)=(4,1),(5,1),(5,2)$ have $b=-7,-11,-19$ respectively and fail the PT positivity hypothesis. The finite argument below includes them.
+
+\secname{Two-step words}
+Require exactly one nonzero branch per path in a block of two steps. The numerator constant in $9F^2(x)=mx+B$ can be any of $a,b,3a,3b$. Subtracting these constants gives exactly $2Kd'+2\sigma TN e$ for
+\[
+ (d',e)\in\mathcal D=
+ \{(0,0),\pm(1,0),\pm(3,0),\pm(1,1),\pm(2,1),\pm(4,1),\pm(5,1)\}.
+\]
+For example take $b-a,3b-3a,3a-b,3a-a,3b-b,3b-a$ and reverse signs for $\sigma=-1$. Thus
+\[
+                         9X'=mX-Kd'-\sigma TN e.                        \tag{5}
+\]
+Integrality suffices by Section 1. For a concatenation, integrality of the final difference in the combined equation suffices as well, since the two complete words then have compatible input classes. Each new word can be appended using the unused higher digits.
+
+\topic{14. A central interval}
+Define
+\[
+ C_k=N-1-\frac{3(N-K)}{9-m},\qquad
+ S_k=\left\{\sum_{i=1}^k m^{k-i}9^{i-1}d_i:\ -5\le d_i\le5,\ d_i\in\Z\right\}.
+\]
+The set $S_k$ contains every integer in $[-C_k,C_k]$. Indeed $C_0=0$, $C_k=9C_{k-1}+8-3m^{k-1}$ and $C_k\ge m^k-1$. For $0\le X\le C_k$ take $d_1\in[-3,5]$ with $m^{k-1}d_1\equiv X\bmod9$. Then
+\[
+    -9C_{k-1}-8\le-5m^{k-1}\le X-m^{k-1}d_1\le9C_{k-1}+8 .
+\]
+Divide by nine and use induction and symmetry.
+
+Orient $X\ge0$ and choose $d'\in[-3,5]$ with $Kd'\equiv mX\bmod9$. Use $e=0$ whenever possible and the indicated sign of $e$ otherwise. Since $9\mid N$ this gives
+\[
+               -TN-5K\le9X'\le mX+TN+2K .
+\]
+For $\sigma=1$ only $d'=-2$ among the negative choices uses nonzero $e$. For $\sigma=-1$ each positive $e$ has $d'>0$, and $3K\le TN+2K$. For $T=1$ we have
+\[
+                (N+2K)/(9-m)<C_k,\qquad (N+5K)/9<C_k .
+\]
+The first margin is $(N+K)/5-1$ for $m=4$ and $K/4-1$ for $m=5$. The second follows from $C_k\ge(N+3K)/4-1$ and $5N+7K>36$. Thus the magnitude decreases strictly outside the central interval.
+
+\topic{15. The case $T=3$}
+Put $B=(3N+2K)/(9-m)$. Since $(3N+5K)/9\le B$, strict decrease brings us to $|X|\le B$. Call $C_k<X\le B$ bad if it cannot reach the central interval. Every successor with magnitude at most $B$ would then have bad magnitude.
+
+If $3\mid X$ use a single double zero, since $B/3\le C_k$. Write $z=mX/K\bmod9$. If $z=\sigma u\bmod9$ with $u=1,2,4,5$, take $(d',e)=(\sigma u,\sigma)$. Then
+\[
+              m C_k-5K-3N<9X'\le mB+5K-3N .
+\]
+Both bounds fall inside $[-9C_k,9C_k]$. Indeed the margins at the two sides are at least $(N+19K-52)/4$ and $(6N-3K-36)/4$ from $C_k\ge(N+3K)/4-1$, $mB\le5(3N+2K)/4$. These are positive for $N\ge9$ and $4\le K\le5N/9$. Thus a bad point requires $z=-\sigma$ or $-2\sigma$ modulo nine.
+
+For $z=-\sigma$ use the two choices $(-\sigma,0)$ and $(-\sigma,-\sigma)$, whose successors differ by $N/3$. They are positive and at most $B$. Subsequently use $(-i\sigma,-\sigma)$ for $z=-i\sigma$, $i=1,2$, again remaining positive and at most $B$ since $mX>2K$. As long as the difference is divisible by nine the two choices agree and the difference is multiplied by $m/9$. After $k-1$ more blocks it is $3m^{k-1}$. Now the residues $z$ agree modulo three but differ modulo nine. This is impossible because the only two allowed classes differ modulo three.
+
+\topic{16. The fixed point and exact cancellation}
+A bad point would now iterate by $X'=(mX+3N+2\sigma K)/9$ forever. This affine contraction on the reals is injective, so an integer orbit converging to its fixed point must start there. For $m=5$ the candidate has odd numerator and denominator four. For $m=4,\sigma=-1$ its numerator is $(-1)^k\bmod5$. In the remaining case $m=4,\sigma=1$ take one simultaneous nonzero step with numerator difference $2K$, then use $(-1,0)$ in (5). From the candidate these give
+\[
+         X_1=(4X-K)/3=(4N+K)/5,\qquad
+         X_2=(4X_1+K)/9=(16N+9K)/45 .
+\]
+Both are integral by $N\equiv K\bmod5$ and $9\mid N$, and $C_k-X_2=(2N+18K)/45-1>0$. This excludes the last bad point.
+
+For any $T=3^h$, once in the central interval represent $X$ by $S_k$ and choose corresponding $(d_i,e_i)\in\mathcal D$. With $E=\sum_i m^{k-i}9^{i-1}e_i$ the $k$ successive blocks give
+\[
+                    NX_k=KX-KX-\sigma TN E .
+\]
+Take $h$ double-zero steps to leave $-\sigma E$. Apply $k$ more blocks with digits $(-\sigma e_i,0)$ in the original order to cancel exactly. For $T=1,3$ one may omit the zero steps and use $(-\sigma T e_i,0)$ instead. This latter implementation is tested by \texttt{tri.js} using actual starting values and both branch words.
+
+\topic{17. Longer words for larger delays}
+For $2\le h\le6$ use equal-count words. Letter zero selects the zero branch and letters one and two select $a,b$ respectively. With $q_{>i}$ counting nonzero letters strictly after $i$, define
+\[
+        D(w)=\sum_i m^{q_{>i}}3^i w_i,\qquad
+        E(w)=\sum_i m^{q_{>i}}3^i[w_i\ne0] .
+\]
+For words $u,v$ of length $n$ and count $q$ put $H=3^n$, $M=m^q$, $d'=D(u)-D(v)$, $e=(E(u)-E(v))/2$. The last is integral since the powers of $m$ at nonzero positions are always $0,\ldots,q-1$ in reverse exponent order and $3^i$ is odd. Then
+\[
+                         HX'=MX-\sigma Kd'-TN e .
+\]
+For $k\ge4$ we have $K/N\le1/10$ and $C_k\ge\alpha N$ with $\alpha=(6-m)/(9-m)$. If $X>C_k$, take $n\le2k+h$, $H>M$ and require
+\[
+ \begin{aligned}
+ d'&\equiv Mz\bmod H,\qquad z=\sigma X/K\bmod H,\\
+ -\alpha(H-M)+|d'|/10&< Te <\alpha(H+M)-|d'|/10 .
+ \end{aligned}                                                         \tag{6}
+\]
+Since $H\mid TN$ this gives an integer successor, and $-(H-M)X<\sigma Kd'+TN e<(H+M)X$ gives $|X'|<X$. Coverage of all classes therefore suffices.
+
+\topic{18. Finite verification of the delay bound}
+Start with the class modulo one. Lift each uncovered class modulo $3^{n-1}$ to three classes modulo $3^n$. Discard a class whenever a pair of words satisfies (6). All lifts then work. For fixed $q$ index the words by $D(v)\bmod H$. The index is injective by looking at the first differing digit. At that position the exponents agree if both digits are nonzero, and if only one is nonzero the difference is a unit modulo three after removing the common power of three. Given $u$, the only index to test is $D(u)-Mz\bmod H$.
+
+For $1\le k\le3$ first descend to $|X|\le B=\lfloor(TN+2K)/(9-m)\rfloor$ as in Section 14. Here $(TN+5K)/9\le(TN+2K)/(9-m)$. Mark $[0,C_k]\cap\Z$ and from a marked $y$ mark the integral predecessors
+\[
+   3y,\qquad \left|\frac{3y+Kd'}m\right|\ (d'=0,\pm1),\qquad
+   \left|\frac{9y+Kd'+\sigma TN e}m\right|\ ((d',e)\in\mathcal D).
+\]
+Use only predecessors up to $2B$. The first two rules are simultaneous zero and simultaneous nonzero steps. Swapping paths permits absolute values. Marking every point through $B$ suffices.
+
+The default run of \texttt{tri\_more.js} covers $h=2,3,4,5$ and the option \texttt{-{}-six} covers $h=6$. The two small-parameter batches contain 266,272 and 537,572 initial magnitudes respectively, including repetitions across tables. For $k\ge4$ the first complete lengths are
+\[
+\begin{array}{c|rrrrr}
+ m\backslash h&2&3&4&5&6\\ \hline
+ 4&6&8&9&11&12\\
+ 5&8&9&11&12&14
+\end{array}
+\]
+All are at most $h+8$, which is at most $2k+h$. Moving nonzero letters to the end and choosing twos gives $D(w)\le2\cdot3^{n-q}(m^q-3^q)/(m-3)$. The code checks the signed 32-bit storage bounds and the $2^{53}$ limit for the products and comparisons after clearing denominators.
+
+\clearpage
+\section*{19. The signed finite criterion and the Haar bound}
+This section allows general negative drift. We give the argument locally, following the reduction and excursion method of \href{https://arxiv.org/pdf/2611.39424v1\#page=102}{PT, Section 13} and the signed proof in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-159}{entry PC-MPRS-01-159, Appendix B}. Subsections and equation numbers are local. Put $\ell=L$.
+
+Fix coprime integers $\ell\ge2$ and $m\ge2$ with $m^{\ell-1}<\ell^\ell$. For $0<j<\ell$ let $r_j\equiv-mj\bmod\ell$ be integers, and take $r_0=0$. Write
+\[
+ I(j)=\mathbf1_{\{j\ne0\}},\qquad
+ F(x)=\frac{m^{I(j)}x+r_j}{\ell},\quad j=x\bmod\ell,\qquad
+ K_n(x)=\sum_{i=0}^{n-1} I(F^i(x)\bmod\ell).
+\]
+Let $R=\max_j|r_j|$. The obstruction index $d$ is the largest \emph{positive divisor} coprime to $\ell m$ of
+$\gcd((\ell-1)r_1,r_2-r_1,\dots,r_{\ell-1}-r_1)$. For $\ell=2$ only the first argument occurs.
+Sample $X$ from Haar probability on $\mathbb Z_\ell=\varprojlim\Z/\ell^n\Z$. The time $A_c$ is the first $n\ge0$ such that $X$ and $X+c$ have both the same iterate and the same count. Put $f_n(c)=\Pr(A_c>n)$. The affine errors used below are rational constants of the branch formulas. Absolute values of these constants and of integer differences are ordinary real absolute values.
+
+\secname{Signed table criterion}
+The following conditions are equivalent.
+\begin{enumerate}
+\item Every offset on the finite list in Section 2 has a counted merging word.
+\item Every multiple of $d$ has such a word.
+\item With one constant depending on the table, for all $c\in d\Z$ and $n\ge1$,
+\[
+                 f_n(c)\ll\min\{1,\sqrt{\log(2+|c|)/n}\}.
+\]
+\item Almost surely $A_c$ is finite simultaneously for every $c\in d\Z$.
+\end{enumerate}
+Only the first two conditions are needed for the algebraic reduction. The tail bound implies almost sure absorption for each offset, hence for all by countability. Almost sure absorption implies existence of a successful finite prefix. There need be no common merger time. Searching for witnesses on a finite list need not halt if one is missing.
+
+\topic{1. The pair process}
+Order two paths by accumulated count, retaining the order at a tie. Let $s$ be the nonnegative gap and $X_*,Y_*$ the current endpoints. Then $Y_*=m^s X_*+D$ for an integer $D$ determined by the revealed prefix. Indeed changing the initial integer representative by $\ell^n q$ changes the endpoint after $n$ steps by $m^{K_n}q$. These coefficients cancel in the relation, and each is a unit modulo $\ell$. Thus the next residue $j$ of the lower path is conditionally uniform and $j'\equiv m^s j+D\bmod\ell$ is the upper residue. This remains true at prefix stopping times by conditioning on the stopped prefix. Each single path has independent uniform successive residues. The paths share the same random input.
+
+Without a swap the next state is
+\[
+ s'=s+I(j')-I(j),\qquad D'=(m^{I(j')}D+r_{j'}-m^{s'}r_j)/\ell.
+\]
+When $s=0$ and $j\ne0,j'=0$ exchange the labels, giving $s'=1$ and $D'=(r_j-mD)/\ell$. The state $(0,0)$ is absorbing. If $\ell\nmid D$, the two distinct residues $j=0$ and $j\equiv-m^{-s}D\bmod\ell$ change the signed gap in opposite directions. If $\ell\mid D$ the indicators always agree.
+
+In the original label order the signed gap is a martingale. Its absolute value $S_n$ has zero conditional drift off zero and at zero increases exactly on departure. Starting from zero gap,
+\[
+                      \E S_n=\E M_{[0,n)},                               \tag{B.3}
+\]
+where the count on the right includes the transitions from times $0,\ldots,n-1$. On positive levels, when a change occurs its direction is a fair sign. Section 3 proves that each holding time is finite almost surely.
+
+\topic{2. Reduction to the finite absorption condition}
+For $c\in d\Z$ every return to gap zero has $D\in d\Z$. In fact put $\rho=r_1\bmod d$. All nonzero branches have the same remainder modulo $d$ and $\ell\rho=\rho$. For an ordinary integer representative with $K_n(x)=k$,
+\[
+          \ell^n F^n(x)\equiv m^k x+\rho\sum_{i=0}^{k-1}m^i\pmod d.
+\]
+Subtract at equal counts. Both $\ell$ and $m$ are units modulo $d$. The same calculation rules out coalescence when $d\nmid c$. It uses ordinary representatives, avoiding any reduction of a general $\ell$-adic integer modulo $d$.
+
+Put $C_0=R(\ell+1)/(\ell^2-m)$. List every positive multiple of $d$ up to $C_0$. For an admissible magnitude $u>C_0$ divisible by $\ell$, taking both residues zero reduces it to $u/\ell$. Otherwise either orientation $D=\pm u$ is available by relabeling at a tie. Take residues $0,D\bmod\ell$, leading to gap one and $D_1=(mD+r_D)/\ell$, with subscripts reduced modulo $\ell$. If $D_1\ne0$, remove its factors of $\ell$ by double zeros to get $E$. Take residues $i=-E/m\bmod\ell$ and zero. At the tie,
+\[
+              |D_2|=|(E-r_i)/\ell|
+                      \le(m u+(\ell+1)R)/\ell^2<u .
+\]
+
+An additional test is needed at most once. Check whether any such $u$ has $r_u=-mu$ and $r_{-u}=mu$. These blocked magnitudes do not exceed $R/m$. If none exist, the list is complete. Otherwise they all reach the same state $(1,0)$. Choose any $j\ne0$ with
+\[
+                   D_*=(r_{mj}-mr_j)/\ell\ne0 .
+\]
+Such a $j$ exists since multiplication by $m$ permutes the indices but cannot preserve the largest absolute remainder under scaling by $m$. A simultaneous nonzero step at $(1,0)$ gives $(1,D_*)$. As above remove factors of $\ell$ from $D_*$ to get $E_*$ and drop to the tie
+\[
+                       v_*=(E_*-r_{-E_*/m\bmod\ell})/\ell .
+\]
+This is admissible by the congruence at ties. Include $|v_*|$ in the list if positive and absent. One can minimize over $j$. Its magnitude is at most $(\ell+m+1)R/\ell^2$. The extra word, if needed, is supplied directly, so even a jump to a larger magnitude in this case causes no circular induction. By induction on $u$ the list suffices, and necessity follows from admissibility. For the usual positive-input condition the positive orientation always gives $D_1>0$ and the original cutoff suffices.
+
+\topic{3. Holding times for signed remainders}
+Let $\nu_\ell(u)=\max\{a:\ell^a\mid u\}$ for $u\ne0$, also for composite $\ell$, and $\nu_\ell(0)=\infty$. Set $h_0=\operatorname{ord}_\ell m$. For $s\ge1$ let
+\[
+ A_s=\min_{0\le j<\ell}
+ \nu_\ell(r_{m^sj\bmod\ell}-m^s r_j).
+\]
+We have $A_s\ge1$. Iterating the permutation $j\mapsto m^s j$ from $j=1$ for $h_0$ steps gives $\ell^{A_s}\mid(m^{s h_0}-1)r_1$, with $\gcd(r_1,\ell)=1$. Applying this first with any finite truncation proves $A_s<\infty$. For any fixed prime $P\mid\ell$, lifting the exponent yields
+\[
+ A_s\le a_*+\nu_P(s),\quad
+ a_*=\nu_P(m^{h_0}-1)+\mathbf1_{\{P=2\}}\nu_2(m^{h_0}+1).
+\]
+For $P=2$ this upper bound covers both parities of $s$.
+
+While $\ell\mid D$, the gap stays fixed and
+\[
+       D'=(m^{I(j)}D+r_{m^sj\bmod\ell}-m^sr_j)/\ell.
+\]
+When $1\le\nu_\ell(D)<A_s$ the valuation decreases by one for every choice. At equality choose $j=0$ to decrease it by one. Above $A_s$, including infinity, choose a minimizing $j$ to get valuation $A_s-1$. The argument uses only divisibility by consecutive powers of $\ell$ and the fact that $m$ is a unit. At most one specified choice is needed to obtain $\ell\nmid D$ within $A_s$ steps, with probability at least $1/\ell$. The next step then changes level with probability $2/\ell$.
+
+Retry after blocks of $A_s+1$ steps. A uniform upper bound $W_s$ for the conditional mean duration of one visit and a bound for its sum are
+\[
+ W_s=\ell^2(1+a_*+\nu_P(s)),\quad
+ \sum_{j=1}^h W_j\le C_*h,\qquad C_*=\ell^2(2+a_*),                       \tag{B.4}
+\]
+since $\sum_{j\le h}\nu_P(j)\le h/(P-1)$.
+
+\topic{4. The embedded walk and the offset}
+Until its first return to zero, the walk at changes of level is simple symmetric. Starting at $s>0$ it makes $2\min(s,j)$ visits to $j\ge1$ in expectation. Indeed the chance of reaching $j$ is $\min(1,s/j)$ and each visit ends with probability $1/(2j)$ of hitting zero before another visit. Stop the walk at zero or $h>s$. The chance of reaching $h$ is $s/h$ and the expected duration, including holding times, is at most $2C_*sh$ by (B.4). Take $h=\lceil\sqrt t\rceil$ and use the trivial estimate for $s\ge h$. For the first hitting time $\tau_0$ of zero this gives
+\[
+                   \Pr_{s,D}(\tau_0>t)\ll\min(1,s/\sqrt t).              \tag{B.5}
+\]
+The conditional mean bound for each visit suffices. Holding times may be dependent.
+
+Put $p=1-1/\ell$, $\lambda=\log\ell-p\log m>0$ and
+\[
+                  \phi(q)=(1-p)\ell^{-q}+p(m/\ell)^q.
+\]
+Choose rational $0<q<1/2$ with $\phi(2q)<1$, then rational $\phi(q)<w<1$. These choices can be found by enumeration and algebraic comparisons since $\phi'(0)=-\lambda<0$ and $\phi$ is convex. Set $z=D/m^s$, $V=w^s|z|^q$, $C_R=2R/\ell$. Without a swap,
+\[
+ z'=\frac{m^{I(j)}}{\ell}z+\frac{r_{j'}}{\ell m^{s'}}-\frac{r_j}{\ell}.
+\]
+At a swap $z'=r_j/(\ell m)-z/\ell$. Hence $|z'|\le m^{I(j)}|z|/\ell+C_R$ in both cases. With $\mathcal F$ denoting the history, subadditivity and $s'\ge s-1$ give
+\[
+ \E(V'\mid\mathcal F)\le\gamma V+C_R^q w^s/w,\qquad
+                   \gamma=\phi(q)/w<1 .                                 \tag{B.6}
+\]
+Use the constants
+\[
+ G_w=2\ell^2\left((1+a_*)\frac{w}{(1-w)^2}
+                  +\frac{w(1+w)}{(1-w)^3}\right),\quad
+ a_0=\frac1{1-\gamma},\quad B=\frac{C_R^q(1+G_w)}{w(1-\gamma)} .
+\]
+Here $G_w$ bounds $2\sum_{j\ge1}jW_j w^j$ by $\nu_P(j)\le j$.
+
+\topic{5. Expected visits to level zero}
+Start at any state reachable from an admissible initial difference. Write $A$ for the remaining absorption time and $N_n$ for the number of visits to level zero strictly before $n\wedge A$. During an excursion the expected sum of $w^s$ before the next zero is at most $G_w$ from any positive level by Section 4. There are at most $1+N_n$ excursion starts including a possible initial positive segment. Decompose at these starts and sum (B.6) up to $n\wedge A$. Dropping the nonnegative terminal value gives
+\[
+           \E\sum_{j<n\wedge A}V_j\le a_0 V_0+B(1+\E N_n).                \tag{B.7}
+\]
+Choose a threshold $L_0\ge1$ with $B L_0^{-q}\le1/2$. Let $H\ge1$ bound the lengths of the merging words of Section 2 for all $0<|D|\le L_0$, $d\mid D$. At the first such visit start a trial lasting at most $H$ steps, with conditional success probability at least $\ell^{-H}$. On failure wait until the next uncovered visit. These trials cover at most $H\ell^H$ visits in expectation. The visits at $|D|>L_0$ are bounded by $L_0^{-q}\sum_{j<n\wedge A}V_j$. Substitute (B.7), absorb the term containing $\E N_n$ and let $n$ increase to obtain
+\[
+ \E N_\infty\le C_N(1+V_0),\qquad
+ C_N=2\bigl(H\ell^H+L_0^{-q}(a_0+B)\bigr).                                  \tag{B.8}
+\]
+Every positive excursion returns almost surely by (B.5). Thus nonabsorption would force infinitely many visits, contradicting (B.8). Also $\E\sum_{j<A}V_j\ll1+V_0$. The same conclusions hold with any fixed $w'\in(w,1)$, using its own constants.
+
+From $(0,c)$ stop at absorption or $h=\lceil\sqrt n\rceil$. Each departure has probability $1/h$ of reaching $h$ before returning to zero, and the expected time from level one to either boundary is at most $2C_*h$. Including the steps on level zero and using Markov's inequality gives
+\[
+ f_n(c)\le C_N(1+|c|^q)
+    \left(\frac1h+\frac{1+2C_* h}{n}\right)
+ \le \frac{B_c}{\sqrt n},\qquad
+ B_c=(2+4C_*) C_N(1+|c|^q).                                              \tag{B.9}
+\]
+For a reachable initial state $(s,D)$ with $s<h$ the initial positive segment adds at most $2C_*sh$ to the expected time and $s/h$ to the upper exit probability. Consequently for all $t\ge1$,
+\[
+                   \Pr_{s,D}(A>t)\ll(s+1+V_0)/\sqrt t .                  \tag{B.10}
+\]
+
+
+\topic{6. Dependence on the initial offset}
+Choose $b=1+\lceil q\log(2+|c|)/|\log\phi(q)|\rceil$. From the unweighted recursion in Section 4,
+\[
+ \E |z_b|^q\le\phi(q)^b|c|^q+C_R^q/(1-\phi(q))=O(1).
+\]
+The signed count gap is a martingale with increments of magnitude at most one. Thus $\E S_b\le\sqrt{\E S_b^2}\le\sqrt b$. If $n\ge2b$, apply (B.10) conditionally at time $b$ and integrate to get $f_n(c)\ll(1+\sqrt b)/\sqrt n$. For $n<2b$ enlarge the constant and use the trivial probability bound. This completes the equivalence. The proof requires neither positivity of ordinary integer iterates nor independence of the two paths. For the fixed-offset coefficient and the logarithmic scale see the full argument in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-159}{entry PC-MPRS-01-159}.
+
+\clearpage
+\section*{Supplement. Three nonzero remainders modulo four}
+Take $L=4,m=3$, $P=a+g S$ with $S=\{0,p,w\}$, $0<p<w$, $\gcd(p,w)=1$, $g>0$ odd. Require that $P$ represents the three nonzero classes modulo four, assigned by $r_j\equiv j\bmod4$, and that $S$ is complete modulo three. Write $g=Gu$ where $u=3^{\nu_3(g)}$, $d=\gcd(G,a)$ and $A=a/g$.
+
+\secname{Quaternary theorem}
+For $w\le 80$ every admissible offset admits a counted merger. At any width the same conclusion holds for a given admissible offset if at some positive count gap $s$ with $K=3^s\ge81$ the construction below reaches
+\[
+                      n_0(K)=\lfloor((K-4)w-1)/4\rfloor
+\]
+consecutive points on one grid. Section Q3 supplies a finite sufficient test at the three lower levels.
+
+\topic{Q1. Restoring an interval at high levels}
+For current endpoints $y=Kx+D$ set $W=-(D+(K-1)a)/g$, $Y=gW$. Fixing $Y\bmod g$ defines a grid with spacing one in $W$. Use $i,j\in S$ for the nonzero branch remainders $a+gi,a+gj$. The rows $T,U,V,Z$ mean respectively two nonzero branches, only the lower branch zero, only the upper branch zero and both zero. By substitution the corresponding $4W'$ are
+\[
+ 3W+Ki-j,\qquad 3W-9KA-j,\qquad W+3A+(K/3)i,\qquad W-3(K-1)A .
+\]
+The gap stays fixed, increases, decreases or stays fixed respectively. Use $V$ only for $s>0$. The integrality of $gW'$ is necessary and sufficient by reduction modulo four, and the free-tail argument permits extending any realizing prefix. Throughout $d\mid Y$ since $d\mid a,g$.
+
+Put $\Delta=\max(p,w-p)$ and $e=w-2$. From $n=h-l+1$ consecutive points $l,\ldots,h$ the values $3W-j$ fill $[3l-2,3h+2-w]$ on the grid $3l+\Z$. Indeed for any such point choose $j$ by completeness modulo three, then adding $j$ and dividing by three gives an input grid point strictly between $l-1,h+1$. There are $\max(0,3n-e)$ numerator points. Integrality selects one in four, so $U$ gives at least $\lfloor(3n-e)/4\rfloor$ points. If
+\[
+                      n\ge Q(K)=\lceil(K\Delta+e)/3\rceil ,
+\]
+the translates by $Ki$ join and $T$ gives at least $\lfloor(3n-e+Kw)/4\rfloor$ points. Its endpoints satisfy
+\[
+                l'\le(3l+1)/4,\qquad h'\ge(3h+(K-1)w-1)/4 .
+\]
+For $K\ge3$ one has $Q(K)\le n_*=(K-1)w-1$. The length bound increases strictly below $n_*$ and preserves $n\ge n_*$ thereafter. Since the comparison recursions converge to $1,n_*$ and endpoints lie in $g^{-1}\Z$, every sufficiently long run covers the grid between $1$ and $n_*$.
+
+\secname{Recovery from a shorter interval}
+For $K\ge81$ start with $n=n_0(K)\ge18w$ and take lower digits only from $\{0,w\}$. For fixed $i$ each step gives at least $\lfloor(3n-e)/4\rfloor$ points with
+\[
+            l'\le(3l+Ki+1)/4,\qquad h'\ge(3h+Ki-w-1)/4.
+\]
+All three successive images are nonempty. After three steps the shifts include $vKw/64$ for $v=9,12,16,21,25,28$, from subset sums of $9,12,16$. All output grids agree. Extend the guaranteed endpoints by one on each side and take open intervals. Their length is
+\[
+              (27(n+1)-37w)/64>5Kw/64
+\]
+using $n+1\ge(K-4)w/4$ and $7K>256$. The shifts differ successively by at most $5Kw/64$. Their intervals therefore cover a single interval longer than $24Kw/64$. This gives at least $\lfloor3Kw/8\rfloor\ge Q(K)$ points, so restoration follows.
+
+From a restored segment, $U$ gives at least $n_0(3K)$ points. The row $Z$ gives at least $\lfloor n_*/4\rfloor\ge n_0(K)$. After $U$ and restoration at $3K$, $V$ with $i=0$ gives at least $\lfloor((3K-1)w-1)/4\rfloor\ge n_0(K)$. Thus any higher level is accessible. After $Z$ restore using a number of steps $T$ congruent to one modulo the order of $3/4$ modulo $G$. Alternatively take $U$, restore, take $V$ with $i=0$ and restore, both restoration lengths multiples of the order. The actions modulo $G$ are
+\[
+               (3Y-9(K-1)a)/16,\qquad (3Y+(12-9K)a)/16.
+\]
+Composing the second with the inverse of the first gives translation by $3a/16$, generating the multiples of $d$ modulo $G$. Positive powers realize inverses, and sufficiently many steps $T$ clear the component modulo $u$. Hence every grid with $d\mid Y,\ u\mid Y$ is covered in $0<W<(K-1)w$ at every sufficiently high level. Here a grid point outside $[1,n_*]$ but in the open interval is covered because the actual reachable endpoints satisfy $l\le1$ and $h\ge n_*$ on that grid.
+
+\topic{Q2. Exact endpoints for arbitrary widths}
+At any level $s\ge0$, $K=3^s$, the following targets are reachable for each $b\ge0$.
+\[
+          A<W<A+Kw,\qquad d\mid Y,\qquad a+4^b(Y-a)\equiv0\bmod u .      \tag{Q1}
+\]
+Choose an arbitrarily large number of descents congruent to $b$ modulo the order of four modulo $u$ and reverse them. Write $W_h=A+K3^h z_h$ starting with $z_0=(W-A)/K$. Choose $i\in S$ at each step with $z_{h+1}=(4z_h-i)/3\in[\eta,w-\eta]$. For small fixed $\eta>0$ the initial point belongs to this interval and $3(w-2\eta)>\Delta$, so the intervals $i+3[\eta,w-\eta]$ cover $4[\eta,w-\eta]$. The recurrence $Y_{h+1}=4Y_h-3a-K3^h gi$ preserves integrality and gives $Y_{h+1}-a\equiv4(Y_h-a)\bmod g$. The high target is therefore available by Section Q1.
+
+If $-w<A<0$, take $W=0$ at a tie in (Q1). If $A<-w$ reflect both paths and remainders, sending $A$ to $-w-A$ and $W$ to $(K-1)w-W$. The endpoints $A=0,-w$ violate the branch congruences. Assume $A>0$ and put $v=\gcd(u,a)$, $r=u/v$. From $W_0=A+x$ orient the difference as $a+gx$. Using $U,V$ with digits $i,j$ gives
+\[
+                        D_2/g=(3x+i-4j)/16 .
+\]
+Integrality of $D_2$ suffices since the intermediate difference is $4D_2+a+gj$.
+
+For $r=1$ take $x=i=j=p$. For $r=3^\nu$ with $\nu\ge2$, put $\alpha=\min(p,w-p)$. Start at $d_0=0$ and take $\nu-1$ reverse steps
+\[
+            d_{k+1}=(4d_k-\delta_k)/3,\qquad
+                         \delta_k\in\{0,\pm\alpha\}\subset S-S .
+\]
+Choose either nonzero sign first, then the nearest digit to $4d_k$. This keeps $|d_k|\le\alpha/3$. Each $3^kd_k$ for $k\ge1$ is integral and nonzero modulo three, since $3\nmid\alpha$. For $D_*=d_{\nu-1}$ choose $i=j=0$ if positive and $i=j=w$ if negative. Set $x=i+16D_*/3$. Then $0<x<w$ since $16\alpha/9\le8w/9$. By the first sign make $3^\nu x\equiv-(a/v)G^{-1}\bmod3$. Powers of four cover all units congruent to one modulo three, by $\nu_3(4^{3^j}-1)=j+1$. Thus some $b$ gives $u\mid a+4^b gx$ in (Q1), and $d\mid gx$. The two steps give $D_2=gD_*$, and the reverse construction supplies forward $T$ steps to zero. All $gd_k$ are integers.
+
+\secname{The case $r=3$}
+Choose $i\in S$ with $i\equiv(a/v)G^{-1}\bmod3$. Put $d_0=i/3\in(0,w/3]$, so $u\mid g(A-d_0)$. The target $W_0=A-d_0$ finishes with $x=-d_0$ and $j=0$. The equality $A=d_0$ is impossible since $a+gi=4a$ would represent zero modulo four.
+
+For each grid with $u,d$ dividing $Y$, apply $k=1,2$ steps $T$ after (Q1) with $b=0$, choosing the initial grid modulo $G$ by inverting the multiplier. The endpoint bounds give coverage in
+\[
+       \rho^k A<W<\rho^k A+(K-1+\rho^k)w,\qquad \rho=3/4 .
+\]
+Initially there are at least $Kw-1$ points. Even for $K=1$ the first step gives at least $\lfloor(3w-1)/4\rfloor$ points, enough for $3n-e\ge\Delta$ since $\Delta\le w-1$ (check $w=2,3$ directly). Reverse $s$ descents. The shifts from digits $0,w$ are subset sums of $w4^{s-h}3^{h-1}$ for $1\le h\le s$. They span $0$ through $(4^s-K)w$ with gap at most $Kw/3$ when $s\ge1$. Indeed the ascending weights have ratio $4/3$ and each is at most the preceding sum plus the first. The open intervals are longer than this gap. For $s=0$ no shifts are needed. As $u\mid3a$, the inverse steps preserve the required divisibility. We obtain
+\[
+       \lambda_0 A<W_0<\lambda_0(A+w),\qquad
+                   \lambda_0=1-(1-\rho^k)/4^s,\qquad u,d\mid gW_0 .
+\]
+
+For $W_0=A-d_0$ the range with $F_k=1-\rho^k$ becomes
+\[
+                   4^s d_0/F_k<A<4^s(w+d_0)/F_k-w.
+\]
+The overlaps from $k=2$ to one at fixed $s$, then to $k=2$ at $s+1$, have lengths $4^s(16w-12d_0)/7-w$ and $4^s(28w-36d_0)/7-w$, both positive. Thus $A>16d_0/7$ is covered. For $A\le16d_0/7\le16w/21$ the three intervals with $s=0,k=0,1,2$ join to give $(9A/16,A+w)$, using (Q1) for $k=0$. The ratio of endpoints exceeds four since $A<4w/5$. The initial $|A-d_0|$ is nonzero and below $A+w$, so some $4^j|A-d_0|$ lies inside. Its grid meets the divisibility conditions. Use $j$ steps $Z$ and orient as needed.
+
+\topic{Q3. A finite starting test}
+For a nonzero admissible difference remove factors of four by $Z$ and take $U$ to reach $K=3$. Test $K=3,9,27$. Start from $\{0,\ldots,n-1\}$ with $n=1$ at $K=3$ and $n=n_0(K)$ otherwise. For each remaining shape $X$ and each $\beta=0,1,2,3$ form
+\[
+           \{(3x+Ki+\beta-j)/4:x\in X,\ i,j\in S\}\cap\Z.
+\]
+Discard shapes containing $Q(K)$ consecutive points. Otherwise subtract the minimum and deduplicate. The input and output grid origins $l,\theta'$ satisfy $3l-4\theta'\in\Z$, so these phases include all true transitions up to translation. If every branch stops we can restore at that level and use $U$ to obtain the next seed. This takes us to $K=81$.
+
+The program \texttt{seed4b.py} checks $2\le w\le80$ and $1\le p\le w/2$ with $\gcd(p,w)=1$ and three distinct residues modulo both three and four. Reflection covers $p>w/2$, since reflecting a shape and replacing $S$ by $w-S$ reflect the output up to translation and permute the phases. There are 121 cases. Maximum depths at $K=3,9,27$ are $14,5,3$. The code uses one byte per point, expands the indices by three and takes the union of translates by $Ki+(w-j)$. Reading every fourth byte for each starting position and dropping exterior zeros implements the four phases. A direct enumeration with integer tuples in \texttt{cold4.py} agrees through width 20. These finite checks and the preceding argument prove the quaternary theorem.
+\end{document}

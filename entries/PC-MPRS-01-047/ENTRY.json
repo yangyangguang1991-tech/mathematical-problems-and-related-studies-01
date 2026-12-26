@@ -1,0 +1,47 @@
+{
+  "id": "PC-MPRS-01-047",
+  "title": "Three logarithmic counts in shrinking windows",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Carmichael numbers and pseudoprimes"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "A weighted vertex cover computes a center for the minimum cyclic product. At that center the shrinking-window estimate includes the critical scale. The Carmichael estimates have potentially different upper and lower centers.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "2611.21013v1",
+      "url": "https://arxiv.org/pdf/2611.21013v1#page=8"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A006931",
+      "url": "https://oeis.org/A006931"
+    },
+    {
+      "name": "github.com",
+      "identifier": "Challenge.lean",
+      "url": "https://github.com/JENW1N/erdos1057-lean/blob/fd7bc2cac0e0518406be9eb6f07b29cb5239b0e3/standalone/Challenge.lean#L354470"
+    },
+    {
+      "name": "github.com",
+      "identifier": "ExpandedFrontier.lean",
+      "url": "https://github.com/JENW1N/erdos1057-lean/blob/fd7bc2cac0e0518406be9eb6f07b29cb5239b0e3/modular/src/ExpandedFrontier.lean#L97895"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

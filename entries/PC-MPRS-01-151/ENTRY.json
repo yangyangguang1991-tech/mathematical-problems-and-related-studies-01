@@ -1,0 +1,32 @@
+{
+  "id": "PC-MPRS-01-151",
+  "title": "An all-orders extension of Question 7.4 of Said Duran",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Integer dynamics and coalescence"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "At q equal to 2^j minus one, every fixed nonzero offset has polynomial coefficients of degree at most r minus one at order r. Supplement 2 determines three coefficients for every offset and four for offset one.",
+  "sources": [
+    {
+      "name": "Zenodo 25061681",
+      "identifier": "said-duran-2026-qxr-balanced-merging.pdf",
+      "url": "https://zenodo.org/records/25061681/files/said-duran-2026-qxr-balanced-merging.pdf#page=8"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

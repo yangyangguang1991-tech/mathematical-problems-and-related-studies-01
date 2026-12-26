@@ -1,0 +1,90 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{mprs}{HTML}{195955}
+
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Exact counts in a short interval with six or more terms},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-124}{PC-MPRS-01-124}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Exact counts in a short interval with six or more terms\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We give explicit exponential sums with distinct real parts that realize prescribed zero counts on a fixed compact interval. The six-term construction has fixed integer coefficients and Gaussian integer exponents. A trigonometric reduction gives the count and verifies simplicity.\par\medskip
+
+For a fixed nonzero sum $f(t)=\sum_{j=1}^k c_j\ee^{\lambda_j t}$ with distinct real parts of the complex exponents, the extreme terms dominate as $t\to\pm\infty$. Analyticity on the intervening compact interval implies that there are only finitely many real zeros. We ask whether a bound can be uniform in the coefficients and exponents for fixed $k$.
+
+\section*{Six terms}
+\textbf{Theorem 1.}
+Given $N\ge1$ there is a six-term sum with exactly $N$ zeros on $[0,\pi/100]$, all simple. The coefficients are fixed integers, all exponents are Gaussian integers and their real parts are $-1,0,1,2,3,4$.
+
+Set $\omega=100N$, $u=\ee^t$, $z=\ee^{\ii\omega t}$ and
+\[
+\begin{aligned}
+ F_N(t)&=(1+uz)\bigl(1+(2u^3-u-u^{-1})z+z^2\bigr)\\
+       &=1-u^{-1}z+uz^3-u^2z^2+2u^3z+2u^4z^2.
+\end{aligned}\tag{1}
+\]
+The six monomials have the stated exponents. Dividing the second factor by $z$ gives
+\[
+ D(t)=2\cos(\omega t)-h(u),\qquad h(u)=u+u^{-1}-2u^3.
+\]
+For $t>0$ we have $|uz|>1$ and at $t=0$ the first factor equals 2. Thus the zeros in the interval and their orders are unchanged. Since $\pi/100<1/11\le\log(11/10)$ we have $1\le u<11/10$ there. From $2\le u+u^{-1}\le21/10$ and $2\le2u^3\le1331/500$ we obtain $-331/500\le h(u)\le1/10$.
+
+At $t_j=j\pi/\omega$, $0\le j\le N$, the signs of $D(t_j)$ alternate. Each intervening half-period contains a zero. Every zero has $|\cos(\omega t)|<1/2$, a condition selecting a single central interval in each half-period. On it $2\omega|\sin(\omega t)|\ge\sqrt3\,\omega$, whereas $|(h(\ee^t))'|=6u^3-u+u^{-1}<8$. Thus $D'$ has fixed nonzero sign on this interval, giving exactly one simple zero per half-period. \hfill$\square$
+
+\section*{Every order at least six}
+\textbf{Theorem 2.}
+For each $k\ge6$ there is a fixed interval on which a sum of $k$ terms with integer coefficients and Gaussian integer exponents of distinct real parts can realize any prescribed positive number $N$ of simple zeros.
+
+Put $m=k-4$, $p=m+1$, $\omega=100pN$, $u=\ee^t$, $z=\ee^{\ii\omega t}$. Set
+\[
+ H_m=\sum_{j=0}^{m-1}(uz)^j,\qquad
+ G_m=(1-uz)(1-u^{-1}z)+2u^p z.
+\]
+Then
+\[
+ H_mG_m=(1-u^m z^m)(1-u^{-1}z)+2\sum_{j=0}^{m-1}u^{p+j}z^{j+1}.
+\]
+The first product gives real parts $-1,0,m-1,m$. The sum adds $m+1,\ldots,2m$, giving $k$ distinct integers. The geometric sum is nonzero at positive $t$ since $|uz|>1$, and $H_m(0)=m$.
+
+For $0\le t\le\pi/(100p)$ we have $1\le u^p<11/10$. The other factor satisfies
+\[
+ G_m/z=2\cos(\omega t)-h_p(u),\quad
+ h_p(u)=u+u^{-1}-2u^p,\quad -1/5\le h_p(u)\le1/10.
+\]
+Signs alternate at $j\pi/\omega$ and $|\frac{d}{dt}h_p(\ee^t)|<3p$. As $\sqrt3\,\omega>3p$, the same central-interval argument gives exactly $N$ simple zeros. \hfill$\square$
+
+\section*{Order and attribution}
+The product of the operators $d/dt-\lambda_j$ annihilates each example. Conversely, if $Q(d/dt)$ annihilates it, linear independence of the distinct exponentials implies $Q(\lambda_j)=0$ for all $j$. The minimal order is therefore exactly $k$.
+
+See \href{https://amj.math.stonybrook.edu/html-articles/Files-2015-2024/14-08/}{Shapiro's problem collection} and \href{https://journals.msp.org/mscand/article/download/348/347/379#page=18}{Fr\"oberg and Shapiro, Lemma 17 and Problem 7}. Theorem 1 contradicts the proposed uniform bound in \href{https://staff.math.su.se/shapiro/Articles/RealZerosExpSums.pdf#page=2}{Novikov and Shapiro, Theorem 2}. Shapiro lists this among \href{https://staff.math.su.se/shapiro/MainPubLatex.pdf#page=6}{unfinished projects}. His \href{https://staff.math.su.se/shapiro/Articles/RealRoots.pdf}{note on real zeros} discusses further hypotheses. The five-term construction in the accompanying main paper gives the same obstruction at order five. A count of integer zeros is a different question. Each interval in these examples has length less than one.
+\end{document}

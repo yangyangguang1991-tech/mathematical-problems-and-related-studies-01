@@ -1,0 +1,30 @@
+{
+  "id": "PC-MPRS-01-156",
+  "title": "Difference-set coverage and long words of remainders",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Integer dynamics and coalescence"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "Difference sets of equal-count words give three sufficient tests for balanced coalescence. Under full arithmetic coverage the conclusion also holds for expanding blocks with ratio strictly between one and two.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "2611.39424v1",
+      "url": "https://arxiv.org/pdf/2611.39424v1#page=113"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

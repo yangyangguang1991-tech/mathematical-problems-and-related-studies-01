@@ -1,0 +1,151 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{173B49}\definecolor{accent}{HTML}{156C6B}
+
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{mprs}{HTML}{195955}
+
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Prescribing the number of simple real zeros with integer coefficients},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-124}{PC-MPRS-01-124}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Prescribing the number of simple real zeros with integer coefficients\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For each number of terms at least six, we construct integer coefficients and a fixed frequency pattern that realize every prescribed nonnegative number of real zeros. The construction varies an integral frequency multiplier and selects one of two lists of distinct real parts. All the real zeros are simple and transcendental.\par\medskip
+
+\textbf{Theorem 1.}
+For every $k\ge6$ there are fixed nonzero integer coefficients $c_j$, fixed integers $b_j$ and two fixed lists of distinct integer real parts $a_j$. Given any $N\ge0$, one can choose one list and a positive integer $m$ so that
+$\sum_{j=1}^k c_j e^{(a_j+i m b_j)t}$ has precisely $N$ real zeros. They are simple, transcendental and in $(0,\log4)$. For the same $N$, the same $m$ and the same real zeros work simultaneously for all $k\ge6$.
+
+\section{A common real equation}
+Set $d=k-4$, choose $A=1$ for even $N$ or $A=3$ for odd $N$, and put $y=e^t$, $u=y^2/4$, $z=-e^{imt}$. Define
+\[
+ H_d=\sum_{j=0}^{d-1}(uz)^j,\qquad
+ F=4^d H_d[(1-uz)(1-u^{-1}z)+(y^A/2)z]. \tag{1}
+\]
+For $k=6$ this reads
+\[
+ F=16+64e^{(-2+im)t}-e^{(4+2im)t}-4e^{(2+3im)t}
+   -8e^{(A+im)t}+2e^{(A+2+2im)t}.
+\]
+In general, the geometric sum reduces the first product to $(1-u^d z^d)(1-u^{-1}z)$ with real exponents $-2,0,2d-2,2d$. The remaining $d$ terms have distinct odd real parts $A+2j$ and coefficients $(-1)^{j+1}2^{2d-1-2j}$. Thus there are exactly $k$ terms and neither the coefficients nor the frequency pattern depends on $A$.
+
+If $H_d=0$, then $uz$ is a nontrivial root of unity. Hence $u=1$ and $t=\log2$, whereas $-2^{im}$ is transcendental by Gelfond--Schneider. Dividing the bracket in (1) by $z$ leaves
+\[
+ D(t)=g_A(y)-2\cos(mt),\qquad g_A(y)=y^A/2-y^2/4-4/y^2. \tag{2}
+\]
+We show below that $|g_A(y)|\le2$ forces $0<t<\log4$. Write $\dot g=y\,dg/dy$. A multiple zero would give
+\[
+ \dot g^2+m^2(g^2-4)=0,\qquad z^2+gz+1=0. \tag{3}
+\]
+The first left side is a rational Laurent polynomial with leading coefficient $(4+m^2)/16$ or $(9+m^2)/4$. Thus $y>1$ and $z$ would both be algebraic, contrary to $z=-y^{im}$. Similarly $g=\pm2$ cannot give a zero for integer $m$, since it would imply $y$ algebraic and $z=\pm1$. Finally, a nonzero algebraic $t$ cannot be a root of (1), by Lindemann--Weierstrass applied to its distinct algebraic exponents multiplied by $t$.
+
+\section{Even counts}
+Let $U=e^t/2$, so $u=U^2$. For $A=1$ put $S=-g=U^2+U^{-2}-U>0$. The inequality follows by comparing $U$ with $U^2$ or $U^{-2}$ according as $U\ge1$ or $U\le1$. Since $S''=4U^2+4U^{-2}-U>0$ and $S$ diverges at either end, $S\le2$ describes one interval $[a,b]$ of times. At $U=1/2,1,2$ the values are $15/4,1,9/4$. Hence $0<a<b<\log4<\pi/2$. Since $S<2$ also at $U=2/3,3/2$, its width satisfies
+\[
+ W=b-a>\log(9/4)=4\operatorname{artanh}(1/5)>4/5>\pi/4.
+\]
+On each negative cosine half-period $2\cos(mt)+S(t)$ is strictly convex with positive endpoint values. It has two simple zeros exactly when it takes a negative value, since tangency is excluded by (3). Put $h=\arccos(S/2)$ on $[a,b]$ and $\Lambda=(2\mathbb Z+1)\pi$. A negative value on the half-period centered at phase $v\in\Lambda$ occurs precisely when $|mt-v|<h(t)$ for some $a<t<b$. These open intervals have centers filling a single interval, so their union is connected. The count is
+\[
+ 2\#(\Lambda\cap(L,R)),\qquad
+ L=\min_{[a,b]}(mt-h),\qquad R=\max_{[a,b]}(mt+h). \tag{4}
+\]
+When $m$ increases by one, each endpoint advances by an amount in $[a,b]$, by comparison of the two objectives. Since $0<a<b<2\pi$, at most one new lattice point enters. At $m=1$ there are no zeros because the cosine is positive on the active window. The inequality $mW\le R-L<mW+\pi$ follows from $0\le h<\pi/2$. Thus the lattice counts are unbounded, and cannot skip any nonnegative integer on the way up.
+
+To obtain $2K$ zeros for $K\ge1$, it suffices to search
+\[
+ \max(1,\lfloor(2K-1)\pi/W\rfloor)\le m\le\lceil 2K\pi/W\rceil .\tag{5}
+\]
+At the lower endpoint the interval has length less than $2K\pi$ and contains at most $K$ lattice points. At the upper endpoint its length is at least $2K\pi$, and tangencies are impossible, giving at least $K$ points. The two unrounded bounds differ by less than four, so at most six integers need checking. For the extrema in (4) use
+\[
+ h'=\frac{g'}{\sqrt{4-g^2}},\qquad
+ h''=\frac{(4-g^2)g''+g(g')^2}{(4-g^2)^{3/2}}<0,
+\]
+where primes denote differentiation in $t$. The derivative runs from positive to negative infinity, and at $U=1$ it equals $1/\sqrt3$. Thus $h'=m,-m$ each have one solution, separated by $U=1$ and determined by the first equation of (3) with the appropriate sign.
+
+\section{Odd counts}
+For $A=3$ we have $g=4U^3-U^2-U^{-2}$ and $g'=12U^3-2U^2+2U^{-2}>0$, by separating $U\le1$ from $U\ge1$. At $U=1/2,1$ we get $-15/4,2$, respectively. The active interval $[a,b]$ lies in $(0,\log4)$ with $b=\log2$. At $y=5/4$ we have $g=-6317/3200>-2$, so
+\[
+ W=b-a>\log(8/5)=2\operatorname{artanh}(3/13)>6/13>\pi/7.
+\]
+The function $D$ is negative before the window and positive after it. Every zero is simple, so their count is one plus twice the number of downward crossings.
+
+Set $w=\arccos(-g/2)$, increasing from 0 to $\pi$. A downward crossing occurs exactly when
+\[
+ mt-w(t)\in\Lambda,\qquad m>w'(t)=g'/\sqrt{4-g^2}. \tag{6}
+\]
+Indeed if $\sin(mt)\ge0$ then $D'>0$. Otherwise at a zero we have $mt=(2j+1)\pi+w$ and $D'=\sqrt{4-g^2}(w'-m)$.
+
+The derivative $w'$ tends to infinity at both ends and has one minimum. Dividing the numerator $(4-g^2)g''+g(g')^2$ of $w''$ by $4U^3$ gives
+\[
+ J(U)=4U^5-U^4+100U-6-25U^{-4}.
+\]
+On $1/2<U\le1$ we have $J'=20U^4-4U^3+100+100U^{-5}>0$. The numerator has opposite signs at $g=-2$ and $g=2$. If $m>\min w'$ there are two solutions $t_-<t_+$ to $w'=m$. Downward crossings correspond bijectively to lattice points in
+\[
+ (L,R)=(mt_--w(t_-),\,mt_+-w(t_+)).
+\]
+For $m\le\min w'$ there are no downward crossings. At the threshold the two endpoints coalesce. Above it their derivatives in $m$ are $t_-$ and $t_+$, both in $(a,b)$. At most one new lattice point enters per integer step, including the step across the threshold since the new interval then has length less than $b-a<2\pi$. At $m=1$, $D'=g'+2\sin t>0$ on the window and there is exactly one root.
+
+For an active frequency, $mW-\pi<R-L<mW$, since $L<ma$, $R>mb-\pi$ and $w(t_+)>w(t_-)$. The mean of $w'$ is $\pi/W$, so $m>\pi/W$ guarantees activity. For $2K+1$ roots with $K\ge1$ it suffices to search
+\[
+ \lfloor 2K\pi/W\rfloor\le m\le\lceil(2K+1)\pi/W\rceil. \tag{7}
+\]
+The lower endpoint gives at most $K$ lattice points and the upper at least $K$. There are at most nine integers in this range. Here $m\ge6$ since $W<\log2<1$. At $U=3/4,m=6$ the left side of the first equation in (3) is $-1503647/20736<0$ and decreases as $m$ increases. At $U=1/2,1$ it is positive. These signs isolate the two relevant critical points by bisection. This completes the proof of Theorem 1.
+
+\section{Even counts with five integer coefficients}
+\textbf{Theorem 2.}
+For every integer $K\ge0$, some positive integer $m$ makes
+\[
+ P_m=v^2 Z^2+64v^{-2}Z^2+4vZ^3+32v^{-1}Z^3-16,\qquad
+ v=e^t,\quad Z=e^{imt},
+\]
+have exactly $2K$ real zeros. All are simple, transcendental and in $(0,2)$.
+
+\textbf{Proof.}
+Take $X=vZ/2$, $Y=4Z/v$. Expanding gives $P_m=4(X+Y-2)(XY+X+Y+2)$. Since $v/2+4/v\ge2\sqrt2$, the first factor never vanishes. The second divided by $Z$ is $4\cos(mt)+2\sqrt2\cosh(t-c)$, where $c=\log(2\sqrt2)$. All zeros lie in $[c-A_0,c+A_0]$ with $A_0=\log(1+\sqrt2)$. Here $c>A_0$ and $c+A_0=\log(4+2\sqrt2)<\log7<2$.
+
+As in (4), each point of $\Lambda$ strictly inside $I_m=(mc-M(m),mc+M(m))$ contributes two zeros, where
+\[
+ M(m)=\max_{|x|\le A_0}\{mx+\arccos(\cosh x/\sqrt2)\}
+ =m\operatorname{arsinh}\frac{m}{\sqrt{1+m^2}}+
+             \arctan\frac1{\sqrt{1+2m^2}}.
+\]
+At tangency elimination of sine and cosine gives $\sinh^2(t-c)=m^2/(1+m^2)$. This forces $e^t$ algebraic and the equation then makes $e^{imt}$ algebraic, impossible by Gelfond--Schneider since $t>0$. Transcendence of each zero follows from Lindemann--Weierstrass as before.
+
+The endpoints of $I_m$ advance by amounts in $[c-A_0,c+A_0]$ each step, so at most one new lattice point enters. At $m=1$ we have $c+M(1)\le c+A_0+\pi/4<\pi$ and the lower endpoint exceeds $-\pi$. For $K\ge1$, the bounds $mA_0\le M(m)\le mA_0+\pi/4$ show that the search can be restricted to
+\[
+ \max(1,\lfloor(K-1)\pi/A_0\rfloor)\le m\le\lceil K\pi/A_0\rceil.
+\]
+The starting count is at most $K$ lattice points and the final count at least $K$. Since $A_0=\int_0^1(1+x^2)^{-1/2}dx>\int_0^1(1+x^2)^{-1}dx=\pi/4$, at most six integers need checking. \hfill$\square$
+
+\textbf{Scope.}
+These constructions refute a bound depending only on order in \href{https://journals.msp.org/mscand/article/download/348/347/379#page=18}{Fr\"oberg and Shapiro, Problem 7}. Theorem 1 uses two lists of real parts according to parity. Theorem 2 treats only even full-line counts. An arbitrary odd count of simple zeros with just five terms does not follow from either result.
+\end{document}

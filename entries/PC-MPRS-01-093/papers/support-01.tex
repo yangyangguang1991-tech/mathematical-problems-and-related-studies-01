@@ -1,0 +1,224 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Uniform density bounds for fixed Bernoulli denominators},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-084}{PC-MPRS-01-084}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Uniform density bounds for fixed Bernoulli denominators\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For every positive even \(n\), the integers \(t\) divisible by \(n\) with \(D_t=D_n\) have density \(n^{-1+o(1)}\), with an explicit lower bound. We deduce a local criterion and a quantitative density bound for Aassila's universal exponents. All densities use the full positive integers as the reference set.\par\medskip
+
+
+\section*{Statement and context}
+Let \(D_n\) be the positive reduced denominator of the Bernoulli number \(B_n\), with \(n\ge2\) even. Define
+\[
+ F(n)=\{t\ge2:2\mid t,\ D_t=D_n\},\qquad V(n)=F(n)\cap n\mathbb Z .
+\]
+Let \(h\) count the positive even divisors of \(n\), and put
+\[
+ A=\prod_{\substack{p\mid n\\p>2\ {\rm prime}}}\frac{p-1}{p-2},
+ \qquad C=hA^2,\qquad J(n)=600hA(15+\log C).
+\]
+Letters \(p,q\) in prime products and shifted-prime conditions denote primes. All logarithms are natural.
+
+\textbf{Theorem.} Writing \(d\) for natural density, we have
+\[
+          \frac1{nJ(n)}<d(V(n))\le\frac1n.                 \tag{1}
+\]
+Consequently \(\log d(V(n))/\log n\to-1\) along all even \(n\). For \(F(n)\) the same conclusion holds when \(n=\min F(n)\).
+
+Indeed von Staudt--Clausen gives \(D_t=\prod_{q-1\mid t}q\) for positive even \(t\). Thus \(k=\operatorname{lcm}_{q\mid D_n}(q-1)\) divides \(n\), satisfies \(D_k=D_n\) and divides every member of \(F(n)\). Hence \(F(n)=V(k)\) and \(k=\min F(n)\). Since \(h,A\le\tau(n)=n^{o(1)}\), (1) implies both limits. The divisor bound follows by absorbing \(e+1\) into \(p^{\epsilon e}\) for \(p\ge2^{1/\epsilon}\) and taking the finite remaining product of suprema.
+
+\href{https://users.renyi.hu/~p_erdos/1980-45.pdf}{Erd\H os and Wagstaff, Theorems 2 and 3}, proved positivity for fixed denominators. See also
+\href{https://math.dartmouth.edu/~carlp/pw2.pdf}{Pomerance and Wagstaff, Section 3}.
+The expression in \href{https://homes.cerias.purdue.edu/~ssw/sunseri.pdf#page=126}{Sunseri, Theorem 5.1}, already gives a near-reciprocal lower bound for \(n=2k\) when \(\Omega(k)=o(\log k)\), with multiplicity counted in \(\Omega\). We give an independent proof for all \(n\).
+\href{https://stvfan.github.io/files/papers/mmd052925.pdf#page=8}{Fan and Pomerance, Theorem 3}, give \(d(F(n))\ge n^{-O(\tau(n))}\) at a least representative.
+
+\section*{Reduction to decreasing events}
+Let \(v\) be a Haar-uniform profinite integer, so its prime valuations are independent with \(\Pr(v_p(v)\ge j)=p^{-j}\). A finite list of local tests has its periodic density by the Chinese remainder theorem. Erd\H os and Wagstaff show that the upper density of integers divisible by some \(q-1>Y\) tends to zero as \(Y\to\infty\). For \(nv\) in place of an integer this upper bound is multiplied by at most the fixed \(n\). The same bound holds in the Haar model by taking finite subunions and passing to their increasing limit. Thus the probabilities below for divisibility tests with these tails, including intersections with fixed progressions, equal the corresponding natural densities in the variable \(v\).
+
+If \(q-1\mid nv\) but \(q-1\nmid n\), let \(s=(q-1,n)\) and \(d=(q-1)/s\). Then \(s\) is an even divisor of \(n\), \(d>1\), \(d\mid v\) since \((d,n/s)=1\), and \(sd+1\) is prime. Avoid all such divisors for all \(s\), allowing redundant exclusions. Choose
+\[
+ K=200+20\log C,\qquad B=10hA(K+100),\qquad S=e^B,\qquad T=\exp(e^K).
+\]
+We have \(B\ge3000\), \(3B=J(n)\), \(S^{100}<T\), the last from
+\(\log(100B)\le\log(300000)+(1+1/15)\log C<K\).
+Impose three restrictions on \(v\).
+\begin{enumerate}
+\item No prime \(p\le S\) divides \(v\).
+\item For each \(s\), exclude divisibility by \(S<d\le T\) with no prime factor \(\le S\) and with \(sd+1\) prime.
+\item Exclude all \(d>T\) dividing \(v\) with \(sd+1\) prime for any \(s\).
+\end{enumerate}
+These decreasing events are positively correlated. For one coordinate this follows by taking the expectation of the product of differences at two independent copies. Conditioning successively proves the finite product case, and decreasing intersections give the stated version.
+
+For \(\log x\ge86\) we use
+\[
+ \frac{.56}{\log x}<P(x):=\prod_{p\le x}(1-1/p)<\frac{.57}{\log x},
+ \quad \sum_{p\le x}\frac{\log p}{p}\le\log x+3,
+ \quad -1\le\sum_{p\le x}1/p-\log\log x\le3 .
+\]
+These follow from \href{https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf#page=7}{Rosser and Schoenfeld, (3.19)--(3.26)}. The next two sections give a total reciprocal sum below .4 for the second restriction and an exceptional probability below .025 for the third. Since \(-\log(1-1/d)\le1.001/d\) for \(d>S\), the intersection has probability greater than
+\[
+        \frac{.56}{B}e^{-.4004}\cdot.975>
+        \frac{.56}{B}\cdot\frac23\cdot.975>\frac1{3B}.
+\]
+Scaling by \(n\) proves (1).
+
+\section*{The intermediate divisors}
+We prove estimates also valid for \(B\ge860,\ K\ge200,\ 100B<e^K\), needed later. Let \(H_s(x)\) count \(S<d\le x\) with no prime factor \(\le S\) and \(sd+1\) prime. Put \(w=x^b,\ z=x^\eta\). For primes \(p\le z\) exclude \(sd+1\equiv0\bmod p\) and also \(d\equiv0\bmod p\) when \(p\le S\). Denote the number of forbidden residues by \(\rho(p)\). Omit primes with no exclusions. Set
+\[
+ x_p=\rho(p)/p,\quad u_p=x_p/(1-x_p),\quad V=\prod(1-x_p),
+ \qquad G=\sum_{l\le w}u_l ,
+\]
+extending \(u,x\) multiplicatively to squarefree products of the sieving primes. Only these products are summed. There is at most one forbidden class at 2. The Selberg bound is
+\[
+                   H_s(x)\le z+x/G+w^2(1+\log w)^2.                \tag{2}
+\]
+The term \(z\) handles \(sd+1\le z\). For completeness define real weights supported on \(d\le w\) by
+\(y_l=\sum_{l\mid d}x_d\lambda_d=\mu(l)u_l/G\).
+Inversion gives \(\lambda_1=1\) and
+\[
+ |\lambda_d|=\frac{\prod_{p\mid d}(1-x_p)^{-1}}{G}
+    \sum_{\substack{m\le w/d\\(m,d)=1}}u_m\le1,
+\]
+since expanding \(\prod_{p\mid d}(1+u_p)\) gives distinct terms with \(m\) in \(G\). Square the sum of the weights for which every prime in \(d\) hits a forbidden class. It equals one on survivors. The mean quadratic form is \(\sum_l y_l^2/u_l=1/G\), since \(x_{[d,e]}/(x_dx_e)=\sum_{l\mid(d,e)}1/u_l\), where brackets mean least common multiple. Each counting error is at most \(\rho([d,e])\le\tau(d)\tau(e)\), proving (2) by \(\sum_{d\le w}\tau(d)\le w(1+\log w)\).
+
+Choose primes independently with probabilities \(x_p\). Then \(VG\) is the probability that their product is at most \(w\). Its expected logarithm before truncation is at most \(\log z+\log\min(z,S)+6\). Markov's inequality gives
+\[
+ VG\ge1-(\eta+\xi+6/\log x)/b,\qquad
+ \xi\ge\log\min(z,S)/\log x .
+\]
+Relative to \(P(z)P(\min(z,S))\), when \(s\) is a power of two the local factors at \(2,3,5,7\) are \(2,3/4,15/16,35/36\), and all other factors are at most one. Each odd prime divisor of \(s\) raises the product by at most \((p-1)/(p-2)\). Thus
+\[
+ V\le \frac{2(3/4)(15/16)(35/36)(.57)^2 A}{\log z\log\min(z,S)}.
+\]
+The following choices give the indicated upper bounds.
+\[
+\begin{array}{c|ccc|c}
+ \log x/B&b&\eta&\xi&H_s(x)/(xA)\\\midrule
+ {}[1,10]&.47&.10&.10&88/(\log x)^2\\
+ {}[10,20]&.47&.10&.10&9/(B\log x)\\
+ {}[20,100]&.47&.20&.05&5.3/(B\log x)\\
+ {}[100,\infty)&.49&.24&.01&4/(B\log x)
+\end{array}
+\]
+Indeed the errors in (2), divided by \(x\) and multiplied by \((\log x)^2\), are bounded by \(2(\log x)^4x^{2b-1}<.01\) from each left endpoint onward. The rational checks of the four main coefficients use the least \(B=860\). Partial summation gives, per \(s\), a reciprocal sum at most
+\[
+ \frac A B\{4e^{-K}+79.2+9\log 2+5.3\log 5+4(K-\log(100B))\}
+ <\frac A B(4K+100).
+\]
+The first term accounts for \(H_s(T)/T\). With the original \(B\) the sum over \(h\) choices is below .4.
+
+\section*{The large divisors}
+For \(R\ge T\) put \(L=\log R,\ l=\log L\ge200,\ W=\exp(L^{.95})\), \(u=1.3,\ z=.7\), and \(\Omega_W(v)=\sum_{p\le W}v_p(v)\). We need
+\[
+ \Pr(\Omega_W(v)>ul)<21L^{-.055},\qquad
+ \mathbb E[z^{\Omega_W(v)}]\le e^{1-z}L^{-.95(1-z)}.           \tag{3}
+\]
+In the product \(\mathbb E[t^{\Omega_W}]=\prod_{p\le W}(1-1/p)/(1-t/p)\), take logarithms. At \(t=u\) terms of order at least two total at most
+\(u^2\sum_{j\ge2}j^{-2}/(2(1-u/2))\), with the sum below .75. Including \(3(u-1)\) gives a constant below 3. Markov's inequality gives the first assertion since \(.95(u-1)-u\log u<-.055\). At \(t=z\) the higher terms are nonpositive, giving the second assertion.
+
+For \(x\ge R\) and any even \(s\mid n\), we claim
+\[
+ \sum_{\substack{x<d\le2x\\sd+1\ {\rm prime}}}
+ \frac{z^{\Omega_W(d)}}d\le10A^2 L^{-.95(2-z)}.               \tag{4}
+\]
+For \(p\le W,\ p\nmid n\) take the factors
+\(1-\mathbf1_{p\mid sd+1}-(1-z)\mathbf1_{p\mid d}\).
+Their product is nonnegative, and on the target integers it bounds the numerator from above since \(sd+1>W\) and each divisor prime is penalized at most once. Use Bonferroni through the even degree \(J=2\lceil10l\rceil\), valid also for factors in \([0,1]\) by auxiliary independent events. In a term with \(j\) primes, the Chinese remainder theorem gives the expected contribution for independent residues times \(x\) with error at most \((2-z)^j\) by expansion into distinct residues. Total error is at most
+\((1+2W)^J\le\sqrt R\) since \(J\le21l\) and \(84l\le e^{.05l}\) for \(l\ge200\).
+
+Write \(V_0=(2-z)\sum_{p\le W,\,p\nmid n}1/p\le1.26l\). In the independent model the excess of the truncation over the full product is at most \(V_0^{J+1}/(J+1)!\le L^{-30}\) by the next Bonferroni bound. The product is at most
+\[
+ e^{-V_0}\le e^{1.5(2-z)} A^2 L^{-.95(2-z)}
+\]
+using the lower prime reciprocal bound, the omitted 2 and \(\log((p-1)/(p-2))\ge1/(p-1)\) at odd excluded primes. Bounding \(1/d\) by \(1/x\) now proves (4), since \(e^{1.5(2-z)}+2<10\).
+
+Conditional on \(d\mid v\), \(v/d\) is again Haar-uniform. Thus
+\[
+ \Pr(d\mid v,\ \Omega_W(v)\le ul)
+ \le d^{-1}z^{-ul} z^{\Omega_W(d)}\,\mathbb E[z^{\Omega_W(v)}].
+\]
+Cover \(R<d\le R^2\) by at most \(2L\) dyadic intervals. Including the exceptional event in (3), we obtain a bound \(49A^2 L^{-.055}\) per \(s\), since \(21+20e^{.3}<49\) and \(1-.95(3-2z)+u\log(1/z)<-.055\). Summing for \(R=T,T^2,T^4,\ldots\), using \(1-2^{-.055}>.036\), costs less than \(1400A^2 e^{-.055K}\) per \(s\). The total is less than \(1400e^{-11}C^{-.1}<.025\), as required.
+
+We record the uniform version for all shifted primes. To bound divisors \(d=q-1>T\) of a uniform integer, put \(s=1\) and use every prime including 2 in (4). The two residues remain distinct. Now \(e^{2-z}+2<6\) replaces 10 and \(21+12e^{.3}<38\) replaces 49. Thus
+\[
+ \Pr(\exists q-1>T:\ q-1\mid v)
+       \le \frac{38}{1-2^{-.055}}(\log T)^{-.055}
+       <\frac{19}{990}\qquad (\log\log T\ge200),              \tag{5}
+\]
+using \(e^{11}>55000\).
+
+\section*{Progressions of universal exponents}
+Call a positive odd integer \(m\) universal if in every finite integer arithmetic progression the ordinary sum divides the sum of the \(m\)-th powers, allowing \(0\mid0\).
+By \href{https://www.technoskypub.com/wp-content/uploads/2026/12/P6-acm-09053-V2.pdf#page=3}{Aassila, Corollary C}, the criterion for \(m>1\) is \(D_{m-1}\mid2m\). Exponent one is universal separately. For an even modulus \(N\) and an odd class \(c\bmod N\), put
+\[
+           g=(c-1,N),\qquad b=D_g/2,\qquad Q=[N,b].
+\]
+If \((N,b)\nmid c\), no \(m>1\) in the class works. Otherwise the density \(\eta\) of universal exponents in the class, relative to all positive integers, satisfies
+\[
+                         \frac1{QJ(g)}<\eta\le\frac1Q.         \tag{6}
+\]
+For an odd modulus lift the given class to its odd representative modulo twice that modulus. Even classes for even moduli are excluded by definition.
+
+Indeed \(g\mid m-1\) forces \(b\mid m\), giving necessity and the upper bound. The density exists by finite truncation in \(q\) and the shifted-prime tail. In the compatible case \((g,b)=1\). Write \(m=gv+1\). The two required congruences
+\[
+ v\equiv(c-1)/g\bmod (N/g),\qquad v\equiv-g^{-1}\bmod b
+\]
+combine into a single unit class modulo \(L=[N/g,b]\), with \(gL=Q\). Impose the decreasing event constructed for (1) at \(g\), of probability \(>1/J(g)\), and also \((v,L)=1\). Positive correlation leaves probability \(>\varphi(L)/(LJ(g))\). The event is invariant under multiplication by profinite units, which act transitively on the unit classes modulo \(L\), so the specified class has probability \(>1/(LJ(g))\). On this event \(D_{gv}=D_g\). Scaling gives (6).
+
+There are also infinitely many such exponents with \(v\) prime. For each even \(s\mid g\) choose a distinct prime \(r_s\nmid gL\). Add the conditions \(v\equiv-s^{-1}\bmod r_s\). This is still a unit class, so Dirichlet gives arbitrarily large primes \(v\). Any new denominator prime must equal \(sv+1\), impossible once \(sv+1>r_s\).
+
+\section*{Explicit lower bounds}
+For \(a\ge1\) put \(b_a=D_{2^a}/2\). Let \(\delta_a\) be the density of universal \(m>1\) with \(v_2(m-1)=a\). In the construction for \(n=2^a\), we have \(h=a,A=1\) and \(2^a+1<S\). Thus \(v\) is already odd and coprime to \(b_a\). Equidistribution of the unit classes gives
+\[
+ \frac1{600\cdot2^a\varphi(b_a)a(15+\log a)}
+      <\delta_a\le\frac1{2^{a+1}b_a}.
+\]
+The upper bound follows directly from the specified valuation and \(b_a\mid m\).
+
+For \(1\le a\le5\) instead use \(B=860,K=200\). The full partial summation bound above with \(A=1\) is less than .99, so each of the \(a\) slopes retains probability \(>e^{-1.001\cdot.99}>.37\). For the far exclusions, any offending \(d>T\) implies \(sd=q-1>T\) divides \(2^av\). Conditioning on a multiple of \(2^a\) increases the bound in (5) by at most \(2^a\). The resulting probability for the constructed event is greater than
+\[
+ H_a=\frac{.56}{860}(.37)^a(1-19\cdot2^a/990).
+\]
+Here \(b_a=3,15,15,255,255\), respectively. The density \(\delta\) of all universal exponents satisfies
+\[
+ \delta>\sum_{a=1}^5\frac{H_a}{2^a\varphi(b_a)}
+     =\frac{1207356655667519}{19814400000000000000}>\frac1{16500}.
+\]
+
+For \href{https://homes.cerias.purdue.edu/~ssw/sunseri.pdf#page=210}{Sunseri's Table A-6}, the sampling variable is the half-index \(j\). Taking the weaker survival factors .96 and .92 in the first two layers, without imposing the class modulo \(b_a\), gives
+\[
+ d\{j:D_{2j}=6\}>\frac{777}{3359375},\qquad
+ d\{j:D_{2j}=30\}>\frac{220409}{5375000000}.
+\]
+The second conversion uses \(j=2v\). These estimates are independent of the table. The \(i=0\) estimate in
+\href{https://homes.cerias.purdue.edu/~ssw/sunseri.pdf#page=94}{Lemma 4.1 and its proof} needs a qualification at small \(y\). At \(y=1,t=100\), the positive integer 1 has zero prime factors up to \(t\), whereas \(2.10y/\log t<1\). This observation does not determine the validity of the table entries.
+\end{document}

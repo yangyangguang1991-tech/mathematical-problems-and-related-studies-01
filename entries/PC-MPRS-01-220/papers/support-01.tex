@@ -1,0 +1,230 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Extremal delays in the two-block truncations},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-220}{PC-MPRS-01-220}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Extremal delays in the two-block truncations\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We obtain three terms for the maximal delay of the first negative coefficient and two terms for the square root of the last nonnegative delay. We also determine their joint leading boundary and refine it on its decreasing part. The estimates hold in every interval of fixed positive power length.\par\medskip
+
+
+\section*{1. The two endpoints}
+Write $T_j=j(j+1)/2$ and let $P(q)=\sum_{t\ge0}p(t)q^t$ count partitions with distinct odd parts and unrestricted even parts. We take $p(0)=1$. By \href{https://arxiv.org/abs/2609.33770}{Merca, Theorems 1.1 and 1.3}, the signed two-block series is
+\[
+ A_2(q)=\sum_{n\ge0}a_2(n)q^n=P(q)\sum_{\ell\ge0}(-1)^\ell
+           \binom{\ell+2}{2}(q^{T_{2+2\ell}}-q^{T_{3+2\ell}}).
+\]
+Keep the first $N$ monomials of the sum and multiply by $P$. Denote the resulting coefficients by $f_N(n)$. Fix $r=0$ or 3 and take $N\ge1$, $N\equiv r\bmod4$. Set $h=N+2$ and define
+\[
+ U_N=\min\{n\ge0:f_N(n)<0\}-T_h,\qquad
+ V_N=\max\{n\ge0:f_N(n)\ge0\}-T_h.
+\]
+By the accompanying main paper, both exist, $U_N\ge0$, $V_N\ge-1$, and all offsets $t\ge h$ have strictly negative coefficients for sufficiently large $N$. Write $V_N^+=\max(0,V_N)$. Let $\mathcal I$ consist of the indicated lengths in $[1,X]$ or in $[X,X+X^\theta]$, $0<\theta\le1$ fixed. Let $M_U,M_V$ be the respective maxima on $\mathcal I$. Put
+\[
+ c=\pi/\sqrt2,\qquad B(x)=\log\log\log x,\qquad B=B(X),\qquad
+ A=(3B/(2c))^{2/3}.
+\]
+Only large positive arguments of $B$ will be used. Write $g_0=1$, $g_v=2^{v+1}-3$ for $v\ge1$. The constant in the third term is determined by
+\[
+ C=\sum_{v\ge0}\frac{\log(g_v/2^v)}{2^{v+1}}
+ +\sum_{p>2}\sum_{e\ge1}\frac{1-1/p}{p^e}
+                      \log(1+1/p+\cdots+1/p^e),\qquad
+ D=1-\log(4\sqrt2)-C,
+\]
+where $p$ in prime sums or products denotes a prime. The odd-prime terms are $O(p^{-2})$ after summation over $e$.
+
+\textbf{Theorem.} In either type of interval and either residue class,
+\[
+ \begin{aligned}
+ M_U &= A+\frac{\sqrt A}{c}(\log A-D)+o(\sqrt A),\\
+ \sqrt{M_V}&=\frac B{2c}+\frac2c\log B+O(1+\log\log(B+3)).
+ \end{aligned}                                                        \tag{1}
+\]
+Thus the respective upper limits of $U_N/B(N)^{2/3}$ and $V_N/B(N)^2$ are $(3/(\sqrt2\pi))^{2/3}$ and $1/(2\pi^2)$. For $0\le\alpha\le1$, set
+\[
+ L=\lceil(3\alpha B/(2c))^{2/3}\rceil,\quad
+ R_\alpha=\max_{\substack{N\in\mathcal I\\U_N\ge L}}c\sqrt{V_N^+},
+ \qquad S_L=\sum_{0\le t<L}\log p(t).
+\]
+The constraint set is nonempty for large $X$. We have
+\[
+ \frac{R_\alpha}{B}\longrightarrow\min(1/2,1-\alpha),\qquad
+ R_\alpha=B-S_L+CL+o(L)\quad(1/2<\alpha\le1).                         \tag{2}
+\]
+In particular $R_1=L\log L-DL+o(L)$, although its ratio to $B$ tends to zero.
+
+\section*{2. Local factors and their mean}
+Write $n_t=T_h+t$, $b=\binom{\lfloor N/2\rfloor+2}{2}$. The main paper proves
+\[
+ f_N(n_t)=a_2(n_t)-bp(t)\qquad(0\le t\le h).
+\]
+For $n=2^v m$, $m$ odd, write $H(n)=(g_v/2^v)\sigma(m)/m$. By the divisor formula, $4a_2(n)=nH(n)-\lambda(m)$, where $\lambda(m)=\sum_{d\mid m}\chi_4(d)$ for the nonprincipal character modulo four. Since $H(n)\ge1/2$, $0\le\lambda(m)\le2\sqrt m$ and $n_t/(4b)=1+O(1/N)$ uniformly in this window, we have
+\[
+                 \log(a_2(n_t)/b)=\log H(n_t)+O(1/N).                 \tag{3}
+\]
+By \href{https://doi.org/10.1155/2010/630458}{Sills} and the enclosed \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-216}{error-sign paper},
+\[
+ \log p(t)=c\sqrt t-\log(t+1)+O(1),\quad
+ S_L=\frac{2c}{3}L^{3/2}-L\log L+(1-\log(4\sqrt2))L+o(L).             \tag{4}
+\]
+Indeed $p(t)\sim e^{c\sqrt t}/(4\sqrt2\,t)$, and summing the $o(1)$ terms gives $o(L)$.
+
+Write $D_0(n)=\sum_{p\mid n}-\log(1-1/p)$. Mertens' theorem through $\log n$ gives $D_0(n)\le B(n)+O(1)$, since at most $\log n/\log\log n$ larger primes divide $n$. As $\log H(n)\le\log2+D_0(n)$, all nonnegative offsets with nonnegative coefficients are $O((1+B(N))^2)$ for large $N$. This also bounds $U_N$ since $U_N\le V_N+1$.
+
+The contribution to $\sum_{t<L}\log H(n_t)$ of the prime two and all odd primes up to $L$ is
+\[
+                                CL+o(L),                              \tag{5}
+\]
+uniformly over the starting integer. For a finite cutoff $P_0$ and integer $a\ge2$, retain two and the odd primes through $P_0$ and truncate all valuations at $a$. This gives a bounded periodic function $\ell(n)\le\log H(n)$, since $g_v/2^v$ increases for $v\ge1$. Its average $C_0$ over a period uses the probabilities $(1-1/p)p^{-e}$ for a valuation $e<a$ and $p^{-a}$ for the truncated value $a$. Thus $C_0\to C$ as both cutoffs increase. At fixed $P_0$ the error of truncating valuations tends uniformly to zero. The remaining primes $P_0<p\le L$ contribute at most
+\[
+ \sum_{P_0<p\le L} (L/p+1)\frac{2}{p}\ll L/P_0+1+\log\log(L+3).
+\]
+First take $L\to\infty$, then increase the cutoffs. This proves (5).
+
+If $U_N\ge L\to\infty$, each prime $p>L$ divides at most one of $n_0,\ldots,n_{L-1}$. Their total logarithmic contribution is at most $D_0(\prod_{t<L}n_t)\le B(N)+O(1)$, because $L\ll(1+B(N))^2$ and $n_t\ll N^2$. Thus (3) and (5) imply
+\[
+                       S_L\le B(N)+CL+o(L).                           \tag{6}
+\]
+If an additional offset $s\ge L$ is nonnegative in coefficient, insert $n_s$ into the product and allow at most $D_0(n_s)$ restricted to primes up to $s$ for possible overlaps. Those primes contribute only $O(1+\log\log(s+3))$ at this extra position. Therefore
+\[
+             S_L+\log p(s)\le B(N)+CL+o(L)+O(1+\log\log(s+3)).          \tag{7}
+\]
+The bounded factor at two is included in the last error. For applying (7) at the endpoint in (2), $s=O((1+B)^2)$ and $L\asymp B^{2/3}$.
+
+\section*{3. Assigning prime divisors to the first $L$ offsets}
+Fix a small $\epsilon>0$ and choose the cutoffs in (5) so $C_0>C-\epsilon$. Write $Q_0=\prod_{p\le P_0}p^{a+1}$ with $P_0\ge2$. Prescribe a fixed class for $h$ modulo $Q_0$ compatible with $h\equiv r+2\bmod4$. This fixes $T_h$ modulo the period of $\ell$, including at two. Put
+\[
+ w_t=\max(0,\log p(t)-\ell(n_t))+2\epsilon,\qquad W=\sum_{t<L}w_t .
+\]
+Uniformly for this fixed choice,
+\[
+ W\le S_L-CL+3\epsilon L+O_\epsilon(1),\qquad
+ W\sim(2c/3)L^{3/2},\qquad\max w_t\ll_\epsilon\sqrt L .
+\]
+Indeed the maximum with zero changes only boundedly many terms. We seek disjoint sets of primes contributing at least $w_t-\epsilon$ in weights $\ell_p=\log(1+1/p)$ at each offset.
+
+For $1\le t<L$ write $1-8t=d_t v_t^2$ for squarefree $d_t<0$. Then $d_t\equiv1\bmod8$ is a fundamental discriminant. For $p>8L$, the congruence $p\mid n_t$ is soluble in $h$ precisely when the quadratic character $\chi_t=(d_t/\cdot)$ takes value one at $p$, since $8n_t=(2h+1)^2-(1-8t)$. The offset zero can use every prime.
+
+Take $x_0=\exp((20L)^4)$ and primes $x_0<p\le y$ of total mass $H_*=\sum_p\ell_p\asymp L^{3/2}$. Uniformly in $y$, the \href{https://doi.org/10.1007/BF01218882}{Siegel--Walfisz theorem} and partial summation give
+\[
+ H_*=\log\log y-\log\log x_0+O(L^{-6}),\qquad
+                 \sum_p\ell_p\chi(p)=O(L^{-6}) .                       \tag{8}
+\]
+Here $\chi$ is any of the characters above, their products for two distinct discriminants, or the character of $-7$. Each is nonprincipal of modulus $q\le64L^2$ for large $L$. For $u\ge x_0$ take the prime-counting error $O(u/\log^3u)$ per reduced class. The integrated error is $O(q/(\log x_0)^2)$ and changing $1/p$ to $\ell_p$ costs $O(1/x_0)$.
+
+We may first reserve a collection of primes of mass $J$ for one further offset. Suppose
+\[
+        J\le(1/2-\kappa)H_*,\qquad H_*-J\ge W+\epsilon L               \tag{9}
+\]
+for a fixed $\kappa>0$. We prove simultaneous allocation of the remaining primes. Every nonempty subset of positions has access to mass at least $\kappa H_*+O(L^{-6})$ by (8) applied to any one member. Subsets of demand at most $\kappa H_*/2$ are therefore covered. For a larger subset there are $\gg L$ positions by the bound on $\max w_t$. If it contains zero, all remaining primes are available. Otherwise its positions use $m\gg L$ distinct discriminants. In fact $m$ distinct absolute discriminants support at most
+\[
+             \sum_{i=1}^m \sqrt{8L/i}\ll\sqrt{Lm}
+\]
+positions by the possible square multipliers. If a prime misses all these positions, all $m$ distinct characters take value $-1$. The total mass missed, even before reservation, is at most
+\[
+       m^{-2}\sum_p\ell_p\left(\sum_{i=1}^m\chi_i(p)\right)^2
+            =H_*/m+O(L^{-6})=O(\sqrt L).
+\]
+This is smaller than the slack in (9). Every subset can therefore access at least its total demand.
+
+Give each remaining prime capacity $\ell_p$ from the source, each position capacity $w_t$ to the sink, and each permitted prime-to-position edge capacity $H_*$. Any cut crossing such an edge costs at least $W$. Otherwise apply the subset inequality to the positions on the sink side. The max-flow min-cut theorem gives a flow meeting all demands. Independently assign each prime to a position with probability equal to its flow on that edge divided by $\ell_p$, discarding unused probability. The variance at any position is at most $\sum_p\ell_p^2\le H_*/x_0$. By Chebyshev's inequality and the union bound the probability of any shortfall exceeding $\epsilon$ is $o(1)$. Some assignment therefore meets all required lower bounds.
+
+Choose a suitable root for each assigned prime, keeping the class modulo $Q_0$. By the Chinese remainder theorem this gives a class modulo $Q\le Q_0\exp(C_1 y)$ by Chebyshev's prime estimate with an absolute $C_1$. For large solutions in the window, (3) gives strict positivity at all $t<L$ because $\log H(n_t)\ge\ell(n_t)+w_t-\epsilon$.
+
+\section*{4. The first negative coefficient}
+For $J=0$ take $\log\log y=\log\log x_0+W+2\epsilon L$. By (8) this allows the allocation above. Taking $Q\le h<2Q$ in the prescribed class gives
+\[
+ B(N)\le \log\log y+o(1)\le S_L-CL+5\epsilon L+O_\epsilon(1+\log L).
+\]
+All assigned primes exceed $x_0$, so $h$ is large enough. Together with (6), letting $\epsilon$ tend to zero yields, for the least positive length $H_r(L)$ of the required class with $U_N\ge L$,
+\[
+                         B(H_r(L))=S_L-CL+o(L).                        \tag{10}
+\]
+Existence at small $L$ follows from existence at larger $L$.
+
+Fix $\eta>0$ with $C_1\eta<\theta/3$, taking $\theta=1$ for prefixes. If $B\ge S_L-CL+6\epsilon L$ and $L$ is large, the same choice gives $y\le\eta\log X$, since $\log\log(\eta\log X)=B+o(1)$. Then $Q<X^{\theta/2}$, so one can realize $N=h-2$ in $[X,X+X^\theta]$ or in $[X/2,X]$ as appropriate. Consequently $M=M_U\to\infty$. Apply (6) at a maximizer and the construction at $L=M+1$. As $S_{M+1}-S_M=O(\sqrt M)$, the two bounds and arbitrary $\epsilon$ give
+\[
+ B=S_M-CM+o(M)=\frac{2c}3M^{3/2}-M\log M+DM+o(M).
+\]
+First $M\sim A$ and then $M-A=O(\sqrt A\log A)$ by the mean value theorem. The quadratic error in expanding $M^{3/2}$ is $O(\sqrt A\log^2 A)=o(A)$. This gives the first part of (1). In particular the set in (2) is eventually nonempty even for $\alpha=1$.
+
+\section*{5. The last nonnegative coefficient}
+Suppose $s\ge1$ and $f_N(n_s)\ge0$. Write $1-8s=dv^2$ as above, with primitive character $\chi$ of conductor $q=|d|\le8s$. Every odd prime factor of $n_s$ outside $1-8s$ has $\chi(p)=1$. For $Y=\log N$ the contribution to $D_0(n_s)$ of primes above $Y$ is $O(1)$ by the size of $n_s$. Exceptional primes dividing $2(1-8s)$ contribute $O(1+\log\log(s+3))$. Put $\xi=1+1/\log Y$. By Euler products,
+\[
+ 2\sum_{\substack{p\le Y\\\chi(p)=1}}1/p
+ \le\sum_{p\le Y}(1+\chi(p))/p
+ \le\log\zeta(\xi)+\log L(\xi,\chi)+O(1)
+ \le \log\log Y+O(1+\log\log(q+3)).
+\]
+Indeed replacing $1/p$ by $p^{-\xi}$ costs $O(1)$ by $\sum_{p\le Y}(\log p)/p\ll\log Y$. All summands are nonnegative before completing the sum over primes. The higher powers cost $O(1)$. Also $0<L(\xi,\chi)\ll1+\log q$ by summing to $q$ and using the period bound on partial sums in the tail. Hence (3)--(4) give
+\[
+                c\sqrt s-\log(s+1)\le B(N)/2+O(1+\log\log(s+3)).       \tag{11}
+\]
+Using $s\ll(1+B)^2$ gives the upper bound in (1). Finitely many small $N$ have bounded endpoints and can be omitted as the maxima grow.
+
+For a lower bound take $Y=\eta\log X$ and all odd primes $p\le Y$ with $p\bmod7\in\{1,2,4\}$. Their total weight $\sum\ell_p=B/2+O(1)$ by \href{https://people.math.carleton.ca/~williams/papers/pdf/057.pdf}{Mertens' theorem for progressions}. Choose the largest odd positive $w$ such that
+\[
+       s=(7w^2+1)/8,\qquad c\sqrt s-\log(s+1)\le B/2-K
+\]
+for a sufficiently large fixed $K$. The left side is eventually increasing with bounded increments, so it is $B/2+O(1)$. Each chosen prime permits $p\mid n_s$, since $1-8s=-7w^2$ and $-7$ is a square modulo $p$. This includes repeated roots for $p\mid w$. The same modulus estimate as in Section 4 puts $N$ in the interval, with $s<h$. The odd factors alone give $\log H(n_s)\ge B/2-O(1)$, so (3) gives strict positivity. Solving for $\sqrt s$ gives $B/(2c)+(2/c)\log B+O(1)$. This proves (1). Taking $N$ in $[X,2X]$ and using $B(N)=B+o(1)$ also gives the claimed upper limits by the corresponding pointwise bounds.
+
+\section*{6. The joint bound}
+Fix $0<\alpha\le1$ and use $L$ from (2). If $s=V_N\ge L$ at a length with $U_N\ge L$, (7) and (11) give
+\[
+        c\sqrt s\le B-S_L+CL+o(L),\qquad c\sqrt s\le B/2+o(B).
+\]
+If $s<L$ the left side with $s$ replaced by $V_N^+$ is $O(\sqrt L)$. The first right side before the error is $(1-\alpha)B+L\log L-DL+o(L)$ by (4) and the rounding of $L$, so this case also meets the requisite upper bounds.
+
+First suppose $1/2<\alpha\le1$. Fix $\epsilon>0$ as in Section 3. Take $y=\eta\log X$, so (8) gives $H_*=B+O(1+\log L)$. Choose an odd $w$ and $s=(7w^2+1)/8$ so that
+\[
+                    c\sqrt s=B-S_L+CL-8\epsilon L+O(1).
+\]
+Such a choice with $s>L$ exists even when $\alpha=1$, since the target then has order $L\log L$. Reserve primes in $(x_0,y]$ splitting for $-7$, stopping when the reserved mass first reaches $\log p(s)+2$. By (4) this is $(1-\alpha)B+o(B)$, and by (8) the available mass is $H_*/2+o(1)$. The overshoot is at most $1/x_0$. Thus for a fixed $\kappa>0$ the first inequality of (9) holds. The remaining mass is at least $S_L-CL+8\epsilon L-O(1+\log L)$ and so meets the second inequality. Use the allocation of Section 3 and the reserved roots together in the same Chinese remainder calculation. The bound $H(n_s)\ge\frac12\exp(J)$ also guarantees strict positivity at $s$. This proves the refined lower bound by letting $\epsilon\downarrow0$.
+
+For $0<\alpha\le1/2$ choose any fixed $0<\beta<1/2$ and take $c\sqrt s=\beta B+O(1)$ in the same family. Reserve mass $\log p(s)+2$ up to the first crossing. Now (9) holds with a fixed positive proportion of the total mass to spare, since $\alpha+\beta<1$. Let $\beta\uparrow1/2$. For $\alpha=0$ use (1) directly. This proves (2).
+
+\section*{7. Exact examples and context}
+In each of the two classes the largest $U_N$ through $N=2000$ is three. The two integers in \texttt{witnesses.json} give $U_N=4$ with signs $+,+,+,+,-$ starting at $T_h$. The program \texttt{verify\_witnesses.py} reconstructs them by requiring $T_h\equiv-3\bmod64$ and assigning $5,17,3$ to offsets $0,2,3$ respectively. For offset one it first takes 7, then unused odd primes in the three splitting classes modulo 7 in increasing order until the product of $1+1/p$ exceeds $201/100$. It uses least nonnegative roots, including the prescribed class for $h-2$ in the search modulo 128.
+
+After removing full prime powers up to a trial bound $J_0$ from $m$, write $m=A_0R$. The residual has at most $s_0$ distinct prime factors, where $s_0$ is its bit length or zero for $R=1$. For $s_0<J_0$,
+\[
+  \sigma(A_0)R\le\sigma(m)\le
+    \sigma(A_0)R(1-1/J_0)^{-s_0}
+     \le\sigma(A_0)R\,J_0/(J_0-s_0).
+\]
+The final inequality is Bernoulli's inequality. Combining these bounds with $0\le\lambda(m)\le2\lfloor\sqrt m\rfloor$ checks all ten signs.
+
+For prime assignment to consecutive integers and related extremal problems see
+\href{https://www.renyi.hu/~p_erdos/1935-03.pdf}{Erd\H{o}s},
+\href{https://www.pollack-math.net/consec.pdf}{Pollack, Theorem 1}, and
+\href{https://arxiv.org/abs/1603.06176}{Chen and Lv, Theorems 1.1 and 1.3}.
+Here the starting integer is triangular and the thresholds vary with the offset. The local mean (5) affects the third term, while the quadratic restriction at a single offset supplies the factor $1/2$ in (11). For maximal orders of multiplicative functions see also \href{https://arxiv.org/abs/math/0610360}{T\'oth and Wirsing}. The initial two-block positivity question for $N\equiv1,2\bmod4$ was treated by \href{https://hexagonmath.org/pdf/2610.00469v1#page=2}{Saikia, Theorem 1.4}. His reference to a separate Jha manuscript is discussed in the enclosed error-sign paper.
+\end{document}

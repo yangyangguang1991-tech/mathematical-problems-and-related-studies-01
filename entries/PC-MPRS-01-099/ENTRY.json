@@ -1,0 +1,37 @@
+{
+  "id": "PC-MPRS-01-099",
+  "title": "A parity criterion for four-point interpolation at real root ratios",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Exponential sums and recurrence zeros"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "The parity constraints differ for the triple-and-simple and double-and-double multiplicity patterns. The orientation by the larger modulus matters in the first case.",
+  "sources": [
+    {
+      "name": "mathreports.ca",
+      "identifier": "zeros-of-a-real-linear-recurrence-of-degree-ngeq-4",
+      "url": "https://mathreports.ca/article/zeros-of-a-real-linear-recurrence-of-degree-ngeq-4/"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2612.20482",
+      "url": "https://arxiv.org/abs/2612.20482"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

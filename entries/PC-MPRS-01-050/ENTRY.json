@@ -1,0 +1,47 @@
+{
+  "id": "PC-MPRS-01-050",
+  "title": "Weighted primes with a prescribed divisor condition on either neighbor",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Carmichael numbers and pseudoprimes"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "A weighted upper sieve applies to primes whose predecessor or successor divides a given integer. For sufficiently large retained mass the bound keeps the finite Euler factors.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "1208.5992v1",
+      "url": "https://arxiv.org/pdf/1208.5992v1#page=3"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2505.00653v2",
+      "url": "https://arxiv.org/pdf/2505.00653v2#page=38"
+    },
+    {
+      "name": "terrytao.wordpress.com",
+      "identifier": "254a-supplement-5-the-linear-sieve-and-chens-theorem-optional",
+      "url": "https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2504.09056v2",
+      "url": "https://arxiv.org/pdf/2504.09056v2#page=20"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

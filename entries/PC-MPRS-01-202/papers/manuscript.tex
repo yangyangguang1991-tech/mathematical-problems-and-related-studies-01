@@ -1,0 +1,80 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Bijections for Sections 9.1 and 9.2 of Keith and Sagan},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-202}{PC-MPRS-01-202}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Bijections for Sections 9.1 and 9.2 of Keith and Sagan\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We describe an alternating path between partitions with a distinguished largest even part and ordered pairs of partitions. A separate word construction gives both maps for the third-order mock theta function. The enumerations and several of the local operations occur in earlier work.\par\medskip
+
+\section*{The first question}
+In \href{https://arxiv.org/pdf/2607.03293v1\#page=26}{Section 9.1}, Keith and Sagan ask for a bijective interpretation of their equation (12). Let $V_i(N)$, $i=0,2$, consist of partitions of $N$ in which every odd part exceeds every even part. Write $e$ for the largest even part, or zero if none is present. Require $e\equiv i\bmod4$. If positive, $e$ has odd multiplicity. Every other size has even multiplicity. Include the empty partition in $V_0(0)$. Let $\mathcal R(m)$ consist of ordered pairs of total size $m$, with distinct parts in the first partition and odd parts in the second. It is empty if $m$ is nonintegral.
+
+We construct a bijection
+\[
+ V_0(N)\ \longleftrightarrow\ V_2(N)\sqcup\mathcal R(N/4).
+\]
+It preserves $T=(e+\#\text{odd parts})/2$, interpreted on a pair as twice the total number of parts. All sets are empty for odd $N$. The accompanying paper on mock theta functions supplies both constructions for Section 9.2, including the inverse on words.
+
+\section*{A signed set and two involutions}
+Fix $N=2n$. Use triples $(A,B,\Gamma)$ of total size $n$, with $A,B$ odd partitions and $\Gamma$ a partition into distinct even parts. Give them sign $(-1)^{\ell(B)}$ and statistic $T=\ell(A)+\ell(B)+2\ell(\Gamma)$, where $\ell$ is length.
+
+Encode a part $2k+1$ of $B$ by an ordinary $k$ and a part $2k+2$ of $\Gamma$ by a marked $k$. Sort the list $k_1,\ldots,k_j$ in weakly decreasing order, marked entries first within each tie. Record $2r-1$ in $S$ at each marked position $r$, and put
+\[
+ h_i=k_i-\#\{r>i:2r-1\in S\}.
+\]
+Before each marked position other than the first there is a strict drop. Thus $h$ decreases weakly to a nonnegative last entry. Conversely any weakly decreasing nonnegative list of length $j$ and any subset $S$ of $\{1,3,\ldots,2j-1\}$ recover the list by addition. The strict drops ensure the tie rule and distinct marked values. This is a marked staircase removal, as in \href{https://lovejoy.perso.math.cnrs.fr/overpartitions.pdf}{Corteel and Lovejoy, Proposition 2.1}. Counting the increments gives
+\[
+ n=|A|+j+2|h|+\sum_{s\in S}s,\qquad
+ \operatorname{sgn}=(-1)^{j-\#S},\qquad T=j+\ell(A)+\#S.
+\]
+
+\paragraph{First involution $I$.}
+Take the least size at most $2j-1$ present in $A$ or $S$. If it is in $S$, move it to $A$. Otherwise move one copy from $A$ to $S$. Keep $j,h$ fixed. If no size qualifies, do nothing. The eligible sizes stay the same, so applying the rule again reverses the transfer. Each transfer preserves $n,T$ and reverses the sign.
+
+At a fixed point $S$ is empty and all parts of $A$ are at least $2j+1$. Form two copies of $A$, two copies of the partition obtained by doubling each part of the conjugate $h'$, and one additional part $2j$ if $j>0$. This has weight $2n$, largest even part $2j$ when present, sign $(-1)^j$ and statistic $j+\ell(A)$. In reverse recover $j=e/2$, remove one $e$ if positive and halve all multiplicities. The odd parts give $A$. Halve the even parts and conjugate to obtain $h$, appending zeros to length $j$. These are exactly the positive and negative endpoints $V_0$ and $V_2$, respectively.
+
+\paragraph{Second involution $J$.}
+For an odd size let $a,b$ be its multiplicities in $A,B$. Choose the least size with $a>0$ or $b$ odd. If $b$ is odd move one copy from $B$ to $A$, otherwise move one from $A$ to $B$. Again the size remains eligible, parity switches and the transfer reverses the sign while preserving $n,T$. If no such size exists, $A$ is empty and all multiplicities in $B$ are even. These fixed points are positive. Halve the parts of $\Gamma$ to obtain the first partition of a pair and halve the multiplicities in $B$ to obtain the second. The result lies in $\mathcal R(n/2)$ and $T$ has the required value. Double the same quantities for the inverse.
+
+\paragraph{Endpoints.}
+Draw each nontrivial edge with its own involution color, retaining parallel edges. From a positive $I$-fixed point take a $J$ edge and alternate until there is no next edge. A common fixed point gives a path of length zero. Otherwise an endpoint in this finite graph of maximum degree two belongs to a path. Odd length leads to a negative $I$-fixed point and even length to a positive $J$-fixed point. Every such endpoint returns uniquely, since a negative $J$-fixed point is impossible. Cycles have no endpoints. This is the \href{https://doi.org/10.1073/pnas.78.4.2026}{Garsia--Milne involution principle}.
+
+\section*{What the construction adds}
+The counting identity is due to \href{https://bpb-us-e1.wpmucdn.com/sites.psu.edu/dist/9/62616/files/2021/06/064.-Note-on-partitions-with-even-parts-below-odd-parts.pdf}{Chern, Theorem 2.1}. The refinement also follows from \href{https://arxiv.org/pdf/2111.04171\#page=4}{Burson and Eichhorn, Theorems 3.5 and 3.6}, taking $a=b=1$, modulus two, $x=t$, $y=-t$ and base $z^2$. With $(a;q)_\infty=\prod_{j\ge0}(1-aq^j)$ it reads
+\[
+ \sum_{\lambda\in V_0\sqcup V_2}(-1)^{e/2}t^T z^{|\lambda|}
+ =\frac{(-t^2z^4;z^4)_\infty}{(t^2z^4;z^8)_\infty}.
+\]
+The numerator records distinct parts and the reciprocal denominator odd parts. See also \href{https://arxiv.org/pdf/2209.13784\#page=6}{their description of the complement after Example 3.6}. Independently, \href{https://arxiv.org/pdf/2306.13309\#page=8}{Fu and Tang, Theorem 3.3} give a related cancellation using a largest eligible size.
+
+The endpoint rule can depend on the choice of size. For $(5,5,3,3,1^8)$ the least-size rule for $I$ gives $((3,2),(1))$. The greatest-size rule, keeping $J$ fixed, gives $((3,2,1),\varnothing)$. Both outputs have total size six and three parts. Traversing backwards from $(3,3,2,2,2)$ gives $(3^4)$ under our rule. The computational supplement enumerates both fixed-point sets, checks reversibility and verifies these examples.
+\end{document}

@@ -1,0 +1,249 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\LR}{K_{\rm LR}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Ph}{\mathbb P}
+\newcommand{\od}{\mathop{\rm ord}}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Exact frequencies and permanent ranks of modular sum and difference ratios},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-188}{PC-MPRS-01-188}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Exact frequencies and permanent ranks of modular sum and difference ratios\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We count moduli at a given ratio of image sizes on a modular hyperbola. The expansion holds in every $\ell^q$ norm with $q>1$, even for joint levels and restrictions on the allowed primes. The logarithmic moments determine the permanent order. For unit product one the first five ranks are $1,2,4/3,2/3,6/5$. We bound the total weight of unclassified equalities by $2\cdot10^{-52}$ and enclose the leading constant of the equality count.
+
+\href{https://math.colgate.edu/~integers/j3proc/j3proc.pdf\#page=20}{EKSY, Section 4.1} ask whether equality has density zero. The present expansion quantifies the answer. The companion \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-199}{entry 199} treats inequalities and limiting laws. The accompanying note on ranks repeats the uniform argument so that its signed comparison result can be read separately.
+\section{Local counts}
+For a nonzero integer $a$ and $(n,a)=1$, let $B_a(n)$ count the distinct residues $x+y$ with $xy\equiv a\pmod n$. Changing $y$ to $-y$ shows that $B_{-a}(n)$ counts the differences. Put
+\[
+ c_a(n)=B_a(n)/B_{-a}(n),\qquad c=c_1,\qquad B_a(1)=1.
+\]
+The Chinese remainder theorem gives multiplicativity by taking direct products of images. Scaling both variables by a unit preserves cardinalities and multiplies $a$ by its square. Thus $c_{-a}=1/c_a$, and the ratio is one at every power of a prime $1\bmod4$.
+
+We derive the local formulas used below. Compare
+\href{https://math.colgate.edu/~integers/j3proc/j3proc.pdf\#page=14}{Eichhorn, Khan, Stein and Yankov (EKSY), Theorem 13} and
+\href{https://math.colgate.edu/~integers/n31/n31.pdf\#page=6}{Bower et al., Theorems 3.3 and 3.6}.
+Write $r_p(k)=c(p^k)$, including $r_p(0)=1$, and let $\PP$ consist of primes $3\bmod4$. For $p\in\PP$ and $p\nmid a$,
+\[
+ c_a(p^k)=r_p(k)^{(\frac ap)},\qquad
+ B_{-1}(p^k)=\frac{(p-1)p^{k-1}}2,\quad
+ B_1(p^k)=\frac{(p-3)p^{k-1}}2+2+
+ (p-1)\sum_{j=1}^{\lfloor(k-1)/2\rfloor}p^{k-2j-1}\quad(k\ge1).
+\]
+Indeed $x+a/x$ has companion input $a/x$. For $a=-1$ the two roots are distinct modulo $p$, so every trace has exactly two preimages. For $a=1$, the $p-3$ inputs away from $\pm1$ give $(p-3)/2$ simple traces modulo $p$, each admitting every lift. Near each of the two exceptional traces $\pm2$, mapping $t$ to $t^2-4$ is a bijection from that residue class to multiples of $p$ modulo $p^k$, by simple lifting. The allowable discriminants are zero and the squares of valuation $2j<k$, $j\ge1$. The latter number $\varphi(p^{k-2j})/2$ at each valuation. In particular
+\[
+ R(p)=r_p(1)=\frac{p+1}{p-1},\qquad
+ r_p(k)-r_p(k-1)=-\frac{3+(-1)^k}{p^{k-1}}\quad(k\ge2).
+\]
+Subtraction gives the recurrence, and summing its two geometric series gives $r_p(\infty)=1-2p/(p^2-1)>0$. Thus $r_p(1)>1>r_p(k)$ for $k\ge2$. Also $v_2(r_p(k))\ge1$ for $k\ge1$, since the denominator count is odd and opposite sums pair without zero.
+
+For $a$ odd, the four square classes at $2$ can be represented by $1,-1,5,-5$. The first two positive exponents give ratio one by direct enumeration. For $k\ge3$,
+\[
+ \begin{array}{c|ccc}
+ &k=3&k=4&k\ge5\\ \hline
+ B_{-1}(2^k)=B_{-5}(2^k)&1&2&2^{k-3}\\
+ B_5(2^k)&2&2&2^{k-4}\\
+ B_1(2^k)&2&2&(2^{k-4}+(-1)^{k-1})/3+3
+ \end{array}
+\]
+Indeed a trace $2u$ corresponds to a square $u^2-a$ modulo $2^k$ by completing the square, with $u$ taken modulo $2^{k-1}$. For even $u$ the odd difference must be $1\bmod8$, giving $2^{k-3}$ choices for each negative representative. Odd $u$ cannot work for these representatives. For positive representatives only odd $u$ work, and the squares of these $u$ cover $1\bmod8$ exactly twice. This follows from the four square roots of each odd square modulo $2^k$, identified in pairs modulo $2^{k-1}$. For $5$ the difference has valuation two and the odd part must be $1\bmod 2^{\min(3,k-2)}$. For $1$ count zero and the residues of even valuation $v\ge4$ with square odd part. This gives
+\[
+ 2\left(1+\sum_{\substack{4\le v<k\\2\mid v}}2^{\max(0,k-v-3)}\right),
+\]
+which sums to the last row. Consequently $r_2(3)=2$, $r_2(0)=r_2(1)=r_2(2)=r_2(4)=r_2(5)=1$, and $1/6<r_2(k)<1$ for $k\ge6$.
+\section{How often does an exact vector occur?}
+Fix a nonempty list of nonzero integers $a_i$ and put $A=|\prod_i a_i|$. Among the moduli prime to $A$, allow all primes $1\bmod4$, any subset of $\PP$, and optionally $2$. All prime exclusions dividing $A$ take precedence. All exponents of an allowed prime are permitted. For a positive vector $t$ let $A_t(x)$ count such moduli $n\le x$ with $(c_{a_i}(n))_i=t$. Use counting measure on the at most countable set of attained vectors, taking all coefficients zero elsewhere. Write uniquely
+\[
+ n=gh,\qquad g\in\GG,\quad h\in\HH,\quad h=2^e M b.
+\]
+Here $\GG$ uses the permitted primes $1\bmod4$ and $\HH$ all the remaining permitted primes. In the odd part of $h$, $M$ collects the prime powers with exponent at least two, and $b$ collects the primes occurring exactly once. Each part may be one. The vector depends only on $h$. Define
+\[
+ M_j(t)=\sum_{h\in\HH:\,(c_{a_i}(h))=t}\frac{(\log h)^j}h,\qquad H_t=M_0(t),
+\]
+where the zeroth power means one. The single-ratio case $c$ has $c(b)=\sigma(b)/\varphi(b)$.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL16/Broughan/broughan26.pdf\#page=8}{Broughan and Delbourgo, Lemma 12} prove finiteness for a fixed such squarefree ratio with a fixed number of prime factors. Here the number of factors varies.
+
+\textbf{Theorem.} Put $L=\log x$. For every fixed integer $J\ge0$ and $1<q\le\infty$ we have
+\[
+ \left\| (A_t(x))_t - x\sum_{\ell=0}^J (a_\ell(t))_t L^{-\ell-1/2}\right\|_{\ell^q}
+ \ll_{J,q,A} x L^{-J-3/2},
+\quad
+ a_\ell(t)=\sum_{j=0}^\ell d_j
+ \frac{(j+1/2)_{\ell-j}}{(\ell-j)!} M_{\ell-j}(t).
+\]
+The factorial in parentheses is rising. The $d_j$ are the coefficients for $\GG$. In particular
+\[
+ d_0=\frac1{4\LR}\prod_{\substack{p\mid A\\p\equiv1\ (4)}}(1-p^{-1}),\qquad
+ \LR=2^{-1/2}\prod_{p\in\PP}(1-p^{-2})^{-1/2}.
+\]
+The leading term is positive at each attainable level. Uniformity concerns absolute errors. For $c$ a prime $p\in\PP$ with $p>2x+1$ gives a level $R(p)$ with reduced denominator exceeding $x$, absent through $x$ since $B_{-1}(n)\le n$.
+
+\textbf{Uniform control of the tail.} Put $T=\log Y$ for large $Y$. For an absolute $d>0$ we claim
+\[
+ \sup_t\sum_{\substack{h>Y,\ h\in\HH\\(c_{a_i}(h))=t}}\frac1h
+ \ll \exp(-d\sqrt{T\log T}).                                      \tag{1}
+\]
+Set $\log Z=\tfrac12\sqrt{T\log T}$. If the largest prime $p$ of $b$ exceeds $Z$, write $m=b/p$. With $e,M,m,t$ fixed, the first coordinate determines $p$ uniquely, if it exists. Indeed $R(p)$ decreases strictly to one and its reciprocals lie below one. Let $P^+(1)=1$ and let $P^+(m)$ otherwise be the largest prime factor. Dropping the coprimality and prime restrictions on squarefree $m$ bounds the sum over $b$ by
+\[
+ \sum_{m\ {\rm squarefree}}\frac1{m\max(Z,P^+(m))}
+ =\int_Z^\infty\prod_{p\le u}(1+1/p)\frac{du}{u^2}\ll\frac{\log Z}{Z}
+\]
+by Mertens' theorem. The weights of $2^eM$ sum to at most
+$2U$, where $U=\prod_{p\in\PP}(1+1/(p(p-1)))<\infty$.
+
+Otherwise use $1_{h>Y}\le(h/Y)^\alpha$ with $\alpha=(\log T)/(4\log Z)\le1/4$. The sums over $e,M$ stay bounded since $\sum_p p^{-3/2}$ converges. The log of the remaining product is at most $\sum_{p\le Z}p^{\alpha-1}\ll T^{1/4}\log T$, while $\alpha T=\tfrac12\sqrt{T\log T}$. This proves (1).
+
+For $m\le\log h<m+1$, let $u_m(t)$ denote the reciprocal mass at $t$ in this interval. Its $\ell^1$ norm is bounded by an absolute constant by comparison with the harmonic sum. Interpolation with (1) gives
+\[
+ \|u_m\|_q\le \|u_m\|_1^{1/q}\|u_m\|_\infty^{1-1/q}
+ \ll_q e^{-d_q\sqrt{m\log m}}\quad(m\ge2)
+\]
+for some $d_q>0$. The same bound with a smaller $d_q$ holds on summing all later intervals and inserting any fixed power of $\log h$. This proves existence of all the moment vectors in $\ell^q$.
+
+\textbf{Counting.} By \href{https://arxiv.org/pdf/2109.03288\#page=2}{Ciolan, Languasco and Moree, Classical Theorem 1, (6)}, the counting function of $\GG$ is
+\[
+ G(y)=y\sum_{j=0}^J d_j(\log y)^{-j-1/2}+O_{J,A}(y(\log y)^{-J-3/2})\quad(y\ge3).
+\]
+The defining primes form one reduced progression with finitely many omissions. Without omissions its Dirichlet series $D$ satisfies
+$D(s)^2=\zeta(s)L(s,\chi_{-4})(1-2^{-s})\prod_{p\in\PP}(1-p^{-2s})$.
+Partial summation of the displayed asymptotic gives
+$\lim_{s\downarrow1}(s-1)^{1/2}D(s)=d_0\sqrt\pi$ in that case. Using $L(1,\chi_{-4})=\pi/4$ gives the stated constant, with the omitted Euler factors then removed. Compare \href{https://oeis.org/A004613/internal}{OEIS A004613} and \href{https://oeis.org/A243375/internal}{A243375}.
+
+Exactly $A_t(x)=\sum_{h\le x\text{ at }t}G(x/h)$. The part $h>\sqrt x$ is negligible in $\ell^q$ to every fixed logarithmic order by $G(y)\le y$ and the moment tail. For smaller $h$, expand $(1-\log h/L)^{-j-1/2}$ through degree $J-j$. The error is $O_J((\log h/L)^{J-j+1})$ uniformly on this half interval. Apply the moment bounds to both remainders and restore the tails of the coefficients. This proves the theorem.
+
+\textbf{A consequence for repeated observations.} For every fixed integer $k\ge2$ the number of ordered $k$-tuples of allowed moduli up to $x$ giving the same vector is
+\[
+ \sum_t A_t(x)^k=\frac{x^k}{L^{k/2}}\left(d_0^k\sum_t H_t^k+O_{k,A}(1/L)\right).
+\]
+Indeed take the $k$th power of the $\ell^k$ norm. The expansion continues to any fixed order by H\"older's inequality applied to products of $k$ vectors. For all moduli and $c$, division by $\lfloor x\rfloor^k$ gives the collision probability for independent samples.
+\section{Permanent order and signed comparisons}
+In any of the sampling sets above the attained vectors have a unique order $t_1,t_2,\ldots$ (possibly finite) such that every fixed initial segment eventually satisfies
+\[
+ A_{t_1}(x)>\cdots>A_{t_k}(x)>\sup_{t\notin\{t_1,\ldots,t_k\}} A_t(x).
+\]
+Here unattained vectors have count zero. The order is decreasing lexicographic order of $(M_0,M_1,\ldots)$. In particular, if $h_0\in\HH$ realizes $t$ then
+\[
+ \operatorname{rank}(t)\ll
+ h_0\,\frac{\log(3h_0)}{\sqrt{\log\log(3h_0)}}.
+\]
+Moreover for any real weights $(w_t)$ on attained vectors in $\ell^p$, $1\le p<\infty$, not identically zero, $\sum_t w_t A_t(x)$ has a fixed strict sign for all sufficiently large $x$.
+
+To prove the signed assertion put $1/q=1-1/p$, and assign mass $w_t/h$ to $\sqrt{\log h}$, split equally between the positive and negative signs, for each $h\in\HH$ at $t$. By the interval bound for $\|u_m\|_q$ and H\"older's inequality this finite signed measure integrates $e^{b|y|}$ absolutely for every $b>0$. Its Fourier transform is entire, with odd derivatives at zero vanishing and even derivatives $(-1)^j\sum_t w_t M_j(t)$ of order $2j$. These cannot all vanish. In fact averaging the transform against $e^{-i\lambda z}$ on $-X\le z\le X$ and letting $X$ grow recovers the mass at $\lambda$ by dominated convergence for the sinc kernel. A witness to a nonzero weight supplies such an atom since distinct $h$ have distinct absolute frequencies. Thus some first weighted moment of order $j$ is nonzero. The norm expansion and H\"older give a leading coefficient
+$d_0(1/2)_j\sum_t w_t M_j(t)/j!$ at scale $x/L^{j+1/2}$, proving the assertion. This also shows why the argument covers possible ties of leading coefficients without deciding whether any occur.
+
+Apply this to pairwise differences. For fixed $t$ with $H_t>0$, all $H_s<H_t/2$ lose to $t$ simultaneously for large $x$ by the uniform first term. By (1) only finitely many other competitors remain since each must have a bounded witness. This proves stabilization against all competitors at once. Each level has finitely many predecessors, so successive removal of the greatest remaining level lists them all. Any fixed finite prefix stabilizes by taking the maximum of finitely many thresholds. If the list is infinite a common threshold for all ranks is impossible.
+
+For the rank bound use $H_t\ge1/h_0$. Choose $\log Y=C\log^2(3h_0)/\log\log(3h_0)$ with an absolute constant $C$ large enough that (1) is at most $1/(2h_0)$. The levels with $H_s\ge H_t$ each use at least this much mass up to $Y$. Their total mass there is at most
+$2\prod_{p\le Y,\ p\in\PP}(1-p^{-1})^{-1}\ll\sqrt{\log Y}$
+by Mertens' theorem in progressions. This gives the bound.
+\section{The first five ranks for unit product one}
+From here all moduli are allowed. We give rational certificates. First fix $e,M$ and the desired product of $R(p)$ over the prime divisors of $b$. For any finite $Q\subset\PP$ write $u_p=\log R(p)$ and
+\[
+ F_Q(s)=\sum_{\substack{T\subset Q\\\sum_{p\in T}u_p=s}}\prod_{p\in T} \frac{z_p}p ,
+ \qquad z_p\ge0.
+\]
+For $s>0$, assign weight $u_p/s$ to the choice of $p$ within a contributing subset. Then
+\[
+ F_Q(s)=\frac1s\sum_{p\in Q,\,u_p\le s}\frac{z_p u_p}p F_{Q\setminus\{p\}}(s-u_p).
+\]
+If $q$ is the least eligible prime, $pu_p=2\sum_{j\ge0}p^{-2j}/(2j+1)$ decreases and $q u_q\le qs$. Hence
+\[
+ \frac1s\sum_{p\in Q,\,u_p\le s}\frac{u_p}p
+ \le q\sum_{j\ge0}(q+4j)^{-2}\le\frac1q+\frac14 .
+\]
+With no eligible prime the sum vanishes. As $F_Q(0)=1$ and negative arguments give zero, induction and monotone limits bound $F_Q$ by one for $z_p=1$. The same holds for $0\le z_p\le3$ when all primes exceed $1240$.
+
+\textbf{Truncation.} In \texttt{level\_ranks.py} retain $a=2^eM\le A_0=100000$, $P^+(b)\le P=500$, $(a,b)=1$ and $ab\le N=30000000$. Set $Z=\sum_{a\le A_0}1/a$ over such bases before imposing conditions on $b$, and $K_u=\prod_{p\in\PP,p\le u}(1+1/p)$. A uniform bound for omitted mass at any one level is
+\[
+ (2U-Z)+ Z\frac{4K_P}{3(P-1)}
+ +\sum_{a\le A_0}\frac1a\left(K_P-\sum_{\substack{b\le N/a,\ P^+(b)\le P\\ b\ {\rm squarefree},\ p\mid b\Rightarrow p\in\PP}}\frac1b\right).
+\]
+The first term uses $F_Q\le1$. The second follows from the largest prime argument of (1), restricted to $\PP$. Indeed $\int_P^\infty K_u\,du/u^2\le4K_P/(3(P-1))$, since the reciprocals of integers $3\bmod4$ in $(P,u]$ sum to at most $1/P+\tfrac14\log(u/P)$ and $e^{1/P}\le P/(P-1)$. The last term drops coprimality for discarded large products.
+
+Both $M$ and $b$ are enumerated by adjoining successively larger primes, using exponents at least two and exactly one respectively. This visits every admissible pair once. With grid $10^{-18}$, round reciprocals down in retained sums, charge one unit per retained term, and round upper products up at each operation. For $U$ beyond $20000$, the remaining factor is at most $20000/19999$ by telescoping $\sum_{m>20000}1/(m(m-1))$ and bounding the exponential. The run retains $308019$ cores and $114023$ levels. Total omitted mass plus rounding at any level is at most $0.033823590892781901$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule Rank & $t$ & Lower bound on $H_t$ & Upper bound on all later $H_s$\\
+\midrule
+1 & 1 & 1.8493428172 & 0.773407\\
+2 & 2 & 0.7395833333 & 0.320698\\
+3 & $4/3$ & 0.2868742642 & 0.241190\\
+4 & $2/3$ & 0.2073659822 & 0.201945\\
+5 & $6/5$ & 0.1681209415 & 0.143018\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column adds the entire error to the largest remaining retained sum after removing the current and earlier rows. This covers even unlisted levels. No earliest stabilization threshold is inferred.
+\section{An enclosure for the leading constant at equality}
+We now bound $H_1$. Set $t_e=1/r_2(e)$, $k=v_2(t_e)$ and $w(p)=v_2(R(p))\ge1$. Equality requires
+\[
+ c(b)=t_e/c(M),\qquad \sum_{p\mid b}w(p)=k-v_2(c(M)).
+\]
+For $M>1$ we have $c(M)<1$ and $v_2(c(M))\ge1$. For budget $j\le40$ let $V_j$ be the maximum of $c(b)$ over squarefree products with cost at most $j$. A prime above the fortieth prime $3\bmod8$ can be replaced by an unused smaller such prime of cost one. Thus it suffices to scan $\PP$ through $859$, starting all $V_j$ at one and updating $V_j\gets\max(V_j,R(p)V_{j-w(p)})$ in descending order for $j\ge w(p)$. This is the include-or-omit recurrence, evaluated with exact rational numbers in \texttt{ties\_constant.py}.
+
+For $8\le e\le40$ the check gives $V_k<t_e$. For $e\le5$ the valuation forces the odd core to be one, with $e=3$ excluded. For $e=6,7$ the targets are $2,8/3$ respectively and $V_{k-1}\le t_e$, so $M=1$. Target two requires $b=3$ by cost one. For $8/3$ the cost is three. Omitting $3$ would give at most $R(7)R(11)R(19)<8/3$. After removing $3$ one needs $4/3$, realized by $7$ alone or two primes above $7$. In the latter case the smaller must be $11$ since $R(19)^2<4/3$, forcing $19$ as the other prime. Thus
+\[
+ c(n)=1,\quad v_2(n)\le40
+ \quad\Longleftrightarrow\quad n=gh,\qquad
+ g\in\GG,\quad h\in\{1,2,4,16,32,192,2688,80256\}.
+\]
+The eight reciprocals sum to $H_*=519473/280896$.
+
+\textbf{A weighted bound for all larger exponents.}
+For $e>40$, the dyadic formula gives $t_e>5999/1000=:T_0$ and $k\le e-4$. Split $b=b_0 b_1$ at $1240$, with $b_1$ using only larger primes. Put $s=620$. For any fixed $e,M,b_0$ the value of $c(b_1)$ is prescribed. Tilt the weights in $F_Q$ by $z_p=R(p)^s$ for $p>1240$. Since $s\log R(p)\le 2s/(p-1)\le1$, these weights are less than three. Thus the sum of $c(b_1)^s/b_1$ at the prescribed value is at most one. As $c(b)>T_0$, we can therefore bound the reciprocal sum over $b_1$ by $T_0^{-s}c(b_0)^s$. Moreover $e\ge4+\sum_{p\mid b_0}w(p)$, so summing $2^{-e}$ costs at most $2^{-3}\prod_{p\mid b_0}2^{-w(p)}$. On dropping all remaining exclusions we obtain
+\[
+ 0\le H_1-H_*\le\frac U8\,T_0^{-620}
+ \prod_{p\in\PP,\ p\le1240}\left(1+\frac{R(p)^{620}}{p\,2^{w(p)}}\right)
+ <2\cdot10^{-52}.                                                 \tag{2}
+\]
+The program bounds $U<1.217$ with cutoff $200000$ and the tilted product including $T_0^{-620}$ by $1.14\cdot10^{-51}$. Formula (2) controls the full residual mass without classifying the remaining possible cores.
+
+\textbf{Rounding the Landau--Ramanujan constant.} Put $P_s=\prod_{p\in\PP}(1-p^{-s})^{-1}$, $\eta(s)=\sum_{j\ge0}(-1)^j/(1+j)^s$ and $\beta(s)=\sum_{j\ge0}(-1)^j/(1+2j)^s$. Euler products give
+\[
+ P_s^2=P_{2s}\frac{2^s-1}{2^s-2}\frac{\eta(s)}{\beta(s)},\qquad
+ \LR^2=P_2/2.
+\]
+Start with $1\le P_{128}\le1+2/3^{128}$ by comparison with $\sum_{m\ge3}m^{-128}$ and its integral bound. Take successive interval square roots for $s=64,32,\ldots,2$. For $a_j=(1+uj)^{-s}$, $u=1,2$, write $\Delta a_j=a_j-a_{j+1}$. The integral
+$a_j=\int_0^1 t^{uj}(-\log t)^{s-1}\,dt/(s-1)!$ shows that $0\le\Delta^k a_0\le1$. Expanding $1/(1+t^u)$ geometrically about $t^u=1$ gives Euler's sum $\sum_{k\ge0}2^{-k-1}\Delta^k a_0$. The first $m=250$ terms have error at most $2^{-m}$ and coefficient
+$(-1)^j 2^{-m}\sum_{i=j+1}^m\binom mi$ at $a_j$ by Pascal's identity. Round each signed term down on the grid $10^{-72}$, adding $m$ units to the upper endpoint before including the truncation error. Integer square roots round the endpoints outwards. These operations and the rational upper bound in (2) give
+\[
+ \begin{gathered}
+ 0.6049743450706161637922795951981740317981937487390037816
+\\ \le H_1/(4\LR)\le \\ 0.6049743450706161637922795951981740317981937487390038384 .
+ \end{gathered}
+\]
+The leading constant is for the count of equality through $x$ on the scale $x/\sqrt{\log x}$. In particular the relative frequency of the eight families among equalities tends to $H_*/H_1>1-1.1\cdot10^{-52}$.
+\end{document}

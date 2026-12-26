@@ -1,0 +1,72 @@
+{
+  "id": "PC-MPRS-01-041",
+  "title": "Residue classes and the composite terms of A175865",
+  "type": "Exposition",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Carmichael numbers and pseudoprimes"
+  ],
+  "status": "Prior work",
+  "verification": [
+    "Expository argument",
+    "Computational checks"
+  ],
+  "summary": "Mathar’s question has a negative answer. The composite terms of A175865 are the intersection of A001262 with two residue classes, also the intersection of A047713 with those classes.",
+  "sources": [
+    {
+      "name": "OEIS",
+      "identifier": "A175865",
+      "url": "https://oeis.org/A175865"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A356638",
+      "url": "https://oeis.org/A356638"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A003629",
+      "url": "https://oeis.org/A003629"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A244626",
+      "url": "https://oeis.org/A244626"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A244628",
+      "url": "https://oeis.org/A244628"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A001262",
+      "url": "https://oeis.org/A001262"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A047713",
+      "url": "https://oeis.org/A047713"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A020230",
+      "url": "https://oeis.org/A020230"
+    },
+    {
+      "name": "math.dartmouth.edu",
+      "identifier": "paper25.pdf",
+      "url": "https://math.dartmouth.edu/~carlp/PDF/paper25.pdf#page=7"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

@@ -1,0 +1,393 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,hyperref,fancyhdr}
+\definecolor{inkblue}{HTML}{12625F}
+
+\renewcommand{\headrulewidth}{0.25pt}
+
+\newcommand{\topic}[1]{{\LARGE\bfseries #1}\par}
+\newcommand{\secname}[1]{\par\smallskip{\large\bfseries #1}\par}
+\newcommand{\src}[2]{\href{#1}{#2}\quad}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\M}{\mathcal M}\newcommand{\F}{\mathcal F}\newcommand{\T}{\mathbb T}
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\den}{\operatorname{den}}
+\newcommand{\PP}{\mathbb P}\newcommand{\E}{\mathbb E}
+
+\raggedbottom
+
+\newcommand{\startchapter}[2]{\textcolor{inkblue}{\sffamily #1}\par\medskip\topic{#2}\medskip}
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{mprs}{HTML}{195955}
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\hypersetup{hypertexnames=false}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Coalescence of adjacent trajectories for generalized Collatz maps},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \mbox{\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-151}{PC-MPRS-01-151}} \quad \mbox{\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-154}{PC-MPRS-01-154}}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Coalescence of adjacent trajectories for generalized Collatz maps\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We study simultaneous agreement of values and cumulative odd counts for adjacent trajectories under an odd multiplier. For Mersenne multipliers we obtain two terms of the limiting probability and an explicit remainder bound. A separate estimate for other multipliers gives the unique maximizer on every sufficiently large dyadic interval.\par\medskip
+
+For odd \(q\ge3\), use \(x/2\) on even inputs and \((qx+1)/2\) on odd inputs. Two trajectories coalesce in the balanced sense when both their current values and the numbers of odd steps taken agree. Write \(L_{q,1}\) for the probability of eventual balanced coalescence from \(X,X+1\) with \(X\) uniform modulo every power of two.
+
+\textbf{Question 7.4.} In his \href{https://doi.org/10.5281/zenodo.25061681}{preprint}, Omar Javier Said Duran asks whether the known one-odd-step class gives the leading term for \(q=2^j-1\). For each \(j\ge2\) we obtain
+\[
+ 0\le L_{2^j-1,1}-2^{-j-1}-3\cdot2^{-2j-1}\le2048j^2 2^{-3j}.
+\]
+For \(q+1\) not a power of two, \(L_{q,1}=O(q^{-5/3})\). Consequently \(2^j-1\) is the unique odd maximizer on \([2^{j-1},2^j)\) for \(j\ge65\).
+
+\bigskip
+{\large\bfseries Contents}\par\smallskip
+\hyperlink{part1}{\textbf{I. Two terms for Mersenne multipliers}}\par
+The odd positions determine three classes. A moment estimate controls all remaining trajectories. A first bound for Question 7.5 follows from the weight in Part II.
+
+\hyperlink{part2}{\textbf{II. Truncation and computation}}\par
+A supermartingale controls the probability of coalescence after a finite horizon. The resulting algorithm gives rational enclosures for each fixed precision exponent.
+
+\hyperlink{part3}{\textbf{III. First times and the order of two}}\par
+The first nonempty layers for 25 and 29 occur at times 37 and 47. A backward enumeration gives the first times for all 49 odd multipliers from 3 to 99. The argument leaves the full existence question open.
+
+\medskip
+\textbf{Further results.} For the all-orders expansion and three coefficients at arbitrary fixed offset see \mbox{\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-151}{PC-MPRS-01-151}}, Supplement 2. For the maximum over all offsets and all odd $q\ge5$ see \mbox{\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-154}{PC-MPRS-01-154}}, Supplement 1.
+
+\textbf{Related results.} Section 4 of the \href{https://rstation.ai/r/collatz/posts/206}{rStation post by \texttt{cassian\_mahler}} also reports the two-term Mersenne expansion, an order bound and the same witness for 25. Its discussion of 29 poses the witness question. The numbering here follows the Zenodo paper. No priority claim is made.
+\clearpage
+\hypertarget{part1}{}\pdfbookmark[0]{Two terms for Mersenne multipliers}{paper1}
+\textcolor{inkblue}{\sffamily Part I}\par\medskip
+\topic{Two terms for Mersenne multipliers}
+For $j\ge2$ let $N=2^j$, $q=N-1$ and $T$ denote the map on the opening page. We allow composite $q$. The answer to \href{https://zenodo.org/records/25061681/files/said-duran-2026-qxr-balanced-merging.pdf\#page=8}{Said Duran, Question 7.4}, with a second term and an explicit error, is
+\[
+   0\le L_{q,1}-\frac1{2N}-\frac3{2N^2}\le2048j^2 N^{-3}.       \tag{1}
+\]
+The leading term is the class with one odd step from Said Duran's Theorem A(c) and Corollary B. The two-term expansion is also reported in \href{https://rstation.ai/r/collatz/posts/206}{Section 4 of the rStation post by \texttt{cassian\_mahler}}. The argument below bounds the remaining probability by moments of the contributions from the third odd step onwards.
+
+\secname{1. The affine identity and the common tail}
+Number steps from zero. For a uniform binary starting value $U$ write $t_1<t_2<\cdots$ for the positions that use the odd branch. The parity sequence of one trajectory consists of independent fair bits. Indeed the two branches send $2z$ to $z$ and $2z+1$ to $qz+(q+1)/2$. Both maps of the remaining digits are bijective modulo every power of two. Each word of length $n$ therefore corresponds to one initial class modulo $2^n$. The two trajectories are generally dependent.
+
+With $s$ odd steps in the first $n$ iterations we have
+\[
+ 2^n T^n(U)=q^s U+\sum_{k=1}^s q^{s-k}2^{t_k}.
+\]
+For $j\ge5$ define real sums $R_b(U)=\sum_{k\ge b}2^{t_k}/q^k$, $S(U)=R_1(U)$. The strong law gives $t_k/k\to2$, so the series converge almost surely. Balanced coalescence of $X,Y=X+1$ forces
+\[
+                             S(X)-S(Y)=1 .                       \tag{2}
+\]
+Indeed subtraction at the first balanced time cancels the terminal values and leaves the ordinary integer $Y-X=1$. All remaining terms match. This uses the finite affine identity before passing to real sums. No embedding of arbitrary binary integers in the reals is used. Conversely if the two paths have the same odd count at a finite time and the difference of the corresponding finite sums is one, the affine identity gives coalescence. For related parity encodings see Said Duran, Lemma 2.1, and \href{https://arxiv.org/pdf/1206.0553\#page=3}{Edgington, equation (4)}.
+
+\secname{2. First times with at most two odd steps}
+Use $t,u$ for the first two odd positions of $X$ and $s,v$ for those of $Y$. If $X=2^t w$ with $w$ odd then $u=t+\nu_2(qw+1)$. We use $\nu_2(0)=\infty$. Direct substitution gives the following first times $d$, valid for every $j\ge2$.
+\[
+\begin{array}{c|c|c|c}
+ X &\text{Odd positions for }X&\text{Odd positions for }Y&d\\\hline
+ N\bmod 2N&j&0&j+1\\
+ N/2\bmod N^2&j-1,\ 2j-1&0,\ j-1&2j\\
+ 1+N\bmod 2N^2&0,\ 2j&1,\ j&2j+1
+\end{array}
+\]
+For the first row $qY+1=N(qw+1)$. For the second, $t=j-1$ and $u=2j-1$ amount to $qw+1\equiv N\bmod 2N$, equivalently $w\equiv1\bmod 2N$. At position $t$ the second path has value $qw+2$. Since $q(qw+2)+1=q(qw+1)+N$ has valuation at least $j+1$, no third odd step intervenes. In the third row $qX+1$ has valuation $2j$ because $q(1+N)+1=N^2$. Now $qY/2+1=(qX+1+N)/2$ has valuation $j-1$. At position $j$ this path has value $1+(qX+1)/N$, whose image numerator has valuation at least $j+1$. The finite sum differences are one in all three rows. The different last parities exclude any earlier balanced time.
+
+For completeness, a single odd step requires $2^t-2^s=q$, giving the first row. Two require
+\[
+                  q^2=q(2^t-2^s)+2^u-2^v .
+\]
+If $t>j$, then $s=0,v=j$ by $qY+1=qX+N$. This would give $q2^t+2^u=N^2$, impossible. The case $t=j$ has already coalesced. If $t=0,s\ge2$, then $u=1$ and the right side is negative. If $t=0,s=1$, then $2^u-2^v=Nq$ gives $v=j,u=2j$. For $1\le t<j$ we have $s=0,v=t$ and $2^u=Nq-2^t(q-1)$. For $t<j-1$ the right side has valuation $t+1$, forcing $u=t+1$ and then $q=2^t$, impossible. The remaining $t=j-1$ gives the second row. The disjoint probabilities $2^{-d}$ prove the lower bound in (1).
+
+\secname{3. An explicit tail estimate}
+Let $j\ge5$. For $U$ uniform, $2^{t_3}/q^3\ge1/16$ implies at most two odd bits in the first $n_0=\lceil\log_2(q^3/16)\rceil=3j-4$ positions, since $(1-1/N)^3>1/2$. The probability is at most
+\[
+                  2^{-n_0}(1+n_0+\tbinom{n_0}2)\le72j^2/N^3 .
+\]
+For the rest set $p=4/5$, $b=2^p$. The first waiting time has law $\Pr(t_1=a)=2^{-a-1}$ for $a\ge0$. Later gaps are independent copies of $1+t_1$. Thus $\mathbb E b^{t_k}=b^{k-1}/(2-b)^k$. By subadditivity,
+\[
+ \Pr(R_4\ge1/16)\le16^p\mathbb E R_4^p
+ \le\frac{16^p}b\sum_{k\ge4}\left(\frac b{q^p(2-b)}\right)^k
+ <12\cdot7^4 q^{-16/5}\le692j^2/N^3 .
+\]
+Here $b<7/4$, $q^p>14$, $16^p/b<6$, $(32/31)^4<6/5$, $N^{-1/5}\le1/2$ and $j^2\ge25$. Discard the union of
+\[
+ R_3(X)\ge1/8,\qquad R_3(Y)\ge1/8,\qquad
+             \{Y\text{ odd and }R_4(Y)\ge1/q\}.
+\]
+Conditionally on $Y$ odd, $T(Y)$ is uniform and $R_4(Y)=2R_3(TY)/q$. The discarded probability is at most $(2+1/2)(72+692)j^2/N^3=1910j^2/N^3$.
+
+\secname{4. Exclusion outside the three classes}
+Off the discarded set put $B=2^t/q+2^u/q^2$. A balanced time requires $B>7/8$ by (2). We give the exclusions even with the weaker bounds $R_3<1/6$ and $B>5/6$, for use at a finite horizon.
+
+If $t>j$ then $(s,v)=(0,j)$ and
+\[
+                 S(X)-S(Y)>2N/q-1/q-N/q^2-1/6>1 .
+\]
+For $t=0$, $u\le2j-1$ would give $B\le1/q+N^2/(2q^2)<5/6$. For $u\ge2j+1$ we have $(s,v)=(1,j)$ as in the third row and
+\[
+                  S(X)-S(Y)>2N^2/q^2-2/q-N/q^2-1/6>1.
+\]
+For $t=j-1$, $u\le2j-2$ gives $B\le N/(2q)+N^2/(4q^2)<5/6$. For $u\ge2j$, $(s,v)=(0,t)$ and
+\[
+               S(X)-S(Y)>N/(2q)+N^2/q^2-1/q-N/(2q^2)-1/6>1.
+\]
+These estimates use $q\ge31$ and $1<N/q\le32/31$.
+
+Finally let $1\le t\le j-2$. If $u\le2j-1$ then $B\le N/(4q)+N^2/(2q^2)<5/6$. Otherwise $\nu_2(qw+1)=u-t\ge j+2$. The value on the second path at position $t$ is $qw+2^{j-t}$. Its next numerator
+\[
+            q(qw+2^{j-t})+1=q(qw+1)+(1-q)+q2^{j-t}
+\]
+has valuation one. Thus its third odd step is at $t+1$, giving
+\[
+ S(X)-S(Y)-1\ge(2^t+1)/q+(1-2^t)/q^2-2^{t+1}/q^3-R_4(Y)>0
+\]
+because $Y$ is odd. This exhausts the alternatives. For $2\le j\le4$ the upper error in (1) exceeds one.
+
+\secname{5. Finite counts and conditional proportions}
+For $j\ge5$ and $0\le n\le3j-2$, exactly
+\[
+           \sum_{\substack{d\in\{j+1,2j,2j+1\}\\d\le n}}2^{n-d}
+\]
+classes modulo $2^n$ have coalesced. Any additional first time would involve at least three odd steps. Truncate both sums in (2) at that time. The tail starting at the third term is at most $2^{n-1}/(q^3(1-1/q))<1/6$ and that starting at the fourth is less than $1/(6q)$. Section 4 therefore applies verbatim, since it uses only the first three odd positions. Conditional on eventual coalescence the first row has probability $1-3/N+O(j^2/N^2)$ by (1). Among the remaining events the second and third rows have limiting proportions $2/3$ and $1/3$.
+
+\secname{6. An elementary uniform bound}
+For odd $q\ge5$ and arbitrary nonzero integral offset $c$, Part II below gives a supermartingale $V$ with initial value $\min(1,(3/|c|)^{1/4})$. Starting with positive intercept, three successive odd choices on the selected path have probability $1/8$. By (3) in Part II the coordinate $z$ is then at least $2,9/2,43/4$ successively. Consequently
+\[
+ L_{q,c}\le \min\{(3/|c|)^{1/4},\
+             1-(1-(12/43)^{1/4})/8\}<29/30 .
+\]
+This supplies an elementary answer to the strict inequality in Question 7.5. See \mbox{\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-154}{PC-MPRS-01-154}}, Supplement 1, for the stronger all-offset comparison based on a finite certificate. The qualitative non-coalescence conclusion is already present in \href{https://mathematics.distributed.systems/problems/collatz-d-adic.html}{Coll\'e's project}. The \href{https://rstation.ai/r/collatz/posts/206}{rStation discussion} also gives an exponential tail estimate in the binary setting.
+
+\clearpage
+\hypertarget{part2}{}\pdfbookmark[0]{Truncation and computation}{paper2}
+\startchapter{Part II}{Truncation and computation}
+Assume \(q\ge5\) is odd and start at \(X,X+c\) with \(c\ne0\) integral. Let \(\tau\) be the first balanced time, possibly infinite. The goal is to bound \(\Pr(N<\tau<\infty)\). For related qualitative results see \href{https://mathematics.distributed.systems/problems/open-dynamical-systems-general-offsets.html}{Arthur Coll\'e's general offset project}. The estimates here use only the two affine branches above.
+
+Let \(x,y\) be the current values with odd counts \(K_x,K_y\), put \(\lambda=q^{K_y-K_x}\) and \(D=y-\lambda x\). The latter is rational and determined by the prefix. For next parities \(a,b\),
+\[
+ \lambda'=q^{b-a}\lambda,\qquad 2D'=q^bD+b-\lambda'a .
+\]
+Conditional on the prefix each parity is fair, because after \(t\) steps a change of \(2^t\) in the start changes each current value by the odd number \(q^{K_i}\). Their independence is unnecessary. For \(K_y\ge K_x\), \(D\) is an integer. If \(K_y>K_x\), it is coprime to \(q\). Indeed, when the new difference of counts is positive and \(b=1\), \(2D'\equiv1\bmod q\). If \(b=0\) the difference was already positive and \(2D'\equiv D\bmod q\). This proves the assertion by induction with the labels chosen to put the new leader second. Thus \(D\ne0\) before coalescence.
+
+Set \(z=\max(D/\lambda,-D)\), \(d=qz\). Swapping the paths leaves \(z\) unchanged. Before each step choose the labels so \(D>0\). Then
+\[
+ 2z'\ge 2D'/\lambda'=q^a z-a+b/\lambda'\ge q^a z-a. \tag{3}
+\]
+If \(0<z<1\), necessarily \(\lambda=q^h\) with \(h\ge1\), since in the opposite order \(D/\lambda\) would be a positive integer. For \(0<z<1\) and \(a=0\) we have \(0<2d'=d+bq^{1-h-b}\le d+1/q\). For \(a=1\) and \(d<1\) we have \(h\ge2\) and \(2z'\ge-2D'=q^{h-1+b}(1-d)-b\).
+
+\textbf{All \(q\ge5\).}
+Put \(V(z)=\min(1,(3/z)^{1/4})\) for positive \(z\), and give a merged pair weight one. For \(z>3\) the conditional expected ratio is bounded by
+\[
+ \tfrac12\big(2^{1/4}+(3/7)^{1/4}\big)
+ <\tfrac12(1.19+0.8095)<1-1/4096
+\]
+by (3). Elsewhere the weight is already one, so it is a supermartingale. In particular it bounds the conditional probability of eventual coalescence, by first considering any finite horizon and then taking the limit.
+
+To bound late coalescence give absorbed pairs weight zero instead. For \(0<z\le3\), an event of probability at least \(2^{-6}\) leads to \(z\ge9/2\) in at most six steps. If \(d>3\), choose \(a=1\) three times and use (3). Otherwise choose \(a=0\) three times, giving \(d\le 3/8+7/(8q)\le11/20\). Then \(a=1\) gives \(z'\ge9/8\) for either \(b\), and two more such choices suffice. The remaining steps cannot increase the conditional expectation. Since \((2/3)^{1/4}<0.91\), each six-step block contracts the expectation by a factor at most \(1-1/4096\), also when \(z>3\) initially. It follows that
+\[
+ \Pr(N<\tau<\infty)\le \min(1,(3/|c|)^{1/4})(1-1/4096)^{\lfloor N/6\rfloor}.
+\]
+\textbf{Large multipliers.}
+Now \(m=\lfloor\log_2 q\rfloor\ge64\). Set \(p=4\log_2(m)/m\) and \(\rho=(2^p+1/m)/2<2^{-1/2}\), using \(p\le3/8\). Give a merged pair weight one and an unmerged pair weight
+\[
+ W(d)=\begin{cases}1/m&0<d\le3/4,\\ 1&3/4<d<2,\\(2/d)^p&d\ge2.\end{cases}
+\]
+From each unmerged state the conditional mean of the next weight is at most \(\rho W(d)\). Here are all four cases, using \((16/q)^p\le m^{-2}\).
+\begin{itemize}
+\item For \(d\ge2\), (3) gives \(d'\ge d/2\) or \(d'\ge qd/4\), so the weight ratios are at most \(2^p,(4/q)^p\).
+\item For \(0<d\le3/4\), \(a=0\) keeps \(d'\le3/4\), whereas \(a=1\) gives \(z'\ge q/8-1/2\ge1/8\). The ratios are at most \(1,1/m\).
+\item For \(3/4<d\le5/4\), \(a=0\) gives \(d'\le3/4\) and weight \(1/m\), and the other weight is at most one.
+\item For \(5/4<d<2\), \(a=1\) gives \(z'>1/8\), hence weight at most \(m^{-2}\). The other weight is at most one.
+\end{itemize}
+As above, first bound eventual coalescence by this weight and then set the weight to zero after absorption. The tail beyond \(N\) is at most \((2/(q|c|))^p\rho^N\). 
+\startchapter{Algorithm}{Rational enclosures and bit complexity}
+For a horizon \(T\), start with \((h,D)=(0,|c|)\), ordering the paths so \(h=K_y-K_x\ge0\). On ties choose \(D\ge0\). For each state use \(a=0,1\), determine \(b\equiv a+D\bmod2\), update as above and restore the order. Retain multiplicities. Stop at a balanced equality and count its prefix of length \(t\) with probability \(2^{-t}\). The resulting sum is \(P_{q,T}(c)=\Pr(\tau\le T)\).
+
+At time \(t<T\), discard a prefix if \(d>2^{T-t}\). Indeed, for \(d\ge2\), inequality (3) gives \(d'\ge d/2\) on either branch, and induction rules out coalescence by \(T\). In the sorted state compare \(qD\) with \(q^h2^{T-t}\) for \(D>0\), or \(-qD\) with \(2^{T-t}\) otherwise.
+
+For each fixed positive integer \(R\) we can compute an enclosure of width less than \(q^{-R}\) in time polynomial in the bit lengths of \(q,c\). If \(m\ge64\), take \(T=2R(m+1)\). Add \(2^{-T/2}<q^{-R}\) to the lower endpoint \(P_{q,T}(c)\) to get an upper endpoint. Each retained unmerged prefix has weight at least \(\min(1/m,2^{-pT})\). The sum of their weights at depth \(t\) is at most \((2\rho)^tW(q|c|)\) by the preceding contraction. Thus the number at each depth is at most
+\[
+ (2^p+1/m)^T\max(m,2^{pT})\le \exp(T/m)2^{pT}\max(m,2^{pT})=m^{O(R)}.
+\]
+Each generates at most two children. Since \(h\le T\) and retained states have \(|D|\le 2^Tq^T\), intermediate values need \(O(T(m+1)+\log(2+|c|))\) bits, including the initial offset and multiplicities. The pruning comparisons are integral.
+
+If \(m<64\), take \(T=6\cdot4096\cdot64R\) and use the six-step bound. The tail is at most \(e^{-64R}<2^{-64R}<q^{-R}\), so adding \(2^{-64R}\) suffices. Even exhaustive enumeration in this branch has a node count bounded in terms of \(R\) alone. That bound is large and gives no practical running-time estimate.
+\clearpage
+\hypertarget{part3}{}\pdfbookmark[0]{First times and the order of two}{paper3}
+\textcolor{inkblue}{\sffamily Integer dynamics and probability}\par\medskip
+\topic{First balanced coalescence and the order of two}
+\medskip
+
+Let \(q\ge3\) be odd and put \(T(x)=x/2\) for even \(x\) and \(T(x)=(qx+1)/2\) for odd \(x\). Start from \(X\) and \(Y=X+c\) for a nonzero integer \(c\). The first time the two values agree and the two counts of odd steps agree is \(\tau\), with value \(\infty\) if this never happens. Give \(X\) Haar probability on the 2-adic integers, so every residue class modulo \(2^n\) has mass \(2^{-n}\). Write \(P_q(c)=\Pr(\tau<\infty)\), \(L_{q,1}=P_q(1)\) and \(r=\operatorname{ord}_q(2)\).
+
+\textbf{Two exact minima.}
+In \href{https://zenodo.org/records/25061681/files/said-duran-2026-qxr-balanced-merging.pdf\#page=8}{Omar Javier Said Duran's Question 7.3}, Table 3 leaves two candidates among the odd multipliers from 5 to 33 after 36 steps. For \(c=1\), the first nonempty layer in each case consists of a single class of \(X\bmod 2^n\). The value in the last column uses the displayed representative.
+\[
+\begin{array}{r|r|r|r|r}
+q&n&X&\text{Odd steps per path}&\text{Common value}\\ \hline
+25&37&133623303941&8&148351668663\\
+29&47&86354424482934&10&258139685680069
+\end{array}
+\]
+Both candidates therefore admit balanced coalescence. Whether some other odd \(q\ge5\) admits none remains open here.
+
+\textbf{Attribution.}
+The post by \href{https://rstation.ai/r/collatz/posts/206}{\texttt{cassian\_mahler} on rStation}, Section 4, gives the identical witness for 25 and the order bound below. It asks for a witness for 29. Its numbering differs from that of the linked Zenodo version. We make no claim of priority. Our enumeration also gives minimality and uniqueness at the first time.
+
+\textbf{Uniform estimates.} For \(q\ge5\), \(P_q(c)=O(r2^{-r})\) uniformly in \(c\). As odd \(q\) tends to infinity,
+\[
+ qL_{q,1}=\tfrac12\mathbf 1_{\{q+1\text{ is a power of two}\}}+
+ O(q^{-2/3}). \tag{1}
+\]
+For each \(j\ge65\), the unique odd maximizer of \(L_{q,1}\) in \([2^{j-1},2^j)\) is \(2^j-1\).
+
+\startchapter{Section 1}{The forced final halvings}
+Suppose \(\tau=n<\infty\). The last steps have opposite parities. Otherwise injectivity on each branch and equal count increments give coalescence at time \(n-1\). Each path has \(k\ge1\) odd steps. Write their positions in increasing order as \(a_1,\ldots,a_k\) and \(b_1,\ldots,b_k\), starting at zero. Iterating the two affine branches gives
+\[
+ 2^n T^n(X)=q^k X+\sum_{i=1}^k q^{k-i}2^{a_i},
+ \qquad cq^k=\sum_{i=1}^k q^{k-i}(2^{a_i}-2^{b_i}).
+\]
+The latter is the offset form of \href{https://doi.org/10.5281/zenodo.25061681}{Said Duran's Theorem A}. Reduction modulo \(q\) gives \(r\mid a_k-b_k\). The larger final position is \(n-1\), and the smaller is at least \(k-1\). Thus \(n\ge k+r\). One path halves throughout the last \(r\) steps. At time \(t=n-r\) this path must be strictly ahead in odd steps, since the other path has yet to take the final odd step.
+
+A prefix \(X\bmod 2^t\) fixes both parity sequences for \(t\) steps. Indeed, increasing \(X\) by \(2^t z\) increases either value at time \(i\le t\) by \(2^{t-i}q^{K_i}z\), where \(K_i\) is its odd count. If the path ahead has value \(y\) and count \(K\) at time \(t\), there is exactly one lift that forces \(r\) halvings,
+\[
+ z\equiv-y(q^K)^{-1}\pmod{2^r}.
+\]
+Only this lift can work. Hence
+\[
+ \Pr(\tau=n)\le2^{-r}. \tag{2}
+\]
+This argument works even when \(q\) is composite or the last odd positions differ by more than \(r\).
+
+\startchapter{Section 2}{Witnesses and completeness}
+For the two rows above the odd positions of \(X,X+1\) are as follows.
+\[
+\begin{array}{rr|rrrrrrrrrr}
+25&X&0&1&4&5&21&23&31&36\\
+ &X+1&1&3&5&8&10&11&12&16\\[2pt]
+29&X&1&5&12&17&19&27&31&34&35&46\\
+ &X+1&0&2&4&5&7&10&14&15&16&18
+\end{array}
+\]
+Direct iteration verifies these words and the common values. Opposite final parities rule out any earlier equality of the values for these particular starts, since equality persists. This proves \(L_{25,1}\ge2^{-37}\) and \(L_{29,1}\ge2^{-47}\).
+
+For minimality over \emph{all} starts, the orders are \(20,28\) respectively, found by successive doubling modulo \(q\) up to the first return to one. Use the following finite test with \(d=17,19\), respectively.
+\begin{enumerate}
+\item For each \(1\le t\le d\) and \(0\le x<2^t\), iterate from \(x,x+1\) for \(t\) steps and skip equal counts.
+\item Compute the unique \(z\) in Section 1 using its least nonnegative representative. Iterate from \(x+2^t z,x+1+2^t z\) through step \(t+r\). Keep the row exactly when the first balanced equality occurs at step \(t+r\).
+\end{enumerate}
+There are \(262142\) and \(1048574\) nonempty prefixes, respectively, before the equal-count test. The complete lists of retained rows are the two singletons above. The independent program \texttt{balanced.py} instead builds \(z\) bit by bit. At step \(w\) a new bit changes each value by its own odd slope \(q^{K_w}\). Exactly one bit makes the path ahead even. Counts on the other path can only increase, so exceeding \(K\) permits immediate rejection. The program replays each retained lift directly and checks the number of visited nodes at every depth.
+
+\startchapter{Section 3}{Uniform estimates from truncation}
+For \(q\ge5\), use (2) up to \(N=24576r\) and the six-step estimate of Part II. This gives \(P_q(c)\le (24575r+1)2^{-r}\). For \(m\ge64\), Part II gives a tail beyond \(4r\) bounded by \(2^{-2r}\), since \(\rho<2^{-1/2}\). Its sharper rate \(\rho\le2^{-1+\gamma}\), with \(\gamma=(4\log_2 m+2)/m<1/2\), follows from \(1+1/m\le2^{2/m}\). Using \(N=\lceil r/(1-\gamma)\rceil\) gives \(P_q(c)\le(2+2\gamma r)2^{-r}\).
+\startchapter{Section 4}{A lower bound outside the Mersenne family}
+Let \(c=1\), \(m=\lfloor\log_2 q\rfloor\), \(M=2^m\), and \(M<q<2M-1\). We claim that every finite first time \(n\) satisfies
+\[
+ n>5m/3-2.
+\]
+Suppose \(n\le5m/3-2\). Then \(v=(2^r-1)/q\) is odd and at least three, so \(m+2\le r<n\), forcing \(m\ge8\). A single odd step on each path would give \(q=2^{a_1}-2^{b_1}\), whence \(b_1=0\) and \(q+1\) is a power of two. Thus \(k\ge2\).
+
+Write \(t=a_1,u=a_2\). Divide the identity of Section 1 by \(q^k\). If \(t<m\), the positive part is at most
+\[
+ M/(2q)+2^{n-1}/(q(q-1))<1,
+\]
+which is impossible. Thus \(t\ge m\), \(b_1=0\). As \(n-1-r<m\), the final odd step at \(n-1\) is on the \(X\) path, and \(b_k\le n-1-r\). Multiplying by \(q^2\) and summing geometric tails gives
+\[
+ |2^u-q(q+1-2^t)|\le 2^{n-1-r}\frac q{q-1}+\frac{2^{n-1}}{q-1}
+ \le 2^{n+1}/M<M .
+\]
+If \(t>m\), the left side is at least \(q\). Consequently \(t=m\). Put \(a=q+1-M\), \(z=2^u/M\). Since \(qa\le2^{n-1}+M\le2^n\),
+\[
+ 0<a\le2^n/M,\qquad |z-a-a(a-1)/M|<1 .
+\]
+Let \(B=2^{r-m}, C=M/B, e=B-v\). Then \(C=2^{2m-r}\ge2^{m/3+2}\) is an integral power of two and \(Me=v(a-1)+1>0\). Substitution gives
+\[
+ d=a-1-Ce=(Ce^2-1)/v>0,\qquad Md=Ce(a-1)-C,\qquad d<a^2/M.
+\]
+It follows that \(0<z-Ce<2+2a^2/M\le2+2^{m/3-3}<C\). Yet \(z\) is a power of two exceeding \(Ce\ge C\), hence a multiple of \(C\). This contradiction proves the claim.
+
+\startchapter{Section 5}{From time to probability}
+Assume \(m\ge64\). For either path let \(t_i\) be its successive odd positions, and put \(R_b=\sum_{i\ge b}2^{t_i}/q^i\), using a superscript to distinguish paths when necessary. Each individual parity sequence is a sequence of independent fair bits by the prefix argument in Section 1. Thus \(\Pr(t_2\ge l)=(1+l)2^{-l}\) for integers \(l\ge0\). For \(p=4/5,\ B=2^p<7/4\), the waiting times give \(\mathbb E B^{t_i}=B^{i-1}/(2-B)^i\). By subadditivity and a geometric sum of ratio less than \(1/2\),
+\[
+ \mathbb E R_3^p\le\sum_{i\ge3}\frac{B^{i-1}}{q^{ip}(2-B)^i}
+ \le392q^{-12/5}.
+\]
+The series converge almost surely. On coalescence \(R_1^X-R_1^Y=1\), since the later terms cancel. In particular, \(\tau<\infty\) and \(a_1<m\) together require \(R_2^X\ge1/2\). With \(l=\lceil\log_2(q^2/4)\rceil\le2m\), the probability of these two events together is at most
+\[
+ \Pr(2^{a_2}/q^2\ge1/4)+\Pr(R_3^X\ge1/4)
+ \le (4(1+2m)+1568)M^{-2}.
+\]
+
+For \(a_1\ge m\) the start is divisible by \(M\). At time \(n=r+l\) there are at most \(2^{\max(l-m,0)}\) initial prefixes of length \(l\) with this property. Section 1 gives
+\[
+ \Pr(\tau=r+l,\ a_1\ge m)\le2^{-r-\min(l,m)}.
+\]
+Outside the Mersenne family set \(N=\lfloor5m/3-2\rfloor\). For \(1\le l\le m\), Section 4 requires \(r+l>N\), giving total mass at most \(2^{-N}\le8M^{-5/3}\). For \(m<l\le3r\), the total is at most \(3r2^{-r-m}\le3mM^{-2}\), since \(r\ge m\). The remaining tail is at most \(2^{-2r}\) by Section 3. Hence
+\[
+ L_{q,1}\le 8M^{-5/3}+(1573+11m)M^{-2}<9M^{-5/3}.
+\]
+Indeed \(1573+11m<2^{m/3}\) at 64 and the right side grows faster thereafter.
+
+\textbf{The Mersenne case.} Suppose \(q=2M-1\). Every start with \(a_1=m+1\) coalesces at step \(m+2\). In fact \(X=2^{m+1}u\) with \(u\) odd, and \(qY+1=2^{m+1}(qu+1)\). Both paths reach \((qu+1)/2\) with one odd step. This is the one-step family of Said Duran. Its probability is \(1/(4M)\). For \(a_1\le m\) coalescence requires \(R_2^X\ge1-M/q>1/4\). For \(a_1\ge m+2\), we have \(b_1=0\) and coalescence requires \(R_2^Y\ge(4M-1)/q-1\ge1\). The same two tail estimates, now with a fixed threshold of \(1/8\) for either summand, bound the combined exceptional mass by \(O(m/M^2)\). Thus \(qL_{q,1}=1/2+O(m/M)\), proving (1). Finally \(1/(4M)>9M^{-5/3}\) for \(m\ge64\), proving the stated unique maximum.
+
+\startchapter{Section 6}{Exact first times below 100}
+\textbf{Finite theorem.}
+For every odd $q$ with $3\le q<100$, some positive integer and its successor have a balanced meeting. The table gives the least such time $N(q)$ over all starts. A row starting at $a$ corresponds, from left to right, to $q=a,a+2,\ldots,a+12$.
+\[
+\begin{array}{r|rrrrrrr}
+\text{Start} & a & a+2 & a+4 & a+6 & a+8 & a+10 & a+12\\\hline
+3 & 3 & 11 & 4 & 11 & 18 & 23 & 5\\
+17 & 13 & 33 & 8 & 18 & 37 & 29 & 47\\
+31 & 6 & 19 & 16 & 63 & 21 & 42 & 27\\
+45 & 17 & 45 & 46 & 11 & 93 & 41 & 32\\
+59 & 115 & 100 & 7 & 23 & 121 & 58 & 69\\
+73 & 50 & 57 & 57 & 76 & 109 & 148 & 32\\
+87 & 77 & 27 & 14 & 69 & 83 & 113 & 66\\
+\end{array}
+\]
+The columns of \texttt{rechecks/adjacent.txt} give $q$, the time, a starting value $X$, the common value and the common odd count. Iterating from $X$ and $X+1$ checks existence without any search.
+
+\textbf{Exclusion of earlier times.}
+Put $N=N(q)$ from the table. For a first meeting at $n\le N$ orient the two lists of odd positions so the later last position comes first. Read the lists together from last to first. By the affine formula the update
+\[
+                   R\longleftarrow (R+2^i-2^j)/q
+\]
+starting at zero and using the paired positions $(i,j)$ ends at $1$ or $-1$. All intermediate values are integral by reversing the updates from this final integer.
+
+\par
+Translate both lists by $d=N-n$. This scales all residuals by $2^d$. Thus the first pair read has the form $(N-1,N-1-g)$ for some positive multiple $g<N$ of the order of two modulo $q$. From a pair $(a,b)$ iterate over $0\le i<a$, $0\le j<b$ with $2^j-2^i\equiv R\bmod q$. At every pair, including the first, test for $a\ne b$ and $|R|=2^{\min(a,b)}$ after its update. Indeed the original adjacent inputs have opposite parity, so the smallest of their two first odd positions is zero. Thus $d=\min(a,b)$ at a terminal pair and every possible earlier meeting is tested.
+
+\textbf{A pruning bound.}
+Let $h=\min(a,b)$ and suppose $s$ further pairs remain. Since $d+s\le h$, unwinding the updates gives
+\[
+ R\le 2^d q^s+\sum_{\ell=1}^s q^{\ell-1}2^{b-\ell}
+ \le q^h+\frac{2^{b-h}q^h-2^b}{q-2}.
+\]
+The bound for $-R$ exchanges $a,b$. The program discards a branch only if a bound fails or a required congruence or position constraint fails. The positions decrease strictly, so the search terminates. A successful terminal test does not prevent further descent.
+
+Run \texttt{python -B rechecks/adjacent.py -{}-first} from the entry directory. For each terminal test that succeeds the program subtracts $d$ and assigns the smaller input to the first list if $R>0$ and to the second otherwise. If $z_1<\cdots<z_k$ are its odd positions, the affine formula forces $X\equiv-\sum_{\ell=1}^k 2^{z_\ell}q^{-\ell}\bmod 2^n$. Direct iteration verifies both lists and the first meeting. The search finds the supplied witness and no smaller time for each of the 49 multipliers. Counting the classes modulo $2^{N(q)}$ separately for each $q$ gives 77 classes in total. For 36 multipliers the earliest class is unique.
+
+\textbf{A way to find candidates.} Order the paths by count after a prefix of length \(t\), and denote their values by \(u,v\) with counts \(A,A+h\) where \(h\ge1\). Let \(D=v-q^hu\). For a forced suffix of \(r\) halvings on the second path, the first must catch up by taking \(h\) odd steps, at positions \(0\le s_1<\cdots<s_h=r-1\) in the suffix. Thus
+\[
+ D=\sum_{i=1}^h q^{h-i}2^{s_i}.
+\]
+The positions, if they exist, are unique. Starting with \(D\), read the 2-adic valuation of the positive remainder as \(s_i\) and subtract \(q^{h-i}2^{s_i}\). Every later term has strictly larger valuation, which proves the rule inductively. Necessity follows from the affine formula. The same equation proves sufficiency after the forced lift of Section 1. Indeed \(v\equiv0\bmod 2^r\) makes the indicated parity word the unique word on \(u\) having that affine numerator divisible by \(2^r\), as is seen by reducing successively modulo two. The two final parities differ, so an earlier equality is impossible. This test avoids scanning all suffix words. The supplied certificates can also be checked by direct iteration.
+\end{document}

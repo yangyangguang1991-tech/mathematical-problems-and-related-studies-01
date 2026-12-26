@@ -1,0 +1,37 @@
+{
+  "id": "PC-MPRS-01-199",
+  "title": "Three density questions for coordinate sums and differences",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Modular geometry and special integrals"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For product one, equality has density zero and the density of more differences lies between 0.13805551 and 0.13805616. The proposed atomless limit excludes a monotone normal order.",
+  "sources": [
+    {
+      "name": "math.colgate.edu",
+      "identifier": "j3proc.pdf",
+      "url": "https://math.colgate.edu/~integers/j3proc/j3proc.pdf#page=20"
+    },
+    {
+      "name": "math.colgate.edu",
+      "identifier": "n31.pdf",
+      "url": "https://math.colgate.edu/~integers/n31/n31.pdf#page=11"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

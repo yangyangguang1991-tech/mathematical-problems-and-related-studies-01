@@ -1,0 +1,174 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Two injections for partitions separated by parity},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-218}{PC-MPRS-01-218}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Two injections for partitions separated by parity\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We give weight-preserving injections for inequalities (1.2) and (1.3) of Fan and Xia, determine both equality sets, and locate exactly the weights for which all seven comparisons in the chain of Bringmann, Craig and Nazaroglu are strict.\par\medskip
+
+
+\newcommand{\Pp}[2]{P_{\mathrm{#1}}^{\mathrm{#2}}}
+\newcommand{\pp}[2]{p_{\mathrm{#1}}^{\mathrm{#2}}}
+\section*{The comparisons}
+Partitions are written in decreasing order, allowing ties. In $P_L^U(n)$ all parts of type $U$ exceed all parts of type $L$. The first letter is $e$ or $o$ for even or odd, and the second is $d$ for distinct or $u$ for unrestricted multiplicities. Either block may be empty, the convention (BW) of Alanazi and collaborators. There is one empty partition of zero. Write $p_L^U(n)=|P_L^U(n)|$.
+
+\textbf{Theorem.} There are injections in the indicated directions for all $n\ge0$. The last column lists all weights with equal cardinalities.
+\[
+\begin{array}{c|c|l}
+ \text{Fan and Xia}&\text{Injection}&\text{Equality}\\ \hline
+ (1.2)&\Pp{eu}{od}(n)\longrightarrow\Pp{ed}{ou}(n)&0,1,4\\
+ (1.3)&\Pp{eu}{ou}(n)\longrightarrow\Pp{ou}{ed}(n)&0,1,2,4
+\end{array}
+\]
+The first map usually outputs an all-odd partition. The second retains a partition with no ones and ranks only the remaining integer labels.
+
+The eventual chain is due to \href{https://doi.org/10.37236/12886}{Bringmann, Craig and Nazaroglu}. See \href{https://arxiv.org/pdf/2406.00139v1#page=17}{Ballantine and Welch, (7)--(9)} and \href{https://arxiv.org/html/2511.22808v1#S4}{Fan and Xia, Section 4}. Fan and Xia settle their (1.1), the third comparison in the chain, via Theorem 1.2 and the computation in (1.4). The two here are the fourth and sixth. We use equation numbers to disambiguate the repeated ordinal in \href{https://arxiv.org/pdf/2607.03293v1#page=28}{Keith and Sagan, Section 9.3}. In \href{https://arxiv.org/pdf/2611.38934v1#page=3}{Alanazi, Kalita, Mahanta and Saikia, (1.8)} the same two questions appear as the last two comparisons. Their other injections include comparisons for partitions without ones, a separate restriction.
+
+\section*{1. Encoding odd partitions}
+Write $T_r=r(r+1)/2$. We use a bijection between partitions $\sigma$ into odd parts and pairs $(r,\delta)$ consisting of a nonnegative integer and an ordinary partition. In addition to the weight identity, it gives a length bound
+\[
+              |\sigma|=T_r+2|\delta|,\qquad
+              \ell(\sigma)\ge\lceil r/2\rceil+2m_1(\delta),               \tag{1}
+\]
+where $m_1$ counts ones.
+
+Pair off equal parts of each size, recording one copy of that size in $\delta$ per pair. The remaining parts are distinct. Let $A$ store the indices of $4i+1$ and $B$ those of $4j+3$. Occupy sites $i\in A$ and all negative sites except $-1-j$ for $j\in B$. Put $c=|A|-|B|$ and list occupied sites as $s_1>s_2>\cdots$. For large $M$ exactly $M+c$ occupied sites are at least $-M$, so $s_i=c-i$ eventually. Hence $\rho_i=s_i+i-c$ is a partition after deleting zeros. Append the parts $2\rho_i$ to $\delta$ and take $r=2c-1$ for $c>0$, $r=-2c$ otherwise.
+
+In reverse, $r$ determines $c$. Halve the even parts of $\delta$ to recover $\rho$ and set $s_i=\rho_i+c-i$, padding by zeros. The resulting sites recover $A,B$. Add two copies of every odd part of $\delta$, including repetitions. The distinct residual parts have weight $4E+c$, where $E=\sum_{i\in A}i+\sum_{j\in B}(j+1)$. For the sites $c-i$, $E=c(c-1)/2$. Moving a site one step right into a vacancy adds one to $E$, including across zero. Moving sites to their final positions from largest to smallest therefore gives $4E+c=2c^2-c+4|\rho|=T_r+4|\rho|$. Finally $|A|+|B|\ge|c|=\lceil r/2\rceil$ and each recorded one accounts for two parts. This proves (1). For the underlying charge bijection see \href{https://people.smp.uq.edu.au/OleWarnaar/pubs/Farkas-Kra.pdf}{Warnaar} and \href{https://arxiv.org/pdf/1112.2637#page=2}{Sandon and Zanello, Lemma 2.1}.
+
+\section*{2. The fourth comparison}
+Let $k$ count the odd parts of $\lambda\in\Pp{eu}{od}(n)$. Subtract $2k-1,2k-3,\ldots,1$ from these first $k$ parts, halve everything and drop zeros. The result is a partition $\delta$. The odd parts had gaps at least two and the last exceeded any even part by at least one. Reversing after zero padding gives a bijection to all pairs with $n=k^2+2|\delta|$.
+
+For $k\equiv0,1,2,3\bmod4$ take $r=k,k,k+1,k-1$ respectively. This permutation of the nonnegative integers is its own inverse. Put $b=(k^2-T_r)/2$. Substitution gives an integer, nonnegative except at $k=2$ where $b=-1$. Whenever $m_1(\delta)+b\ge0$, adjust the number of ones by $b$ and decode $(r,\delta')$ using (1). This produces an all-odd partition of $n$. In reverse, recover $k$ from $r$ and undo the adjustment.
+
+\subsection*{The exception}
+Now $k=2$ and $\delta$ has no ones. If one of $3,4,5$ occurs, remove one copy of the smallest such $h$, add $h-3$ ones and decode using $r=4$. The weight is $10+2(|\delta|-3)=n$. There are zero, one or two ones in the encoding. An ordinary output with $r=4$ needs at least three since $b=3$ there. Recover $h$ as three plus the number of ones and reverse the step.
+
+Otherwise $\delta$ consists of $a$ twos and $d$ parts $h_i\ge6$. Send empty $\delta$ to $(4)$. In all other cases output one 2 and the odd parts $2h_i-3\ge9$. It remains to supply $M=3d+4a+2$ using threes and fives. We have $M\ge5$, and $M=7$ would require $3d+4a=5$, which is impossible. Every $M\ge8$ is representable, starting with $8,9,10$ and adding threes. Take $v\in\{0,1,2\}$ with $5v\equiv M\bmod3$, using $v$ fives and $(M-5v)/3$ threes. This is valid also for $5,6$. All odd parts exceed the single even part. Read the $h_i$ from the parts at least nine and use $a=(n-4-2\sum h_i)/4$. The three types of images are disjoint.
+
+The target $(n)$ is unused at even $n\ge6$. For odd $n\ge5$, $(n-2,2)$ is unused because every exceptional source has even weight. From zero through four the two count vectors are $(1,1,1,1,3)$ and $(1,1,2,2,3)$.
+
+\section*{3. The sixth comparison}
+For $\lambda\in\Pp{eu}{ou}(n)$ let $a$ count its odd parts. Subtract one from each of the first $a$ parts, halve all parts and drop zeros. This bijectively gives $(a,\delta)$ with $n=a+2|\delta|$. The inverse pads the partition to at least $a$ parts before doubling and restoring the ones.
+
+A target in $\Pp{ou}{ed}(n)$ corresponds to $(k,\sigma)$ with $\sigma$ an odd partition, $0\le k\le\ell(\sigma)$ and $n=k^2+|\sigma|$. Add $2k-1,2k-3,\ldots,1$ to the first $k$ parts of $\sigma$. In reverse, $k$ is the number of even parts. Subtraction leaves positive odd parts in weakly decreasing order by the gaps between the even parts and the strict boundary between blocks.
+
+Remove all ones from $\delta$ to get $\mu$ and put $t=n-2|\mu|$. The possible $a$ are $t\bmod2,(t\bmod2)+2,\ldots,t$, giving $B(t)=\lfloor t/2\rfloor+1$ labels. Order the following pairs lexicographically, starting at index zero,
+\[
+ \mathcal H_t=\{(r,k)\in\mathbb Z_{\ge0}^2:D=t-T_r-k^2\in2\mathbb Z,\
+              D\ge\max(0,k-\lceil r/2\rceil)\},\quad H(t)=|\mathcal H_t|. \tag{2}
+\]
+Use the pair at index $\lfloor a/2\rfloor$. Add $D/2$ ones to $\mu$ and decode with $r$ by (1). This gives $\sigma$ of weight $n-k^2$ with at least $\lceil r/2\rceil+D\ge k$ parts. The preceding target construction applies.
+
+In reverse, recover $k,\sigma$ and encode $\sigma$ to obtain $r,\delta'$. Removing all ones gives $\mu$ and hence $t$. If $(r,k)$ has index $i$, recover $a=2i+(t\bmod2)$ and restore $(t-a)/2$ ones to $\mu$. This proves injectivity once $H(t)\ge B(t)$ is established.
+
+When $H(n)>B(n)$ take $\mu$ empty and the extra pair at index $B(n)$. The resulting target is outside the image, since it recovers this same $\mu$. Through weight eight the source and target counts are
+\[
+ (1,1,2,2,4,4,7,7,12),\qquad (1,1,2,3,4,5,8,10,13).
+\]
+These also handle the two weights 5 and 8 at which the label counts are equal but the partition counts differ.
+
+\section*{4. Counting the available labels}
+\textbf{Lemma.} $H(t)\ge B(t)$ for all $t\ge0$, with equality exactly at $0,1,2,4,5,8$.
+
+For $t\ge4096$ put $R=\sqrt t$. Tile the first quadrant by half-open rectangles of width one and height two. At $(x,y)$ assign $r=\lfloor x\rfloor$, $j=\lfloor y/2\rfloor$, $k=2j+((t-T_r)\bmod2)$. Different rectangles give distinct pairs with $t-T_r-k^2$ even. If a rectangle meets $x^2/2+y^2\le(R-3/\sqrt2)^2$, use such a point. Then
+\[
+ T_r+k^2+k\le(r+1)^2/2+(k+1)^2
+ \le(\sqrt{x^2/2+y^2}+\sqrt{1/2+4})^2\le t.
+\]
+This suffices for (2). Dividing the quarter-ellipse area by two gives
+\[
+ H(t)\ge \frac{\pi}{4\sqrt2}(R-3/\sqrt2)^2
+ >\frac{11}{20}(24/25)^2t>\frac{101}{200}t>t/2+2 .
+\]
+Here $\pi>25/8$, $\sqrt2<17/12$ and $R\ge64$. Conversely every assigned pair satisfying (2) has $r^2/2+k^2\le t$, and its whole rectangle has norm $\sqrt{x^2/2+y^2}\le R+3/\sqrt2$. Thus
+\[
+                 H(t)=\frac{\pi}{4\sqrt2}t+O(\sqrt{t+1}).
+\]
+This estimates the available labels for each fixed $\mu$.
+
+At smaller weights the first allowed $t$ for $(r,k)$ equals $T_r+k^2+2\lceil\max(0,k-\lceil r/2\rceil)/2\rceil$. All subsequent values of the same parity work. The following is a full finite certificate.
+\begin{verbatim}
+from math import isqrt
+L = 4095
+h = [0] * (L+1)
+for r in range((isqrt(8*L+1)-1)//2 + 1):
+    T = r*(r+1)//2
+    for k in range(isqrt(L-T)+1):
+        d = max(0, k-(r+1)//2)
+        b = T + k*k + 2*((d+1)//2)
+        if b <= L: h[b] += 1
+for t in range(2,L+1): h[t] += h[t-2]
+assert all(v >= t//2+1 for t,v in enumerate(h))
+assert [t for t,v in enumerate(h) if v == t//2+1] == [0,1,2,4,5,8]
+\end{verbatim}
+\subsection*{A second bound using rational arithmetic}
+For $t\ge1764$ set $m=\lfloor\sqrt t\rfloor$ and $z=m+(t-m^2)/(2m+1)$. Then $m\le z<m+1$ and $0\le t-z^2=(z-m)(m+1-z)\le1/4$. Group rows $2j-2,2j-1$ for $j\ge1$. Their triangular numbers have opposite parity, with larger value $2(j-1/4)^2-1/8$.
+For $1\le j\le M=\lfloor2z/3+1/4\rfloor$ set $x=j-1/4$ and $y=z-3x^2/(2z)$. Then $y\ge z/3$ and $2x^2+y^2\le z^2$. For each nonnegative $k$ with $k+1/2\le y$, both rows satisfy $T_r+k^2+k\le t$, and exactly one has the required parity. Summing the lower bounds $y-1/2$ gives
+\[
+ H(t)\ge P(M),\qquad P(v)=v(z-1/2)-v(16v^2+12v-1)/(32z).
+\]
+On $[0,2z/3+1/4]$ the derivative is at least $z/3-3/2-1/(4z)>0$. Hence
+\[
+ H(t)\ge P(2z/3-3/4)=14z^2/27-3z/4+5/24-3/(128z)>t/2+1
+\]
+since $z^2/54-3z/4\ge7/6>9/8$.
+
+For a finite check by rows let $w=t-T_r\ge0$, $b=\lceil r/2\rceil$. The count in this row is $\lfloor(K+2-(w\bmod2))/2\rfloor$, where
+\[
+ K=\min\{\lfloor\sqrt w\rfloor,\lfloor(\sqrt{1+4(w+b)}-1)/2\rfloor\}.
+\]
+Indeed $k^2\le w$, $k(k+1)\le w+b$ and $k\equiv w\bmod2$ are equivalent to (2). The first nine counts are $1,1,2,3,3,3,5,5,5$. Starting at 9 and 10, compute $h=H(t)$ and $e=2h-4+(t\bmod2)$. Check $e\ge t$ and continue at $e+2$. Since labels persist in that parity, strictness holds through $e$. The 40 odd steps end at $(t,h,e)=(1625,909,1815)$ and the 41 even steps at $(1710,958,1912)$, completing the second check.
+
+\section*{5. The entire chain}
+In the following order the seven comparisons are simultaneously strict exactly at even $n\ge18$ and odd $n\ge51$.
+\[
+ \pp{ed}{od}<\pp{od}{ed}<\pp{od}{eu}<\pp{eu}{od}
+ <\pp{ed}{ou}<\pp{eu}{ou}<\pp{ou}{ed}<\pp{ou}{eu}.
+\]
+Here each count has argument $n$. The table gives the least threshold for strictness at every larger or equal weight, and the two counts immediately below it.
+\[
+\begin{array}{c|c|c|l}
+ \text{Position}&\text{Threshold}&\text{Previous counts}&\text{Reason}\\\hline
+1&11&6,6&\text{Ballantine and Welch}\\
+2&4&2,2&\text{Inclusion}\\
+3&50&2282,2280&\text{Fan and Xia and finite count}\\
+4&5&3,3&\text{Section 2}\\
+5&6&4,4&\text{Inclusion}\\
+6&5&4,4&\text{Section 3}\\
+7&4&3,3&\text{Inclusion}
+\end{array}
+\]
+For positions 2 and 5 the larger class allows repeated even parts. At even weights at least four take all twos. At position 2 add a single one to twos at odd weights at least five. At position 5 use $(n-4,2,2)$ at odd weights at least seven. For position 7 use $(2,2,1^{n-4})$ for $n\ge4$. Position 1 follows from \href{https://doi.org/10.1007/s11139-025-01118-2}{Ballantine and Welch}. Position 3 follows from \href{https://doi.org/10.1016/j.disc.2026.115281}{Fan and Xia} for $n\ge373$ and direct counting through 372.
+
+The enclosed \texttt{counts.py} scans sizes in increasing order and keeps separate counts before and after the first upper part. Only upper parts can be added in the second state. Scanning weights downwards uses each distinct size at most once, and scanning upwards allows repetition. This recurrence checks all eight counts through 1500. Below 50 simultaneous strictness holds precisely at $18,20,\ldots,48$. In particular 49 prevents any common threshold below 50.
+\end{document}

@@ -1,0 +1,224 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Shiu's maximal order problem and A092427},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-088}{PC-MPRS-01-088}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Shiu's maximal order problem and A092427\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We show that the maximum of the largest $j$ with $n^j\mid n!$ up to $x$ is asymptotic to $x\log\log x/\log x$. We obtain a second term in implicit coordinates, also for the inverse threshold. The only odd values of the inverse sequence are $45$, $212837625$ and $638512875$. We determine every index at which they occur.\par\medskip
+
+\section*{1. Questions and results}
+For integers $n\ge2$ and $r\ge0$, and real $x\ge2$, write
+\[
+ m(n)=\max\{j:n^j\mid n!\},\quad M(x)=\max_{2\le n\le x}m(n),\quad
+ a(r)=\min\{n>1:n^r\mid(n-1)!\}.
+\]
+The last sequence is Benoit Cloitre's \href{https://oeis.org/A092427}{A092427}. It exists since $m(2^j)=\lfloor(2^j-1)/j\rfloor$ tends to infinity. The values $a(r)$ are precisely the strict record indices of $m$, each $n$ occurring for $M(n-1)\le r<m(n)$, where $M(1)=0$. This follows by multiplying the divisibility condition by $n$.
+
+\paragraph{Theorem 1.}
+The following table lists all odd values and their inclusive index ranges, answering Derek Orr's question in A092427.
+\[
+\begin{array}{r|rr|r}
+n&\text{first }r&\text{last }r&\text{an earlier maximizer}\\ \hline
+45&9&9&40\\
+212837625&17690396&17736465&212284800\\
+638512875&52835324&53209402&634023936
+\end{array}
+\]
+
+\paragraph{Theorem 2.}
+Let $\kappa(u)>e$ solve $\kappa(\log\kappa-1)=\log u$ for $u>1$ and put $K=-\zeta(1/2)$. For either $Q(u)=u/M(u)$ or $Q(u)=a(u-1)/u$ (integer $u$ in the latter case), we have as $u\to\infty$
+\[
+ Q(u)=\kappa(u)-\frac{K\sqrt{\kappa(u)}}{\log\kappa(u)}
+      +O\left(\frac{\sqrt{\kappa(u)}}{\log\kappa(u)}
+          \exp(-c\sqrt{\log\kappa(u)})\right)
+\]
+for some $c>0$. In particular
+\[
+ M(x)\sim x\frac{\log\log x}{\log x},\qquad
+ a(r)\sim r\frac{\log r}{\log\log r},\qquad a(r)/r\longrightarrow+\infty .
+\]
+The leading equivalents have an elementary proof. The first gives the constant $1$ in the question of \href{https://doi.org/10.1017/S0025557200185274}{P. Shiu, Math. Gaz. 93 (2009), p.~495}, following \href{https://doi.org/10.2307/3615678}{N. MacKinnon, Math. Gaz. 70 (1986), 203--205}. Shiu proves a subsequence result and asks about the full maximum with $n<x$. The same formula for that maximum follows by comparison with $M(x-1)$ and $M(x)$.
+
+\section*{2. Divisors near a prescribed real number}
+Use \href{https://oeis.org/A090624}{A090624} and \href{https://oeis.org/A091137}{A091137} in the form
+\[
+ T(n)=\max_{p\mid n}(p-1)v_p(n),\qquad H_k=\prod_{p\le k+1}p^{\lfloor k/(p-1)\rfloor}.
+\]
+Thus $T(n)\le k$ if and only if $n\mid H_k$. For $s_p(n)$ the digit sum, Legendre's formula gives the classical bounds
+\[
+ m(n)=\min_{p\mid n}\left\lfloor\frac{n-s_p(n)}{(p-1)v_p(n)}\right\rfloor,\qquad
+ \frac n{T(n)}-\log_2 n-2\le m(n)\le\frac n{T(n)}. \tag{1}
+\]
+Indeed $s_p(n)\le(p-1)(1+\log_p n)$. Here $\log_2$ denotes base two, while $\log$ alone is natural. See also \href{https://doi.org/10.1007/978-3-031-63814-5}{Shiu, Number Theory with Computations, pp.~21--22} for the valuation background.
+
+\paragraph{Lemma.}
+For even $t\ge14$, $k=t-2$, and $t/2\le x\le2H_k/t$, there are divisors $d,D$ of $H_k$ with
+\[
+          d\le x\le D,\qquad D/d\le 1+2/t. \tag{2}
+\]
+\emph{Proof.}
+Put $L=\operatorname{lcm}(1,\ldots,k+1)$ and $b=k-\lfloor\log_2(k+1)\rfloor$. Since $p^e\ge1+e(p-1)$, we have $2^b L\mid H_k$. On $[t/2,t]$ bracket $x$ by consecutive integers, using the integer itself twice if exact. The ratio is at most $1+2/t$ since the lower integer is at least $t/2$. Integers up to $t-1$ divide $L$, and $t=2(t/2)$ divides $2L$. To keep the last doubling valid even when $t$ is a power of two, use this construction only on the dilates $2^j[t/2,t]$ with $0\le j<b$. The endpoints and the bracketing divisors then divide $2^bL$. At the remaining endpoint $t2^{b-1}$ the statement also holds.
+
+This covers $[t/2,U]$ with $U=t2^{b-1}$. If a divisor $F$ of $H_k$ supplies brackets on this interval and $p\mid H_k/F$, multiplication by $p$ extends the upper endpoint by the same factor using divisors of $pF$. Indeed $p\le t-1<2^b$ so the intervals overlap. The strict inequality follows from $2^b\ge 2^k/(k+1)>k+1$ for $k\ge12$. Continuing gives the upper endpoint $tH_k/(2L)$. Reflection by $x\mapsto H_k/x$ preserves the ratio and supplies the upper half provided
+\[
+                     t^2 H_k\ge4 L^2 . \tag{3}
+\]
+For even $12\le k<48$ this is a finite integer comparison. For $k\ge48$, use $H_k\ge k!\ge16^{k+1}$ and $L\le4^{k+1}$. The factorial bound starts at 48 and follows by induction. For the latter inequality let $L_j=\operatorname{lcm}(1,\ldots,j)$. Each prime power in $(\lceil j/2\rceil,j]$ contributes at most one new factor of its prime to $L_j/L_{\lceil j/2\rceil}$, and the binomial $\binom j{\lfloor j/2\rfloor}$ contains that factor by Legendre's formula. Thus this ratio divides the binomial, which is at most $2^j$ for even $j$ and $2^{j-1}$ for odd $j$ by symmetry. Induction proves the bound. This proves (2).
+
+\section*{3. Exhaustion of odd records}
+Let $n$ be an odd record with $t=T(n)\ge14$. Then $t$ is even. We have
+\[
+ n\le H_t/2^t\le 2H_{t-2}/t . \tag{4}
+\]
+For the second inequality, $H_t/H_{t-2}=4\prod_{p>2,\,p-1\mid t}p$ since $t-1$ is odd. The odd primes correspond to divisors $(p-1)/2$ of $t/2$, at most $\sqrt{2t}$ in number. For $t\ge256$,
+\[
+  2+\sqrt{2t}\log_2(t+1)+\log_2(t/2)<t.
+\]
+It holds at 256 and each term on the left divided by $t$ decreases thereafter. For even $14\le t<256$ use the integer check below.
+
+Set $a=\lfloor\log_2 n\rfloor$. The preceding power $2^a$ forces $t\le2a$. Otherwise $t\ge2a+2$ gives
+$n/t<2^a/(a+1)\le(2^a-1)/a$ and (1) contradicts the record. In particular $n\ge t/2$. By (2) and (4) some $d\mid H_{t-2}$ satisfies $nt/(t+2)\le d\le n$. Equality $d=n$ is impossible by $T(n)=t$. Hence
+\[
+ m(d)-m(n)\ge\frac{4n}{t(t^2-4)}-\log_2 n-2 .
+\]
+For $y=\log_2 n\ge18$, $t\le2y$, and $2^y>2y^3(y+2)$ at $18$ and thereafter by logarithmic differentiation. The right side is positive. Thus $n<2^{18}$.
+
+\paragraph{Finite verification.}
+All loops below use integers. For (3) compare $(k+2)^2 H_k$ with $4L^2$ for the 18 even values of $k$ from 12 to 46. For (4) compare $tH_t$ with $2^{t+1}H_{t-2}$ for 121 even values from 14 to 254. Both inequalities hold. The following two scans use $v_p(n!)=\sum_{j\ge1}\lfloor n/p^j\rfloor$.
+\begin{enumerate}
+\item Scan $2\le n<2^{18}$ in increasing order. Factor each $n$ by its smallest prime factor, compute $m(n)=\min_{p\mid n}\lfloor v_p(n!)/v_p(n)\rfloor$, and retain each strict increase in the running maximum. The only odd record is 45.
+\item For $T(n)\le12$ enumerate all divisors of $H_{12}$ greater than one by taking exponents from zero through $\lfloor12/(p-1)\rfloor$ for $p=2,3,5,7,11,13$. Scanning these 4367 integers in order gives exactly the three odd records in Theorem 1, with the preceding maxima shown by the first index column. Each preceding maximizer in the table belongs to this list of divisors. All omitted integers $j<n$ have $m(j)\le\lfloor(n-1)/13\rfloor$ if $j>1$, at most the listed preceding maximum for each candidate. Therefore all three are genuine records with precisely the stated ranges.
+\end{enumerate}
+The script \texttt{capacity.py} implements these finite steps, including a second enumeration of the divisors by complementary pairs. This completes Theorem 1.
+
+\section*{4. Maximum and inverse}
+Write $h(x)=\min\{j\ge1:H_j\ge x\}$. The elementary estimate in the next section gives $\log H_j=j\log j-j+O(\sqrt j\log(2j))$ by Stirling's formula. Applying this at $h=h(x)$ and $h-1$ gives $h\sim\log x/\log\log x$. We claim
+\[
+                         x/M(x)=h+O(\log h). \tag{5}
+\]
+For $n\le x/h$ use $m(n)\le n$. For $n>x/h$ we have $H_{T(n)}\ge n$ and $H_{h-1}<x$. Since each successive ratio $H_j/H_{j-1}$ is at least two, $T(n)\ge h-1-\log_2 h$, giving the required upper bound for $M$ by (1).
+
+For a lower bound choose the least even $k\ge h+\lceil\log_2 h\rceil+2$. Then $H_k\ge4hx$. For large $x$ the interval in (2), with $t=k+2$, contains $x$. Its lower bracket $d$ satisfies $T(d)\le k$ and $d\ge xt/(t+2)$. Thus
+\[
+            M(x)\ge \frac{xt}{k(t+2)}-\log_2 x-2.
+\]
+This proves (5), since $h^2\log x/x=o(1)$. It proves the leading maximum formula without an estimate on the distribution of primes.
+
+\paragraph{An earlier route to the leading lower bound.}
+A consequence of \href{https://www.numdam.org/article/AIF_1993__43_3_569_0.pdf\#page=7}{Berend and Harmse, Lemma 1, p.~574} is that if $\sqrt{(j-1)!}\le D\le\sqrt{j!}$, $j\ge4$, some $d\mid j!$ satisfies $|\log(d/D)|\le1/j$. Take their ratio $\alpha=j!/d^2$ and target $j!/D^2$. For fixed $0<\epsilon<1$ choose $k=\lfloor(1+\epsilon)\log x/\log\log x\rfloor$ and $z=k!/x$. Then $z\to\infty$ and $z=o(\sqrt{k!})$. Let $j_0$ be least with $\sqrt{j_0!}\ge z$. Put $D=z\exp(2/j_0)$ and take the least $j$ with $\sqrt{j!}\ge D$. Then $j_0\le j\le k$ eventually, so $z<d\le z\exp(3/j_0)$ and $k!/d<x$ is asymptotic to $x$. Its $T$ is at most $k$ by Legendre's formula. Apply (1) and let $\epsilon\downarrow0$. This is an application of the earlier lemma to the question.
+
+\paragraph{Refinement and inversion.}
+Using (H) at $h$ and $h-1$ now gives, with $F(v)=v\log v-v$,
+\[
+  \log x=F(h)+K\sqrt h+O(\sqrt h\exp(-c\sqrt{\log h})).
+\]
+The change of $F$ in a unit step is $O(\log h)$ and is absorbed in the error. Since $h\sim\kappa(x)$, the mean value theorem first gives $h-\kappa=O(\sqrt\kappa/\log\kappa)$. Taylor expansion then replaces $F(h)-F(\kappa)$ by $(h-\kappa)\log\kappa$ and $\sqrt h$ by $\sqrt\kappa$, each with bounded error. This and (5) give the stated expansion for $x/M(x)$, decreasing $c$ if necessary.
+
+For the inverse put $y=a(u-1)$, so that $M(y-1)<u\le M(y)$. Then
+\[
+       y/M(y)\le y/u < (y-1)/M(y-1)+1/u .
+\]
+Using the elementary leading formula first shows $y/u\sim\log y/\log\log y$, whence $\log u\sim\log y$. This proves the leading inverse formula. Now $\log(y/u)=O(\log\kappa(u))$, so $\kappa(y)$ and $\kappa(y-1)$ both differ from $\kappa(u)$ by $O(1)$ by the mean value theorem. The correction term changes by $O(1)$ as well. Squeezing proves the second assertion of Theorem 2.
+
+\paragraph{Analytic input and computations.}
+The argument below also appears in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-224}{entry 224}, which compares it with the published secondary term. The same estimate is used in both papers. The code \texttt{verify\_factorial\_maximum.py} compares valuations with repeated division and illustrates a separate construction using powers of two and three. The finite proof of Theorem 1 uses only \texttt{capacity.py}.
+
+\section*{The size of the Hirzebruch number}
+For a positive integer $n$ put
+\[
+ H_n=\prod_{p\le n+1}p^{\lfloor n/(p-1)\rfloor},\quad
+ D_n=\log H_n-\log(n!),\quad K=-\zeta(1/2).
+\]
+Products and sums indexed by $p$ run over primes. We prove that for some $c>0$
+\[
+ D_n=K\sqrt n+O(\sqrt n\exp(-c\sqrt{\log n})). \tag{H}
+\]
+The elementary part of the argument already gives $0\le D_n\ll\sqrt n\log(2n)$. Indeed by Legendre's formula, with $s_p$ the digit sum in base $p$,
+\[
+ e_p=v_p(H_n/n!)=\left\lfloor\frac{s_p(n)}{p-1}\right\rfloor,\qquad
+ 0\le e_p\log p\le\log n+\log p.
+\]
+This bounds the total up to $p\le X=\sqrt n$. For $p>X$ the exponent counts the positive integers $m$ with $m(p-1)\le n<mp$. Each such $m$ determines $p=\lfloor n/m\rfloor+1$, and $m\le n/(X-1)$. The bound follows.
+
+\paragraph{Reducing the range.}
+Take $Y=n^{1/1000}$. We first prove
+\[
+ D_n=\sum_p \{n/p^2\}\log p+O(n^{499/1000}\log n). \tag{R}
+\]
+For $p\le X/Y$ and $p>XY$ the preceding two bounds give $O((X/Y)\log n)$ in total. The tails of the displayed prime sum are $O(X/Y)$ by $\vartheta(t)=\sum_{p\le t}\log p\ll t$ and partial summation. In the remaining range $p^3>n$. With $\psi(v)=\{v\}-1/2$, including at integers, we have
+\[
+ e_p=\frac{n}{p(p-1)}-\lfloor n/p^2\rfloor
+             +\psi(n/p)-\psi(n/(p-1)).
+\]
+Replacing $n/(p(p-1))$ by $n/p^2$ costs $O(n\sum_{p>X/Y}p^{-3}\log p)=O(Y^2)$ in total.
+
+\paragraph{The two discontinuous terms.}
+Write $e(v)=\exp(2\pi i v)$. We use \href{https://arxiv.org/pdf/1706.09804\#page=16}{Bordell\`es, Luca, Moree and Shparlinski, Lemma 4.5}, a consequence of \href{https://dms.umontreal.ca/~andrew/PDF/ramare.pdf\#page=5}{Granville and Ramar\'e, Theorem 9}. For $M\le x^{3/5}/5$ and $M<U\le2M$ it gives
+\[
+ \left|\sum_{M<m\le U}\Lambda(m)e(x/m)\right|
+ \ll (x^2M^{19})^{1/24}\log^{11/4}(16M),
+\]
+where $\Lambda(p^a)=\log p$ for $a\ge1$ and $\Lambda$ is zero otherwise. The classical prime number theorem with its zero-free region is the other analytic input.
+
+Let $L=\lceil Y^2\rceil$, $1\le h\le L^2$, $x=hn$. Partition $(X/Y,XY]$ into dyadic intervals, truncating the last one. Every lower endpoint $M$ satisfies the hypothesis for large $n$. Removing proper prime powers costs $O(\sqrt M\log^2(2M))$ per interval by summing over exponents. Thus on each interval and all its initial segments
+\[
+ \left|\sum_{M<p\le U}(\log p)e(hn/p)\right|
+   \ll n^{23/48}Y^{27/24}\log^3 n .
+\]
+For the phase $hn/(p-1)$, multiply by $e(hn/(p(p-1)))$. Its total variation is $O(hn/M^2)=O(Y^6)$, so partial summation increases the bound by at most a factor $O(Y^6)$.
+
+For completeness, the average of $\psi(v+t)$ for $0\le t\le1/L$ minus $1/(2L)$ bounds $\psi(v)$ from below. The average of $\psi(v-t)$ plus $1/(2L)$ bounds it from above. The pointwise inequalities follow by monotonicity of the floor function, including at a jump. Each average has zero mean, and its nonzero Fourier coefficients are $O(\min(|h|^{-1},L/h^2))$ by integration. Both series converge absolutely with uniform tail $O(1/L)$ beyond $L^2$. Apply the inequalities with weights $\log p$. Each of the two weighted sums of $\psi$ is bounded in absolute value by
+\[
+ O\left(XY/L+n^{23/48}Y^{27/24+6}\log^5 n\right)=O(X/Y).
+\]
+Here one logarithm counts the intervals and one bounds the harmonic sum. This proves (R).
+
+\paragraph{The continuous integral.}
+Set $g(u)=\{u^{-2}\}$ for $u>0$. The classical estimate $\vartheta(v)=v+O(v\exp(-c_0\sqrt{\log v}))$ gives, for $Z=\exp(\eta\sqrt{\log n})$ with a sufficiently small fixed $\eta>0$,
+\[
+ \sup_{X/Z\le v\le XZ}|\vartheta(v)-v|
+     \ll XZ\exp(-c_1\sqrt{\log n})
+\]
+with $c_1>0$ independent of sufficiently small $\eta$. On $[1/Z,Z]$ the function $g$ has variation $O(Z^2)$, counting both the smooth changes and the jumps. Integrating against the difference of the prime measure and Lebesgue measure therefore gives
+\[
+ \sum_p(\log p)g(p/X)=X\int_0^\infty g(u)\,du+O(X/Z).
+\]
+Indeed split at the jumps, using the left or right limits of the summatory function according to endpoint inclusion. The same supremum bound holds for left limits. The middle error is $O(XZ^3\exp(-c_1\sqrt{\log n}))$ and we take $4\eta<c_1$. Both tails follow from $g(u)\le\min(1,u^{-2})$ and the Chebyshev bound.
+
+For each integer $q\ge1$, integrate the floor as a sum of $q$ indicators. This gives
+\[
+ \int_{1/\sqrt q}^\infty g(u)\,du
+   =\sqrt q-\sum_{j=1}^q(j^{-1/2}-q^{-1/2})
+   \longrightarrow -\zeta(1/2).
+\]
+The limit uses the usual continued zeta formula from Euler summation. This proves (H). In particular $0<K<2$, since the integral on $(0,1)$ is strictly between zero and one and the remaining integral is one.
+\end{document}

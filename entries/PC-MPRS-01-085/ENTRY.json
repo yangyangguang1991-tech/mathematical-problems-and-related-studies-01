@@ -1,0 +1,30 @@
+{
+  "id": "PC-MPRS-01-085",
+  "title": "Means of divisibility-monotone functions in Balazard's problem",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Divisibility and power sums"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "A moving divisor maximum recovers the lower mean for every divisibility-increasing function exactly when the cutoff tends to infinity and stays below some fixed power of x with exponent less than one. Finite atoms of nonnegative weighted divisor sums are attained by finite patterns almost surely.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "1809.08868",
+      "url": "https://arxiv.org/pdf/1809.08868#page=11"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

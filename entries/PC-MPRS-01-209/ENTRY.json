@@ -1,0 +1,37 @@
+{
+  "id": "PC-MPRS-01-209",
+  "title": "Nondecreasing bargraphs and unimodal compositions",
+  "type": "Correction",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Partitions and combinatorial identities"
+  ],
+  "status": "Correction proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "A simple pole gives the exact growth constant for area. The analysis also locates the accumulating positive poles and proves a joint local limit for the numbers of columns and valleys at height one.",
+  "sources": [
+    {
+      "name": "OEIS",
+      "identifier": "A001523",
+      "url": "https://oeis.org/A001523/internal"
+    },
+    {
+      "name": "github.com",
+      "identifier": "A001523",
+      "url": "https://github.com/cdev9/oeis-proof-notes/blob/d0e04e788db5eb0a6154e00251dc7b33d2296794/A001523/README.md"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

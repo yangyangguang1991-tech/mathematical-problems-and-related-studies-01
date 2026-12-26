@@ -1,0 +1,37 @@
+{
+  "id": "PC-MPRS-01-102",
+  "title": "Arithmetic boundaries for four and five terms",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Exponential sums and recurrence zeros"
+  ],
+  "status": "Partially resolved",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "The sharp real multiplicity bound for at most four terms with algebraic data and distinct real parts is the term count minus one. A four-term sum with algebraic coefficients and general complex exponents has exactly seven simple real zeros.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "1302.1298",
+      "url": "https://arxiv.org/pdf/1302.1298#page=13"
+    },
+    {
+      "name": "journals.msp.org",
+      "identifier": "379",
+      "url": "https://journals.msp.org/mscand/article/download/348/347/379#page=18"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "appendix/certificates.py"
+}

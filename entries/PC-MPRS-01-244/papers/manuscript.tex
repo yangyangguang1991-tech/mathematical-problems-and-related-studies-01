@@ -1,0 +1,494 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Sharp Kolmogorov constants and exact distances for generalized Dickman laws},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-244}{PC-MPRS-01-244}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Sharp Kolmogorov constants and exact distances for generalized Dickman laws\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We obtain the exact distance $(3e^{-\gamma}-1)/n$ in the standard Bernoulli model for $n\ge3$ and determine it for every later starting index. We give sharp asymptotics for shifted means and moving cutoffs. The supplement proves an exact formula for unshifted Poisson sums at every sample size when $0<\theta\le1$.\par\medskip
+
+\section*{1 \quad Two families of weighted sums}
+Fix $\theta>0$, $b\in\mathbb R$, $l\ge1$ an integer, and $j=l,\ldots,n$. Independently take $Z_j$ of mean $\theta/(j+b)$, either all Bernoulli ($l+b\ge\theta$, write $\kappa=1$) or all Poisson ($l+b>0$, write $\kappa=0$). Let
+\[
+ W_n=n^{-1}\sum_{j=l}^n jZ_j,\quad
+ d_n=d_{\rm K}(W_n,D_\theta)=\sup_x|\mathbb{P}(W_n\le x)-F(x)|.
+\]
+The generalized Dickman law has cdf $F$, density $f$ and characteristic function
+\[
+ \phi(t)=\exp\left(\theta\int_0^1(e^{\mathrm{i} tx}-1)\frac{dx}{x}\right).
+\]
+Both $F$ and $f$ are zero on the negative axis. Set $c=e^{-\gamma}$, $A_\theta=c^\theta/\Gamma(1+\theta)$. Then $F(x)=A_\theta x^\theta$ for $0\le x\le1$ and $xf(x)=\theta(F(x)-F(x-1))$ for $x>0$. For clarity, if $\mu$ is the law and $L(s)=\phi(is)$, then $-L'(s)=\theta L(s)\int_0^1e^{-su}\,du$. Uniqueness of Laplace transforms gives $x\mu(dx)=\theta(\mu*{\bf1}_{[0,1]}du)(dx)$. By integration by parts $\int_0^s(1-e^{-u})\,du/u=\log s+\gamma+o(1)$, using $\Gamma'(1)=-\gamma$. Thus $L(s)\sim c^\theta s^{-\theta}$, excluding an atom at zero. The convolution gives the density identity, so $F(x)$ is proportional to $x^\theta$ up to 1. Substitution into the transform determines the constant.
+
+\textbf{Theorem.} For both families and every fixed admissible triple, as $n\to\infty$,
+\[
+ d_n\sim
+ \begin{cases}
+   n^{-\theta}\mathcal A,&0<\theta<1,\\
+   n^{-1}\log n\cdot \theta|b|\|f\|_\infty,&\theta\ge1,\ b\ne0,\\
+   n^{-1}\mathcal B,&\theta>1,\ b=0,\\
+   n^{-1}\mathcal C,&\theta=1,\ b=0.
+ \end{cases}\tag{1}
+\]
+All constants are strictly positive. We specify them in Section 2. The unit-parameter Bernoulli result at $b=0$ is exact for $n\ge3$. For Poisson at $\theta=1,b=0$ the atom at zero realizes the supremum. At $\theta>1$ we also give the bounded correction after the logarithmic term as a variational formula.
+
+\section*{2 \quad Evaluating the constants}
+For $0<\theta<1$ put $V(z)=\sum_{m\ge0}v_m z^m$, the following limit on $|z|<1$,
+\[
+ V(z)=\lim_{n\to\infty} n^\theta \prod_{j=l}^n \mathbb{E} z^{jZ_j}
+ =\left(\lim_{n\to\infty} n^\theta e^{-\theta\sum_{j=l}^n1/j}\right)
+ \prod_{j=l}^\infty \left(e^{\theta/j}\mathbb{E} z^{jZ_j}\right).
+\]
+The product converges locally uniformly since each factor differs from 1 by $O(j^{-2}+|z|^j/j)$ on compact disks. A deterministic first factor is allowed. With $V_m=\sum_{k=0}^m v_k$, define
+\[
+ \mathcal A=\max_{m\ge0}\max_{a=0,1}|V_m-A_\theta(m+a)^\theta|.
+\]
+The errors inside the maximum tend to zero, and at $m=0$ at least one is positive. In particular this is an attained maximum.
+
+For $\theta>1$ define
+\begin{align*}
+ R(x)={}&[\theta(l-1/2)-\kappa\theta^2\log2]f(x)
+ -\frac\theta2 [F(x)-F(x-1)]\\
+ &+\kappa\theta^2\int_1^2\frac{F(x)-F(x-v)}{v^2}\,dv,\\
+ U(x)={}&-\theta b\int_0^1\frac{F(x-v)-F(x)+vf(x)}{v^2}\,dv.
+\end{align*}
+Then $\mathcal B=\sup_{x\ge0}(|R(x)|+f(x)/2)$. More generally with $L_n=\sum_{j=l}^n(j+b)^{-1}$,
+\[
+ nd_n=\sup_{x\ge0}\left(|\theta b L_n f(x)+R(x)+U(x)|+f(x)/2\right)+o(1). \tag{2}
+\]
+When $\theta=1$ and $b=0$ the explicit answer, with $H_0=0$ and $H_j=\sum_{i\le j}1/i$, is
+\[
+ \mathcal C=
+ \begin{cases}
+ 3c-1,&\kappa=1,\ l=1,\\
+ l-1,&\kappa=1,\ l\ge2,\\
+ c\,e^{H_{l-1}},&\kappa=0.
+ \end{cases}
+\]
+In the last case the exact value for every $n$ is $\exp(H_{l-1}-H_n)$.
+
+\section*{3 \quad Fourier estimates}
+Let $\phi_n$ be the characteristic function of $W_n$. For $|t|\le\pi n$ put $u=|t|/n$. The following bounds have constants depending on the fixed parameters,
+\begin{align}
+ |\phi(t)|+|\phi_n(t)|&\ll(1+|t|)^{-\theta},\tag{3}\\
+ |\phi_n(t)-\phi(t)|&\ll(1+|t|)^{-\theta}u(1+\log^+(1/u)).\tag{4}
+\end{align}
+At zero interpret products involving $u\log(1/u)$ by continuity. The first bound for $\phi$ follows by integrating $\cos v/v$ by parts beyond 1. For $\phi_n$, both models give
+\[
+ |\phi_n(t)|\le C\exp\left(-\theta\sum_{j=1}^n(1-\cos(jt/n))/j\right),
+\]
+by squaring each Bernoulli modulus and using $p_j(1-p_j)=\theta/j+O(j^{-2})$, or the Poisson exponent. Split at $1/u$ and use partial summation of the geometric series on the remaining interval. This gives (3).
+
+For small $u$ all $p_j|e^{\mathrm{i} tj/n}-1|$ are uniformly small, $p_j=\theta/(j+b)$. Write $z=\mathrm{i} t$ and $g(x)=e^{zx}-1$. The Bernoulli logarithm differs in total from the Poisson exponent by $O(\sum j^{-2}\min(ju,1)^2)=O(u)$. Replacing $p_j$ by $\theta/j$ costs $O(u(1+\log^+(1/u)))$ and restoring $j<l$ costs $O(u)$. Finally
+\[
+ \sum_{j=1}^n\frac{g(j/n)}j-\int_0^1 g(x)\frac{dx}{x}=O(u).
+\]
+To see this, differentiate in $t$. The right rectangle rule for $e^{\mathrm{i} tx}$ has error $O(1/n)$ since $e^{\mathrm{i} t/n}/(e^{\mathrm{i} t/n}-1)-n/(\mathrm{i} t)$ stays bounded on this range, with the removable value at zero. Integrate back. Exponentiation proves (4) for small $u$, and (3) handles the rest.
+
+\subsection*{A useful inversion}
+Adding independent uniform noise on $[-1/(2n),1/(2n)]$ preserves the cdf at each upper cell endpoint $x_m=(m+1/2)/n$ in the sense that the new cdf there is $\mathbb{P}(nW_n\le m)$. The new characteristic function is $\psi_n(t)=\phi_n(t)\operatorname{sinc}(t/(2n))$, where $\operatorname{sinc}v=\sin v/v$.
+
+\section*{4 \quad The singular case $0<\theta<1$}
+By Fourier inversion the signed cdf difference after smoothing is the inverse transform of $(\psi_n-\phi)/(-\mathrm{i} t)$. The quotient is integrable by (3)--(4) near zero and the sinc decay at infinity. Equivalently one can invert the densities in distributions, integrate once and fix the additive constant by decay at minus infinity.
+
+Change variables to $s=t/n$ and multiply by $n^\theta$. On $|s|\le\pi$ the transformed integrand in absolute value, without the unit phase, is bounded by
+\[
+ C |s|^{-\theta}(1+\log^+(1/|s|)).
+\]
+This is integrable. On the translates $s=2\pi k+v$, $|v|\le\pi$, $k\ne0$, the discrete term is bounded by $C |v|^{1-\theta}/k^2$ using periodicity of $\phi_n(ns)$, and the continuous term by $C|s|^{-1-\theta}$. At almost every fixed $s$ the scaled characteristic functions have limits. For $n^\theta\phi_n(ns)$ use the product in Section 2 at $e^{\mathrm{i} s}$, now conditionally convergent by Dirichlet summation of $e^{\mathrm{i} js}/j$ after removing finitely many factors. For $n^\theta\phi(ns)$ use convergence of $\int_1^\infty e^{\pm\mathrm{i} v}\,dv/v$.
+
+Thus the integrands without the phase converge in $L^1(ds)$. Their inverse transforms converge uniformly to a continuous function vanishing at infinity. At the points $x_m$ the phase is $e^{-\mathrm{i} s(m+1/2)}$. Consequently the scaled errors go uniformly to zero as $m$ and $n$ tend to infinity together.
+
+It costs $o(1)$ in this joint limit to replace $x_m$ by $m/n$ or $(m+1)/n$ in $n^\theta F(x_m)$, since $f(x)\ll x^{\theta-1}$ for positive $x$ by the power law and the integral identity. At each fixed $m$ the two errors converge to the signed entries in Section 2 by coefficient convergence. In particular the limiting entries tend to zero as $m$ increases. Between consecutive grid sites the discrete cdf is constant and $F$ is continuous increasing. Taking the worse of the two endpoints and then the maximum proves the first line of (1).
+
+The singular maximum is therefore determined by sites with fixed integer index. A continuum approximation alone could miss even its order.
+\section*{5 \quad The regular case $\theta>1$}
+With $z=\mathrm{i} t$ and $g(v)=e^{zv}-1$, put
+\[
+ L(t)=\tfrac\theta2 g(1)-\theta(l-1/2)z
+ -\frac{\kappa\theta^2}2\int_0^1\frac{g(v)^2}{v^2}\,dv
+ -\theta b\int_0^1\frac{g(v)-zv}{v^2}\,dv.
+\]
+For each fixed $t$, write $a_n(t)=\log\phi_n(t)-\log\phi(t)$ with the logarithms obtained from the products near the origin. Then
+\[
+ n a_n(t)+\theta b zL_n\longrightarrow L(t).
+\]
+Indeed the linear term at $b=0$ follows by trapezoids for $g(v)/v$, omitting $l-1$ terms. In replacing $j$ by $j+b$ in the denominator, subtract $zj/n$ from $g(j/n)$ to extract the exact harmonic sum. The remainder gives the last integral by Riemann summation. The quadratic logarithm term gives the other integral and all higher powers cost $O_t(n^{-2})$ before multiplication by $n$.
+
+For $|t|\le u_0 n$ with small fixed $u_0$, the proof of (4) gives $|a_n|\ll u(1+\log(1/u))$. After extraction of the harmonic sum,
+\[
+ |n a_n+\theta b zL_n|\ll |t|(1+\log(2+|t|)).
+\]
+In fact use $|g(v)-zv|\ll\min(|tv|^2,|tv|)$ and split at $j=n/|t|$. Also $n|a_n|^2\ll |t|$ in this range. Thus
+\[
+ \frac{n(\psi_n-\phi)+\theta b zL_n\phi}{-\mathrm{i} t}
+ \ \longrightarrow\ \frac{\phi L}{-\mathrm{i} t}\quad \text{in } L^1(dt). \tag{5}
+\]
+For clarity, on the small-$u$ range the integrable majorant is $C(1+|t|)^{-\theta}(1+\log(2+|t|))$, by exponentiation and the sinc estimate. On $u_0n\le|t|\le\pi n$ the same bound follows from (3). Beyond $\pi n$ the continuous terms cost $O(n^{1-\theta}\log n)$ in integral. The discrete aliases have total integral bounded by
+\[
+ \frac Cn\sum_{j\ne0}j^{-2}\int_0^{\pi n} v(1+v)^{-\theta}\,dv=o(1).
+\]
+
+\section*{6 \quad Recovering the supremum}
+By (3) the density $f$ is uniformly H\"older of any positive order below $\min(1,\theta-1)$ by Fourier inversion. In particular $U$ is continuous, bounded and vanishes at infinity. Use
+\[
+ \int_0^1g(v)^2\frac{dv}{v^2}=2\int_1^2g(v)\frac{dv}{v^2}-2z\log2,
+\]
+obtained by cutting off at $\epsilon$ before substituting $2v$ and retaining the contribution of $[\epsilon,2\epsilon]$. The inverse transform on the right of (5) is $R+U$. Indeed a factor $e^{\mathrm{i} tv}-1$ before division by $-\mathrm{i} t$ gives $F(x-v)-F(x)$, and $-z$ gives $f(x)$. For the compensated integral first cut off at zero, then use the H\"older bound in space and the majorant in (5) in frequency.
+
+At a given grid site $x=m/n$ compare the inclusive cdf to $F(x)$ and $F(x+1/n)$. Inverting (5) at the midpoint gives the two signed differences multiplied by $n$, uniformly for $m\ge0$,
+\[
+ \theta b L_n f(x)+R(x)+U(x)\ \pm f(x)/2+o(1).
+\]
+The grid can be replaced by the full half-line in the supremum. The H\"older modulus of $f$ absorbs the factor $L_n=O(\log n)$, and $R,U$ are uniformly continuous. Taking the maximum of the two absolute values proves (2).
+
+\subsection*{An explicit constant after the logarithm}
+There is a unique mode $m_*>1$ of $f$. Indeed $xf'=(\theta-1)f-\theta f(x-1)$ on $x>1$. The density initially increases and has a first stationary point $m_*$ since it tends to zero. There $m_* f''(m_*)=-\theta f'(m_*-1)<0$ and
+$m_* f(m_*)>\theta f(m_*-1)=(\theta-1)f(m_*)$ by integrating over the preceding unit interval. There can be no next stationary point through $m_*+1$, since the shifted value increases and the current value decreases. At a first later one, $y f(y)\le\theta f(y-1)=(\theta-1)f(y)$ would contradict $y>m_*>\theta-1$.
+
+For $b\ne0$ the maximizing sites in (2) therefore tend to $m_*$. Bounding the leading term by its maximum and also evaluating at $m_*$ yields
+\[
+ nd_n=\theta |b|L_n f(m_*)+f(m_*)/2+
+ \operatorname{sgn}(b)(R+U)(m_*)+o(1).
+\]
+
+\section*{7 \quad Unit parameter, unshifted Bernoulli}
+Let $\theta=1,b=0$ and first $l=1$. Write $S_l=\sum_{j=l}^n jZ_j$ and $G_l(m)=\mathbb{P}(S_l\le m)$. We shall prove for every $n$
+\[
+ 1-3c\ \le n\{G_1(\lfloor nx\rfloor)-F(x)\}\ \le 1-c
+ \qquad(x\ge0). \tag{6}
+\]
+For $n\ge3$ the lower endpoint is approached at $x=3/n$ from below and the upper endpoint is attained at $1/n$.
+
+For later reference define
+\[
+ b_m=[z^m]z\prod_{j\ge1}(1+z^{j+1}/j).
+\]
+Through degree $n$ these are exactly $n\Pr(S_1=m)$, by multiplication of the independent factors. Appendices A and B give a direct finite and analytic proof of (6) with no asymptotic threshold. The exact location for $n\ge3$ follows since $nG_1(2)=1$ and $F(3/n)=3c/n$. All references to $\rho$ below use the standard Dickman function, so $f=c\rho$ on the positive axis when $\theta=1$.
+
+\section*{8 \quad Deleting any initial Bernoulli segment}
+For any $1\le l\le n$ the last success in $[l,n]$ is at $j$ with probability exactly $1/n$, independently of the earlier variables. The probability of no success is $(l-1)/n$. Hence for $m>0$,
+\[
+ n\mathbb{P}(S_l=m)=\sum_{j=l}^n \mathbb{P}\left(j+\sum_{i=l}^{j-1}iZ_i=m\right)\le1.
+\]
+Indeed all events can be placed on the same space and their defining random integers increase strictly with $j$.
+
+For $l=2$ one has $G_2(m)=G_1(m+1)$. Thus (6) and $\|f\|_\infty=c$ give $n(G_2(m)-F(m/n))\le1$. For $2\le l<n$ and $m\ge l$,
+\[
+ n(G_{l+1}(m)-G_l(m))=\frac n l\mathbb{P}(m-l<S_{l+1}\le m)\le1.
+\]
+For $m<l$, $G_{l+1}(m)=l/n$ if $m\ge0$. Induction therefore bounds the positive error for $S_l$ by $(l-1)/n$. The negative error can only decrease upon deletion. Equality holds at zero for $l\ge2$. This works for every $n\ge l$ by Appendix A.
+
+\subsection*{Unit parameter, unshifted Poisson}
+Now write $S_l,G_l$ for Poisson variables. Put $p=\exp(-H_n)$, $a=np/c$. We first prove the result for $l=1$, for every $n$. We have $0<a<1$ and $1-a\le p$. The latter is equivalent to $e^{H_n}\le ne^\gamma+1$. For $n\ge3$ use $H_n-\log n-\gamma<1/(2n)$ and $3e^\gamma(e^{1/6}-1)<1$, since $x(e^{1/(2x)}-1)$ decreases. Check $n=1,2$ directly.
+
+For $p_k=\mathbb{P}(S_1=k)/p$ the recurrence $kp_k=\sum_{j=1}^n p_{k-j}$ with negative indices zero gives $p_k\ge\rho(k/n)$ by the upper rectangle integral, starting with equality through $n$. At the left limit of $m/n$ one has $\mathbb{P}(S_1<m)\ge a F(m/n)$. Thus the negative discrepancy never exceeds $1-a\le p$. At right endpoints through $m=n$ the positive discrepancy is at most $p$ since $G_1(m)=(m+1)p$. For $m\ge n$ use convexity of $\rho$ on $[1,\infty)$, proved by differentiating the delay equation.
+
+\section*{9 \quad The exact Poisson answer and nonzero shifts}
+The trapezoidal sum dominates the integral, giving
+\[
+ 1-G_1(m)\ge a(1-F(m/n))-p\rho(m/n)/2.
+\]
+Thus $G_1(m)-F(m/n)\le p(1-c+1/2)<p$, and the maximum at zero gives the answer.
+
+Let $p_l^*=\exp(H_{l-1}-H_n)$. For $k>0$ we have $\mathbb{P}(S_l=k)\le p_l^*/l$. Indeed the same recurrence starts at $j=l$, and for $k\ge l$ the sum on its right is at most $p_l^*(1+(k-l)/l)$ by induction. For integer $m\ge l-1$ and integer $s\ge0$ this gives
+\[
+ \mathbb{P}(m-s<S_l\le m)\le p_l^*s/l.
+\]
+When $s>m$ the atom at zero is covered by the $l-1$ empty sites next to it. Take $s=S_1-S_l$ independent of $S_l$, of expectation $l-1$. As $p\le p_l^*/l$, this proves the positive upper bound $p_l^*$, immediate also below $l-1$. The negative bound follows by ordering. Thus $d_n=p_l^*$ for all $n\ge l$.
+
+\subsection*{A comparison in coefficient norm}
+Let $\theta=1,b\ne0$. Choose fixed $J>l$ sufficiently large that all success probabilities for $j\ge J$ are below $1/4$ in both shifted and unshifted models. Use the unshifted model from $J$ as reference, with pgf $P$ of its integer sum. Its cdf differs from $F$ by $O(1/n)$ by the preceding proof, and its largest mass is $O(1/n)$. With $P_b$ the full shifted pgf, in coefficient $\ell^1$ norm we claim
+\[
+ P_b/P=1-b\sum_{j=J}^n(z^j-1)/j^2+(1-z)E_n,\qquad \|E_n\|_1=O(1).
+ \tag{7}
+\]
+In the logarithm of the ratio over $j\ge J$, the linear coefficient difference is $-b/j^2+O(j^{-3})$. The error divided by $1-z$ is summable in norm since $\|(z^j-1)/(1-z)\|_1=j$. For Bernoulli the remaining logarithmic powers $k\ge2$ have coefficients bounded by $C j^{-2}(C_0/j)^{k-1}$ before multiplication by $(z^j-1)^k$, by the mean value theorem. Division by $1-z$ costs at most $j2^{k-1}$, giving the same conclusion for sufficiently large $J$.
+
+\section*{10 \quad Completing the fixed-index argument}
+Put $A=-b\sum_{j=J}^n(z^j-1)/j^2$. Then $\|A\|_1\ll1/J$. Since
+\[
+ \|(z^j-1)(z^k-1)/(1-z)\|_1\le2\min(j,k),
+ \qquad \|A^2/(1-z)\|_1\ll1/J,
+\]
+the exponential series beyond the linear term, divided by $1-z$, has norm $O(1/J)$. The logarithmic errors in Section 9 likewise have norm $O(1/J)$ after division. Exponentiating those errors preserves that bound by the exponential series. This proves (7) with $\|E_n\|_1\ll1/J$ if the shifted model also starts at $J$. Restoring finitely many factors at fixed $l$ costs $O(1)$ after division because their product is a pgf with bounded first moment.
+
+Multiply (7) by $P/(1-z)$ and take coefficients. With $G_{b,l}$ the shifted cdf on the integer scale, $x=m/n$ and $F$ extended by zero,
+\[
+ G_{b,l}(m)=F(x)+b\sum_{j=J}^n\frac{F(x)-F(x-j/n)}{j^2}+O(1/n).
+\]
+The remainder is uniform by the mass and cdf estimates for $P$. Since $F$ has Lipschitz constant $c$, the sum is at most $c\sum_{j=J}^n1/(nj)$, with equality at $m=n$. Varying the endpoint within a cell costs at most $c/n$. Hence $nd_n=c|b|\log n+O(1)$, completing (1).
+
+\subsection*{Smallest-rank Quickselect}
+For a uniform random permutation of $n\ge2$ distinct keys and ordinary uniform-pivot Quickselect, the comparison count for rank one satisfies, with independent summands,
+\[
+ C_{n,1}\overset d=n-1+\sum_{k=1}^{n-2}k\,{\rm Ber}(1/(k+2))
+\]
+by [HT], Proposition 3, (6). Adding the two missing terms costs at most $1/(n+1)+1/(n+2)$ in distance by coupling. The centering difference $1/n$ costs at most $c/n$ against $F$. Consequently
+\[
+ d_{\rm K}(C_{n,1}/n-1,D_1)\sim 2e^{-\gamma}\frac{\log n}{n}.
+\]
+The distributional input is due to Hwang and Tsai. The rate and the reduction to the weighted sums already occur in [BS]. We use the uniform extremal estimate to identify the coefficient. A further expansion for this statistic appears in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-243}{PC-MPRS-01-243}.
+
+\section*{11 \quad Moving the initial index}
+Keep $\theta,b,\kappa$ fixed and now let $l=l(n)\to\infty$, $l\le n$. Write $S_l=nW_n$, $p_m=\mathbb{P}(S_l=m)$, $G_l(m)=\mathbb{P}(S_l\le m)$ and $p^*=p_0$. In both families,
+\[
+ p^*=(l/n)^\theta(1+O(1/l)).
+\]
+This follows by summing logarithms. Take a fixed admissible $J$ and, for $l>J$, couple $S_J=S_l+T$ with $T$ independent of $S_l$. Summing means and variances gives
+\[
+ \mathbb{E} T=\theta l+O(1+\log l),\qquad \mathbb{E} T^2=O(l^2).
+\]
+For $m>0$,
+\[
+ m p_m=\theta\sum_{j=l}^n p_{m-j}+O(G_l(m-l)/l), \tag{8}
+\]
+where terms with negative index vanish. For Poisson this follows by differentiating the pgf. For Bernoulli its logarithmic derivative times $z$ has coefficients from
+\[
+ \sum_{j=l}^n j\sum_{a\ge1}(-1)^{a-1}
+       \left(\frac{\theta}{j+b-\theta}\right)^a z^{aj}.
+\]
+The $a=1$ weights are $\theta+O(1/l)$. For each $a\ge2$ the weights are at most $C(C'/l)^{a-1}$ in modulus and $j\mapsto m-aj$ is injective. Convolve and sum to obtain (8).
+
+\subsection*{Singular density}
+For $0<\theta<1$, we have $d_n=p^*$ eventually along every such sequence. Indeed (8) gives $mp_m\le G_l(m-l)$ for large $l$. Induct as in Section 9 to obtain $p_m\le p^*/l$ for $m>0$. The same interval bound therefore holds for $m\ge l-1$. At those sites
+\[
+ G_l(m)-F(m/n)\le d_{J,n}+(p^*/l)\mathbb{E} T
+ \le(\theta+o(1))p^*,
+\]
+since $d_{J,n}=O(n^{-\theta})$ by (1). At smaller nonnegative indices use $G_l=p^*$. The opposite discrepancy is bounded by $d_{J,n}$ by ordering. Zero gives equality. The local supplement on Poisson sums proves the unshifted Poisson answer for every $n,l$ throughout $0<\theta\le1$.
+
+\section*{12 \quad Competition between the atom and the shift}
+For $\theta=1$ and $l\to\infty$ we have
+\[
+ nd_n\sim\max\{l,c|l+b\log(n/l)|\}. \tag{9}
+\]
+Write $G_0,p_m^0$ for the unshifted law with the same lower index $l$. Apply (7) with $J=l$, using $\|E_n\|_1\ll1/l$ and $\sup_m p_m^0=O(l/n)$. We may replace the unshifted cdf inside the sum by $F$ with cost $O(1/n)$, by Sections 8--9. For $m>0$, $x=m/n$ this gives
+\begin{align*}
+ n(G_l-G_0)(m)
+ &=bn\sum_{j=l}^n\{F(x)-F(x-j/n)\}/j^2+O(1)\\
+ &=b f(x)\log^+(\min(m,n)/l)+O(1).
+\end{align*}
+Use $F(x)\le cx$ for $j>m$ and the Lipschitz bound for $f$ on the positive axis for $j\le m$. At $m=0$ the difference after scaling is $O(1)$. Thus $m=O(l)$ gives absolute error at most $(1+o(1))l$ after scaling, with a matching lower bound at zero.
+
+For $m/l\to\infty$ we claim
+\[
+ n(G_0(m)-F(x))=(l-1)f(x)+o(l).
+\]
+Indeed (8), $G_0(k)=F(k/n)+O(l/n)$ and $G_0(m)\ll(m+l)/n$ give $np_m^0=f(x)+O(l/m+1/l)$ using $xf(x)=F(x)-F(x-1)$. Compare with the full unshifted sum starting at 1 by adding its independent missing segment $T$, with $\mathbb{E} T=l-1$. For $l=o(n)$ and $T\le m/2$, sum the local estimate over the last $T$ sites, at cost $o(l)$ in expectation after scaling. Replacing all densities by $f(x)$ costs $O(\mathbb{E} T^2/n)=o(l)$. For $T>m/2$, use the scaled bound $O(T+l)$ for interval mass from Sections 8--9. Its contribution is $O(l^2/m)=o(l)$. The full cdf costs $O(1)$ after scaling. If $l/n$ stays bounded below then $x\to\infty$, and ordering, the full cdf bound and $f(x)\to0$ give the claim directly.
+
+Maximize $|l+bs|$ over $0\le s\le\log(n/l)$ and use $f\le c$. This gives the upper bound in (9) along every subsequence, since moving inside a cell costs $O(1)$. The lower bound follows at zero and at $m=n$ if $l=o(n)$. Otherwise zero suffices along subsequences with $l/n$ bounded below.
+
+\section*{13 \quad Moving indices for $\theta>1$}
+For $l\le\log^2 n$ formula (2) still holds with absolute remainder $o(1)$. This includes possible cancellation of the terms of order $\log n$. Here are uniform details for (5). Take $T_0=\log^K n$ with $K>10/(\theta-1)$. For $|t|\le T_0$ the error in $na_n+\theta b zL_n-L(t)$ is $O(|t|\log^C n/n)$ for some fixed $C$. In the trapezoid and Riemann estimates, $g(v)/v=z\int_0^1 e^{zvs}ds$ and $(g(v)-zv)/v^2=z^2\int_0^1(1-s)e^{zvs}ds$ bound all required derivatives by polynomials with zero constant term. Omitting $j<l$ after the linear correction costs $O(t^2 l^2/n)$, replacing the remaining denominators by their leading terms costs $O(t^2\log n/n)$ and higher powers cost $O(|t|^3/n)$. Exponentiation and smoothing keep a bound of the stated form with larger $C$.
+
+For $T_0<|t|\le u_0 n/l$ the modulus in (3) costs only a constant factor, and $|a_n|\ll u(l+1+\log(1/u))$. The integral of the quotient in (5) here is $O(\log^2 n\, T_0^{1-\theta})$. Up to $\pi n$ beyond this range $|\phi_n|\ll(l/n)^\theta$ by partial summation, costing $O(n^{1-\theta}\log^C n)$. The continuous terms are bounded by integrating (3) directly. Split the alias bound of Section 5 at $u_0 n/l$, using these two modulus bounds, to get $o(1)$. The limit expression has integrable tail of size $O((l+1+\log T_0)T_0^{1-\theta})$. The grid estimate in Section 6 absorbs $\log^2 n$.
+
+If $l/\log n\to\infty$ and $l=o(n)$, then $nd_n\sim\theta l\|f\|_\infty$. For $l\le m\le n$, $G_l(m)\ll(m/n)^\theta$ by absence of all terms above $m$. Hence (8) gives $p_m\ll m^{\theta-1}/n^\theta$, and $p_m\ll1/m$ beyond $n$. Thus deletion of $T$ in Section 11 costs $O(l/n)+p^*$ in cdf, with $p^*=o(l/n)$. By (1) the full reference costs $o(l/n)$. Now (8) gives $np_m=f(m/n)+o(1)$ uniformly for $m\ge\epsilon n$ by cdf convergence. The power bound extends this to all positive sites. Summing over $T$ sites gives $G_l(m)-F(m/n)=\theta l f(m/n)/n+o(l/n)$ uniformly, by uniform continuity, $\mathbb{E} T^2=O(l^2)$ and the negligible atom. Use zero extensions across the origin and truncate $T$ first at a large multiple of $l$. The grid cost is $O(1/n)$.
+
+\section*{14 \quad Positive cutoff ratios}
+When $l/n\to a\in(0,1]$, the limit of $d_n$ for every $\theta$ is the Kolmogorov distance to $D_\theta$ of the compound Poisson law with jump intensity $\theta\mathbf{1}_{[a,1]}(u)\,du/u$. Indeed the log characteristic functions converge by Riemann summation, the total quadratic error being $O(1/l)$. The only possible atom is at zero with mass $a^\theta$, to which $p^*$ converges. Subtract these atoms to get uniform convergence of the cdfs by continuity of the remaining limit and a finite partition. This includes the degenerate case $a=1$. Together with the fixed-index formulas and Sections 11--13, these regimes handle arbitrary cutoffs by passing to subsequences.
+
+\section*{Appendix A. Finite-sample bounds}
+\subsection*{A.1 \quad Exact finite Bernoulli bounds}
+Return to $\theta=1,b=0,\kappa=l=1$. Write $x=m/n$, $Q(n,m)=nG_1(m)$, $E(n,m)=Q(n,m)-nF(x)$ and $E_\infty(m)=\sum_{k=0}^m b_k-cm$. To prove (6) it suffices to bound $E$ above by $1-c$ and $E-f(x)$ below by $1-3c$ at every $m\ge0$, with $f(0)=c$. The latter uses monotonicity of $f$ to cover the next left limit.
+
+For $m\le n$ we have $E=E_\infty(m)$. The rational checks described in Appendix A.4 give
+\begin{align*}
+ 1-2c&\le E_\infty(m)\le1-c,\qquad E_\infty(m)\ge0\quad(m\ne2),\\
+ 0.16&\le E_\infty(m)\le0.183\qquad(m\ge20).
+\end{align*}
+The lower bound $1-2c$ is attained at $m=2$. In fact $E_\infty(0)=0$, $E_\infty(1)=1-c$, $E_\infty(2)=1-2c$. At $100$ the value lies in $(0.1723,0.1724)$ and the remaining absolute increments sum to less than $0.00977$ by Appendix B and the finite sum through 100.
+
+For $m>n$ use two elementary identities, the first from the last Bernoulli variable and the second from the Dickman equation,
+\[
+ Q(j+1,m)-Q(j,m)=Q(j,m-j-1)/j,\quad
+ \frac{d}{du}[uF(h/u)]=F(h/u-1).
+\]
+We run this recursion backwards through $x=3$, then forwards on the remaining half-line.
+
+\subsection*{A.2 \quad Backward recursion}
+Put $h=m-1\ge n$ and $A(x)=c-f(x)-F(x-1)/2$. Summing from $n$ to $m-1$, and comparing with the integral on $[n,h]$, gives
+\[
+ E(n,m)=E_\infty(m)+A(x)-\sum_{j=n}^{m-1}\frac{E(j,m-j-1)}j+\varepsilon,
+ \qquad |\varepsilon|\le 3c/(2n). \tag{10}
+\]
+Indeed $g(u)=F(h/u-1)$ has $|g'(u)|=y^2 f(y-1)/h$ with $y=h/u$. The numerator increases through $y=2$ then decreases since
+\[
+ (y-1)f(y-1)\le f(y-2),\qquad f'(y-1)=-f(y-2)/(y-1)
+ \quad(y>2).
+\]
+Thus the variation of $g'$ is at most $8c/h$. The composite trapezoid error is bounded by one eighth of this variation by the unit-cell kernel $s(1-s)/2$. The left sum adds $g(n)/2$ since $g(h)=0$. The remaining difference is
+\[
+ f(x)-n\{F(x)-F(h/n)\}+\tfrac12\{F(x-1)-F(h/n-1)\}.
+\]
+Its two parts have opposite signs and magnitudes at most $c/(2n)$ by the Lipschitz bounds for $f$ and $F$ on the positive axis. This gives (10).
+
+Now $A'(x)=(1/x-1/2)f(x-1)$, $A(1)=0$, $A(2)=c(\log2-1/2)<0.109$ and $A(3)>0.05$ by $3f(3)\le f(2)$ and $F(2)=c(3-2\log2)$. On $[1,2]$, $A(x)-0.439\log x$ decreases and exceeds $-0.196$. For $n\ge20$, $1<x\le2$ all children are prefix values, so
+\begin{align*}
+ E&\ge0.16-0.196-(0.439+0.843)/20>-0.101,\\
+ E&\le0.183+0.109+0.123(\log2+1/20)+0.843/20<0.426.
+\end{align*}
+For $2\le x\le3$ all children lie in $[-0.123,0.439]$. Those with $j\ge m/2$ are nonnegative except possibly $j=m-3$. Thus
+\begin{align*}
+ E&\ge0.16+0.05-0.439(\log3+1/20)-0.843/20>-0.34,\\
+ E&\le0.183+0.109+0.123(\log(3/2)+1/20+1/37)+0.843/20<0.398.
+\end{align*}
+Here we used $\sum_{j=n}^{m-1}1/j\le\log x+1/n$. For $n<20$ the 380 tests give $-0.122<E<0.438$ on $1<x\le2$ and $|E|<0.43$ on $2\le x\le3$.
+
+\subsection*{A.3 \quad Forward recursion on the tail}
+We have $|E(n,m)|\le3.9/x^2$ on $2\le x\le3$. Extend this to $x\ge3$ by induction on $n$. Put $G(u)=F(m/u-1)$, $G(0)=1$. Integrating gives $\int_0^nG=nF(x)$. Now sum from $j=1$ using $Q(1,m)=1$,
+\begin{align*}
+ E(n,m)&=\sum_{j=1}^{n-1} E(j,m-j-1)/j+D-B,\\
+ D&=\sum_{j=0}^{n-1}G(j)-\int_0^nG(u)\,du,\\
+ B&=\sum_{j=1}^{n-1}\{F(m/j-1)-F((m-1)/j-1)\}.
+\end{align*}
+For $n=1$ both sums over children are empty. Since $f'(y-1)\le-f(y-1)$ for $y>2$, $y^3f(y-1)$ decreases for $y\ge3$. In particular $G$ is concave decreasing, so
+\[
+ 0\le D\le(1-F(x-1))/2\le 9(1-F(2))/(2x^2)<0.43/x^2.
+\]
+For the tail integral use $y=xv/3$ and $f(xv/3-1)\le(3/x)^3 f(v-1)$ for $v\ge3$. Also $(m-1)/j\ge3$ gives
+\[
+ 0\le B\le \frac{27 f(2)}{(m-1)^3}\sum_{j=1}^{n-1}j^2
+ \le9 f(2)\left(\frac{n-1/2}{m-1}\right)^3\le\frac{9 f(2)}{x^3}<\frac{0.52}{x^2}.
+\]
+Every child ratio is at least 2. The induction bound for the absolute sum is therefore
+\[
+ 3.9\sum_{j=1}^{n-1}\frac{j}{(m-j-1)^2}
+ \le3.9\int_0^n\frac{u\,du}{(m-u)^2}
+ \le\frac{3.9\cdot0.851}{x^2}.
+\]
+Indeed each summand before multiplication is at most the integrand at $j+1/2$ by $m-j-1\ge2j+2$, then use convexity. After multiplication by $x^2$ the integral decreases in $x$, starting at $9(1/2-\log(3/2))<0.851$. Since $3.9\cdot0.851+0.52<3.9$ this closes the induction. Combining the separate estimate $|E|<0.43$ on $[2,3]$ with the bound for $x\ge3$, we obtain for $x\ge2$ $|E|\le3.9/9<1-c$ and $3.9/9+f(2)<3c-1$. Appendix A.2 and the prefix bounds give (6) elsewhere.
+
+\subsection*{A.4 \quad Equality cases and verification}
+For $n\ge3$ use $\mathbb{P}(S_1\le2)=1/n$ and approach $3/n$ from below. For $n=1$ the distance is $c$. For $n=2$ the sum is uniform on $\{1,3\}$, so the distance is $F(3/2)-1/2$, the largest of
+\[
+ c/2,\qquad(1-c)/2,\qquad F(3/2)-1/2,\qquad 1-F(3/2).
+\]
+Here $F(3/2)=c(2-(3/2)\log(3/2))$. This finishes the exceptional cases. Section 8 gives the answer for every $l\ge2$.
+
+\subsection*{Rational verification}
+The script \texttt{finite.py} updates the coefficients through degree 100 of $z\prod_{j=2}^n(1+z^j/(j-1))$ in descending order. They are exactly $n\mathbb{P}(S_1=m)$. Use $c$ truncated to 15 decimal places as certified in Appendix B. For $1\le x\le3$, take 30 terms of $\log x=2\sum_{j\ge0}v^{2j+1}/(2j+1)$ with $v=(x-1)/(x+1)\le1/2$. The error is at most $2^{-60}/(61(1-1/4))$.
+
+On this interval $\rho(x)=1-\log x+\mathbf{1}_{x>2}\int_2^x\log(t-1)\,dt/t$. Expand $\log(2-y)/(3-y)$ in $y=3-t$ with coefficients $a_0=(\log2)/3$, $a_k=(a_{k-1}-1/(k2^k))/3$. Induction gives $|a_k|\le2^{-k}$, so truncation after degree 40 costs at most $2^{-40}$ in the integral. Initial logarithm error propagates geometrically. Using $F(x)=xf(x)+F(x-1)$ gives error below $10^{-9}$ for $nF(x)$ in the 380 tests, smaller than the $10^{-8}$ safety margin. Prefix errors from truncating $c$ are below $10^{-12}$.
+
+\section*{Appendix B. A self-contained certificate for the prefix}
+Here we give the part of the sign argument from \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-246}{PC-MPRS-01-246} required in Appendix A. In this appendix the symbols $b,D,L,G$ are local. Write
+\[
+ G(z)=\prod_{j\ge1}(1+z^{j+1}/j),\qquad
+ d(z)=zG(z)-\frac{c}{1-z}=\sum_{m\ge0}(b_m-c)z^m,\qquad \beta=\log 2.
+\]
+As $r\uparrow1$, $G(-r)\to1$. In fact the linear part of its logarithm is $r\log(1+r)$, and the remaining terms from $j\ge2$ are dominated by a constant times $j^{-2}$. The boundary product has consecutive pairs $(1+1/(2k-1))(1-1/(2k))=1$. Also $(1-r)G(r)\to c$, since
+\[
+ \log((1-r)G(r))=(1-r)\log(1-r)
+   +\sum_{j\ge1}(\log(1+r^{j+1}/j)-r^{j+1}/j).
+\]
+The summands are bounded in magnitude by $1/(2j^2)$ and telescope after taking the limit and restoring the harmonic sum.
+\subsection*{Logarithm coefficients}
+ Define
+\[
+ D(z)=\log\frac{(1+z)G(-z)}{1+z^2},\qquad
+ b=\gamma+\beta,\qquad L(z)=\frac{D(z)+b}{1+z}.
+\]
+Use the branch with zero constant in $D$. The two boundary evaluations above give $D(1)=0$, $D(-1)=-b$. We prove for $n\ge256$ that
+\[
+ |n^2D_n+1|\le20/n,\qquad |n^2L_n+1/2|\le40/n.                 \tag{B1}
+\]
+Expanding the logarithm yields, with $\epsilon=n\bmod 2$,
+\[
+ a_n=(-1)^nD_n=\frac1{n(n-1)}
+ -\frac{2\mathbf 1_{2\mid n}}{(n-2)^2}+\frac{9\mathbf 1_{3\mid n}}{(n-3)^3}
+ +\sum_{\substack{r\mid n,\ r\ge4\\ n/r\ge3}}
+       \frac{(-1)^{r+1}}{r(n/r-1)^r}.
+\]
+The last sum is bounded absolutely by $151/n^4$. Its tail over all indices $>n$ is bounded absolutely by $16/n^3$. To see both, the tail from $r$ is bounded by $r^{-1}\sum_{j\ge a} j^{-r}$ with $a=\max(2,\lfloor n/r\rfloor)$. For $4\le r\le n/8$ use $n/r-1,a\ge7n/(8r)$ and $a\ge8$. Bounding the sum by its first term plus integral gives the respective scaled bounds
+\[
+ (8/7)^4\sum_{r\ge4}\frac{r^3}{7^{r-4}}<150,\qquad
+ (8/7)^3(1/7+1/3)\sum_{r\ge4}\frac{r^2}{7^{r-4}}<15.
+\]
+For $r>n/8$ both unscaled errors are bounded by $48\cdot2^{-n/8}/n\le n^{-4}$ by the same integral bound from 2. Expansion of the first three terms proves the first part of (B1).
+
+Now $L_n=(-1)^{n+1}\sum_{k>n}a_k$. The first three tails sum to
+\[
+ \frac1n-\frac12\sum_{j\ge\lfloor n/2\rfloor}j^{-2}
+        +\frac13\sum_{j\ge\lfloor n/3\rfloor}j^{-3}.
+\]
+The sum of inverse squares from $a$ lies between $1/a+1/(2a^2)$ and this plus $1/(6a^3)$ by differencing the bounds. Thus the first two terms differ from $-(1+\epsilon)/n^2$ by at most $4/n^3$. First term plus integral bounds the error of the third from $3/(2n^2)$ by $16/n^3$. This gives (B1). The rational endpoint inequalities are included in the certificate.
+
+\subsection*{The exponential and the sign cutoff}
+Write $M_n(F)=\sum_{j\le n}j|F_j|$, $U=\log n+6$. The finite certificate gives absolute sums $<2.17$ and moments $<9$ through 255 for $D,L$. Summing (B1) gives $\|F\|_1<2.2$, $M_n(F)\le U$ for $F=D,L$ and $n\ge256$. For $R=\exp(\lambda D)$, $0\le\lambda\le1$, convolution gives
+$\|R\|_1<10$, $M_n(R)\le10U$ and $R(1)=1$. We claim
+\[
+ |R_n|\le24/n^2\ (n\ge256),\qquad
+ |n^2R_n+\lambda|\le\lambda(848+116U)/n\ (n\ge512).
+\]
+On $256\le n\le511$ the certificate bounds $n^2[z^n]\exp(\sum |D_j|z^j)$ by 10. For $n\ge512$ use
+\[
+ n^2R_n=\lambda\sum_{j<n}n(n-j)D_{n-j}R_j.
+\]
+For $j\le n/2$ the multiplier of $R_j$ inside the sum differs from $-1$ by at most $(2j+80)/n$. The other part costs at most $96U/n$ by induction. Thus $10+(800+116U)/n<24$ suffices. Completing the first part to $-R(1)$ costs at most $48/n$ since $\sum_{j>n/2}j^{-2}\le2/n$ by midpoint convexity. Both claims follow.
+
+For $n\ge8192$ split $(LR)_n=\sum_{j+k=n}R_j L_k$ at $j\le n/2$. Use the chord bounds $(1-t)^{-p}\le1+(2^{p+1}-2)t$ for $p=2,3$ and $0\le t\le1/2$. The first part after multiplication by $n^2$ differs from $-R(1)/2$ by at most
+\[
+ \{40(10+140U/n)+30U+24\}/n<0.12.
+\]
+Indeed $|n^2L_{n-j}+1/2|\le3j/n+(40/n)(1+14j/n)$. On the second part interchange factors, using the estimate for $R$ and $\sum_{k\ge n/2}|L_k|\le2/n$. The difference from $-\lambda L(1)=-\lambda b/2$ is bounded by
+\[
+ \lambda\{(848+116U)(2.2+14U/n)+6U+2\}/n\le0.77\lambda.
+\]
+All bounds decrease from the indicated endpoints. Since $b>1$, the two main terms sum to at most $-1/2-\lambda/2$ and the errors total at most $0.12+0.77\lambda$. Thus $(LR)_n<0$. Hence the coefficients of
+\[
+ W=\frac{e^D-e^{-b}}{1+z}=\int_0^1 e^{-b(1-\lambda)}LR\,d\lambda
+\]
+are strictly negative from 8192 on. Finally $d(-z)=-z(1+z^2)W-(c/2)(z^2-z+2)$ proves the sign from 8195 on. The remaining sites are checked below.
+
+
+\subsection*{From signs to the prefix bound}
+The program \texttt{prefix\_bound.py} checks all remaining indices through 8194 by downward rounding of the defining product on the scale $10^{36}$. Each step introduces at most one unit per coefficient. A subsequent multiplication by $1+z^{j+1}/j$ increases the maximum error by at most $1+1/j$. Telescoping bounds the total error at cutoff $N$ by $N^2$ units. The same program checks the preceding finite majorants. For $D$ use the logarithm expansion through 511, for $L$ use division by $1+z$, and for the exponential use $nR_n=\sum_{i=1}^n i |D_i|R_{n-i}$ with upward rounding. The bounds on $D,L$ ensure $d$ is absolutely summable by the integral for $W$.
+
+To enclose the constants the program sums 75 terms of the inverse hyperbolic tangent series for $\log 2$, with the geometric remainder. For $\gamma$ it uses Euler--Maclaurin for $H_{128}-\log128$ through $B_{30}$ with error bounded by the last included term. This follows by integrating the periodic Bernoulli remainder for the reciprocal function and using $|B_{30}(\{x\})|\le |B_{30}|$ from its Fourier series. A positive exponential series with geometric tail then encloses $c$.
+
+The only indices with $(-1)^m(b_m-c)<0$ are
+$J=\{0,1,2,3,4,14,20,21\}$. At all other indices the sign is strictly positive. Therefore
+\[
+ \sum_{m\ge0}|b_m-c|
+ =-1-c/2-2\sum_{m\in J}(-1)^m(b_m-c)
+ =\frac{67832089}{76744800}+\frac72c.
+\]
+The first term is $d(-1)$. The last equality uses the finite product through degree 21. This supplies the tail bound used by the other program, \texttt{finite.py}.
+
+\section*{Sources and scope}
+{\small
+[BS] C. Bhattacharjee and M. Schulte, \href{https://arxiv.org/pdf/2211.10171v1\#page=3}{preprint, Theorems 1.1 and 1.4}, and \href{https://doi.org/10.1214/25-AAP2194}{published article}. The preprint gives matching orders for fixed parameters. Numbering here follows that version.
+
+[HT] H.-K. Hwang and T.-H. Tsai, \href{https://staff.stat.sinica.edu.tw/chonghi/Papers/Quickselect_and_Dickman_function.pdf\#page=8}{Quickselect and the Dickman function}, author manuscript, p. 8.
+
+The proof of the coefficient bound in Appendix B is included here in full. The related analysis of cycle minima appears in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-246}{PC-MPRS-01-246}.}
+\end{document}

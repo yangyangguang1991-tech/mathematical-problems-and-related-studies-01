@@ -1,0 +1,154 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{19465B}
+
+\newcommand{\head}[1]{{\Large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\lead}[1]{\par\textbf{#1}\enspace}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{mprs}{HTML}{195955}
+
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Sharp additive bounds for five families of positive real sets},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-006}{PC-MPRS-01-006}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Sharp additive bounds for five families of positive real sets\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We determine the largest possible difference between the numbers of sums and differences in five families of positive real sets obtained from two multiplicative parameters. We distinguish collisions of monomials from coincidences among sums and differences. In each family the maximum is strictly negative whenever at least two distinct values remain.\par\medskip
+
+For a finite nonempty set $A$ of positive reals, put
+\[
+ S=|A+A|,\quad D=|A-A|,\quad P=|AA|,\quad Q=|A/A|,\quad \delta=S-D.
+\]
+For each of the following sets replace every $2^i3^j$ by $C x^i y^j$, where $C,x,y>0$. Count coincident values once.
+\[
+\begin{aligned}
+ I_1={}&\{2,3,4,6,8,9,27,32,72,96,108,144,216\},\\
+ I_2={}& I_1\cup\{288\},\\
+ I_3={}&\{3,4,6,8,9,12,27,32,96,108,144,216,288\},\\
+ I_4={}&\{3,4,6,8,9,16,27,64,72,108,144,192,216,288\},\\
+ I_5={}&\{12,27,36,96,108,144,162,243,648,864,1944\}.
+\end{aligned}
+\]
+
+The first four sets represent the six product-dominant subsets of the 3-smooth integers through 288 under unimodular affine changes of exponents. The last represents \href{https://arxiv.org/pdf/1908.00057v3#page=2}{Chu's five examples}. Translation of exponents changes the common scale, and a unimodular change of coordinates gives a bijection on the positive parameter space. The local file \texttt{rechecks/models.py} tests the equivalences.
+
+\lead{Theorem 1.}
+The table gives the exact maximum of $\delta$ in each indicated class. A collision means two originally distinct monomials have equal values.
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Class&$I_1$&$I_2$&$I_3$&$I_4$&$I_5$\\\midrule
+No collision &$-32$&$-38$&$-34$&$-43$&$-26$\\
+Collision, at least two distinct values &$-2$&$-2$&$-2$&$-2$&$-3$\\
+Collision and $P>Q$ &$-35$&$-35$&$-26$&$-43$&$-21$\\
+All parameters with $P>Q$ &$-32$&$-35$&$-26$&$-43$&$-21$\\\bottomrule
+\end{tabular}
+\end{center}
+Every nonsingleton has $S<D$. At $x=y=1$ a singleton attains zero. The first row is attained by multiplicatively independent parameters with $P>Q$, so the final row follows by comparing the first and third. This excludes all five families from \href{https://www.theoryofnumbers.com/cant/CANTProblemSessions.pdf#page=32}{Bloom's question, CANT 2014.3.2}, which asks for a simultaneous strict surplus in addition and multiplication over positive integers. We prove the table by a finite algebraic computation.
+
+\lead{Maximizers without collisions.}
+Normalize $C=1$. In each row choose a root $x>0$ of $h$ for which the specified $y$ is positive. There is one such pair per row. The rows list all maximizers in the first class.
+\begin{center}\small
+\begin{tabular}{cllc}\toprule
+ Family & $h(x)$  & $y$  & $ (S,D,P,Q) $ \\\midrule
+1 & $x^3+x^2+x-1$  & $x+x^2$  &(75,107,60,59)\\
+2 &$x^3+x^2+x-1$ &$x+x^2$ &(87,125,64,63)\\
+3 &$x^4+2x^3-x-1$ &$-x+x^2+x^3$ &(79,113,60,59)\\
+3 &$x^5-x^4+2x^3-x^2+x-1$ &$x^2-x^3+x^4$ &(79,113,60,59)\\
+4 &$x^4-x^3+2x-1$ &$1+x^3$ &(88,131,68,67)\\
+4 &$x^5+2x^4+2x^3-x^2-2x-1$ &$1+2x-x^3-x^4$ &(94,137,68,67)\\
+5 &$x^5-x^4+2x^3-x^2+x-1$ &$x^2+x^4$ &(59,85,52,51)\\
+5 &$x^5-x^4+2x^3-x^2+x-1$ &$1-x+x^2$ &(59,85,52,51)\\
+\bottomrule\end{tabular}
+\end{center}
+
+For each pair the certificate chooses $w=x^a y^b$ with $|b|=1$. It supplies two complex embeddings on which $\log|x|\log|w|$ has opposite nonzero signs. A relation $x^r w^s=1$ with $s\ne0$ would force the same ratio $\log|w|/\log|x|=-r/s$ at both embeddings. For $s=0$ the relation forces $r=0$. The coordinate change is unimodular. The disks isolating the embeddings use rational centers and radii, a strict Rouch\'e inequality and rational interval comparisons with 1. The defining polynomials are monic of degree at most five and have constant term $-1$. Reducibility would give a monic integral factor of degree one or two with constant term $\pm1$. Twice the Cauchy root bound bounds its linear coefficient. The auxiliary program tests all these possibilities.
+
+\head{One-dimensional collision sets}
+For any colliding pair, a nonzero difference $(i,j)$ of exponent vectors gives $x^iy^j=1$. In logarithmic coordinates the solution is a line through the origin. Let $(a,b)$ be a primitive perpendicular integer vector. Put $x=t^a,y=t^b$ for $t>0$. Reversing the vector replaces $t$ by $1/t$. There are $21,22,21,21,20$ directions respectively. Project the exponent pairs by $(u,v)\mapsto au+bv$, remove duplicates and subtract the minimum to obtain a set $H$ of nonnegative integers. For $t\ne1$ the multiplicative counts are $|H+H|,|H-H|$.
+
+For the additive counts form the nonzero polynomials $t^i+t^j-t^k-t^l$ with exponents from $H$. Divide out the lowest power and put the constant term positive, without dividing out integer content. Across the five families this gives 4,906 distinct polynomials. For $t>0$, $t\ne1$, strict monotonicity in the exponent forces the two outer exponents of a nontrivial equality onto the same side. After relabeling only 1,620 forms $1+t^l-t^j-t^k$ with $0<j\le k<l$ remain. If $l=j+k$, the factorization $(1-t^j)(1-t^k)$ excludes the required root. This removes 118 forms.
+
+Each of the remaining 1,502 polynomials has a simple root at 1 and positive sign both at zero and near positive infinity. Thus there is another positive root, unique by Descartes' rule. Factoring gives 1,452 distinct such roots. At each, precisely the equations divisible by its minimal polynomial hold. These equations give the sum and directed difference counts. Other $t\ne1$ give only trivial identifications. A second implementation uses polynomial gcds and rational isolating intervals. This gives rows two and three of Theorem 1.
+
+\head{Two-dimensional enumeration}
+Write $M_i=X^{u_i}Y^{v_i}$ for the original monomials. Form every relation $M_i+M_j=M_k+M_l$ using disjoint pairs and allowing at most one repeated pair of indices. With distinct monomial values these are all possible nontrivial equalities of sums. They also give all difference equalities by rearrangement.
+
+Remove the common monomial and factor each difference of sums over $\Q$. Keep the incidence list of equations for each irreducible factor. Uniformly signed factors have no positive zero. A binomial with opposite equal-magnitude coefficients can vanish only on a monomial relation. Along its positive parametrization $(t^a,t^b)$, the original relation then holds identically. The two positive powers of the formal variable must match the two negative powers. Some original monomials therefore coincide, a case already counted.
+
+Let $f_1,\ldots,f_N$ be the remaining nonvertical factors, in decreasing order of the number of equations forced. Retain the vertical factors separately. With no vanishing factor or a single vanishing factor, the largest possible surpluses from these incidence lists are $-56,-68,-56,-68,-35$. The five rational examples
+\[
+ (2,3),\ (2,3),\ (1/2,1/3),\ (2,8/3),\ (1/4,2/5)
+\]
+give the respective reference values $B=(-46,-56,-48,-57,-35)$. It remains to find every positive pair exceeding its reference value.
+
+Two distinct vertical irreducibles cannot vanish at the same abscissa. At an intersection, assign the point to the first vanishing nonvertical factor $f_i$. For each $j>i$ such that $f_j$ vanishes, the abscissa is a root of the nonzero polynomial $\operatorname{Res}_Y(f_i,f_j)$. Nonvanishing as a polynomial follows from coprimality over $\Q(X)$. Factor the resultants over $\Q$ and retain possible minimal polynomials $h(X)$ of a positive abscissa, together with all vertical factors. The case $x=1$ is covered by collisions in each of these families.
+
+For fixed $(i,h)$, the equations of $f_i$ and of a vertical factor $h$ are forced. Using only these gives an upper bound on $S$. Add every equation of every later $f_j$ whose resultant is divisible by $h$. This gives a lower bound on $D$. Each extra sum identity merges at most four pairs of directed differences, so the program may first use this cheaper bound. Reject a case only when the resulting upper bound on $\delta$ does not exceed the reference value.
+\begin{center}\small
+\begin{tabular}{crrrrr}\toprule
+Family&$N$&Resultants&Retained $(i,h)$&Pairs above $B$&Maximizers\\\midrule
+1&2,505&3,136,260&8,090&90&1\\
+2&3,327&5,532,801&12,806&158&1\\
+3&2,524&3,184,026&10,796&178&2\\
+4&3,440&5,915,080&12,449&125&2\\
+5&1,368&935,028&17,258&158&2\\\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Resolving the fibers.}
+In $K=\Q[X]/(h)$ specialize $f_i$ and take its squarefree part as a polynomial in $Y$. The specialization cannot vanish identically since $h$ does not divide $f_i$. Remove $Y=0$ and all coincidences of monomials. For each potentially vanishing later factor split the current polynomial into its gcd with that factor and the complementary quotient. This gives blocks with a constant incidence pattern. On blocks above the reference value remove roots lying on earlier nonvertical factors. Count sums as classes of unordered pairs. Count directed differences by applying every rearrangement and adding one for zero. To compute $P,Q$ split further by product and quotient equalities, each a monomial relation. Two independent exponent relations at a positive point would imply $x=y=1$, already excluded.
+
+\lead{Counting positive points.}
+Isolate the positive roots of $h$. For each resulting real embedding use a Sturm chain to count the positive roots of a block polynomial $p$ over $K$. As a second calculation, for $L=K[Y]/(p)$ use the signatures $\sigma(w)$ of the rational trace forms $(a,b)\mapsto\operatorname{Tr}_{L/\Q}(wab)$. The number of positive pairs equals
+\[
+ \frac{\sigma(1)+\sigma(X)+\sigma(Y)+\sigma(XY)}4 .
+\]
+Indeed $L$ is reduced, conjugate nonreal pairs contribute zero signature, and each real point contributes $(1+\operatorname{sgn} X)(1+\operatorname{sgn}Y)/4$. Neither coordinate vanishes. The certificates comprise 2,995 sign tests across 61,399 retained fibers and 709 positive pairs above the respective references, counted separately by family. The independent number-field evaluations compare the four sizes at those points. They share the first projection with the enumeration. Rebuilding that projection is essential for an exhaustive check.
+
+\lead{Reproduction.}
+From the entry directory use \texttt{python -B models/verify.py} for the certificate tests. Add \texttt{-{}-full} to recompute all projections and fibers with \texttt{python-flint 0.8.0}. The local reproduction guide includes a separate check of the algebraic witnesses and the commands for individual families.
+
+\head{Geometric progressions of arbitrary length}
+\lead{Theorem 2.}
+Let $t>1$. Every subset of at most nine terms of $\{t^n:n\in\Z\}$ has $S\le D$. If $t\ge\rho$, where $\rho$ is the positive root of $X^3-X-1$, this holds for every finite subset.
+
+\lead{Proof.}
+\href{https://arxiv.org/pdf/math/0611582#page=3}{Hegarty, Theorem 1}, and \href{https://math.colgate.edu/~integers/n57/n57.pdf#page=23}{Penman and Wells, Theorem 22}, imply that there are no sum-dominant integer sets of size at most seven and only finitely many affine classes of sizes eight and nine. The same conclusion holds over the reals. Normalize the extreme terms to 0 and 1 and fix all equalities and strict inequalities between pair sums. The resulting set is relatively open in a rational affine space. If its dimension is positive, it contains infinitely many rational points. Clearing denominators gives infinitely many shapes up to translation and positive scaling, contradicting finiteness even after allowing reflection. A nonempty zero-dimensional solution is rational. Thus every such real example lies on an affine rational line.
+
+A sum-dominant set of powers must have a nontrivial equality of sums, since otherwise all nonzero ordered differences are distinct and $D\ge S$. Cancel common terms. The least and greatest powers each occur once, since repeating either would make the two sides strictly unequal. Divide by the least power to obtain, up to sign, a monic integer polynomial for $t$ with constant term $\pm1$. Hence $t$ is a unit. If any positive power were rational it would be a positive rational unit in the ring of algebraic integers, hence 1. This contradicts $t>1$. But eight or nine terms on an affine rational line lie in an arithmetic progression after clearing denominators. Shifting exponents to be nonnegative, we contradict the bound six of \href{https://klevas.mif.vu.lt/\string~dubickas/files/dvifai/brazil.pdf#page=2}{Dubickas and Jankauskas, Theorems 3 and 4}.
+
+For the last assertion apply \href{https://cs.uwaterloo.ca/journals/JIS/VOL21/Miller/miller8.pdf#page=2}{Chu et al., Theorem 1} with $r=5$ to $a_k=t^{k-1}-1$ for $k\ge1$. This sequence is strictly increasing and nonnegative. Translation preserves the two additive counts, so the preceding argument excludes sum-dominant subsets of size at most $2r-1=9$. For $k\ge6$,
+\[
+ a_k-a_{k-1}-a_{k-5}
+ =1+t^{k-6}(t^5-t^4-1)
+ =1+t^{k-6}(t^3-t-1)(t^2-t+1)>0
+\]
+even at $t=\rho$. The cited theorem now applies. Any finite set of integer exponents can be shifted to nonnegative exponents without changing the counts. \hfill$\square$
+\end{document}

@@ -1,0 +1,160 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\LR}{K_{\rm LR}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Ph}{\mathbb P}
+\newcommand{\od}{\mathop{\rm ord}}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={When does reduction preserve ordinary coordinate sums?},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-189}{PC-MPRS-01-189}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright When does reduction preserve ordinary coordinate sums?\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For inverse pairs represented by positive integers below their modulus we determine exactly when no two distinct ordinary sums agree modulo that modulus. Besides four prime families there are seven individual moduli. For an arbitrary prescribed unit product we give a classification for all sufficiently large moduli, including the extra square-product branch at prime squares.
+
+\section{The two classifications}
+For $c\ge2$ and $(a,c)=1$ let
+\[
+ S_a(c)=\{x+y:1\le x,y<c,\ xy\equiv a\pmod c\},\qquad T_a(c)=S_a(c)\bmod c.
+\]
+Call reduction injective if $|S_a(c)|=|T_a(c)|$. As the sums range from $2$ to $2c-2$, failure means that two sums differ by $c$. We study equality in the lower bound of \href{https://math.colgate.edu/~integers/j3proc/j3proc.pdf\#page=7}{Eichhorn, Khan, Stein and Yankov, equation (3)} for $a=1$. See also \href{https://arxiv.org/pdf/1103.2879\#page=29}{Shparlinski, Question 24} for the broader problem on sums and differences.
+
+\textbf{Theorem 1.} For $a=1$ the full list is
+\[
+ 2,\ 3,\ 6,\ 70,\ 105,\ 190,\ 210
+ \quad\text{and}\quad p,\ 2p,\ 3p,\ 6p\quad\text{for primes }p\ge5.
+\]
+For $X\ge210$ the counting function is $\pi(X)+\pi(X/2)+\pi(X/3)+\pi(X/6)-1\sim2X/\log X$. At $35$ the pairs $(2,18),(23,32)$ give a collision, whereas at $70$ reduction is injective.
+
+\textbf{Theorem 2.} For $c\ge2^{192}$ and any unit $a$, reduction is injective precisely in the following cases. Write $c=r p^e$ with $p$ an odd prime, $e\ge1$, $r\mid6$, $p\nmid r$ and $a\equiv1\bmod r$. Such a representation is required, and one of these conditions must hold.
+\begin{enumerate}
+\item $e=1$.
+\item $a$ is a quadratic nonresidue modulo $p$.
+\item $e=2$, $r=1$ or $2$, $a$ is a square modulo $p$ and every positive root $z<c$ of $z^2\equiv a\bmod c$ satisfies $|2z-c|<c/p$.
+\end{enumerate}
+The large cutoff simplifies the uniform argument. For product one, the first theorem includes all small cases.
+
+\section{From a swap to an invariant interval}
+Suppose $c=rQ$ with $(r,Q)=1$, $r,Q>1$. Choose $u,v$ in $[1,r-1]$ with $uv\equiv a\bmod r$ and put $t=[(v-u)Q^{-1}]_r$ using least nonnegative residues. Assume $0<t<r$. For any unit $x\equiv u\bmod r$ with $1\le x<c$, put $y=[a/x]_c$. Then
+\[
+ x'=[x+tQ]_c,\qquad y'=[y-tQ]_c
+\]
+give another pair, swapping the coordinates modulo $r$ and preserving them modulo $Q$. The sums agree modulo $c$. Equality of ordinary sums forces
+\[
+ x<(r-t)Q\quad\Longleftrightarrow\quad y>tQ,
+\]
+by comparing the two wrap conditions. Equality at either boundary is impossible since $x,y$ are units.
+
+Take all integers $x\equiv u\bmod r$ in $(0,(r-t)Q)$ before imposing coprimality with $Q$. Translation by $tQ$ bijects them with the analogous $y\equiv v\bmod r$ above $tQ$. Thus modulo $Q$ the unit part of the first set is closed under $x\mapsto a/x$. Multiplication by $r^{-1}\bmod Q$ turns that set into the unit part of a cyclic interval of length within one of $(1-t/r)Q$, invariant under
+\[
+ z\longmapsto\lambda/z,\qquad \lambda=a r^{-2}\bmod Q.
+\]
+The operation permutes the units so the complementary interval has the same property. For $Q$ prime we can therefore choose an ordinary interval avoiding zero if both lengths are positive.
+
+\section{Product one}
+If $p^2\mid c$, then $w=c/p$ has $w^2\equiv0\bmod c$ and $2\le w\le c-2$. The pairs $(1,1)$ and $(1+w,1+c-w)$ have sums $2,c+2$. Hence $c$ must be squarefree. At a prime, the trace determines an unordered pair since the two coordinates are roots of $X^2-sX+1$. At $2,3$ the trace even determines the ordered pair since all units are self-inverse. The Chinese remainder theorem now proves injectivity whenever at most one prime factor exceeds three.
+
+Otherwise take a prime $q\ge5$ dividing $c$, put $Q=q$ and choose another prime $p\ge5$ dividing $r=c/q$. Put $b=r/p$. Take $u,v$ equal to one modulo $b$ and equal to $z,z^{-1}$ modulo $p$. Then $t=bj$ with
+$j\equiv(z^{-1}-z)(qb)^{-1}\bmod p$. There are at least $(p-1)/2$ possible values since a value determines a quadratic equation. Fewer than this lie outside $[p/7,6p/7]$, since their number is $1+2\lfloor(p-1)/7\rfloor$ for $p\ge5$. Choose $j$ inside. For $q\ge11$ the resulting ordinary interval $I$ is nonempty and
+\[
+ q/7-1\le |I|\le6q/7+1,\qquad \lambda/I=I,\qquad \lambda\text{ a nonzero square}.       \tag{1}
+\]
+We retain $5,7$ regardless.
+
+\textbf{Excluding $q\ge2000$.} In a cyclic interval of length $L$ place a translate of the function
+$f(z)=H^{-1}\#\{0\le i,j<H:i-j\equiv z\bmod q\}$, with $H=\lfloor(L+1)/2\rfloor$. Its support fits. For the transform normalized by $1/q$, the coefficient at zero is $H/q$ and the sum of absolute coefficients is one. Indeed before translation these coefficients are $|\sum_{j<H}\exp(2\pi i kj/q)|^2/(qH)$ and orthogonality applies.
+
+Use such functions $f_1,f_2$ in $I$ and its complement, with means $u,v$. By \href{https://www.renyi.hu/~gharcos/weil.pdf}{Weil's bound, as given by Harcos, Theorem 1}, the double nonzero frequencies contribute in absolute value at most $2\sqrt q(1-u)(1-v)$ to the expansion below. The one-axis sums are $-1$. Thus
+\[
+ \sum_{x\ne0} f_1(x)f_2(\lambda/x)
+ \ge(q-1)uv-1-2\sqrt q(1-u)(1-v).
+\]
+From (1), $uv\ge(1/7-1/q)(6/7+1/q)/4>3/100$. Also $u+v=(q+1)/(2q)$, giving $(1-u)(1-v)<113/200$ by the arithmetic-geometric mean inequality. Hence the sum exceeds $3(q-1)/100-1-113\sqrt q/100>0$ for $q\ge2000$, contradicting invariance.
+
+\textbf{Finite part.} For every prime $5\le q<2000$ test all nonzero squares $\lambda$, using (1) with $1\le |I|\le q-1$. The primes retained are exactly
+\[
+ 5,7,11,13,17,19,23,31,41.
+\]
+The Python program scans left endpoints and extends each prefix until an image leaves the largest permissible interval. It accepts only if every image lies inside the current interval. To discard a multiplier early it uses aligned blocks of length $\lfloor L_{\min}/2\rfloor$ when the minimum length is at least two. Every eligible interval contains a full block, so image span at least $L_{\max}$ for every block precludes stability. The second program computes prefix sums of $w_z-w_{\lambda/z}$ modulo $2^{32}$ with fixed integer weights. Invariance forces equality of the two endpoint prefix sums. All candidates are then tested exactly, so coincidences of unrelated prefix sums cause no omissions.
+
+Including the optional factors two and three gives $2^{11}-4(1+9)=2008$ products with at least two of the nine listed primes. The file \texttt{exception\_certificate.json} gives $2004$ records $(c,x,y,x',y')$. Direct checks require distinct candidate moduli, all four entries in $[1,c-1]$, both products congruent to one, and $|x+y-x'-y'|=c$. For $70,105,190,210$ enumeration of every unit confirms injectivity. Both programs cover all $301$ primes tested and all $2008$ candidates. This proves Theorem 1.
+\section{Large moduli with arbitrary unit product}
+We give the details of Theorem 2. A factor $r$ is called rigid for the product $a$ if $a/x=x$ for every unit modulo $r$. Equivalently $a\equiv1\bmod r$ and $r\mid24$. Indeed $x=1$ gives the first condition. An odd prime then has at most two units, excluding primes above three. The units $2$ at nine and $3$ at sixteen exclude higher powers. Conversely every unit modulo $24$ squares to one.
+
+\textbf{A uniform rectangle estimate.} Use two translated functions as above on cyclic intervals modulo $Q$, now composite or prime. Write $u,v$ for their means and $Z$ for the sum of $f_1(x)f_2(\lambda/x)$ over units. For $(\lambda,Q)=1$ we claim
+\[
+ |Z-\varphi(Q)uv|\le 3\tau(Q)\sqrt Q\prod_{\ell\mid Q,\ \ell\ {\rm prime}}(1-\ell^{-1/2})^{-1}.       \tag{2}
+\]
+Indeed for $d\mid Q$ the sum of the absolute Fourier coefficients over nonzero multiples of $d$ is at most $1/d$. To see this set $M=Q/d$ and write $H=jM+b$, $0\le b<M$. Orthogonality on these frequencies, including zero, gives
+$\{Mj^2+2jb+b\}/(dH)$. Subtracting $H/Q$ leaves $b(M-b)/(dHM)\le1/d$. Apply the \href{https://sites.math.rutgers.edu/~chanillo/kloosterman-sums-notes.pdf\#page=1}{complete Kloosterman sum bound}
+$\tau(Q)\sqrt{Q(k,l,Q)}$ at frequencies $(k,l)$, using the invertibility of $\lambda$. Majorize the square root of the gcd by $\sum_{d\mid(k,l,Q)}\sqrt d$. Excluding the zero pair, the absolute Fourier weight of pairs divisible by $d$ is at most $(u+v)/d+1/d^2\le3/d$. Summing gives (2).
+
+For clarity, the elementary numerical bound we use is
+\[
+ \tau(Q)\frac Q{\varphi(Q)}\prod_{\ell\mid Q,\ \ell\ {\rm prime}}(1-\ell^{-1/2})^{-1}
+ \le 2^{13}Q^{1/4}.
+\]
+For primes $\ell\ge37$ the ratio
+$(j+1)\ell^{-j/4}/((1-1/\ell)(1-1/\sqrt\ell))$
+is below one for $j=1$ and decreases thereafter. For the primes $2$ through $31$ in order, upper bounds for its maxima over $j\ge1$ are
+\[
+ 18,\ 6.3,\ 3.1,\ 2.4,\ 1.8,\ 1.6,\ 1.4,\ 1.32,\ 1.21,\ 1.1,\ 1.07 .
+\]
+The consecutive ratio is $(j+2)/((j+1)\ell^{1/4})$, so one need only test through $j=6$. The product of these bounds is below $2^{13}$. Consequently $Z>0$ for $Q\ge2^{96}$ if one interval has length at least $Q/17$ and the other at least $Q/2$. Indeed $uv\ge1/136>3\cdot2^{13}Q^{-1/4}$.
+
+\textbf{Only one prime power can be nonrigid.} If two distinct exact prime-power factors are nonrigid, take the smaller one $r\le\sqrt c$ and put $Q=c/r$. For units modulo $r$ set $d(x)=Q^{-1}(a/x-x)$. Some $d(x)$ has distance at least $r/16$ from zero modulo $r$. This follows from nonrigidity for $r\le16$. For larger odd $r$ use
+$2d(2x)-d(x)=-3x/Q$. Modulo $r/(3,r)$ a unit can be chosen at distance at least a third of that modulus from zero, and units lift. The right side thus has distance at least $r/3$ for some $x$. For larger even $r$ use $3d(3x)-d(x)=-8x/Q$ and choose an odd unit at distance at least a quarter of $r/8$ modulo $r/8$. The triangle inequality proves the claim in both cases. The swap construction gives complementary intervals of lengths at least $Q/16-1\ge Q/17$, one at least $Q/2$, and no point between them. This contradicts (2).
+
+Also $4\nmid c$. Otherwise $(x+c/2,y+c/2)$ has the same product and trace modulo $c$ for odd $x,y$. The rectangle estimate with both intervals $[1,c/2]$ supplies a pair with both entries in the lower half, necessarily strictly below $c/2$. Translation gives a collision. Thus there is exactly one nonrigid prime power, necessarily odd, and the other factors multiply to $r\mid6$ with $a\equiv1\bmod r$.
+
+\textbf{Analysis of $c=rp^e$.} The trace determines the unique ordered local pair at $r$. If $e=1$ or $a$ is a nonresidue modulo $p$, the trace determines the unordered pair at $p^e$ by the quadratic equation and simple lifting in the nonresidue case. Hence the global unordered pair is unique.
+
+Suppose now $e\ge2$ with $a$ a square modulo $p$. Write $m=c/p$. For any $x$ with $x^2\equiv a\bmod p$, $y=[a/x]_c$ is congruent to $x$ modulo $p$. The pairs obtained by adding $im$ to $x$ and subtracting $im$ from $y$, then reducing, preserve both product and trace. The first coordinates visit each of the $p$ strips of length $m$ once, as do the second coordinates. Their residues modulo $m$ stay fixed. Thus a constant ordinary sum forces the strip indices to add to $p-1$, by averaging the indices $0,\ldots,p-1$. In particular a first-strip input has a last-strip partner.
+
+If $e=2$, a trace with a repeated root modulo $p$ has all its endpoints congruent modulo $p$, and modulo $r$ they are the same unique unit. Thus the endpoints form exactly one such orbit modulo $m$. The orbit has a diagonal pair $(z,z)$ since its shift parameter solves a linear congruence with coefficient two modulo $p$. Its $z$ is a root of $a$ modulo $c$. Conversely each root gives such an orbit. The strip indices add to $p-1$ for every pair if and only if $z$ is in the middle strip. Indeed the index sum is fixed modulo $p$ and only $p-1$ in its class lies between zero and $2p-2$. This proves the stated strict inequality, since the strip boundaries are nonunits. If $3\mid r$, two roots with the same reduction modulo $p^2$ and different reductions modulo three are separated by at least $p^2>rp$ in our range. They cannot both lie in the middle strip.
+
+For $e\ge3$ put $h=c/p^2$. Choose a unit $1\le x_0<h$ with $x_0^2\equiv a\bmod p$. When $e\ge4$ choose it also with $x_0^2\not\equiv a\bmod p^2$, possible by simple lifting and the Chinese remainder theorem. All $x_0+ih$ for $0\le i<p$ lie in the first strip. Their partners $y_i$ must lie in the last strip and are congruent modulo $h$. Write $y_i=b+h v_i$, $1\le b<h$. Then $v_i$ lie in the last $p$ consecutive positions modulo $p^2$ and
+\[
+ v_i\equiv v_0-a x_0^{-2}i+a h x_0^{-3}i^2\bmod p^2
+\]
+by expanding the inverse, since $h^3$ is divisible by $c$. Modulo $p$ these indices decrease by one at each step. For $e\ge4$ the quadratic term vanishes and the $p$ distinct indices form an arithmetic progression modulo $p^2$ filling a length-$p$ interval. Translation by the step overlaps the interval in at least $p-1$ positions, forcing step $\pm1$ and hence $-1$ by reduction modulo $p$. This contradicts the choice of $x_0$. For $e=3$ we have $p\ge5$ in the stated range. The indices make at most one wrap within their interval of length $p$. Three successive ones therefore decrease by one without wrapping. Their second difference is zero, contrary to $2ahx_0^{-3}\not\equiv0\bmod p^2$. This finishes the proof.
+
+\textbf{Counting products as well as moduli.} The number of pairs $(c,a)$ with $2\le c\le X$, $1\le a<c$, $(a,c)=1$ and injective reduction is asymptotic to
+\[
+ \frac{25}{36}\frac{X^2}{\log X}.
+\]
+Indeed for $e=1$ there are $p-1$ choices for each $r\mid6$ and $p\nmid r$. Partial summation of the prime number theorem gives the coefficient $\tfrac12\sum_{r\mid6}r^{-2}=25/36$. Higher powers contribute $O(X^{3/2}\log X)$ even by counting all possible residues, and the fixed initial interval contributes a constant.
+\end{document}

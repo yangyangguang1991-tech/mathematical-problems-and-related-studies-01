@@ -1,0 +1,42 @@
+{
+  "id": "PC-MPRS-01-193",
+  "title": "Jumps and waiting times in Technau's problem and A264597",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Modular geometry and special integrals"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "The descent count at fixed trace is expressed by a congruence rh = 1 modulo c and a decomposition n = mc+r+h. The study includes jumps, waiting times and plateaus.",
+  "sources": [
+    {
+      "name": "OEIS",
+      "identifier": "A264597",
+      "url": "https://oeis.org/A264597/internal"
+    },
+    {
+      "name": "web.archive.org",
+      "identifier": "technau.pdf",
+      "url": "https://web.archive.org/web/20171109080920id_/http://www.mathematik.uni-wuerzburg.de/~steuding/technau.pdf#page=9"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2502.03243v4",
+      "url": "https://arxiv.org/html/2502.03243v4#S2.E6"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

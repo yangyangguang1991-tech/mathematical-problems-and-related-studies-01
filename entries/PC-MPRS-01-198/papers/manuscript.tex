@@ -1,0 +1,261 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+\DeclareMathOperator{\den}{den}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Local arithmetic of the Laurent coefficients of the magnetic integral},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-198}{PC-MPRS-01-198}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Local arithmetic of the Laurent coefficients of the magnetic integral\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We give a coefficient formula and a proof of all three observations of Broadhurst and Zudilin about the Laurent expansion at the double pole. The odd-prime calculation gives the exact reduced denominator after factorial scaling. At 2 we obtain the valuation of every pairwise difference and the least period modulo every power of 2. An expansion over quadratic forms proves positivity and determines the oscillating secondary term.\par\medskip
+
+\section*{1. Normalization and results}
+Let $\alpha=(1+i)/2$, $w=(\tau-\alpha)/(\tau-\bar\alpha)$, $M=E_4(\alpha)$,
+$D=(\pi^2 M/24)^2$ and $s=-4Dw^4$. With $\eta$ the Dedekind eta function and $E_j$ the normalized Eisenstein series, set
+\[
+ \psi=64(\eta(2\tau)/\eta(\tau))^{24},\qquad V=(\eta(\tau)\eta(2\tau))^4,\qquad
+ \phi=\frac V2\frac{\psi-1}{\psi+1}.
+\]
+We use the normalization of [1, (9)], namely
+\[
+ H(s)=8\pi^2 i(\tau-\alpha)^2(\tau-\bar\alpha)^2\phi(\tau)
+ =1-2\sum_{n\ge1}c_ns^n,\qquad c_1=7/15.
+\]
+The three observations on p.~18 of [1] concern the signs and parity, a bound $4n+1$ on denominator primes, and the denominator after scaling by $(4n+5)!$.
+
+\textbf{Theorem.} For $n\ge1$, $c_n$ is positive with odd reduced numerator and denominator. Write $Y_n=(4n)!\,c_n$. Then
+\[
+ \den Y_n=\prod_{\substack{p\ {\rm prime},\ p\equiv1\ (4)\\p-1\mid4n,\ p\nmid4n-1}}p .
+ \tag{1}
+\]
+All prime factors of $\den c_n$ are at most $4n+1$. When $4n+1$ is prime its exponent is one. The denominator of $(4n+5)!\,c_n$ is squarefree with all primes at most $2n/3+1$ and strictly less than $n$. The offset 5 is minimal for the strict bound. For distinct positive $n,m$ we have
+\[
+ v_2(c_n-c_m)=
+ \begin{cases}1& n-m\ {\rm odd},\\ 2+v_2(n-m)& n-m\ {\rm even}.\end{cases}
+ \tag{2}
+\]
+In particular the least periods modulo $2^a$ are $1,2,2$ for $a=1,2,3$ and $2^{a-2}$ for $a\ge4$. The residues modulo 16 repeat $9,7,1,15$. Finally,
+\[
+ \limsup_{n\to\infty}\left|\frac{D^nc_n}{8n-6}-1\right|^{1/n}=\frac{25}{64}.
+\]
+
+\section*{2. A coefficient formula}
+On $X_0(2)$ the function $\psi=64\Delta(2\tau)/\Delta(\tau)$ has a simple zero at infinity and a simple pole at zero, with no others. This follows from the expansion at infinity and inversion under the Fricke involution $W\tau=-1/(2\tau)$. It is therefore a coordinate. The quotient by $W$ has coordinate $X=(1+\psi)^2/(4\psi)$. The group $\Gamma_0(2)$ has index 3, two cusps and one elliptic point of order 2 at $\alpha$ (equivalently use the genus formula and the order-two stabilizer). The involution fixes $\psi=\pm1$ and interchanges the cusps. As $\psi(\alpha)=-1$, the orders on the quotient at $X=0,1,\infty$ are $4,2,\infty$.
+
+Set $F_0={}_2F_1(1/8,1/8;3/4;X)$ and $F_1={}_2F_1(3/8,3/8;5/4;X)$.
+The ratio $U=X^{1/4}F_1/F_0$ is the ratio of two solutions of the Gauss equation with exponent differences $1/4,1/2,0$. Its Schwarzian derivative and that of a local inverse of the quotient map are single-valued since continuation acts by fractional linear transformations. At a point of exponent difference $\lambda$ each has double-pole coefficient $(1-\lambda^2)/2$, by the power or logarithmic local parameter. Their difference is a quadratic differential on the sphere with at most three simple poles, hence zero by degree. Thus $w$ and $U$ differ by a fractional linear transformation. Both vanish at zero and continuation multiplies both by $i$, forcing a constant multiple.
+
+Write $h=\pi\sqrt M\, w$ and $A=2E_2(2\tau)-E_2(\tau)=(2\pi i)^{-1}\partial_\tau\log\psi$. The evaluations in [1, pp.~17--18] give $E_2(\alpha)=2E_2(2\alpha)=6/\pi$ and $E_4(2\alpha)=-M/4$. Ramanujan's equation $E_2'=2\pi i(E_2^2-E_4)/12$ gives $A(\alpha)=0$, $A'(\alpha)=2\pi i M/6$. Since $\tau-\alpha=iw/(1-w)$, we obtain $-\psi=1+h^2/3+O(w^3)$ and $X\sim-h^4/36$. Hence
+\[
+ s=-h^4/144=\tfrac14 X(F_1/F_0)^4 .
+\]
+Choose $\sqrt\psi=8(\eta(2\tau)/\eta(\tau))^{12}$, equal to $i$ at $\alpha$ by the eta product. We have
+\[
+ A^2=\eta(\tau)^{16}/\eta(2\tau)^8+
+       64\eta(2\tau)^{16}/\eta(\tau)^8
+     =8V(1+\psi)/\sqrt\psi .
+\]
+Indeed $A$ is a logarithmic derivative of a modular function, holomorphic at both cusps as a weight-two form. The eta quotients have weight four and trivial character by the eta-quotient criterion, and their nonnegative orders at the two cusps follow by inversion. The two sides agree through $1+48q$ for $q=e^{2\pi i\tau}$, whereas the valence bound for a nonzero difference is one. Now $\partial_\tau\log X=2\pi i A(\psi-1)/(\psi+1)$ and $\sqrt{1-X}=(\psi-1)/(2i\sqrt\psi)$ equals one at $\alpha$. Using $w/w'=(\tau-\alpha)(\tau-\bar\alpha)/i$ gives
+\[
+ H(s)=\frac{(d\log X/d\log s)^2}{\sqrt{1-X}} .
+\]
+
+Set $X=4y(1-y)$ near $y=0$, $t=y/(1-y)$ and
+\[
+ T_b={}_2F_1(1/2,1/2;b/4;y),\qquad B=T_5/T_3,\qquad K=T_3T_5.
+\]
+The quadratic and Euler transformations of the Gauss equation give $F_0=(1-y)^{1/4}T_3$ and $F_1=(1-y)^{-1/4}T_5$. These identities also follow by substitution in the differential equations with constant term 1. The Wronskian of $F_0,X^{1/4}F_1$ is $\tfrac14 X^{-3/4}(1-X)^{-1/2}$. Consequently $d\log s/d\log X=1/(\sqrt{1-X}\,K)$. We obtain
+\[
+ s=t B^4,\qquad d\log s/d\log t=K^{-1},\qquad H(s(t))=(1-2y)K^2 .
+ \tag{3}
+\]
+In particular this proves the asserted expansion in $s$ with rational coefficients. Taking the residue of $H(s)s^{-n}ds/s$ in $y$, using $dt/t=dy/(y(1-y))$, gives
+\[
+ -2c_n=[y^n](1-2y)(1-y)^{n-1}T_3^{4n+1}T_5^{1-4n}.
+ \tag{4}
+\]
+
+\section*{3. Odd primes and the exact local residue}
+Let $p$ be odd and $\mathcal O=\mathbb Z_{(p)}$. The ring of series $\sum u_j y^j$ with $(4j)!u_j\in\mathcal O$ is closed under multiplication by the binomial formula and under inversion for constant term 1 by the geometric series. With $O_j=\prod_{i=0}^{j-1}(2i+1)$ we have
+\[
+ [y^j]T_b=\frac{O_j^2}{j!\prod_{i=0}^{j-1}(4i+b)},\qquad
+ (4j)![y^j]T_5=\frac{4^jO_j^2\prod_{i=0}^{j-1}(4i+2)(4i+3)}{4j+1}.
+\]
+The corresponding factorial multiple for $T_3$ is integral. If $p^e\parallel4j+1$ with cofactor at least three, then $2j-1\ge p^e$, so $O_j$ contains $p^e$. If $4j+1=p^e$ with $e\ge2$, then $2j-1\ge p^{e-1}$ and $2(e-1)\ge e$. The only loss occurs at $4j+1=p$, with valuation $-1$. Thus for $p\equiv3\bmod4$, (4) gives $Y_n\in\mathcal O$. For any $p>4n+1$, (4) directly gives $c_n\in\mathcal O$.
+
+Now let $p=4d+1$. Then $T_3\in\mathcal O[[y]]$ even before factorial scaling. For $q=p^e$, each full block of $q$ indices in the coefficient formula contributes twice to numerator and twice to denominator at this level. In a partial block the numerator first gains two at index $(q-1)/2$, before the denominator gains one each at $3(q-1)/4$ and $q-1$, indexing from zero.
+
+Write $z^4=y$, $W^4=s$ and
+\[
+ W=g(z)=z(1-z^4)^{-1/4}B(z^4),\qquad
+ g'(z)=\frac{(1-z^4)^{-5/4}}{T_3(z^4)^2}=\sum_{j\ge0}b_j z^j .
+\]
+The derivative follows from (3). It belongs to $\mathcal O[[z^4]]$ by the binomial theorem for $p$-integral exponents (approximate by nonnegative integers). Only $[y^d]T_5$ can introduce a factor $p$ in the denominator through degree $d$. Therefore
+\[
+ b_{p-1}=p[z^p]g\equiv p[y^d]T_5
+  \equiv \beta_p:=(-1)^d\binom{2d}{d}^2\pmod p .
+\]
+For the last equality, $\prod_{j=1}^{d-1}(4j+1)\equiv(-4)^{d-1}(d-1)!$.
+Use $O_d=(2d)!/(2^d d!)$, $4d\equiv-1$ and $16^d\equiv1$.
+
+Let $f=g^{-1}$ denote the compositional inverse and $L=W/f(W)$. The equation $f'=1/g'(f)$ implies $j![W^j]f\in\mathcal O$ by iterating $(1/g'(z))\,d/dz$ at zero. Series with such factorial-integral coefficients form a ring and one may substitute $f$ in an ordinary integral series since $f(0)=0$. By (3),
+\[
+ H(W^4)=L^2(f')^2\frac{1-2f^4}{(1-f^4)^2},\qquad L-WL'=L^2 f'.
+\]
+The expression $f'(1-2f^4)/(1-f^4)^2-1$ belongs to $f^4\mathcal O[[f^4]]$. Consequently $H(W^4)-(L-WL')$ belongs to $W^2 f^2\mathcal O[[f^4]]$ and is factorial-integral.
+
+For $m=4n$ apply Clarke's universal von Staudt theorem [2, Corollary 6] to $g(z)=z+\sum_{j\ge1} b_j z^{j+1}/(j+1)$. Its coefficients $b_j$ are $p$-integral, as required for specialization of the universal polynomial congruence. For $\widehat B_m=m![W^m]L$ we get
+\[
+ \widehat B_m\equiv
+ \begin{cases}-b_{p-1}^{\,m/(p-1)}/p & p-1\mid m,\\0 & p-1\nmid m\end{cases}
+ \pmod{\mathcal O}.
+\]
+Since $-2Y_n\equiv(1-m)\widehat B_m\bmod\mathcal O$, we conclude
+\[
+ p Y_n\equiv
+ \begin{cases}(1+k)\beta_p^k/2& d\mid n,\ k=n/d,\\0&d\nmid n\end{cases}
+ \pmod p,\qquad pY_n\in\mathcal O .
+ \tag{5}
+\]
+This proves the odd part of (1). If $p=4n+1$ is prime, $k=1$ gives the claimed exact exponent. For general $p$ in (1), the next five factors multiply the local residue by $\prod_{j=1}^5(j-k)$. Thus $p=5$ disappears, and a surviving $p\ge13$ requires $k\ge6$, or $p\le2n/3+1<n$ since $n\ge18$. Equality in the first bound holds at $n=6d$ for every such $p$. At $n=5$, $p=5$ survives an offset of four, proving minimality. At $n=18,24$ the two shifted denominators are $13,221$.
+
+For comparison, the classical lemniscatic Hurwitz denominator is $D_n=2\prod_{p=4d+1,\ d\mid n}p$ over primes [3]. Formula (1) reads $D_n/\gcd(D_n,2(4n-1))$. This equality of denominators does not identify the rational coefficients.
+
+\section*{4. A second proof of squarefreeness at odd primes}
+One can prove observation (c) without the universal congruence. At $p=4d+1$, write $T_5=V_0+(\gamma/p)y^d$ with $V_0$ in the ring at the start of Section 3 and $\gamma$ a unit. In (4) take $r\ge1$ copies of the exceptional monomial and put $J=m-r(p-1)\ge0$ with $m=4n$. The other factors contribute valuation at least $-v_p(J!)$. Thus the valuation after scaling is at least
+\[
+ v_p\left(\frac{m!}{p^r J!}\binom{m+r-2}{r}\right)
+ =v_p\left((m-1)m\,\frac{(J+pr-2)!}{p^r r! J!}\right).
+\]
+The case $r=0$ is integral. Let $b=\lfloor J/p\rfloor$. With the last two factors restored the factorial quotient has valuation $v_p\binom{b+r}{r}$, by counting multiples of $p$ in $(J,J+pr]$. Removing the factors can cost only $p(b+r)$, and only when $\delta=J\bmod p$ is 0 or 1. Since
+$\binom{b+r}{r}/(p(b+r))=\binom{b+r-1}{r-1}/(pr)$,
+the remaining valuation is at least $-1-\min(v_p(b+r),v_p(r))$. The factor $m-\delta=p(b+r)-r$ in $(m-1)m$ restores this minimum. This proves squarefreeness. If $n\le p$, then $r\le5$ and the lost factor $p(b+r)=m+r-\delta$ is present in the product from $m-1$ through $m+5$. Thus the shifted coefficient is integral at every such prime.
+
+\section*{5. Pairwise differences at 2}
+This section uses the ordinary valuation $v=v_2$, with $v(0)=+\infty$.
+The product $K=F_0 F_1$ has a particularly useful expansion
+\[
+ K=\sum_{j\ge0}\frac{(1/2)_j^3}{(3/4)_j(5/4)_j j!}X^j .
+ \tag{6}
+\]
+Here $(b)_j$ denotes the rising factorial. To check (6), put $\theta=X\,d/dX$. Each of $F_0,X^{1/4}F_1$ is killed by $\theta(\theta-1/4)-X(\theta+1/8)^2$. Applying the product rule three times and eliminating the second derivatives gives
+\[
+ [\theta(\theta-1/4)(\theta-1/2)-X(\theta+1/4)^3](X^{1/4}K)=0.
+\]
+After shifting $\theta$ by $1/4$, the recurrence with $K(0)=1$ is (6).
+
+For $j\ge1$ the coefficient of $X^j$ in (6) has valuation $j-v(j!)\ge1$. Thus the coefficient of $[y(1-y)]^j$ has valuation at least $2j+1$, also in $1/K$ by the geometric series. Put $U=B^4$.
+By (3),
+\[
+ (\log U)'=\frac{1/K-1}{y(1-y)}
+\]
+where the derivative is in $y$. A contribution to $[y^k]\log U$ requires $2j\ge k+1$ and has valuation at least $2j+1-v(k)$. For odd $k$ this is at least $k+2$. For even $k$ it is at least $k+3-v(k)\ge 3k/4+2$, since $v(k)\le k/4+1$ (test powers of two). Exponentiation preserves the bound $3k/4+2$ for $k\ge1$, as a product of $l$ positive-degree terms gains $2l$ in addition to $3k/4$, and division by $l!$ costs less than $l$.
+
+Pass to $u=s/(1+s)$. We have
+\[
+ u=y+\frac{y(1-y)(U-1)}{1+y(U-1)} .
+\]
+For $r\ge1$, the coefficient of $y^{r+1}$ has valuation at least $3r/4+5/4$. Indeed the term containing $l$ copies of $U-1$ has total degree in those copies at least $r-l$, giving at least $3(r-l)/4+2l$. The same bound holds for $[u^{r+1}]y(u)$. To see this recursively, a monomial of degree $j+1$ in the nonlinear part of $u(y)$ has surplus degree $j$ over a linear term. Substituting the inverse requires total further surplus $r-j$ in its factors, all determined at earlier degrees. The valuation bounds add and the outer coefficient supplies the constant $5/4$.
+
+Write $H(u/(1-u))=\sum h_j u^j$. The positive-degree coefficients of $K-1$ in $y$ have valuation at least their degree plus one, by (6). Those of $K^2-1$ have valuation at least their degree plus two. In $(1-2y)K^2$, every term of degree $j+1\ge2$ thus has valuation at least $j+3$, while the linear term is divisible by 2. Substitution of $y(u)$ gives
+\[
+ v(h_{r+1})\ge 3r/4+9/4\qquad(r\ge1).
+\]
+Indeed the linear contribution gains $1$ in addition to the inverse bound. In a nonlinear contribution the outer coefficient alone supplies at least $3j/4+9/4$ and every further surplus contributes at least $3/4$ per degree.
+
+Extracting the coefficient of $s^n$ in the powers of $s/(1+s)$ gives
+\[
+ f(n):=(-1)^{n+1}c_n=\sum_{r=0}^{n-1} a_r\binom{n-1}{r},
+ \qquad a_r=(-1)^{r+1}h_{r+1}/2 .
+\]
+Thus $v(a_r)\ge 3r/4+5/4$ for $r\ge1$. From the first three values in (4), $7/15,57/175,47953/482625$, we find $a_0\equiv9\bmod16$, $v(a_1)=5$ and $v(a_2)=3$. For $r\ge3$ the bound implies
+$v(a_r)\ge3+\lfloor\log_2 r\rfloor$ by rounding up (check $r=3$ and then the powers of two). This gives $f(n)\equiv9+8\binom{n-1}{2}\bmod16$, proving oddness and the displayed residue pattern for $c_n$. In particular (1) is now complete.
+
+If $n>m$ have equal parity, set $b=v(n-m)$. Vandermonde's identity and
+$\binom{n-m}{j}=(n-m)\binom{n-m-1}{j-1}/j$ show that the difference of the two binomial terms of order $r\ge1$ has valuation at least $b-\lfloor\log_2 r\rfloor$. The order-two difference equals $(n-m)(n+m-3)/2$, with valuation exactly $b-1$. Its weighted valuation $b+2$ is strictly smaller than all the others. For opposite parity, $c_n,c_m$ differ modulo 4. This proves (2), hence the periods. For $a\ge3$ a full period visits every residue congruent to $1$ or $-1$ modulo 8 exactly once, by (2) and counting.
+
+
+\section*{6. Positivity and the secondary term}
+Use the quadratic forms of [4] in the following normalization
+\[
+ \phi(\tau)=-\frac{i}{2\pi^2}
+ \sum_{\substack{m>0,\ v\ {\rm odd}\\d=(v^2+1)/(2m)\in\mathbb Z}}
+ \frac{(-1)^{(m-v)/2}}{(2m\tau^2-2v\tau+d)^2}.
+ \tag{7}
+\]
+Here are details fixing the constant independently. Both $m,d$ have only prime divisors $1\bmod4$. Modulo $2m$ there are $2^{\omega(m)}$ eligible $v$ for supported $m$. Summing their translations gives a locally normally convergent series away from the poles. Indeed, the roots are $(v\pm i)/(2m)$, so on a compact set at positive height each class for large $m$ contributes $O(m^{-2}\sum_{j\in\mathbb Z}(1+j^2)^{-2})$. The sum of $2^{\omega(m)}/m^2$ is finite. At height $y\ge1$, the corresponding sum over translates is $O(m^{-2}y^{-3})$ by integral comparison.
+
+Call the right side $P$. Translation by one replaces $v$ by $v-2m$, and $W$ interchanges $(m,v,d)$ with $(d,-v,m)$ after multiplying the quadratic by $2\tau^2$. Both reverse signs, giving $P(\tau+1)=-P(\tau)$ and $P(W\tau)=-4\tau^4 P(\tau)$ as for $\phi$. The forms are primitive of discriminant $-4$, hence properly equivalent to $[2,-2,1]$ by reduction. They reduce modulo 2 to the square of the second variable, so the equivalence has even lower left entry. Their poles thus lie above the single point $\psi=-1$. The term $(1,1,1)$ matches the principal part of [1, p.~18] at $\alpha$. The quotient $(P-\phi)/V$ is invariant under translation and its conjugate by $W$, which generate $\Gamma_0(2)$ modulo sign by bottom-row reduction. It has no interior poles, is bounded at infinity since the antiperiodic numerator tends to zero, and is odd under $W$, hence bounded at zero as well. It is constant by compactness and therefore zero.
+
+Put $T=m+d-v$, $x=d-v$, $u=m-v$, $A=x+iu$. The change of variables gives a bijection to odd $T>0$ and even $x,u$ with $x^2+u^2=T^2-1$. Indeed $T>0$ follows from $2md=v^2+1$, and the inverse is $(m,d,v)=(T-x,T-u,T-x-u)$. In $H$ the summand becomes
+\[
+ \frac{4(-1)^{u/2}w^2}{(A-2Tw+\bar A w^2)^2}.
+\]
+The term $T=1$ equals 1. For $T>1$ write $a=\sqrt{(T+1)/(T-1)}$, $\theta=\arg A$. Factoring the quadratic gives a contribution to $[w^{4n}]H$ of
+\[
+ \frac{4(-1)^{u/2}e^{-4in\theta}}{T^2-1}P_{4n-2}(a),
+ \quad
+ P_\ell(a)=[z^\ell]\frac{1}{(1-az)^2(1-z/a)^2}
+ =\sum_{j=0}^\ell(j+1)(\ell-j+1)a^{2j-\ell}.
+\]
+Multiply by $(-1)^{n+1}/(2\cdot4^n)$ for $D^nc_n$. For $T=3$ the four pairs are $(\pm2,\pm2)$, for $5,7$ there are none, and for $9$ they are the eight signed permutations of $(4,8)$. Partial fractions give $P_\ell=(4\ell-4)a^\ell+(\ell+5)a^{-\ell}$ at $a=\sqrt2$ and $P_\ell=25(\ell-7)a^\ell+16(\ell+11)a^{-\ell}$ at $a=\sqrt{5/4}$. Thus the two contributions are
+\[
+ \begin{aligned}
+ E_n^*&=8n-6+(8n+6)16^{-n},\\
+ J_n&=(-1)^{n+1}\cos(4n\arg(2+i))
+ \left((16n-36)(25/64)^n+(16n+36)(4/25)^n\right).
+ \end{aligned}
+\]
+
+Let $r_2(j)$ count ordered signed representations by two squares. Then $r_2(j)\le4\tau(j)$ with $\tau(j)$ the divisor count. We have $\tau(j)\le4j^{1/3}$ since $(e+1)/p^{e/3}\le1$ for $p\ge11$, and the respective upper bounds for $2,3,5,7$ are $2,3/2,6/5,11/10$ by consecutive ratios. Hence
+\[
+ \sum_{\substack{T\ge9\\T\ {\rm odd}}}\frac{r_2((T^2-1)/4)}{T^2-1}
+ \le \frac{16}{4^{1/3}}(81/80)^{2/3}(9^{-4/3}+\tfrac32\,9^{-1/3})<8
+\]
+by integral comparison. This also justifies normal convergence after removal of the central pole on $|w|<1/\sqrt2$.
+As $P_\ell(a)\le\binom{\ell+3}{3}a^\ell$, the contribution for $T\ge9$ in absolute value is less than
+$(64/5)\binom{4n+1}{3}(25/64)^n$.
+At $n=8$ this is less than 38 and the ratio of consecutive bounds thereafter is at most $(25/64)(37\cdot36\cdot35)/(33\cdot32\cdot31)<1$. Since $E_n^*\ge8n-6$, positivity follows for $n\ge8$. The first seven values are positive by (4), also listed in [1].
+
+For $T\ge11$ we have $a\le\sqrt{6/5}$. The same bound now gives
+$D^nc_n=E_n^*+J_n+O(n^3(9/25)^n)$.
+Since $e^{4i\arg(2+i)}=(-7+24i)/25$ is not a root of unity in $\mathbb Q(i)$, the cosine has absolute value above $1/2$ infinitely often by irrational rotation. This proves the asserted limsup and the relative error $O((25/64)^n)$ suggested in [1].
+
+\section*{Verification and sources}
+The accompanying code checks (4) through 24 and a Ramanujan differential recursion through 48. In the latter use $x=-2\pi\sqrt{M}\,w$. The two triples $(P,Q,R)$ satisfy $12P'=P^2-Q$, $3Q'=PQ-R$, $2R'=PR-Q^2$, with initial values $(0,\pm1,0)$. Indeed for $j=1,2$ pull the Eisenstein series back by $\tau=\alpha+iw/(1-w)$, multiplying $E_k(j\tau)$ by $(j/(\sqrt M(1-w)^2))^{k/2}$ for $k=2,4,6$ and subtracting $6/(\pi\sqrt M(1-w))$ from the weight-two term to cancel its constant. More explicitly $P=jE_2(j\tau)/(\sqrt M(1-w)^2)-6/(\pi\sqrt M(1-w))$. Substitution gives the system and $Q(0)=1,-1$. With the two first components $P_1,P_2$, set $G(0)=J(0)=1$, $(\log G)'=(P_1+P_2)/6$ and $(\log J)'=P_2-P_1$. The eta logarithmic derivative gives $J=-\psi$, $G=V/(V(\alpha)(1-w)^4)$, and $H=x^2G(J+1)/(24(J-1))$, $s=-x^4/2304$. The optional exact reversion of (3) checks all 400 coefficients, 79800 differences and 48000 local residues. These computations are finite.
+
+[1] D. Broadhurst and W. Zudilin, \href{https://doi.org/10.1017/S1446788718000186}{A magnetic double integral}, J. Aust. Math. Soc. \textbf{107} (2019), 9--25, especially pp.~17--18.
+
+[2] F. Clarke, \href{https://doi.org/10.1090/S0002-9947-1989-0986687-3}{The universal von Staudt theorems}, Trans. Amer. Math. Soc. \textbf{315} (1989), 591--603, especially pp.~596 and 599--601.
+
+[3] A. Hurwitz, \href{https://gdz.p.sub.uni-goettingen.de/iiif/image/gdz:PPN252457811_1897:00000289/full/1000,/0/default.jpg}{G\"ottingen report (1897), p.~275}. See also \href{https://oeis.org/A047817}{OEIS A047817}.
+
+[4] S. L\"obrich and M. Schwagenscheidt, \href{https://arxiv.org/pdf/2010.06297\#page=5}{Arithmetic properties of Fourier coefficients of meromorphic modular forms}, p.~5. For general methods at CM points see G. Bogo, Y. Li and M. Schwagenscheidt, \href{https://arxiv.org/abs/2307.08677}{Laurent expansions of meromorphic modular forms}.
+\end{document}

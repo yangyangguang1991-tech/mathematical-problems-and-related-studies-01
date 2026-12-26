@@ -1,0 +1,37 @@
+{
+  "id": "PC-MPRS-01-238",
+  "title": "The earliest starting point in Hampel's problem and A185358",
+  "type": "Correction",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Primes and multiplicative functions"
+  ],
+  "status": "Correction proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "We determine the earliest periodic index for self-powers modulo every positive integer. A sufficient bound differs at 124 of the first 5000 moduli. The density of discrepancies is about 0.025004.",
+  "sources": [
+    {
+      "name": "OEIS",
+      "identifier": "A185358",
+      "url": "https://oeis.org/A185358/internal"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A185358",
+      "url": "https://oeis.org/A185358/b185358.txt"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

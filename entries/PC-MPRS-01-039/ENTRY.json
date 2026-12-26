@@ -1,0 +1,57 @@
+{
+  "id": "PC-MPRS-01-039",
+  "title": "Minimum size, support and parity with prescribed power signs",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Carmichael numbers and pseudoprimes"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "A finite support calculation gives the density governing minimal size and counts with prescribed power signs. We also treat a fixed positive number of factors congruent to one modulo four.",
+  "sources": [
+    {
+      "name": "OEIS",
+      "identifier": "A394179",
+      "url": "https://oeis.org/A394179"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A329468",
+      "url": "https://oeis.org/A329468"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A329759",
+      "url": "https://oeis.org/A329759"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2611.21013v1",
+      "url": "https://arxiv.org/pdf/2611.21013v1#page=8"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2612.15815v1",
+      "url": "https://arxiv.org/pdf/2612.15815v1#page=2"
+    },
+    {
+      "name": "github.com",
+      "identifier": "Challenge.lean",
+      "url": "https://github.com/JENW1N/erdos1057-lean/blob/fd7bc2cac0e0518406be9eb6f07b29cb5239b0e3/standalone/Challenge.lean#L354470"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

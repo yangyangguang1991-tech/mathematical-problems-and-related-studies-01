@@ -1,0 +1,122 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={First mergers in a short window of even steps},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-167}{PC-MPRS-01-167}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright First mergers in a short window of even steps\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For odd multipliers $q\ge5$ we classify the first balanced mergers of adjacent trajectories in a window defined by the number of even steps. With $m=\lfloor\log_2 q\rfloor$, the range $22z\le43m$ admits the Mersenne family and two further classes, at multipliers 21 and 51. There is no restriction on the number of odd steps.\par\medskip
+
+For the adjacent pair $X,X+1$ iterate $T_q(x)=x/2$ at an even input and $(qx+1)/2$ at an odd input. At the first equality of values and odd counts write $k,z,n=k+z$ for the common odd count, even count and total time. Set $m=\lfloor\log_2 q\rfloor$, $M=2^m$.
+
+\textbf{Theorem 1.} For every odd $q\ge5$, the classes with $22z\le43m$ are precisely
+\[
+\begin{array}{c|c|c|c|c}
+ q& n&k&z& X\bmod 2^n\\\hline
+ 2M-1&m+2&1&m+1&2M\\
+ 21&8&2&6&176\\
+ 51&11&2&9&1184 .
+\end{array}
+\]
+The same table holds throughout $z<2m$ when $m\le1023$. For $m\ge1024$, only the first row is possible even in the larger window $z\le2m-\sqrt{2m+1}$. In particular the shorter restriction $3z\le5m$ retains the first two rows only. No bound on $k$ is imposed in advance.
+
+\section*{1. A bound for the gap below twice the logarithm}
+The appendix and Section 1 of the accompanying paper exclude $k\ge3$ when $z<2m$ and settle $k=1$. Its Section 4 gives the entire answer in this range for $m\le1023$, including direct verification by \texttt{two\_steps.py}. We give the large-exponent argument. This uses only the alternating expansion from
+\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-177}{PC-MPRS-01-177}, reproduced below, independently of either unbounded square classification there.
+
+Let $m\ge1024$, $k=2$, $z\le2m-\sqrt{2m+1}$. In (2) of the main paper, $u=z+1$, so $2^u\le M^2/2$. Thus $D<M/2$ and the only possibility is A with $t=m$. Set
+\[
+ V=q+1-M=D,\quad L=2^\ell,\quad h=2m-u,\quad H=2^h.
+\]
+Here $u\ge m+2$ by the order obstruction, $3\le h<m$, $V$ is even and
+\[
+      V(V+M-1)=M^2/H-L,\qquad 0<L<V<M/H.
+\]
+Indeed $L\mid V$ and equality would make $q+1$ a power of two. The resulting Mersenne multiplier gives $D=M$, already excluded.
+
+Let $x$ be the positive solution of $x^2+Mx=M^2/H$. Then
+\[
+ 0<\delta=V-x=\frac{V-L}{M+V+x}<1/H .
+\]
+Use $s=\lceil m/h\rceil\ge2$, $j=sh-m\in[0,h-1]$ and the Catalan numbers $C_i=\binom{2i}{i}/(i+1)$. The binomial series for $x=M(\sqrt{1+4/H}-1)/2$ gives
+\[
+ 2^jV=\sum_{i=1}^s(-1)^{i-1}C_{i-1}H^{s-i}+\Delta+2^j\delta,\qquad
+ (1-4/H)C_s/H\le|\Delta|\le C_s/H .
+\]
+The remainder estimate follows from the alternating series since $C_{i+1}/C_i=2(2i+1)/(i+2)<4$. If $|\Delta|\le1/2$ then $\Delta+2^j\delta$ is an integer strictly between $-1$ and $1$, hence zero. Reduction modulo $2^j$ gives $2^j\mid C_{s-1}$. But $C_s\ge2C_{s-1}$ and $H\ge8$ imply $|\Delta|\ge2^j/H>2^j\delta$. Thus $|\Delta|>1/2$ and $C_s>2^{h-1}$. This excludes $s=2$, and $s=3$ would require $H=8$, when
+\[
+ |\Delta|\le 5/8-14/64+42/512=125/256<1/2.
+\]
+Hence $s\ge4$ and $C_s\le14\cdot4^{s-4}<2^{2s-4}$. It follows that $h\le2s-4$, so $h(h+2)<2m$ by $s-1<m/h$. This contradicts $h+1=2m-z\ge\sqrt{2m+1}$. Finally $m/22\ge\sqrt{2m+1}$ for $m\ge1024$, proving the claimed linear window.
+
+\section*{2. Two and three even steps at multiplier three}
+\textbf{Theorem 2.} For $q=3$ one has $z\ge2$. With $j=n-2$ the complete first classes for $z=2,3$ are
+\[
+\begin{array}{c|c|c|c|c}
+ z& j& b& X\bmod 2^{j+2}&T_3^n(X)\text{ at this representative}\\\hline
+ 2& j\ge1&2+(-1)^{j-1}&b2^j-2&(b3^j-1)/4\\
+ 3& j\ge3&2+(-1)^j&b2^j-3&(b3^{j-1}-1)/4 .
+\end{array}
+\]
+The two families of residues are known. We give the exact time and uniqueness proof for this statistic.
+
+Write $h=2/3$ in this section. For the even positions $t_1<\cdots<t_z$ of $X$, numbered from zero, set $S_X=\sum_{i=1}^z3^{i-1}h^{t_i}$ and define $S_Y$ similarly for $Y=X+1$. In the coordinate $x+1$ the odd branch is multiplication by $3/2$ and the even branch is halving followed by addition of $1/2$. Therefore
+\[
+         T_3^n(X)+1=3^k(X+1+S_X)/2^n.
+\]
+We need $S_X-S_Y=1$ and different final bits. Each word determines one residue as in the main paper. The order of 2 modulo 3 gives $z\ge2$. For terms $3^ih^t$ the 2-adic valuation is $t$, so in sums with distinct exponents it is the least exponent.
+
+If $z=2$ and $X$ is odd then $S_X\le h+3h^2=2$ and $S_Y>1$, impossible. For even $X$ use positions $(0,u)$ and $(a,b)$ with $a,u>0$. The equation $3h^u=h^a+3h^b$ forces $u=a$ by valuation and then $b=a+1$. Thus $a=j$.
+
+For $z=3$ and even $X$ write the positions as $(0,u,v)$ and $(a,b,c)$. The equation $3h^u+9h^v=h^a+3h^b+9h^c$ gives $u=a$, hence
+\[
+                 2+9h^{v-u}=3h^{b-u}+9h^{c-u}.
+\]
+As $3h^{b-u}\le2$, we need $c\le v$, with equality excluded by the different final bits. Thus $v-u\ge3$. Taking valuations gives $b-u=1$, forcing $c=v$ after all.
+
+For odd $X$ the positions are $(a,b,c)$ and $(0,u,v)$, so
+\[
+               h^a+3h^b+9h^c=2+3h^u+9h^v.
+\]
+If $u=1$, the right side has valuation at least two. Thus $a\ge2$ and the left side is at most $28/9$, whereas the right side exceeds four. Hence $u\ge2$, giving $a=1$ by valuation. After subtraction,
+\[
+                3h^b+9h^c=4/3+3h^u+9h^v.
+\]
+For $u=2$ the right side has valuation at least three, so $b\ge3$ and the left side is at most $8/3$, strictly less than the right side. Thus $u\ge3$, forcing $b=2$ and $9h^c=3h^u+9h^v$. Consequently $c=u=j$, $v=j+1$.
+
+For the first listed representative the first arm takes an even step and $j-1$ odd steps, the second $j$ odd steps. At time $j$ the values are $Z-1,3Z-1$ with $Z=b3^{j-1}$. For the second representative the left arm begins with odd, even, even, giving successively $3b2^{j-1}-4,3b2^{j-2}-2,3b2^{j-3}-1$. It then takes $j-3$ odd steps. The right arm takes one even and $j-1$ odd steps. The same pair of expressions now holds with $Z=b3^{j-2}$. These runs follow by multiplying the shifted coordinate at each odd step. In both cases $Z\equiv3\bmod4$. A double even step followed by an odd step on the left and an even step on the right gives $(3Z-1)/4$ and proves the first-time assertions.
+
+\section*{3. Attribution and indexing}
+At $n=3,4,5$ the first classes are respectively $4$, $2$, and $5,22$ modulo $2^n$. The cumulative classes at $n=5$ are $2,4,5,12,18,20,22,28$. See \href{https://oeis.org/A398792}{A398792} and \href{https://oeis.org/A398793}{A398793}, where the first count at time $n$ uses index $n-1$. The first hitting time of 1 is a different observable.
+
+\href{https://cms.math.ca/wp-content/uploads/crux-pdfs/Crux_v2n07_Aug.pdf#page=17}{C.\ W.\ Trigg, \emph{Eureka} 2 (1976), p.\ 146} lists early examples including $16s+2$ and $32s+22$ under the separate odd operation and halving. The starts 22 and 23 reach 40 together at ordinary operation seven and 20 at shortcut step five.
+Both residue families in Theorem 2 occur in \href{https://api.zbmath.org/v1/document/1778388}{Ming Luo's review, Zbl 1002.11023}, of J.\ Wu and G.\ Huang, \emph{Families of pairs of consecutive integers of the same height in the Collatz conjecture}, \emph{Math.\ Appl.} 14, suppl.\ (2001), 21--25. Use $i=j-1$ and $i=j-3$ in the two reviewed formulas, respectively. Their lower bounds on the input are 12 and 29. See also \href{https://arxiv.org/pdf/math/0608208#page=41}{J.\ C.\ Lagarias, item 125}. We verified these secondary accounts. We could not compare the full Wu and Huang article with the uniqueness statement here and make no priority claim.
+\end{document}

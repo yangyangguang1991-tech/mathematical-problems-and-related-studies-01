@@ -1,0 +1,67 @@
+{
+  "id": "PC-MPRS-01-028",
+  "title": "Decomposing A294912 and testing an extra divisibility condition",
+  "type": "Correction",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Carmichael numbers and pseudoprimes"
+  ],
+  "status": "Correction proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "The four congruences define the union of A007520 and A244628. We determine the largest extra power of three allowed in the divisibility condition. Each fixed exponent occurs in large Carmichael families.",
+  "sources": [
+    {
+      "name": "OEIS",
+      "identifier": "A294912",
+      "url": "https://oeis.org/A294912"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A007520",
+      "url": "https://oeis.org/A007520"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A244628",
+      "url": "https://oeis.org/A244628"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A376255",
+      "url": "https://oeis.org/A376255"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A376255",
+      "url": "https://oeis.org/A376255/b376255.txt"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "1608.00862",
+      "url": "https://arxiv.org/pdf/1608.00862#page=28"
+    },
+    {
+      "name": "math.dartmouth.edu",
+      "identifier": "paper25.pdf",
+      "url": "https://math.dartmouth.edu/~carlp/PDF/paper25.pdf#page=7"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2504.09056v2",
+      "url": "https://arxiv.org/pdf/2504.09056v2#page=6"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "PC-MPRS-01-129",
+  "title": "Two segments of integer zeros with equal step",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Exponential sums and recurrence zeros"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "A length and span criterion gives the least order that permits two prescribed blocks of zeros with a common step and only finitely many other zeros.",
+  "sources": [
+    {
+      "name": "journals.msp.org",
+      "identifier": "379",
+      "url": "https://journals.msp.org/mscand/article/download/348/347/379#page=18"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "1302.1298",
+      "url": "https://arxiv.org/pdf/1302.1298#page=13"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

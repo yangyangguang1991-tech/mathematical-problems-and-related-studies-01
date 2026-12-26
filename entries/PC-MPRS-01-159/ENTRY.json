@@ -1,0 +1,32 @@
+{
+  "id": "PC-MPRS-01-159",
+  "title": "Finite coalescing words and almost-everywhere coalescence",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Integer dynamics and coalescence"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For signed tables of negative drift a finite test gives almost sure counted coalescence. Under that test the reciprocal scaled time has an arcsine limit for typical admissible offsets.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "2611.39424v1",
+      "url": "https://arxiv.org/pdf/2611.39424v1#page=113"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

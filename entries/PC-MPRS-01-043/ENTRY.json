@@ -1,0 +1,72 @@
+{
+  "id": "PC-MPRS-01-043",
+  "title": "Simultaneous Fermat-Frobenius conditions with invertible square differences",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Carmichael numbers and pseudoprimes"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "We count ordered lists of parameters with invertible differences of squares for any Carmichael number coprime to thirty. The count includes the exceptional primes dividing twice the shift plus one.",
+  "sources": [
+    {
+      "name": "t5k.org",
+      "identifier": "page.php",
+      "url": "https://t5k.org/bios/page.php?id=181"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2504.09056v2",
+      "url": "https://arxiv.org/pdf/2504.09056v2#page=6"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2504.09056",
+      "url": "https://arxiv.org/abs/2504.09056"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "1212.5850",
+      "url": "https://arxiv.org/pdf/1212.5850#page=5"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2006.14425",
+      "url": "https://arxiv.org/pdf/2006.14425#page=18"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A002997",
+      "url": "https://oeis.org/A002997/internal"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "1706.01265",
+      "url": "https://arxiv.org/pdf/1706.01265"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "1707.05002",
+      "url": "https://arxiv.org/pdf/1707.05002"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2503.17330",
+      "url": "https://arxiv.org/pdf/2503.17330"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

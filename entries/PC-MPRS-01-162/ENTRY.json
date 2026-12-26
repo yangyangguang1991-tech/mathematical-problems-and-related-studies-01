@@ -1,0 +1,30 @@
+{
+  "id": "PC-MPRS-01-162",
+  "title": "Generating functions for polynomial multipliers Q(2^j)",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Integer dynamics and coalescence"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "For polynomial multipliers and offsets evaluated at powers of two, the fixed-weight counting series is rational. Unless the primitive multiplier polynomial divides a specified type of binomial, first coalescence requires at least quadratic time in the exponent and has exponentially small probability in its square.",
+  "sources": [
+    {
+      "name": "Zenodo 25061681",
+      "identifier": "said-duran-2026-qxr-balanced-merging.pdf",
+      "url": "https://zenodo.org/records/25061681/files/said-duran-2026-qxr-balanced-merging.pdf#page=8"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

@@ -1,0 +1,228 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,hyperref,fancyhdr}
+\definecolor{inkblue}{HTML}{12625F}
+
+\renewcommand{\headrulewidth}{0.25pt}
+
+\newcommand{\topic}[1]{{\LARGE\bfseries #1}\par}
+\newcommand{\secname}[1]{\par\smallskip{\large\bfseries #1}\par}
+\newcommand{\src}[2]{\href{#1}{#2}\quad}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\M}{\mathcal M}\newcommand{\F}{\mathcal F}\newcommand{\T}{\mathbb T}
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\den}{\operatorname{den}}
+\newcommand{\PP}{\mathbb P}\newcommand{\E}{\mathbb E}
+
+\raggedbottom
+
+\newcommand{\pr}{\mathbb P}
+\newcommand{\Ct}{\mathcal C}
+\newcommand{\lgx}{\log X}
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{mprs}{HTML}{195955}
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\hypersetup{pdftitle={Simultaneous first arrivals of consecutive integers at a target},pdfauthor={Yang-Guang Yang},colorlinks=true,urlcolor=mprs,linkcolor=mprs}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Simultaneous first arrivals of consecutive integers at a target},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-173}{PC-MPRS-01-173}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Simultaneous first arrivals of consecutive integers at a target\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We study blocks of consecutive positive integers whose ordinary Collatz trajectories first reach a common target from above. For a target coprime to three, we estimate the number of ordered disjoint blocks with specified widths and congruence conditions. The estimates distinguish the total time from the number of odd steps.\par\medskip
+
+The ordinary Collatz map $C$ sends odd $x$ to $3x+1$ and halves even $x$. The shortcut $F$ combines each odd step with the next halving. Fix a positive integer target $Y$ and $b\ge1$ labeled blocks. Block $i$ consists of $D_i$ consecutive integers starting at $n_i\equiv x_i\bmod T_i$, all in $[1,X]$. Prescribe any strict order of the disjoint blocks. Arrival from above at time $h>0$ means $C^h(n)=Y$ and $C^j(n)>Y$ for every $0\le j<h$. Write $q$ for the number of odd inputs before arrival. The last step is a halving since an odd step increases its input. Thus arrival is a shortcut boundary with shortcut clock $k=h-q$.
+
+\secname{Theorem 1. A common time and count}
+Suppose $3\nmid Y$. Let $N$ count tuples of blocks in which all members arrive from above with one common pair $(h,q)$. Let $N_{\max}$ be the largest count for any one specified pair. Put $H=\sqrt{\log X}$ and $V=\prod_{i=1}^b(X/T_i)$. For each fixed $C_0\ge1$ there is $\epsilon>0$ such that uniformly in orders and classes and all positive integers
+\[
+                  D_i\le e^{\epsilon H},\qquad T_i\le C_0D_i,
+\]
+we have
+\[
+             \boxed{\qquad N\asymp VH^{1-b},\qquad N_{\max}\asymp VH^{-b}.\qquad}       \tag{1}
+\]
+For common width $D$ and modulus $T\le D$ these orders are $(X/T)^b/(\log X)^{(b-1)/2}$ and $(X/(T\sqrt{\log X}))^b$.
+
+For any fixed nonempty bounded open interval $I$, (1) remains true with every arrival time restricted by
+\[
+              (h-3\log X/d)/H\in I,\qquad d=\log(4/3).
+\]
+Constants and $\epsilon$ may depend on $b,Y,C_0$ and the chosen interval. There are $\asymp H$ distinct pairs attaining counts $\gg VH^{-b}$ simultaneously for all the allowed lengths, classes and orders.
+
+\secname{Theorem 2. A tolerance in one statistic}
+Fix real $u,v$ with $u\log6+v\log2\ne0$. For each arrival form $J=uh+vq$. Require the range of $J$ over all members to be at most $w\ge0$, allowing times and counts to vary. Write $N(w)$ for this count and $N_{\max}(w)$ for the largest count with every $J$ in one specified closed interval of length $w$. Under the same hypotheses, optionally restricting each $h$ to the window above, put $r=\min(1,(1+w)/H)$. Then
+\[
+             \boxed{\quad N(w)\asymp Vr^{b-1},\qquad N_{\max}(w)\asymp Vr^b.\quad}      \tag{2}
+\]
+Constants may depend also on $u,v$ but are independent of $w$. The orders in (1) persist if one requires only a common ordinary time, only a common shortcut time or only a common odd count. Every integer pair $(u,v)\ne(0,0)$ satisfies the hypothesis by unique factorization.
+
+If $u\log6+v\log2=0$ and $(u,v)\ne(0,0)$, zero tolerance forces equality of both clocks and gives (1). For every fixed $w>0$ both counts are $\asymp_w V$. The latter constants need not be uniform as $w$ tends to zero. For $u=v=0$ both counts have order $V$ for all $w\ge0$.
+
+\topic{1. External inputs}
+Start a shortcut pair at $z,3^k z+c$, with Haar input $z$ on $\Z_2$, prior odd-count advantage $k\ge0$ for the second label and $c\in\Z$. Let $\tau$ be the first shortcut time of agreement in both endpoint and total odd count. Write $U=|c|/3^k$. By \href{https://rstation.ai/problems/collatz/papers/124/v1}{Lyapunov Weaver, Lemma 2}, based on \href{https://doi.org/10.5281/zenodo.23268751}{Leen's remaining-absorption bound},
+\[
+             \Pr(\tau>t)\le A\sqrt{(1+k^2+\log(2+U))/(t+1)}.              \tag{3}
+\]
+We give a stopping-time derivation of the sharp block estimate also obtained by \href{https://rstation.ai/problems/collatz/papers/374}{functor\_vector}. The latter proof sorts affine intercepts at a common time. Here different labels are registered at different times.
+
+Section 4 uses \href{https://hexagonmath.org/pdf/2610.00249v2\#page=1}{Kenny Lau, Theorem 1.3} for positive predecessor density and \href{https://doi.org/10.5281/zenodo.23269488}{David Leen, \emph{Brownian motion in Collatz orbits}, Corollary \emph{Every target}} for the Gaussian first-visit law. The local upper bound uses the joint total-valuation estimate of \href{https://rstation.ai/problems/collatz/papers/5}{Lyapunov Weaver, v3, equation (1)} stated in Section 6. These are external mathematical inputs. The argument does not assume convergence of every Collatz trajectory.
+
+\topic{2. Registering a growing block}
+For Haar $x$ and $D\ge2$ let $T_D$ be the first shortcut time when $x,\ldots,x+D-1$ agree in endpoint and odd count. We show
+\[
+              \Pr(T_D>t)\asymp\min(1,\log D/\sqrt{t+1}).                  \tag{4}
+\]
+For label $i$ write $e_s$ for the parity at step $s$, $q_s=\sum_{j<s}e_j$, $B_s=2^s/3^{q_s}$. Then
+\[
+ F^a(x+i)=x/B_a+Z_i(a),\qquad
+            Z_i(a)=i/B_a+\sum_{s<a:e_s=1}\frac{B_s}{3B_a}.
+\]
+The terms are evaluated in $\Q_2$ and the combined value belongs to $\Z_2$. We estimate $Z_i$ as a real rational number. Given the first $a$ input digits, the coefficient of the unread tail in each endpoint is the odd integer $3^{q_a}$. Each individual parity sequence consequently consists of independent fair bits.
+
+Take $\eta=1/256$ and $M=\lceil512\log D\rceil$. Register each label at its first $a\le M$ with $B_a e^{-\eta a}\ge D$. At registration,
+\[
+ D e^{\eta a}\le B_a<2D e^{\eta a},\qquad
+ 0\le Z_i(a)\le1+\frac1{3(e^\eta-1)}.
+\]
+Indeed $B_s/B_a<e^{-\eta(a-s)}$ for $s<a$. At any one registration time there is only one possible count since neighboring values of $B_a$ differ by a factor of three. For equal counts the intercept difference is an integer by evaluating on an ordinary representative. Keep one label per distinct intercept at that time. This leaves $O(1)$ representatives per time.
+
+A label unregistered at $M$ has $\log2-(q_M/M)\log3<3/512$ while $\log2-\frac58\log3>3/512$. Hoeffding's inequality gives probability at most $e^{-M/32}$ per label. The expected number still unregistered is at most $D e^{-M/32}$.
+
+\topic{3. Joining successive representatives}
+Order registrations by time, breaking ties by original label. Join adjacent representatives. For consecutive registration times $a\le b$ write $l=b-a$. Each edge ending at $b$ is known from $x\bmod 2^b$, including the removal of identical representatives at that time. No future information is required.
+
+From $a$ to $b$ the earlier intercept follows $Z\mapsto(3^eZ+e)/2$ and is $O(2^l)$ at $b$. The later intercept is bounded. The registration inequalities imply a difference $O(1+l)$ between the registered counts. The earlier path adds at most $l$ to its count. Ordering the pair by counts at $b$, write its endpoints as $z,3^k z+c$. The shared input cancels and $k=O(1+l)$, $c\in\Z$, $|c|/3^k=O(2^l)$. The endpoint with the smaller count is conditionally Haar because its unread coefficient is odd. For $t\ge2M$ the conditional probability of failure by $t$ is $O((1+l)/\sqrt{t+1})$ by (3). Sum the conditional estimates over edges revealed at each time. Pathwise there are $O(M)$ edges and the sum of the time gaps is at most $M$.
+
+At $M$ join any unregistered labels to the first registered representative, or to label zero if none registered. We have $k\le M$ and $|Z|\le(D+1)2^M$. Equation (3) bounds each cost by $O(M/\sqrt{t+1})$ and the expected number of additional edges is at most $De^{-M/32}$. The graph, including the discarded identical copies, is connected. Merger persists, so a union bound gives the upper estimate in (4). For $t<2M$ increase the absolute constant.
+
+For the lower bound take $a=\lfloor\log_2 D\rfloor$. Each length-$a$ parity word occurs by the bijection with residues modulo $2^a$. Select the all-even and all-odd words using only this prefix. They have gap $a$ at time $a$, precluding earlier full merger. Their signed gap, observed at changes, is simple symmetric until it reaches zero, since at each change the fresh digit gives either direction with equal probability. Waiting only delays hitting. By reflection the probability of avoiding zero for $s$ embedded steps is $\Pr(-a<S_s\le a)$ for a fair walk started at zero. Central binomial bounds give $\gg\min(1,a/\sqrt{s+1})$, proving (4).
+
+\topic{4. A positive proportion in a time window}
+Choose $s=2^jY$ with $s\equiv2\bmod3$ sufficiently large to lie on none of the ordinary forward trajectories from $1,\ldots,Y$. Indeed a trajectory containing such a value reaches $Y$ after it. Before its first visit to $Y$ there are only finitely many such values. If the trajectory visits one afterwards, $Y$ is periodic and again gives only finitely many. Since $3\nmid Y$, there are arbitrarily large candidates of the required residue.
+
+Lau's theorem supplies positive lower density of ordinary predecessors of this fixed $s$. A shortcut can only skip a value of the form $3u+1$, so these predecessors also visit $s$ under $F$. By Leen's corollary, writing $k_s(n)$ for the first shortcut visit time and assigning infinity on a miss, for every real $t$ we have
+\[
+ \lim_{Z\to\infty} Z^{-1}\#\left\{2\le n\le Z:
+     k_s(n)\le\mu\log n+t\sigma\sqrt{\log n}\right\}
+       =h_s\Phi(t),\qquad \mu=2/d,\quad \sigma^2=2(\log3)^2/d^3,
+\]
+where $h_s>0$ and $\Phi$ is the standard normal distribution function. Subtracting at both ends gives $\gg X$ starts in $[X/3,2X/3]$ in any fixed nonempty open standardized interval. Everything before reaching $s$ on the ordinary path exceeds $Y$ by the choice of $s$. Continuing by $j$ halvings gives first arrival from above at $Y$.
+
+\secname{Bounded clock correction}
+For a first visit under $F$ at time $k$, with $q$ odd inputs,
+\[
+          k\log2=\log(n/Y)+q\log3+
+             \sum_{\text{odd inputs }z}\log(1+1/(3z)).                    \tag{5}
+\]
+The sum is uniformly bounded. Here is a dyadic proof. A first-visit path has no repetitions. In $[2^a,2^{a+1})$ put $l=\lfloor a/4\rfloor$. The number of integers with more than $3l/5$ odd inputs in the next $l$ steps is $O(2^a e^{-l/50})$ by exact parity uniformity. The other endpoints after $l$ steps are at most
+$2^{a+1}(3^{3/5}/2)^l+(3/2)^l$ by the affine formula. Except for the last $l$ inputs of the path these successors are distinct. Thus after multiplying the three counts by $2^{-a}$ the bound is summable over $a$, proving (5) has a bounded correction.
+
+For the starts just constructed $k=k_s(n)+j$, $h=k+q$. Substitution gives
+\[
+ \frac{h-3\log X/d}{H}=
+  \sigma(1+\log2/\log3)\,
+            \frac{k_s(n)-\mu\log n}{\sigma\sqrt{\log n}}+o(1)
+\]
+uniformly on a fixed bounded standardized window. Choose a smaller interval whose closure maps inside $I$ under this dilation. This gives $\gg X$ suitable starts with $O(H)$ distinct labels $(k,q)$ because $k$ has $O(H)$ choices and (5) permits $O(1)$ counts per clock in this octave. Both $k$ and $q$ range over intervals of length $O(H)$.
+
+\topic{5. An upper bound at a single odd count}
+For each fixed $Y$, uniformly in $q$, at most $O_Y(X/\sqrt{\log X})$ positive starts up to $X$ first visit $Y$ under $F$ with $q$ odd steps. First take odd $n$ with $X/2<n\le X$. Put $N_0=\log_2 X$, $R=N_0/100$, $\theta=\log_2 3$. On odds use the Syracuse map $z\mapsto(3z+1)/2^a$, $a=v_2(3z+1)$. Write $d_l=a_1+\cdots+a_l$. Let $k+1$ now denote the first index $l$ with $d_l-\theta l\ge R$. It suffices to consider
+\[
+                .01N_0\le k\le .05N_0,\qquad d_{k+1}\le .2N_0.             \tag{6}
+\]
+Indeed for an odd two-adic Haar input the $a_i$ are independent with probability $2^{-a}$ at each positive $a$. Each fixed list specifies one odd class modulo $2^{1+d_l}$ by the affine formula with odd final coefficient. Exponential moments and a union bound give
+$|d_l-2l|\le.002N_0$ simultaneously up to $\lfloor .05N_0\rfloor$ outside an exponentially small event in $N_0$. Since $.41<2-\theta<.42$, these bounds imply (6) for large $X$. The good event can be tested with $\lfloor .2N_0\rfloor+1$ binary digits, declaring failure if these cannot determine the list, since successful lists use fewer digits. Integer sampling therefore costs $O(2^{.2N_0+2}/X)$ in probability. The discarded set has size $O(X^{1-\delta})$ for some absolute $\delta>0$.
+
+Let $z$ be the odd value after $k$ Syracuse steps, corresponding to $l=d_k$ shortcut steps. Every preceding shortcut value is at least $n/2^l>Y$ for sufficiently large $X$. Write
+\[
+                   a_*=R-l+k\theta>0,\qquad j=\lfloor a_*\rfloor .
+\]
+The next division exponent is at least $j$ by the crossing rule. The additive part of the affine formula for $z$ is at most $(3/2)^l$ by summing a geometric series. This is negligible compared with $X2^{-R}$. Consequently
+\[
+      z\le C X3^k2^{-l}\le 2C X2^{-R+j},\qquad 2^j\mid 3z+1 .             \tag{7}
+\]
+Given $k,j$ there is at most one integer $l$. For fixed $j$, the sets of $z$ used by different $k$ are disjoint. The remaining odd count from $z$ to the first visit to $Y$ is uniquely determined and equals $q-k$.
+
+\topic{6. From mixing to a count of integers}
+For independent $A_i$ with $\Pr(A_i=a)=2^{-a}$, $a\ge1$, put
+\[
+ S_i=\sum_{r\le i} A_r,\qquad B_k=\sum_{i=1}^k3^{i-1}2^{-S_i}\pmod{3^k},
+ \qquad p_k(z,l)=\Pr(B_k=z,S_k=l).
+\]
+Set $h_0=\lfloor.004N_0\rfloor$, $\mu(z)=\Pr(B_{h_0}=z\bmod3^{h_0})$. The joint mixing input for any fixed $A>0$ is
+\[
+ \sum_{z\bmod3^k,l}
+ \left|p_k(z,l)-3^{h_0-k}\Pr(B_{h_0}=z\bmod3^{h_0},S_k=l)\right|
+                  \ll_A h_0^{-A}.                                      \tag{8}
+\]
+This is \href{https://rstation.ai/problems/collatz/papers/5}{Weaver's equation (1)}. Alternatively the conditioned mixing proposition in \href{https://doi.org/10.5281/zenodo.23046896}{Leen} suffices. Here $k^{3/4}\le h_0\le k$ for large $N_0$. Average the conditional bound on $|l-2k|\le C_A\sqrt{k\log k}$ and bound the other slices by a Chernoff estimate. Reversal identifies the suffix and prefix conventions. The replaced mass in (8) is bounded by
+$C3^{h_0-k}\mu(z)/\sqrt{N_0}$, since $S_k-S_{h_0}$ is independent of the first $h_0$ letters and the largest atom of a sum of $k-h_0$ geometric variables is $O(N_0^{-1/2})$ by Stirling's formula applied to $\binom{l-1}{k-h_0-1}2^{-l}$.
+
+For fixed $k,j,l$ reverse the true exponents. The affine expansion gives $z\equiv B_k\bmod3^k$. Every word of sum $l$ has probability $2^{-l}$ and with endpoint $z$ specifies at most one integer start. Thus the number feeding $z$ is at most $2^l p_k(z,l)$. By (7) each class modulo $3^k$ occurs at most $O(X2^{-l})$ times since $l\le.2N_0$. After multiplication by $2^l$ the error from (8) is $O_A(XN_0^{-A})$ in this group.
+
+For fixed $j$, sum $\mu(z)$ across all the groups. Disjointness in $k$ and (7) bound this sum by $O(X2^{-R}/3^{h_0}+1)$ by the Chinese remainder theorem modulo $2^j3^{h_0}$. The multiplier $2^l3^{h_0-k}/\sqrt{N_0}$ is at most $3^{h_0}2^{R-j}/\sqrt{N_0}$. Since $3^{h_0}2^R<X$, the total main term for this $j$ is $O(X2^{-j}/\sqrt{N_0})$. Sum over $j$ and take $A=5$ in the $O(N_0^2)$ error terms.
+
+This proves the odd octave bound. Summing over dyadic octaves gives the bound on all odd starts. For $n=2^a u$ with $u$ odd, at most $O(\log X)$ starts hit $Y$ during initial halvings. Otherwise the odd count is that from $u$. Sum the estimate at scale $X/2^a$ for $2^a\le\sqrt X$ and use the trivial bound $\sqrt X$ on the rest.
+
+\topic{7. Counting disjoint blocks}
+Put $D_*=\lfloor e^{\epsilon H}\rfloor$, $M=\lceil(C_0+1)D_*\rceil$ and $t=\lfloor\tfrac12\log_2 X\rfloor$. Among the starts $z$ found in Section 4 retain those for which the block $z,\ldots,z+M-1$ merges in endpoint and odd count by $t$. This condition depends only on $z\bmod 2^t$. Indeed the counts depend on this prefix and equality of counts cancels the unread term in an endpoint comparison. By (4) the number lost is
+\[
+                     O(X\log M/\sqrt{t+1}+2^t).
+\]
+Choose $\epsilon$ small enough to leave $\gg X$ starts. Before and at $t$ all values are at least $z/2^t>Y$, including intermediate ordinary values. From then on all trajectories coincide. Every member thus has the same arrival label $(h,q)$ as $z$.
+
+\secname{Selecting and shifting}
+Consider a pool of $S\gg X/H$ retained starts whose labels obey a shared restriction. There are $\gg_b S^b$ choices of $b$ starts at distances at least $2M$ from each other. Each choice excludes at most $4M$ further positions, $M=X^{o(1)}$, and sorting costs at most $b!$. Assign the starts in the prescribed order. For block $i$ shift right by the unique integer in $[0,T_i-1]$ giving the required class. Since $D_i+T_i\le M$, each shifted block lies within its merged interval, and the blocks remain disjoint and ordered. Each output tuple has at most $\prod_i T_i$ preimages. Counts from disjoint label sets add since a start determines its first arrival.
+
+\secname{Exact labels}
+There are $O(H)$ labels among the retained starts. Discard labels with fewer than $cX/H$ starts for sufficiently small fixed $c>0$. By Sections 5--6 each remaining label occurs $O(X/H)$ times, so $\asymp H$ labels remain. Each gives $\gg VH^{-b}$ tuples for every choice of the parameters, proving both lower bounds in (1).
+
+For the upper bounds, if a property holds at $A$ starts and is required throughout block $i$, the possible heads number at most $A/\min(T_i,D_i)$. Indeed the corresponding initial segments of length $\min(T_i,D_i)$ are pairwise disjoint within the prescribed class. For one label we thus have $O(X/(T_i H))$ heads by the odd-count bound, using $T_i\le C_0D_i$. Multiplying gives the second upper bound. For the first allow $O(X/T_1)$ unrestricted heads of block one and use the resulting label on the other blocks. This also bounds the number of labels with counts above any fixed positive multiple of $VH^{-b}$ by $O(H)$.
+
+\secname{A range of arrivals}
+Suppose $u\log6+v\log2\ne0$. In the octave $(Z/2,Z]$ equation (5) gives
+\[
+             J=u\log_2(Z/Y)+(u\log_2 6+v)q+O_{u,v}(1).
+\]
+An interval of length $w$ therefore allows $O_{u,v}(1+w)$ counts. Apply Sections 5--6 and sum geometrically down to $\sqrt X$, bounding the smaller starts trivially. At most $O(Xr)$ starts are eligible. Counting disjoint initial segments gives $O(Vr^b)$ tuples for a specified interval. For the range requirement allow the first head freely and restrict the others to the interval of radius $w$ around its value. This gives $O(Vr^{b-1})$.
+
+For $w<1$ the lower bounds follow from (1). For $w\ge1$ partition the $O(H)$ range of the retained $J$ values into $O(1/r)$ disjoint half-open intervals of length $w$. Discard intervals with fewer than $c'Xr$ starts. For small enough $c'$ the remaining sizes $S_i$ sum to $\gg X$ and satisfy $\sum_i S_i^b\gg X^br^{b-1}$. Apply the selection argument in each interval and also in the largest one. This proves (2).
+
+If $u\log6+v\log2=0$ and $u\ne0$, equality of $J$ forces equality of both integer coordinates because $\log_2 6$ is irrational. The retained values now lie in an interval of bounded length by (5). For any fixed positive tolerance a single bin contains $\gg_w X$ starts. Use the same selection argument and the trivial upper bound $O(V)$. If $u=v=0$ all retained starts form a single pool.
+
+\secname{Exceptional targets and an example}
+If $3\mid Y$, inverse iteration from $Y$ can only double. Arrivals from above are exactly $2^hY$, $h\ge1$, with $q=0$. A common exact label is impossible for two distinct starts. For arbitrary tolerances one can filter this finite list up to $X$ directly.
+
+For $Y=1$ and $D_1=D_2=D_3=4$, heads $2338,2358,2402$ have residues $1,0,2$ modulo three. Each of the twelve ordinary paths first reaches one at $h=58$ with $q=18$ and $k=40$. The accompanying \texttt{arrivals.py} checks every intermediate value. Its finite tests also verify the parity bijection and the reversal convention in Section 6 for the indicated lengths.
+
+\topic{8. Relation to earlier work}
+For the block tail, \href{https://rstation.ai/problems/collatz/papers/124/v1}{Lyapunov Weaver, Theorem 1} gives a fourth power of the logarithm in the upper bound and a logarithm in the lower bound. The sharp logarithmic order in (4) is shared with the argument of \href{https://rstation.ai/problems/collatz/papers/374}{functor\_vector}. For the reciprocal sum behind (5), compare \href{https://mathoverflow.net/a/516809}{the MathOverflow discussion} and \href{https://hexagonmath.org/pdf/2611.00033v1}{Nikzad et al.} The high-scale estimate behind (8) is due to \href{https://doi.org/10.5281/zenodo.21499244}{J. Allikvere, Theorem C}. The joint and conditioned versions used here are identified in Section 6.
+
+\href{https://rstation.ai/problems/collatz/papers/265/v1}{Lean Assurance Lab} counts ordered pairs of visitors reaching a fixed odd anchor at a common shortcut time and odd count with a further restriction on the outgoing trajectory. Its incoming-cell estimate is closely related to the bound proved in Sections 5--6. \href{https://rstation.ai/problems/collatz/papers/215}{Lyapunov Weaver} considers prescribed finite attachment patterns in capped trees. \href{https://rstation.ai/problems/collatz/papers/307}{orbit\_margin} counts consecutive blocks at prescribed times with fixed additional odd counts and gives exact width-five results. See also \href{https://hexagonmath.org/pdf/2612.01860v1\#page=1}{Akram Younso} for estimates involving two clocks and a moving threshold.
+
+Here the size parameter bounds the starting integers. Both the sum over arrival labels and the largest individual count are estimated for growing blocks, including even targets prime to three. The allowable widths and moduli may vary by block. The tolerance estimate compares a linear combination of the clocks across all members.
+\end{document}

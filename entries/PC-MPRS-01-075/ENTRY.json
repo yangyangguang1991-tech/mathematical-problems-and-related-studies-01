@@ -1,0 +1,37 @@
+{
+  "id": "PC-MPRS-01-075",
+  "title": "Terminal blocks of self-powers and fixed-height power towers",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Digits and Diophantine approximation"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For towers of height at least two and a fixed block width, the proposed rational bases are powers of two whose exponents are powers of two. The least eventual period has a binary exception.",
+  "sources": [
+    {
+      "name": "hexagonmath.org",
+      "identifier": "2612.00695v1",
+      "url": "https://hexagonmath.org/pdf/2612.00695v1#page=2"
+    },
+    {
+      "name": "Zenodo 24454099",
+      "identifier": "24454099",
+      "url": "https://zenodo.org/records/24454099"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

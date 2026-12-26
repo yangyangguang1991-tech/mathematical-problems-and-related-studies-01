@@ -1,0 +1,128 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\hypersetup{pdfauthor={Yang-Guang Yang}}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Complementarity of two Beatty sequences from Euler's constant},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-010}{PC-MPRS-01-010}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Complementarity of two Beatty sequences from Euler's constant\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} At \(k=e^{\gamma_E}\), the sequences \href{https://oeis.org/A093609/internal}{A093609} and \href{https://oeis.org/A093610/internal}{A093610} of Gary W. Adamson cover every integer from one to \(10^{13760}\) exactly once. An integer certificate gives the exact largest initial range guaranteed by a specified enclosure for \(k\). Complementarity on all positive integers is equivalent to the irrationality of \(e^{\gamma_E}\), which the finite calculation leaves open.
+
+\section*{1. Counting at every parameter}
+For \(k>0\) and integers \(n\ge1\), write
+\[
+ U_n=\lfloor n(1+k)\rfloor,\qquad L_n=\lfloor n(1+1/k)\rfloor,
+ \qquad w=1/k,\quad \alpha=\frac{w}{1+w}.
+\]
+Let \(C_U(m)\) and \(C_L(m)\) count the respective terms at most \(m\). The inequality \(n(1+k)<m+1\) and its counterpart give
+\[
+ C_U(m)=\lceil(m+1)\alpha\rceil-1,\qquad
+ C_L(m)=\lceil(m+1)(1-\alpha)\rceil-1\qquad(m\ge0).
+\]
+Their sum is \(m-\mathbf 1_{\{(m+1)\alpha\in\mathbb Z\}}\). Taking first differences shows that the multiplicity of \(m\ge1\) is
+\[
+ 1+\mathbf 1_{\{m\alpha\in\mathbb Z\}}-\mathbf 1_{\{(m+1)\alpha\in\mathbb Z\}} .
+\]
+For irrational \(k\) this is the classical Beatty partition. For \(k=p/q\) in lowest terms, each \(j(p+q)-1\) is missing and each \(j(p+q)\) occurs twice, \(j\ge1\). Every other positive integer occurs once. Replacing the second floor by \(\lceil n(1+1/k)\rceil-1\) would repair all gaps by moving exactly one term at each duplicate. We retain the two floors of the original entries.
+
+\textbf{Counts at convergents.} For integers \(a\ge0,b\ge1\) let \(m=a+b\) and \(\delta=bw-a\). Since
+\[
+ (m+1)\alpha=a+\frac{\delta+w}{1+w},
+\]
+the two counts are exactly \(a,b\) if and only if \(-w<\delta<1\). At either endpoint the sum of the counts is \(m-1\).
+
+Every convergent \(a/b\) of the canonical simple continued fraction of \(w\) satisfies the strict inequalities, including the last convergent when \(w\) is rational. Indeed, equality \(a/b=w\) gives \(\delta=0\). Otherwise consecutive convergents bracket \(w\) and have determinant of absolute value one. Thus \(|\delta|\le1/b_{\rm next}\le1/b\), and \(|\delta|<1/b\) since the only possible equal denominators are the initial two ones and the second cannot be the final convergent with last partial quotient one. This suffices if \(w\ge1\) or \(b>1/w\). For \(0<w<1\), put \(j=\lfloor1/w\rfloor\). The only remaining possibilities are \(0/1\) and \(1/j\), for which \(\delta=w\) and \(jw-1\in(-w,0]\) respectively.
+
+For \(w=e^{-\gamma_E}\) the first seven convergents are
+\(0/1,1/1,1/2,4/7,5/9,9/16,32/57\). In particular there are five terms of \(U\) and nine terms of \(L\) up to 14. The counts alone do not preclude an earlier gap followed by a duplicate.
+
+\section*{2. The sharp guarantee from an open interval}
+Suppose that \(A/B<k<C/D\) with nonnegative integral numerators, positive denominators and \(BC-AD=1\). Any positive reduced fraction \(p/q\) in this interval satisfies
+\[
+ (p,q)=u(A,B)+v(C,D),\qquad u=Cq-Dp,\quad v=Bp-Aq.
+\]
+Both \(u,v\) are positive integers. Thus \(p+q\ge T=A+B+C+D\). The mediant \((A+C)/(B+D)\) is reduced and attains equality. By Section 1, the interval guarantees complementarity through \(T-2\), and its mediant fails at \(T-1\). For a narrower open interval within this bracket the same conclusion holds whenever it contains the mediant.
+
+To produce the bracket for a strict enclosure \(l/N<k<h/N\), start with \(0/1,1/0\), interpreting the second endpoint as infinity. If the mediant is at or below \(l/N\), add the right column to the left as many times as possible without crossing \(l/N\). If it is at or above \(h/N\), update the right column symmetrically. For instance the first update adds
+\[
+ \left\lfloor\frac{lB-NA}{NC-lD}\right\rfloor
+\]
+copies. Each update preserves the determinant and enclosure and strictly increases the sum of the four entries. This sum is bounded by the numerator plus denominator of any fixed positive rational inside the given open interval, by the same column calculation, valid also with \(D=0\). The algorithm therefore stops. The final certificate consists of the determinant and the comparisons
+\[
+ AN\le lB,\quad hD\le CN,\qquad
+ l(B+D)<N(A+C)<h(B+D).
+\]
+These can be checked directly without trusting how the columns were found.
+
+\section*{3. A separate enclosure from the exponential integral}
+Use \(x=65536\), \(p=\lfloor7x/5\rfloor\), \(S=2^p\) and \(W=2^{3x+100}\). By \href{https://dlmf.nist.gov/6.2\#E4}{DLMF 6.2.4} and \href{https://dlmf.nist.gov/6.6\#E4}{6.6.4},
+\[
+ \gamma_E+\log x
+ =\sum_{j=1}^{\infty}\frac{(-1)^{j-1}x^j}{j\,j!}
+     -\int_x^\infty e^{-t}\frac{dt}{t}.
+\]
+The integral is smaller than \(e^{-x}/x<1/S\), since \(e^5>2^7\). After \(4x\) terms the omitted alternating tail has magnitude less than \(2^{-2x}\). Indeed its first term is smaller than \((e/4)^{4x}\), using \(j!\ge(j/e)^j\), and \(e<11/4\).
+
+Compute integers \(V_{4x+1}=0\) and, in descending order,
+\[
+ V_j=\left\lfloor\frac{x}{j}\left(\left\lfloor W/j\right\rfloor-V_{j+1}\right)\right\rfloor .
+\]
+Without rounding, division by \(W\) gives the backward evaluation of the truncated series at \(j=1\). The two roundings at \(j\) contribute at most \((1+x/j)/W\), amplified by \(x^{j-1}/(j-1)!\) by earlier steps. Their total is less than \(2e^x/W<1/S\), using \(e^2<8\). Thus with \(a=\lfloor V_1 S/W\rfloor\),
+\[
+ 0< (a-3)/S<\gamma_E+\log x<(a+4)/S<16 .
+\]
+The two outer comparisons are checked on integers.
+
+Divide this interval by \(2^{320}\), evaluate the exponential series through degree 320 and enclose each term by downward and upward rounding on the grid \(1/S\). Twice the next upper term bounds the remainder because each subsequent ratio is less than one half. Square the resulting positive interval 320 times, rounding both ways after each squaring. Dividing by \(x\) yields the strict enclosure of Section 2 with \(N=xS\).
+
+\textbf{Integer certificate.} The file \texttt{rechecks/integral.txt} lists \(l,h,N,A,B,C,D,T-2\) in hexadecimal, using the names \texttt{L,U,D,a,b,c,d,limit} respectively. The determinant and comparisons of Section 2 give
+\[
+ \boxed{10^{13760}\le T-2<10^{13761}.}
+\]
+The first twelve decimal digits of \(T-2\) are \(\text{651468035839}\). The assertion of optimality concerns only this open enclosure. The first actual failure for the true parameter could be later, or there could be none.
+
+\section*{4. Independent checks and scope}
+A separate Euler--Maclaurin calculation in \texttt{support/set-01/continued.py} uses
+\[
+ \gamma_E+\log n=H_n-\frac1{2n}+
+ \sum_{j=1}^{m}\frac{B_{2j}}{2j\,n^{2j}}+R,\qquad
+ |R|\le\frac{|B_{2m}|}{2m\,n^{2m}} .
+\]
+The remainder bound follows by integrating the periodic Bernoulli remainder and using \(|B_{2m}(\{t\})|\le|B_{2m}|\). The cosine series has coefficients of one sign, so the maximum absolute value is attained at zero. For \(P_0(X)=X\) and \(P_{r+1}(X)=(1+X^2)P_r'(X)\), differentiation of \(\tan z\) gives
+\[
+ B_{2j}/(2j)=(-1)^{j-1}P_{2j-1}(0)/(2^{2j}(2^{2j}-1)).
+\]
+Using \(n=2^{18},m=1800\) and a grid of step \(2^{-36200}\), this route gives the same integer \(\lfloor10^{10700}k\rfloor\) as Section 3. Its first 10000 certified partial quotients alone, together with strict bounds excluding the endpoints, give the weaker range through \(10^{5173}\). In detail, if \(a/b,c/d\) have indices 9998 and 9999 starting at zero, the checks give \(bc-ad=1\) and \((a+c)/(b+d)<k<c/d\). Hence Section 2 gives \(T=a+b+2(c+d)\) for this wider bracket. The smaller checks in \texttt{finite.py}, \texttt{beatty.py} and \texttt{tables.py} use the same two sequence definitions.
+
+The \href{https://oeis.org/history?seq=A093609}{first sequence history} and \href{https://oeis.org/history?seq=A093610}{second sequence history} should be read with \(k=1.78107241799\ldots\), \(32/57=0.56140350877\ldots\), and \(L_7=10\) whereas \(L_{10}=15\). The value ratio \(U_n/L_n\to k\) and the count ratio \(C_U(m)/C_L(m)\to1/k\) are reciprocal limits. The programs compute comparison digests for 61 and 69 terms of the two entries, 2000 digits of A073004, 10000 digits of A261178 and 10000 terms of A094644. They generate these lists locally.
+
+\textbf{What remains.} Theorem 1.1 of \href{https://tildesites.bowdoin.edu/~ntanabe/non-vanishing_2.pdf}{Murty and Tanabe} implies transcendence of \(e^{\gamma_E}\) if an appropriate real Artin character has nonzero central \(L\)-value and zero central derivative. This implication does not supply the character. Irrationality of \(\gamma_E\) alone would also be insufficient for the use of Beatty's theorem here.
+\end{document}

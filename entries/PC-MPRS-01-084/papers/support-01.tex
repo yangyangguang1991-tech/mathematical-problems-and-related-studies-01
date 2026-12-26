@@ -1,0 +1,127 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Prime factors of distinct Bernoulli denominators and their translates},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-084}{PC-MPRS-01-084}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Prime factors of distinct Bernoulli denominators and their translates\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} When every denominator is counted once, its number of distinct prime factors is small compared with \(\log\log x\). Every nonzero affine translate has the usual normal order. We give uniform estimates for shifts as large as a constant times \(x\), including moment bounds.\par\medskip
+
+
+\section*{Sampling and statement}
+Let \(\mathcal D=\{D_{2n}:n\ge1\}\) be the set of distinct positive reduced denominators of Bernoulli numbers at positive even indices. Let \(D(x)=|\mathcal D\cap[1,x]|\). Write \(\Pr_x,\mathbb E_x\) for the uniform measure on this finite set. This differs from counting indices with multiplicity, as in
+\href{https://arxiv.org/abs/2401.10427}{Fan and Pomerance}. Write \(\omega(m)\) for the number of distinct prime divisors of \(m\ge1\), including \(\omega(1)=0\).
+
+Put \(U=\log\log x,\ W=\log U\), and fix a positive integer \(a\) and \(B>0\). Let \(Z_b=\omega(|ad+b|)\) for the sampled \(d\), setting \(Z_b=0\) at a possible zero. Constants may depend on \(a,B\). All assertions below are for sufficiently large \(x\).
+
+\textbf{Theorem.} Uniformly for integers \(0<|b|\le Bx\), put \(I(t)=1-t+t\log t\). For fixed \(t>0,\ t\ne1\) we have
+\[
+ \Pr_x\{Z_b\le tU\}\ \ (t<1),\qquad
+ \Pr_x\{Z_b\ge tU\}\ \ (t>1)
+ \quad\le\quad\exp\{-I(t)U+O_t(U/\sqrt W)\},
+\]
+where the bound refers to the indicated tail in each case. For \(b=0\) and any \(\epsilon,C>0\),
+\[
+             \Pr_x\{Z_0\ge\epsilon U\}\ll_{\epsilon,C}(\log x)^{-C}.
+\]
+More precisely, for any fixed real \(r>0\),
+\[
+ \mathbb E_x Z_0^r\ll_r (U/\sqrt W)^r,\qquad
+ \sup_{0<|b|\le Bx}\mathbb E_x|Z_b-U|^r\ll_r(U/W^{1/4})^r .
+\]
+In particular, for fixed shifts, \(\omega(d+1)\) has normal order \(\log\log d\) while \(\omega(d)/\log\log d\) tends to zero in relative density. The estimates allow \(b=b(x)\) chosen in advance of sampling \(d\).
+
+\section*{A weight from the Carmichael function}
+By von Staudt--Clausen, \(d=D_n=\prod_{q-1\mid n}q\) for \(n>0\) even, where \(q\) denotes a prime. Thus \(d\) is squarefree and
+\(\lambda(d)=\operatorname{lcm}_{q\mid d}(q-1)\) divides \(n\). It follows that \(D_{\lambda(d)}=d\), proving injectivity of the Carmichael function on \(\mathcal D\). By
+\href{https://math.dartmouth.edu/~carlp/pw2.pdf#page=11}{Pomerance and Wagstaff, Theorem 3}, a positive proportion of primes \(p\) satisfy \(D_{p-1}=6p\), so \(D(x)\gg x/\log x\). These are the only two properties of the family that we need below. The use of the common small-prime divisors of \(q-1\) is related to
+\href{https://math.dartmouth.edu/~carlp/rangeoflambda13.pdf#page=18}{Luca and Pomerance, Section 6}.
+
+For a fixed \(K>1\) discard the \(d\) with \(\lambda(d)\le x/(\log x)^K\). Their mass is \(O((\log x)^{1-K})\) by injectivity. Put
+\[
+ H=\sqrt U,\quad M=\prod_{\ell\le H}\ell,\quad s=(\log H)^{-1/2},
+ \qquad f(q)=\gcd(q-1,M)^{-s},
+\]
+where \(\ell,q\) in products and prime sums are primes. For any \(m\ge1\),
+\[
+              \frac{\varphi(m)}{\lambda(m)}
+                 \ge\frac1M\prod_{q\mid m}\gcd(q-1,M).
+\]
+Indeed \(\lambda(m)\) divides the least common multiple of the totients of the exact prime power factors. For each \(\ell\mid M\), if \(j\) of these totients contain \(\ell\) by way of \(q-1\), the product divided by the least common multiple contains at least \(\max(0,j-1)\) copies. Since \(\log M\ll H\), every retained \(d\) satisfies
+\[
+                  1\le\exp(O_K(U/\sqrt W))\prod_{q\mid d}f(q).       \tag{1}
+\]
+
+The average of \(f\) over unit classes modulo \(M\), by independent prime residues, equals
+\[
+ h=\prod_{\ell\le H}\left(1-\frac{1-\ell^{-s}}{\ell-1}\right)
+          \ll\frac{1}{s\log H}\ll W^{-1/2}.
+\]
+For this use \(\sum_{\ell\le H}1/(\ell-1)=\log\log H+O(1)\) and
+\(\sum_\ell \ell^{-s}/(\ell-1)\le\log\zeta(1+s)+O(1)\le\log(1+1/s)+O(1)\).
+For \(y\ge M^2\) the
+\href{https://doi.org/10.1112/S0025579300004708}{Brun--Titchmarsh inequality}
+bounds each unit class by \(4y/(\varphi(M)\log y)\). Weight by the value on the class and sum by parts above \(M^2\). Below it the trivial prime reciprocal sum is \(O(1+\log H)\). Thus for fixed \(c>0\)
+\[
+                     \sum_{q\le cx}\frac{f(q)}q\ll_c U/\sqrt W.      \tag{2}
+\]
+
+\section*{Nonzero shifts}
+Take \(Y=(a+B+1)x\). Consider each sign \(\sigma\in\{-1,1\}\) separately, writing \(m=\sigma(ad+b)>0\). For every prime \(q\le Y,\ q\nmid ab\), independently remove the class \(\sigma b\bmod q\) with probability \(1-f(q)\). The class is nonzero. Each \(m\) survives with probability \(\prod_{q\mid d,\,q\nmid ab} f(q)\), at least the full product in (1). There is no repetition for a fixed sign. Give surviving integers weight \(t^{\omega(m)}\). For a fixed realization, write \(\nu(q)\in\{0,1\}\) for the number of deleted classes. By
+\href{https://www.pollack-math.net/brunmultiplicative4.pdf#page=2}{Pollack, Theorem 1.1},
+\[
+ \sum_{\substack{m\le Y\\m\ {\rm survives}}}t^{\omega(m)}
+ \ll_t \frac{Y}{\log Y}\exp\left(\sum_{q\le Y}\frac{t-\nu(q)}q\right).
+\]
+Use the full interval and parameter \(1/4\). The hypotheses hold uniformly on compact \(t\)-intervals in \((0,\infty)\), since the weights at prime powers equal \(t\) and \(t^{\omega(m)}\ll_\epsilon m^\epsilon\) uniformly there. The
+\href{https://www.pollack-math.net/errata-nonnegative.pdf}{author's errata} do not amend this theorem.
+
+For eligible primes,
+\(\log\mathbb E e^{-\nu(q)/q}\le-(1-f(q))/q+O(q^{-2})\).
+The exceptional sum \(\sum_{q\mid ab}1/q=O(1+W)\) uniformly, by Mertens' estimate through \(\log x\) and the bound \(O(\log x)\) for the number of larger factors. Taking expectations, using (1), (2), and dividing by \(D(x)\) gives
+\[
+       \mathbb E_x[t^{Z_b}\mathbf1_{\rm retained}]
+             \le\exp((t-1)U+O_{K,t}(U/\sqrt W)).                    \tag{3}
+\]
+A possible zero contributes at most \(1/D(x)\). On either indicated tail \(t^{Z_b}\ge t^{tU}\). Taking \(K>1+I(t)\) gives the first assertion, uniformly also for \(1/2\le t\le2\) with any fixed \(K>2\).
+
+\section*{Zero shift and moments}
+For \(\theta>1\) use Pollack's theorem without deletions for the multiplicative weight
+\(\prod_{q\mid m}\theta f(q)\). It is at most \(\theta^{\omega(m)}\), so the constants are independent of \(x\). Equations (1) and (2) and \(\omega(ad)\le\omega(a)+\omega(d)\) now give
+\[
+      \mathbb E_x[\theta^{Z_0}\mathbf1_{\rm retained}]
+                         \le\exp(O_{K,\theta}(U/\sqrt W)).
+\]
+Choose \(\epsilon\log\theta>C+1,\ K>C+2\) for the second probability bound.
+
+For the moments choose \(K>r+3\). The discarded values are \(O(\log x)\), so their contribution to either moment is \(o(1)\). At \(\theta=2\) the last bound gives a tail \(O(2^{-v/2})\) for retained \(Z_0\ge v\) once \(v\ge C_1 U/\sqrt W\). For the centered variable use (3) at \(t=e^{\pm W^{-1/4}}\) and \(e^z-1-z=O(z^2)\). The retained tail of \(|Z_b-U|\) is at most
+\(2\exp(-v/(2W^{1/4}))\) for \(v\ge C_2 U/W^{1/4}\), choosing the fixed \(C_2\) large enough. Integrating \(rv^{r-1}\) against each tail proves the moment estimates. Finally \(d\le\sqrt x\) has negligible mass and \(\log\log d=U+O(1)\) on the complement. No Gaussian limit or matching large-deviation lower bound is assumed.
+\end{document}

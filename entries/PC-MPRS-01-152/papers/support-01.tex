@@ -1,0 +1,116 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Equality cases and the minima at multipliers five and nine},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-152}{PC-MPRS-01-152}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Equality cases and the minima at multipliers five and nine\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We examine the first simultaneous equality of values and odd counts for adjacent trajectories of a generalized Collatz map. We describe the equality cases by residue classes, their least positive representatives and their common values. We also determine the minima for multipliers five and nine.\par\medskip
+
+For adjacent inputs $X,X+1$ iterate the map that halves an even input and sends an odd input $x$ to $(qx+1)/2$. Let $q\ge5$ be odd, $m=\lfloor\log_2 q\rfloor$. At the first time $n$ when both the values and cumulative odd counts agree, let $k$ and $z$ be the odd and even counts, respectively. A class is specified by its time and $X\bmod 2^n$.
+
+\section*{1. Representatives at the absolute minimum}
+At each $k\ge3$ minimize $z-2m$ over all multipliers and all such classes. Sections 14--16 of the accompanying paper give the generating functions and prove that the following table is exhaustive, with the last row described below. We give the least positive representatives and the common values at those representatives.
+\[
+\begin{array}{r|r|r|r|r|r|r}
+ k&q&z-2m&z&n&X&T_q^n(X)\\\hline
+ 3&7 &1&5&8 &148 &200\\
+ 3&21&1&9&12&784 &1775\\
+ 4&9 &1&7&11&1804&5783\\
+ 4&17&1&9&13&5624&57350\\
+ 5&9 &2&8&13&700&5054\\
+ 6&9 &3&9&15&19324&313421\\
+ 7&9 &4&10&17&104060&3797312\\
+ 7&5 &4&8&15&20772&49528\\
+ \ge8&5&4&8&k+8&\multicolumn{2}{c}{\text{formula (1)}}
+\end{array}
+\]
+In particular the universal equality $z=2m+1$ occurs in exactly the first four rows. No search over a bounded number of odd steps suffices on its own for the last row.
+
+Write $(a_i,b_i)$ for the numbers of even steps already taken before odd step $i$ on the two paths. For $q=5$ in the last row use the sequence
+\[
+ (2,0)^{k-5},\quad (3,0),(3,0),(3,1),(3,1),(4,8),
+\]
+where the exponent means repeated copies. With $N=\sum_{i=1}^k2^{i-1+a_i}q^{k-i}$, take the positive representative and value
+\[
+ X\equiv-q^{-k}N\bmod 2^{k+8},\qquad T_q^{k+8}(X)=(q^kX+N)/2^{k+8}. \tag{1}
+\]
+In the recurrence $2R_i=qR_{i-1}-2^{a_i}+2^{b_i}$ from $R_0=1$, each initial copy fixes one. The final five steps give $-1,-6,-18,-48,0$. This checks the two words and the distinct terminal branches. The formula works already for $k=5,6,7$ at this multiplier.
+
+\section*{2. Fixing the multiplier}
+Write $z_q(k)$ for the minimum at a specified multiplier and $c_q(k)$ for the number of classes attaining it. Set $z_q(k)=\infty$ and $c_q(k)=0$ if no class exists. Then
+\[
+\begin{array}{c|c|c|c}
+ q&k&z_q(k)&c_q(k)\\\hline
+ 5&3&\infty&0\\
+ 5&4&7&1\\
+ 5&5&8&5\\
+ 5&6&8&3\\
+ 5&\ge7&8&1\\\hline
+ 9&3&8&1\\
+ 9&4\le k\le9&k+3&1\\
+ 9&10&13&2\\
+ 9&\ge11&13&1
+\end{array}
+\]
+For $q=9$ the eventual class comes from
+\[
+ (3,0)^{k-4},\quad (6,0),(7,0),(7,0),(7,13).
+\]
+Its initial copies again keep $R=1$ and the four subsequent values are $-27,-185,-896,0$. Use (1) with $k+13$ replacing $k+8$. No restriction on the number of leading copies is needed for existence.
+
+Here are finite details for the minima. Starting from $R_k=0$, at the first backward step take all pairs of distinct exponents with maximum $z$. At each later step try all nonnegative exponents bounded above coordinatewise by the preceding pair in this traversal. Keep the step exactly when $(2R+2^a-2^b)/q$ is integral and use this as the new $R$. Stop for an output whenever $R=1$, also continuing the search for longer paths. Ignore steps that repeat a vertex $(a,b,R)$ and record each vertex allowing such a step. There are no other cycles, since on a cycle the exponents are constant and the update contracts by $2/q$. With $d$ vertices and $s$ sites for repetition a reduced path contributes $u^d/(1-u)^s$. This is the algorithm of the accompanying paper. The lower limits on $z$ below are the respective orders of 2. The resulting generating functions are
+\[
+\begin{array}{c|r|l}
+q&z&\text{count by }k\\\hline
+5&4,5,6&0\\
+ &7&u^4\\
+ &8&u^4+5u^5+2u^6+u^6/(1-u)\\\hline
+9&6&0\\
+ &7&u^4\\
+ &8&u^3+u^5\\
+ &9&u^4+2u^5+u^6\\
+ &10&3u^4+3u^5+2u^6+u^7\\
+ &11&u^4+5u^5+5u^6+2u^7+u^8\\
+ &12&9u^5+11u^6+5u^7+3u^8+u^9\\
+ &13&2u^4+5u^5+13u^6+17u^7+6u^8+5u^9+u^{10}+u^5/(1-u).
+\end{array}
+\]
+
+To exclude a later class at $q=5,k=3$ use a forward search with the number of odd steps on each arm capped at three. In increasing order of count the current values satisfy $y=q^h x+D$, where $h$ is the count difference. At a tie take $D\ge0$. From $(h,D)=(0,1)$ try the two parities $j$ of $x$, put $i=(j+D)\bmod2$, $g=h+i-j$ and update
+\[
+  (h',D')=\begin{cases}(g,(q^iD+i-q^g j)/2),&g\ge0,\\
+                         (1,(1-qD)/2),&g=-1,\end{cases}
+\]
+taking absolute offset on a tie. This follows by substitution. At positive height $D$ stays coprime to $q$ by reduction modulo $q$. Stop at $(0,0)$ or before exceeding either cap. Between at most six steps involving an odd input there can be only a finite number of double even steps, since each halves a nonzero integer offset. Each choice of parity selects one next bit of the input since the current slope in the unread quotient is odd. Exhaustion gives zero classes for 5 and one for 9 at count three.
+
+The independent program \texttt{rechecks/minima.py} computes the finite table, checks the reduced paths against the map, runs the forward search and tests both displayed families through 32 repetitions. The proof of the infinite tails uses the recurrence and loop decomposition.
+\end{document}

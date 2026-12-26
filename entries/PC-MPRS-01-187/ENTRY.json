@@ -1,0 +1,35 @@
+{
+  "id": "PC-MPRS-01-187",
+  "title": "The intersection conjecture of Dubickas and Jankauskas",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Mahler functions and special constants"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "Let q be positive and different from one. Four distinct integer powers of q lie in a common arithmetic progression exactly when q raised to the gcd of the exponent differences is rational. A polynomial gcd recovers this power from two ratios of differences.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "1311.4331v1",
+      "url": "https://arxiv.org/pdf/1311.4331v1#page=2"
+    },
+    {
+      "name": "klevas.mif.vu.lt",
+      "identifier": "brazil.pdf",
+      "url": "https://klevas.mif.vu.lt/~dubickas/files/dvifai/brazil.pdf#page=3"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

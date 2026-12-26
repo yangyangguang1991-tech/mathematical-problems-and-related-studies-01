@@ -1,0 +1,37 @@
+{
+  "id": "PC-MPRS-01-007",
+  "title": "Simultaneous dominance in prime fields",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Additive and multiplicative sets"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "Simultaneous dominance is proposed to be feasible over a prime field exactly for p at least 23. The maximal size is (p-3)/2.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "1908.00057v3",
+      "url": "https://arxiv.org/pdf/1908.00057v3#page=13"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2608.22189v2",
+      "url": "https://arxiv.org/html/2608.22189v2"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

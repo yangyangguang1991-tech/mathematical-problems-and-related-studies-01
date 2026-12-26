@@ -1,0 +1,52 @@
+{
+  "id": "PC-MPRS-01-025",
+  "title": "Conditional counts from a weighted lower bound for smooth shifted primes",
+  "type": "Conditional result",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Carmichael numbers and pseudoprimes"
+  ],
+  "status": "Conditional",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "A weighted lower bound for smooth shifted primes transfers to a lower bound for the Carmichael count. An averaged test and a normal approximation quantify the cost of restricting the prime estimate to shorter intervals.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "2612.25606v1",
+      "url": "https://arxiv.org/pdf/2612.25606v1#page=2"
+    },
+    {
+      "name": "erdosproblems.com",
+      "identifier": "1057",
+      "url": "https://www.erdosproblems.com/1057"
+    },
+    {
+      "name": "github.com",
+      "identifier": "Challenge.lean",
+      "url": "https://github.com/JENW1N/erdos1057-lean/blob/fd7bc2cac0e0518406be9eb6f07b29cb5239b0e3/standalone/Challenge.lean#L354470"
+    },
+    {
+      "name": "github.com",
+      "identifier": "WeakCandidateTarget.lean",
+      "url": "https://github.com/JENW1N/erdos1057-lean/blob/fd7bc2cac0e0518406be9eb6f07b29cb5239b0e3/modular/src/WeakCandidateTarget.lean#L10-L60"
+    },
+    {
+      "name": "github.com",
+      "identifier": "The-Poisson-Dirichlet-Law-for-Prime-Predecessors-September-24-2026",
+      "url": "https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Poisson-Dirichlet-Law-for-Prime-Predecessors-September-24-2026"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

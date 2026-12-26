@@ -1,0 +1,97 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Two branches of A376255 and the least fixed factor 886281},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-048}{PC-MPRS-01-048}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Two branches of A376255 and the least fixed factor 886281\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We separate the two residues modulo eight in A376255 and count Carmichael subfamilies with every prime factor three modulo eight. For a particular application of Larsen's proposition with a fixed divisor, the least admissible even-length divisor is 886281. We give the exact order condition that accounts for this minimum.\par\medskip
+
+\section*{1. Two branches}
+\href{https://oeis.org/A376255}{OEIS A376255}, due to Shyam Sunder Gupta, consists of strong pseudoprimes to base two divisible by three. For odd composite $N$ write $N-1=2^s u$ with $u$ odd. When $3\mid N$ the strong condition is precisely
+\[
+ 2^u\equiv-1\bmod N.
+\]
+Indeed modulo three the initial positive sign and all negative signs after squaring are impossible. Also $9\nmid N$, since $2^{N-1}\equiv1\bmod N$ and the order of two modulo nine is six. At every prime divisor the order has two-adic valuation one. For primes seven modulo eight the order is odd by Euler's criterion, and for primes five modulo eight it has valuation two. This leaves only primes one or three modulo eight. Thus $N$ is one or three modulo eight. In the latter branch $2^{(N-1)/2}\equiv-1\bmod N$, and in the former it is one. The negative branch gives the exception set in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-028}{PC-MPRS-01-028}.
+
+Consider the subfamilies consisting of Carmichael numbers with $3\mid N$ and all prime divisors three modulo eight. For each $p\mid N$, $(p-1)/2$ is odd and divides $u$. Euler's criterion gives the required negative sign at $u$. No $p\ne3$ dividing $N$ can be one modulo three, by $p-1\mid N-1$. Hence $N/3\equiv(-1)^{\omega(N)-1}\bmod3$. Combining with the residue modulo eight gives
+\[
+ N\equiv
+ \begin{cases}3\bmod72&\omega(N)\ \text{odd},\\
+ 33\bmod72&\omega(N)\ \text{even}.\end{cases}
+\]
+The last classification modulo 72 concerns this subfamily only.
+
+\section*{2. The fixed divisor problem}
+Let $m$ be squarefree, $3\mid m$, $m\equiv1\bmod8$, with every prime factor three modulo eight. Write $D=\lambda(m)/2$, an odd integer. Call $m$ admissible here if there are integers $a,\ell$ with
+\[
+ a\equiv3\bmod8,\quad(a,8D)=1,\quad(a-1,8D)=2,\quad
+ \ell>0,\quad\ell\equiv2\bmod4
+\]
+such that $ma^j\equiv1\bmod D$ for every positive $j\equiv2\bmod\ell$. The length of the variable product is then even. This precise restriction comes from using a single class for that product in \href{https://arxiv.org/pdf/2504.09056v2\#page=6}{D. Larsen, Proposition 1}.
+
+\textbf{Claim.} The least admissible $m$ is $886281$. Admissibility is equivalent to $m$ being a unit of odd order modulo $D$.
+
+Indeed, take $j=2$ and $2+\ell$. Then $ma^2\equiv1$ and $a^\ell\equiv1\bmod D$, so $m^{\ell/2}\equiv1\bmod D$. Conversely, for odd order $h$ take $\ell=2h$ and
+\[
+ a\equiv-m^{(h-1)/2}\bmod D,\qquad a\equiv3\bmod8 .
+\]
+Then $ma^2\equiv1$ and $a^\ell\equiv1\bmod D$. At each odd prime dividing $D$ the displayed power of $m$ has odd order, so it cannot be minus one. This gives $(a-1,8D)=2$. The condition is a restriction on the fixed divisor in this construction. We do not require $m$ itself to be Carmichael or to belong to A376255.
+
+\section*{3. Finite exclusion}
+Since $(m,D)=1$, each prime factor other than three is eleven modulo 24. There must be an even number of factors. For $m=3p$ we have $D=(p-1)/2\equiv5\bmod12$ and $m\equiv3\bmod D$. Quadratic reciprocity gives Jacobi symbol $(3/D)=-1$, impossible for an odd-order unit. Six or more factors exceed the bound since already $3\cdot11\cdot59\cdot83\cdot107>886281$. Four factors without eleven also exceed it since $3\cdot59\cdot83\cdot107>886281$.
+
+It remains to check $m=33pq$ with $11<p<q$, $p,q\equiv11\bmod24$ prime and $pq\le26857$. Here $p\ge59$, $q\le\lfloor26857/59\rfloor$, so a short enumeration suffices. For each pair put $D=\operatorname{lcm}(5,(p-1)/2,(q-1)/2)$. Start with one, multiply repeatedly by $m$ modulo $D$ up to $D$ times, and accept exactly when the first return occurs at an odd step. The bound on the number of steps follows from Euler's theorem for units, and a nonunit cannot return. Of the 19 pairs, only $(107,251)$ passes. There $D=6625$ and the order is 325. The supplied programs check the enumeration both by multiplication and by testing the odd part of the totient.
+
+\section*{4. Two applications}
+For the odd-length branch drop $m\equiv1\bmod8$ and take $m=3$, with $D=1$. The choices below use $q_0=8D$.
+\[
+\begin{array}{rrrrrr}
+\toprule
+m&D&q_0&a&\ell&N\bmod72\\\midrule
+3&1&8&3&2&3\\
+886281&6625&53000&3739&650&33\\\bottomrule
+\end{array}
+\]
+In the second row $3739\equiv-m^{162}\bmod D$. Apply Larsen's proposition with these parameters. It supplies squarefree $\Pi$ coprime to $2m$ with $j=\omega(\Pi)\equiv2\bmod\ell$, all $p\mid\Pi$ congruent to $a\bmod q_0$, and $(p-1)/2\mid m\Pi-1$. Discard $\Pi=1$. Since $m\Pi\equiv ma^j\equiv1\bmod D$ and $m\Pi$ is odd, $\lambda(m)\mid m\Pi-1$. For the variable primes the odd half of each predecessor also suffices. Thus $N=m\Pi$ is Carmichael. Using cutoff $X/m$ with a smaller error exponent gives at least $X^{1/168-\varepsilon}$ examples per row for fixed $\varepsilon>0$ and large $X$.
+
+We can strengthen the count while retaining the prescribed class on every variable prime. Write $R=\omega(m)+j$ and $j\equiv2\bmod\ell$. In the included quota theorem of \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-032}{PC-MPRS-01-032} use modulus $m q_0$ and forced divisor $m$. The two factors of the modulus are coprime since $(m,D)=1$. Put all $j$ free primes in one unit class $v$ given by
+\[
+ v\equiv a\bmod q_0,\qquad v\equiv-1\bmod m.
+\]
+Then $(v-1,m q_0)=2$, and $mv^j\equiv1\bmod 2D$ by construction. These are exactly the checks for (Q), since $\lambda(m)=2D$. Thus for every sufficiently large such $R$ and fixed $t>1$ the logarithm of the count through $R^{tR}$ is
+\[
+ (t-1)R\log R+O_t(R\log\log R).
+\]
+Through $X$ the count is $X^{1-o(1)}$ by estimate (G) of the quota theorem and the bounded gaps of the allowed lengths, as in Section 3 of \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-020}{PC-MPRS-01-020}.
+
+These estimates persist in every fixed open interval of totient ratios meeting $[0,\varphi(m)/m]$. Indeed apply the greedy selection in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-037}{PC-MPRS-01-037} with the class $v\bmod m q_0$ and primes larger than $m q_0$. For a fixed selected prefix product $P$, enlarge the modulus to $m q_0P$, force $mP$ and lift $v$ to equal $-1\bmod P$. Then $(mP,\lambda(mP))=1$ and $(m q_0P,\lambda(mP))=2D$ because each selected prime minus one has gcd two with $m q_0$. The remaining $j-\omega(P)$ positions in the lifted class still satisfy (Q) since $P\equiv v^{\omega(P)}\bmod q_0$. The ratio can therefore be placed in the chosen interval by fixing $P$ before letting $R$ grow, exactly as in the cited proof.
+\end{document}

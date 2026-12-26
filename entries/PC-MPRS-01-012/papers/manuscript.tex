@@ -1,0 +1,249 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\LR}{K_{\rm LR}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Ph}{\mathbb P}
+\newcommand{\od}{\mathop{\rm ord}}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Densities and joint laws of sum and difference ratios on modular hyperbolas},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-012}{PC-MPRS-01-012}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Densities and joint laws of sum and difference ratios on modular hyperbolas\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For $xy\equiv1\bmod n$ the numbers of distinct sums and differences agree on a set of density zero. The density $D$ of moduli with more differences lies in $[0.13805551,0.13805616]$. The ratio has no monotone normal order. For general unit products we give the exceptions to a relative density bound, treat the reversed sign condition and identify relations in the joint limiting law. The last section counts exact levels of a vector of ratios.
+
+The three questions are those in \href{https://math.colgate.edu/~integers/j3proc/j3proc.pdf\#page=20}{Eichhorn, Khan, Stein and Yankov, Section 4.1}. Their Theorem 22 gives a lower density bound for more sums and a positive lower density assertion at high thresholds. We obtain strict inequalities for the nonexceptional parameters of \href{https://math.colgate.edu/~integers/n31/n31.pdf\#page=9}{Bower et al., Theorem 3.12}. These parts of the same paper are indexed separately as \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-199}{entry 199} and \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-012}{entry 12}. The exact count argument also appears in \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-188}{entry 188}, with ranks and certificates for equality.
+\section{Local counts}
+For a nonzero integer $a$ and $(n,a)=1$, let $B_a(n)$ count the distinct residues $x+y$ with $xy\equiv a\pmod n$. Changing $y$ to $-y$ shows that $B_{-a}(n)$ counts the differences. Put
+\[
+ c_a(n)=B_a(n)/B_{-a}(n),\qquad c=c_1,\qquad B_a(1)=1.
+\]
+The Chinese remainder theorem gives multiplicativity by taking direct products of images. Scaling both variables by a unit preserves cardinalities and multiplies $a$ by its square. Thus $c_{-a}=1/c_a$, and the ratio is one at every power of a prime $1\bmod4$.
+
+We derive the local formulas used below. Compare
+\href{https://math.colgate.edu/~integers/j3proc/j3proc.pdf\#page=14}{Eichhorn, Khan, Stein and Yankov (EKSY), Theorem 13} and
+\href{https://math.colgate.edu/~integers/n31/n31.pdf\#page=6}{Bower et al., Theorems 3.3 and 3.6}.
+Write $r_p(k)=c(p^k)$, including $r_p(0)=1$, and let $\PP$ consist of primes $3\bmod4$. For $p\in\PP$ and $p\nmid a$,
+\[
+ c_a(p^k)=r_p(k)^{(\frac ap)},\qquad
+ B_{-1}(p^k)=\frac{(p-1)p^{k-1}}2,\quad
+ B_1(p^k)=\frac{(p-3)p^{k-1}}2+2+
+ (p-1)\sum_{j=1}^{\lfloor(k-1)/2\rfloor}p^{k-2j-1}\quad(k\ge1).
+\]
+Indeed $x+a/x$ has companion input $a/x$. For $a=-1$ the two roots are distinct modulo $p$, so every trace has exactly two preimages. For $a=1$, the $p-3$ inputs away from $\pm1$ give $(p-3)/2$ simple traces modulo $p$, each admitting every lift. Near each of the two exceptional traces $\pm2$, mapping $t$ to $t^2-4$ is a bijection from that residue class to multiples of $p$ modulo $p^k$, by simple lifting. The allowable discriminants are zero and the squares of valuation $2j<k$, $j\ge1$. The latter number $\varphi(p^{k-2j})/2$ at each valuation. In particular
+\[
+ R(p)=r_p(1)=\frac{p+1}{p-1},\qquad
+ r_p(k)-r_p(k-1)=-\frac{3+(-1)^k}{p^{k-1}}\quad(k\ge2).
+\]
+Subtraction gives the recurrence, and summing its two geometric series gives $r_p(\infty)=1-2p/(p^2-1)>0$. Thus $r_p(1)>1>r_p(k)$ for $k\ge2$. Also $v_2(r_p(k))\ge1$ for $k\ge1$, since the denominator count is odd and opposite sums pair without zero.
+
+For $a$ odd, the four square classes at $2$ can be represented by $1,-1,5,-5$. The first two positive exponents give ratio one by direct enumeration. For $k\ge3$,
+\[
+ \begin{array}{c|ccc}
+ &k=3&k=4&k\ge5\\ \hline
+ B_{-1}(2^k)=B_{-5}(2^k)&1&2&2^{k-3}\\
+ B_5(2^k)&2&2&2^{k-4}\\
+ B_1(2^k)&2&2&(2^{k-4}+(-1)^{k-1})/3+3
+ \end{array}
+\]
+Indeed a trace $2u$ corresponds to a square $u^2-a$ modulo $2^k$ by completing the square, with $u$ taken modulo $2^{k-1}$. For even $u$ the odd difference must be $1\bmod8$, giving $2^{k-3}$ choices for each negative representative. Odd $u$ cannot work for these representatives. For positive representatives only odd $u$ work, and the squares of these $u$ cover $1\bmod8$ exactly twice. This follows from the four square roots of each odd square modulo $2^k$, identified in pairs modulo $2^{k-1}$. For $5$ the difference has valuation two and the odd part must be $1\bmod 2^{\min(3,k-2)}$. For $1$ count zero and the residues of even valuation $v\ge4$ with square odd part. This gives
+\[
+ 2\left(1+\sum_{\substack{4\le v<k\\2\mid v}}2^{\max(0,k-v-3)}\right),
+\]
+which sums to the last row. Consequently $r_2(3)=2$, $r_2(0)=r_2(1)=r_2(2)=r_2(4)=r_2(5)=1$, and $1/6<r_2(k)<1$ for $k\ge6$.
+\section{The three density questions}
+Let $V_p$ be independent with
+$\Ph(V_p=k)=(1-1/p)p^{-k}$ for integers $k\ge0$. Define
+\[
+ X=\log r_2(V_2)+\sum_{p\in\PP}\log r_p(V_p),\qquad C=\exp X,\qquad D=\Ph(X<0).
+\]
+The recurrence shows $\sup_k|\log r_p(k)|\ll1/p$ on $\PP$. The sum of absolute expectations beyond $y$ is $O(\sum_{p>y}p^{-2})=O(1/y)$, so convergence is absolute almost surely. For uniform positive integers $n\le x$ the Chinese remainder theorem and inclusion-exclusion give convergence of every finite list of valuations to the corresponding independent variables. Exponents can first be capped with error bounded by the sum of the corresponding prime-power divisibility probabilities. Since $\Ph(p\mid n)\le1/p$, the same tail estimate applies uniformly to integer sampling. Testing against bounded Lipschitz functions now gives $\log c(n)\Rightarrow X$.
+
+\textbf{Absence of atoms.} For each $p\in\PP$ split off an independent fair choice of $0$ or $1$ with total probability $2\Ph(V_p=1)$, leaving the remaining nonnegative mass as a second component. Almost surely infinitely many fair components are selected since $\sum_{p\in\PP}1/p$ diverges. Condition on the selectors and all outcomes except the first $J$ selected fair choices. Their coefficients are positive. Subsets giving any one sum form an antichain, of size at most $\binom J{\lfloor J/2\rfloor}$ by Sperner's theorem. Division by $2^J$ and passage to the limit rule out every atom.
+
+\textbf{Support.} Both $\log r_p(1)$ and $-\log r_p(2)$ are asymptotic to $2/p$. Choosing a sign and adding sufficiently small terms until passing a target gives a sum inside any open interval. Specify these exponents and zero elsewhere up to a large cutoff. This event has positive probability. The remaining independent tail is smaller than the interior margin with positive probability by its first moment. Thus $X$ has support $\RR$. Both arguments work for any subset of $\PP$ with divergent reciprocal sum.
+
+Every strict threshold therefore has a density, and each fixed level has density zero. In particular the density for $c<1$ is $D>0$ and that for $c>1$ is $1-D$. The stronger suggested condition on odd primes at equality fails first at $192$. If $v_2(n)\le5$ then the dyadic ratio has nonnegative 2-adic valuation, and every prime divisor in $\PP$ makes the valuation strictly positive. An exception must therefore be at least $64\cdot3$, where $c(64)c(3)=1$ and the two counts are eight. Multiplication by any product of primes $1\bmod4$ gives further exceptions.
+
+\textbf{Normal order.} An eventually monotone positive comparison function $g$ has an extended limit, incompatible with $c(n)/g(n)\to1$ in natural density since the limit law has full positive support. Even without monotonicity a finite positive limit of $g(2n)/g(n)$ is impossible under that approximation. The preimage of a density-zero set under doubling has density zero, so $c(2n)/c(n)$ would have that limit in density. The ratio equals one on odd integers and two at valuation $v_2(n)=2$, two sets of positive density.
+\section{A certificate for the density below one}
+The program \texttt{density\_certificate.py} works in base-two logarithms. Its default cutoff $P=50000$ includes $2583$ primes from $\PP$. Two arrays store integer subprobabilities in units of $2^{-58}$ at grid points of step $1/32768$ in $[-6,6]$. Each array separately represents a submeasure of the finite experiment. In one the assigned scores are lower bounds for the true scores and in the other they are upper bounds. They may discard different outcomes.
+
+At a prime $p$, a mass of $m$ units continuing to the current exponent can send $\lfloor m/p\rfloor$ on to the next. The stopping mass can be any integer from zero to $\lfloor m(1-1/p)\rfloor$. The code uses this upper endpoint in the initial recursion and $\max(0,m-\lfloor m/p\rfloor-1)$ in the vector updates. The splits are valid even for merged bins, since the new valuation is independent and the continuation law is memoryless. Shift each stopping mass by the corresponding directed log bound, dropping it if out of range. Induction preserves the submeasure assertion and the total count never exceeds $2^{58}$ in either array. Signed 64-bit accumulation is therefore safe.
+
+For $2,3,7,11,19$ the recursion keeps the rational product and initially uses a mesh finer by $2^{30}$. If the combined outward endpoints on the coarse grid differ by more than one bin, the product is enclosed directly. Exact powers of two have exact logarithms. For other factors use reciprocals and powers of two to reduce to $1\le x\le2$. With $z=(x-1)/(x+1)$,
+\[
+ 0\le\log x-2\sum_{j=0}^{13}\frac{z^{2j+1}}{2j+1}\le\frac{2z^{29}}{29(1-z^2)} .
+\]
+Divide by a positive enclosure of $\log 2$ from the same formula.
+
+\textbf{Lower bound.} For $p>P$ the positive jump $Y_p$ can occur only at $V_p=1$ and is at most $3/p$, by $\log R(p)\le2/(p-1)$. Put $Y=\sum Y_p$, $\tau=3/P$ and $\eta=P\sum_{p\in\PP,p>P}1/(p(p-1))$. Since $2^u-1\le u$ on $[0,1]$,
+\[
+ \EE(Y/\tau)\le\eta,\qquad \EE 2^{Y/\tau}\le e^\eta.
+\]
+For an upper score $-x\tau<0$ the probability of losing strict negativity is at most $\min(1,\eta/x)$ and also at most $\eta/((1-\eta)(2^k-1))$ for any integer $1\le k\le x$, since $e^\eta\le1/(1-\eta)$. Use the smaller bound up to $99$ tail units, then the exponential bound with $k=99$. The script credits only the surviving fraction of these negative bins.
+
+\textbf{Upper bound.} A negative unseen jump requires $V_p\ge2$ and has absolute size at most $4/P$ by the formula for $r_p(\infty)$ and $-\log(1-u)\le u/(1-u)$. From a nonnegative lower score $s$ at least $j=\min(3,1+\lfloor sP/4\rfloor)$ square events are necessary for strict negativity. The independent union bound on $j$-element sets is $(\sum_{p\in\PP,p>P}p^{-2})^j/j!$. Charge all other mass, including discarded mass, at probability one.
+
+Both prime sums are rounded upwards in units of $10^{-24}$ through $5000000$, adding $1/5000000$ to each sum by telescoping before scaling. This gives $\eta<0.053$. The exact rational outputs in \texttt{density\_certificate.txt} give
+\[
+ \boxed{0.13805551\le D\le0.13805616}.
+\]
+For arbitrary precision one may instead truncate primes and exponents and enumerate finite products exactly. Use a rational factor $1+\epsilon$ on either side of the threshold and the absolute first-moment bound for the logarithmic tail, using $\log(1+\epsilon)\ge\epsilon/(1+\epsilon)$. As $\epsilon\downarrow0$, choose cutoffs to make that error and the discarded mass tend to zero. Absence of a limiting atom ensures termination for each positive tolerance.
+
+\section{The sign restriction in Theorem 3.12}
+Let $E_a$ consist of $n$ prime to $a$ all of whose prime divisors in $\PP$ belong to
+$P_a=\{p\in\PP:(\frac ap)=1\}$. All densities here are relative to $E_a$.
+For $a\ne0$, define
+\[
+ K_a=
+ \begin{cases}
+ 1&2\mid a,\\
+ 63/64&a\equiv1\bmod8,\\
+ 31/32&a\equiv5\bmod8,\\
+ 15/16&a\equiv3\bmod4 .
+ \end{cases}
+\]
+\textbf{Corrected statement.} If $a$ is not a negative square, the density of $c_a>L$ exists and is positive for every $L>0$. Moreover
+\[
+ \operatorname{dens}_{E_a}(c_a>1)>K_a\prod_{p\in P_a}(1-p^{-2}).
+\]
+For $a=-u^2$ both original assertions of \href{https://math.colgate.edu/~integers/n31/n31.pdf\#page=9}{Bower et al., (3.17)--(3.18) and the following sentence} fail. For even $u$, including the example $a=-4$, the ratio is identically one on $E_a$. For odd $u$, the ratio is $1/r_2(v_2(n))<6$, and the densities of $>1,<1,=1$ are respectively $1/64,1/16,59/64$.
+
+\textbf{Proof.} On invertible residue classes for a common modulus, the characters of $a$ and $-1$ are independent unless $a$ is a square up to sign. Indeed each nonsquare class defines a nonprincipal quadratic character by quadratic reciprocity, and the product corresponds to the product of classes. Thus the prime density of $P_a$ is $1/2$ for positive squares, zero for negative squares and $1/4$ otherwise. The allowed primes have density $\theta=1,1/2,3/4$ respectively. By the prime number theorem in progressions and \href{https://arxiv.org/pdf/1110.0708\#page=2}{Moree, Theorem 1}, the count $E_a(x)$ is asymptotic to $C_a x(\log x)^{\theta-1}$ with $C_a>0$. For $\theta=1$ this also follows directly from coprimality.
+
+For each allowed $b$, $E_a(x/b)/E_a(x)\to1/b$. Inclusion-exclusion gives the same independent geometric limits at allowed primes, with forbidden exponents zero. The absolute log tail for integer sampling is bounded by a constant times
+\[
+ \sum_{y<p\le x}\frac{E_a(x/p)}{pE_a(x)}
+ \ll_a \sum_{p>y}p^{-2}+\frac{(\log x)^{1-\theta}}{\sqrt x},
+\]
+splitting at $\sqrt x$. This proves convergence of the law. For negative squares only the dyadic factor can contribute. Its individual exponents have limiting frequencies and the tail at exponent $k$ is asymptotically $2^{-k}$ if allowed. This proves the exceptional cases even at discontinuities.
+
+Otherwise $P_a$ has divergent reciprocal sum, so the support and atom arguments apply. In the limiting experiment the dyadic ratio is at least one with probability $K_a$, by the local table. Independently the event $V_p\le1$ for all $p\in P_a$ has the product probability above, and almost surely some such exponent is one. These events suffice for strict dominance. To see strict improvement, prescribe a particular exponent two and enough other exponents exactly one to overcome its loss, take dyadic exponent zero and demand all remaining active exponents at most one. This disjoint event has positive probability. The same prescription using a sufficiently large finite product proves positivity above every threshold. In the last paragraph of the proof of EKSY Theorem 22, membership in the displayed set $L_1\setminus L_2$ only forces at least one of the listed primes to occur. Requiring every listed exponent to be one supplies the claimed large product and retains positive probability.
+
+\textbf{Reversing the Legendre condition.} On imposing symbol $-1$ instead, apply the result to $-a$ and take reciprocals. The exceptions are positive squares. The lower bound for $c_a<1$ uses $K_{-a}$. Retaining $K_a$ can fail even for a nonsquare. Take
+$a=5(\prod_{p\in\PP,\,p\le1000}p)^2$.
+Then $K_a=31/32$, whereas $K_{-a}=15/16$. At $V_2=3$ the ratio for $-a$ equals $1/2$, so dominance there needs positive log gain exceeding $\log 2$. Its expected positive gain from the remaining primes is at most $\sum_{m>1000}2/(m(m-1))=1/500$. Therefore the relative density is at most
+$15/16+1/(500\log 2)<(31/32)(1-1/1000)$.
+The latter bounds the putative product from below by the union bound. Taking $17$ in place of $5$ gives the same obstruction in the other odd class $1\bmod8$.
+\section{Several product parameters}
+Work among integers prime to the product of fixed nonzero integers $a_1,\ldots,a_h$. Identify parameters whose quotient belongs to $\pm\QQ^{\times2}$ and take one representative $b_1,\ldots,b_r$ per class. The discarded coordinates are identical to or reciprocals of their representatives on every allowed modulus. Indeed a reduced square root of the absolute quotient has numerator and denominator prime to the modulus. Let $\mathbf C$ be the limiting vector for the representatives, obtained as before with the common independent exponents and the finitely many forbidden exponents zero.
+
+\textbf{Theorem.} The law of $\mathbf C$ has full support on $(0,\infty)^r$. Every fixed nonzero real polynomial vanishes on a set of probability zero. Almost surely the coordinates are algebraically independent over $\QQ$, and every nonconstant rational function over $\QQ$ of these coordinates takes a Liouville value. The omitted coordinates introduce exactly the relations implied by the identities and reciprocals above.
+
+For $p\in\PP$ allowed, its log contribution is $\log r_p(V_p)$ times the vector of symbols $s(p)=((b_i/p))_i$. Group the independent contributions by direction, excluding finitely many primes dividing a common character modulus. Every direction on invertible classes $3\bmod4$ has divergent prime reciprocal sum by the theorem on primes in progressions. Each group therefore gives a scalar with full real support and no atoms.
+
+On the group of invertible classes take the index-two subgroup $H=\ker\chi_{-1}$. Distinct representative characters restrict differently to $H$, since their quotient otherwise factors through the quotient group of order two and the original classes coincide up to sign. Orthogonality on $H$ and hence on its other coset shows that the direction vectors span $\RR^r$. Choose $r$ independent directions and condition on all other contributions, including the dyadic one. The remaining log vector is an invertible affine image of independent atomless scalars of full support. This proves full support after exponentiation.
+
+Composing a nonzero polynomial with exponentiation and this affine map gives a nonzero real analytic function. Its zero set is null for the product of the scalar laws. In dimension one the zeros are isolated. In higher dimension at least one Taylor coefficient in the last variable at zero is a nonzero analytic function of the others. Except on a null set by induction the last-variable slice is then nonzero, and Fubini finishes the proof. Apply this to countably many rational polynomials. Substitution of duplicated or inverted coordinates reduces every proposed relation to a Laurent polynomial, proving the assertion about relations.
+
+\textbf{Approximation and its provenance.} The general approximation conclusion is already covered by
+\href{https://arxiv.org/pdf/2603.11196v19\#page=59}{Sehrawat, Lemmas 4.1 and 4.2} and \href{https://arxiv.org/pdf/2603.11196v19\#page=61}{Corollary 4.3(b)}. Indeed the negative logs of the probabilities of trivial local vectors sum to $\tfrac12\log\log y+O(1)$ through $y$. The absolute expected log tail is $O_r(1/y)$ and each local denominator is at most $p^{V_p}$, giving expected cumulative log denominator $\ll_r\sum_{p\le y}\log p/(p-1)\ll_r\log y$. The rational dyadic head can be conditioned on. The direction argument above supplies polynomial nonconcentration.
+
+Here is a direct verification. Introduce auxiliary independent geometric exponents for excluded primes. For $N=2^j$ put $m_N=\prod_{p\le N}p^{V_p}$ using all primes. For fixed $0<\epsilon<1$,
+\[
+ \Ph(m_N\le N^\epsilon)=\prod_{p\le N}(1-1/p)\sum_{m\le N^\epsilon}1/m
+ \longrightarrow e^{-\gamma}\epsilon.
+\]
+By the first-moment bound the probability that any coordinate log tail exceeds $N^{-1/2}$ in absolute value tends to zero. Both desired bounds thus hold infinitely often with positive probability, using the lower bound for the probability of a limsup by the limsup of probabilities. On this event the truncated ratios have a common denominator $Q\le m_N^r$ by multiplying the individual denominators. Their errors are $O_{\mathbf C}(N^{-1/2})$. The denominators are unbounded almost surely on the event, by irrationality. The supremum of exponents $\lambda$ allowing simultaneous errors below $Q^{-\lambda}$ for arbitrarily large $Q$ is invariant under rational nonzero rescaling of each coordinate, by clearing fixed denominators in both directions. Hence its being at least $1/(2r\epsilon)$ is a tail event and has probability one by Kolmogorov's zero-one law. Let $\epsilon$ tend to zero through a countable sequence.
+
+For a nonconstant rational function over $\QQ$ of degree at most $d$ in numerator and denominator, the value at $\mathbf C$ is defined and irrational by algebraic independence. The function is locally Lipschitz there and its values at nearby rational vectors with denominator $Q$ have denominators $O(Q^d)$ by clearing powers of $Q$. This proves the Liouville assertion, simultaneously by countability. Moreover the joint law is carried by a set of Hausdorff dimension zero. On a bounded box $O(Q^r)$ rational centers with denominator $Q$ and radii $\sqrt r\,Q^{-\lambda}$ have finite total $s$-cost over $Q$ whenever $\lambda s>r+1$. Use the limsup covers and let $\lambda$ grow. Each marginal is thus singular continuous.
+\section{How often does an exact vector occur?}
+Fix a nonempty list of nonzero integers $a_i$ and put $A=|\prod_i a_i|$. Among the moduli prime to $A$, allow all primes $1\bmod4$, any subset of $\PP$, and optionally $2$. All prime exclusions dividing $A$ take precedence. All exponents of an allowed prime are permitted. For a positive vector $t$ let $A_t(x)$ count such moduli $n\le x$ with $(c_{a_i}(n))_i=t$. Use counting measure on the at most countable set of attained vectors, taking all coefficients zero elsewhere. Write uniquely
+\[
+ n=gh,\qquad g\in\GG,\quad h\in\HH,\quad h=2^e M b.
+\]
+Here $\GG$ uses the permitted primes $1\bmod4$ and $\HH$ all the remaining permitted primes. In the odd part of $h$, $M$ collects the prime powers with exponent at least two, and $b$ collects the primes occurring exactly once. Each part may be one. The vector depends only on $h$. Define
+\[
+ M_j(t)=\sum_{h\in\HH:\,(c_{a_i}(h))=t}\frac{(\log h)^j}h,\qquad H_t=M_0(t),
+\]
+where the zeroth power means one. The single-ratio case $c$ has $c(b)=\sigma(b)/\varphi(b)$.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL16/Broughan/broughan26.pdf\#page=8}{Broughan and Delbourgo, Lemma 12} prove finiteness for a fixed such squarefree ratio with a fixed number of prime factors. Here the number of factors varies.
+
+\textbf{Theorem.} Put $L=\log x$. For every fixed integer $J\ge0$ and $1<q\le\infty$ we have
+\[
+ \left\| (A_t(x))_t - x\sum_{\ell=0}^J (a_\ell(t))_t L^{-\ell-1/2}\right\|_{\ell^q}
+ \ll_{J,q,A} x L^{-J-3/2},
+\quad
+ a_\ell(t)=\sum_{j=0}^\ell d_j
+ \frac{(j+1/2)_{\ell-j}}{(\ell-j)!} M_{\ell-j}(t).
+\]
+The factorial in parentheses is rising. The $d_j$ are the coefficients for $\GG$. In particular
+\[
+ d_0=\frac1{4\LR}\prod_{\substack{p\mid A\\p\equiv1\ (4)}}(1-p^{-1}),\qquad
+ \LR=2^{-1/2}\prod_{p\in\PP}(1-p^{-2})^{-1/2}.
+\]
+The leading term is positive at each attainable level. Uniformity concerns absolute errors. For $c$ a prime $p\in\PP$ with $p>2x+1$ gives a level $R(p)$ with reduced denominator exceeding $x$, absent through $x$ since $B_{-1}(n)\le n$.
+
+\textbf{Uniform control of the tail.} Put $T=\log Y$ for large $Y$. For an absolute $d>0$ we claim
+\[
+ \sup_t\sum_{\substack{h>Y,\ h\in\HH\\(c_{a_i}(h))=t}}\frac1h
+ \ll \exp(-d\sqrt{T\log T}).                                      \tag{1}
+\]
+Set $\log Z=\tfrac12\sqrt{T\log T}$. If the largest prime $p$ of $b$ exceeds $Z$, write $m=b/p$. With $e,M,m,t$ fixed, the first coordinate determines $p$ uniquely, if it exists. Indeed $R(p)$ decreases strictly to one and its reciprocals lie below one. Let $P^+(1)=1$ and let $P^+(m)$ otherwise be the largest prime factor. Dropping the coprimality and prime restrictions on squarefree $m$ bounds the sum over $b$ by
+\[
+ \sum_{m\ {\rm squarefree}}\frac1{m\max(Z,P^+(m))}
+ =\int_Z^\infty\prod_{p\le u}(1+1/p)\frac{du}{u^2}\ll\frac{\log Z}{Z}
+\]
+by Mertens' theorem. The weights of $2^eM$ sum to at most
+$2U$, where $U=\prod_{p\in\PP}(1+1/(p(p-1)))<\infty$.
+
+Otherwise use $1_{h>Y}\le(h/Y)^\alpha$ with $\alpha=(\log T)/(4\log Z)\le1/4$. The sums over $e,M$ stay bounded since $\sum_p p^{-3/2}$ converges. The log of the remaining product is at most $\sum_{p\le Z}p^{\alpha-1}\ll T^{1/4}\log T$, while $\alpha T=\tfrac12\sqrt{T\log T}$. This proves (1).
+
+For $m\le\log h<m+1$, let $u_m(t)$ denote the reciprocal mass at $t$ in this interval. Its $\ell^1$ norm is bounded by an absolute constant by comparison with the harmonic sum. Interpolation with (1) gives
+\[
+ \|u_m\|_q\le \|u_m\|_1^{1/q}\|u_m\|_\infty^{1-1/q}
+ \ll_q e^{-d_q\sqrt{m\log m}}\quad(m\ge2)
+\]
+for some $d_q>0$. The same bound with a smaller $d_q$ holds on summing all later intervals and inserting any fixed power of $\log h$. This proves existence of all the moment vectors in $\ell^q$.
+
+\textbf{Counting.} By \href{https://arxiv.org/pdf/2109.03288\#page=2}{Ciolan, Languasco and Moree, Classical Theorem 1, (6)}, the counting function of $\GG$ is
+\[
+ G(y)=y\sum_{j=0}^J d_j(\log y)^{-j-1/2}+O_{J,A}(y(\log y)^{-J-3/2})\quad(y\ge3).
+\]
+The defining primes form one reduced progression with finitely many omissions. Without omissions its Dirichlet series $D$ satisfies
+$D(s)^2=\zeta(s)L(s,\chi_{-4})(1-2^{-s})\prod_{p\in\PP}(1-p^{-2s})$.
+Partial summation of the displayed asymptotic gives
+$\lim_{s\downarrow1}(s-1)^{1/2}D(s)=d_0\sqrt\pi$ in that case. Using $L(1,\chi_{-4})=\pi/4$ gives the stated constant, with the omitted Euler factors then removed. Compare \href{https://oeis.org/A004613/internal}{OEIS A004613} and \href{https://oeis.org/A243375/internal}{A243375}.
+
+Exactly $A_t(x)=\sum_{h\le x\text{ at }t}G(x/h)$. The part $h>\sqrt x$ is negligible in $\ell^q$ to every fixed logarithmic order by $G(y)\le y$ and the moment tail. For smaller $h$, expand $(1-\log h/L)^{-j-1/2}$ through degree $J-j$. The error is $O_J((\log h/L)^{J-j+1})$ uniformly on this half interval. Apply the moment bounds to both remainders and restore the tails of the coefficients. This proves the theorem.
+
+\textbf{A consequence for repeated observations.} For every fixed integer $k\ge2$ the number of ordered $k$-tuples of allowed moduli up to $x$ giving the same vector is
+\[
+ \sum_t A_t(x)^k=\frac{x^k}{L^{k/2}}\left(d_0^k\sum_t H_t^k+O_{k,A}(1/L)\right).
+\]
+Indeed take the $k$th power of the $\ell^k$ norm. The expansion continues to any fixed order by H\"older's inequality applied to products of $k$ vectors. For all moduli and $c$, division by $\lfloor x\rfloor^k$ gives the collision probability for independent samples.
+\end{document}

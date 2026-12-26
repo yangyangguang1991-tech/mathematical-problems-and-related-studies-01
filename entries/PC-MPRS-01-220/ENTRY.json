@@ -1,0 +1,37 @@
+{
+  "id": "PC-MPRS-01-220",
+  "title": "When does the truncation itself become negative?",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Partitions and combinatorial identities"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "We locate the first negative and last nonnegative coefficients for fixed numbers of sizes. With two sizes the maxima have different scales. The first delay has a three-term expansion, and the joint bound admits a refinement.",
+  "sources": [
+    {
+      "name": "OEIS",
+      "identifier": "A400616",
+      "url": "https://oeis.org/A400616/internal"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2611.22720",
+      "url": "https://arxiv.org/abs/2611.22720"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run_support.py"
+}

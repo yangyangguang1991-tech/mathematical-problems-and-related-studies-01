@@ -1,0 +1,35 @@
+{
+  "id": "PC-MPRS-01-191",
+  "title": "Finiteness at the coordinate-sum bound on modular hyperbolas",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Modular geometry and special integrals"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "For any unit product, the number of distinct ordinary coordinate sums is strictly less than twice the number of distinct residue sums whenever the modulus is at least 2^587.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "1103.2879",
+      "url": "https://arxiv.org/pdf/1103.2879#page=29"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "2205.10074v2",
+      "url": "https://arxiv.org/pdf/2205.10074v2#page=21"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

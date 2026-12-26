@@ -1,0 +1,293 @@
+\documentclass[10pt,a4paper]{article}\usepackage{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,xcolor,hyperref,fancyhdr}
+\definecolor{inkblue}{HTML}{12625F}
+
+\renewcommand{\headrulewidth}{0.25pt}
+
+\newcommand{\topic}[1]{{\LARGE\bfseries #1}\par}
+\newcommand{\secname}[1]{\par\smallskip{\large\bfseries #1}\par}
+\newcommand{\src}[2]{\href{#1}{#2}\quad}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\M}{\mathcal M}\newcommand{\F}{\mathcal F}\newcommand{\T}{\mathbb T}
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\den}{\operatorname{den}}
+\newcommand{\PP}{\mathbb P}\newcommand{\E}{\mathbb E}
+
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\R}{\mathcal R}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\tagline}[1]{{\small\color{inkblue}#1}\par}
+
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\newcommand{\Eul}{e^{\gamma_{\!E}}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Mert}{\mathcal B}
+\newcommand{\Pplus}{P^+}
+
+\usepackage{fancyhdr,xcolor,xurl,graphicx}
+\definecolor{mprs}{HTML}{195955}
+\pdfgentounicode=1
+
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\hypersetup{pdftitle={Sharp absolute error in a multiplicative mean},pdfauthor={Yang-Guang Yang},colorlinks=true,urlcolor=mprs,linkcolor=mprs}
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Sharp absolute error in a multiplicative mean},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-237}{PC-MPRS-01-237}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Sharp absolute error in a multiplicative mean\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We estimate the normalized difference between the mean of a multiplicative function taking values in the unit interval and its truncated Euler product. In the regime where the weighted prime deficit tends to infinity more slowly than the logarithm of the summation limit, we determine the sharp constant for the absolute deviation.\par\medskip
+
+Let $0\le f\le1$ be multiplicative with $f(1)=1$, and take $x\ge2$. Put
+\[
+ L=\log x,\quad V_z=\prod_{p\le z}\left((1-1/p)\sum_{j\ge0}f(p^j)p^{-j}\right),
+\]
+\[
+ A_z=\sum_{p\le z}(1-f(p))\frac{\log p}{p},\quad A=A_x,\quad
+ U=A-A_{\sqrt x},\quad D=\frac{\sum_{n\le x}f(n)}{xV_x}-1.
+\]
+The variable $p$ always denotes a prime. Hildebrand asked for estimates involving the logarithmically weighted deficit in \href{https://doi.org/10.4064/aa-48-3-209-260}{Acta Arithmetica 48, p.~259}. We study the first-order coefficient after normalization by the Euler product.
+
+\secname{Theorem}
+Uniformly, including functions chosen separately at each $x$,
+\[
+                 |D|\ll A/L+x^{-1/2},                                  \tag{1}
+\]
+and for an absolute $C$ and $R=C(L^{-1}+(A/L)^2)$,
+\[
+                  -e^\gamma A/L+U/L-R\le D\le U/L+R.                   \tag{2}
+\]
+Here $\gamma$ denotes Euler's constant. With the supremum over sequences satisfying $A\to\infty$ and $A=o(L)$,
+\[
+                       \sup\limsup L|D|/A=e^\gamma.                     \tag{3}
+\]
+A single completely multiplicative function taking only the values zero and one realizes the negative endpoint on one subsequence and $LD/A\to1/2$ on another. The coefficient of $U/L$ in (2) is sharp on both sides with the other coefficients fixed. If a fixed $f$ satisfies $A_t=o(\log t)$ throughout the limit $t\to\infty$, then $LD/(1+A)\to0$. This implies $LD/A\to0$ whenever some prime has $f(p)<1$.
+
+The main estimate is the signed formula (A7) below. The truncated mean is treated before the contribution of primes above $\sqrt x$. Concentration for the corresponding harmonic probability measure gives the constant in (3), even when $V_x$ tends to zero.
+\topic{Arithmetic estimates used in the signed problem}
+We give the argument for general multiplicative $f$ with $f(1)=1$ and $0\le f\le1$, including choices that depend on $x$. Use the notation
+\[
+ \begin{gathered}
+ a_p=1-f(p),\quad w_p=(\log p)/p,\quad A_z=\sum_{p\le z}a_pw_p,\quad
+ \Mert(z)=\prod_{p\le z}(1-1/p)^{-1},\\
+ v_p=(1-1/p)\sum_{j\ge0} f(p^j)p^{-j},\quad V_z=\prod_{p\le z}v_p,\qquad
+ f_z(n)=\prod_{p^j\parallel n,\ p\le z}f(p^j),\\
+ F_z(t)=\sum_{n\le t}f_z(n),\qquad D_z(t)=\frac{F_z(t)}{tV_z}-1\quad(t>0).
+ \end{gathered}
+\]
+In particular $D_z(t)=-1$ for $t<1$. A subscript $p-$ includes only primes below $p$. As usual $L=\log x$, $y=\sqrt x$, $A=A_x$, $U=A-A_y$, $D=D_x(x)$ and $\gamma$ denotes Euler's constant. The classical prime number theorem with its usual strong remainder gives, for $z\ge2$,
+\[
+ \sum_{p\le z}w_p=\log z+c_0+O((\log z)^{-2}),\qquad
+ \Mert(z)=e^\gamma\log z+O((\log z)^{-2}).
+\]
+All implied constants in the arithmetic estimates below are absolute.
+
+\secname{A1. Truncation}
+For $c_{p,j}=f(p^j)-f(p^{j-1})$ we have $|c_{p,j}|\le1$, $c_{p,1}=-a_p$ and
+\[
+ \begin{aligned}
+ F_p(t)&=F_{p-}(t)+\sum_{j\ge1}c_{p,j}F_{p-}(t/p^j),\qquad
+ v_p=1+\sum_{j\ge1}c_{p,j}/p^j,\\
+ D_p(t)-D_{p-}(t)&=
+ v_p^{-1}\sum_{j\ge1}\frac{c_{p,j}}{p^j}
+             \{D_{p-}(t/p^j)-D_{p-}(t)\}.                         
+ \end{aligned}\tag{A1}
+\]
+The first identity telescopes at the exact valuation of $n$ because $f_{p-}(pm)=f_{p-}(m)$. The product formula retains all powers, even beyond $t$. We use $1-1/p\le v_p\le1$ throughout.
+
+For $t\ge2$ and $1\le z\le t$ we have $|D_z(t)|\ll1$. Indeed, writing $g=f_z$ and separating each exact prime power in $\log n$ gives
+\[
+ \sum_{n\le t}g(n)\log n\le
+ \sum_{m\le t}g(m)\sum_{p^j\le t/m}j\log p
+ \ll t\sum_{m\le t}g(m)/m\le t\Mert(t)V_z .
+\]
+The inner estimate follows from Chebyshev's bound, summing higher powers separately. Add $\sum_{n\le t}g(n)\log(t/n)\le t\sum_{n\le t}g(n)/n$ and divide by $\log t$. For arbitrary $t>0$ we can always use $|D_z(t)|\le1+\Mert(z)$. For $z\le z_0$ fixed, $b=f_z*\mu_{\rm Mob}$, with $\mu_{\rm Mob}$ the M\"obius function, has $\sum |b(d)|/\sqrt d\ll_{z_0}1$. This follows from the finite set of Euler factors, since $b(p^j)$ is $c_{p,j}$ or zero for $j\ge1$. Replacing $\lfloor t/d\rfloor/t$ by $1/d$ costs at most $\min(1/t,1/d)$ per coefficient and $\sum b(d)/d=V_z$. Hence $|D_z(t)|\ll_{z_0}t^{-1/2}$.
+
+\secname{A2. Two bounds for small primes}
+For $t\ge2$ and $1\le z\le t$ we claim
+\[
+             |D_z(t)|\le C_0\left(\frac{\log(2z)}{\log t}\right)^4.       \tag{A2}
+\]
+Induct on the number of primes included, simultaneously for all such $t$. Use the finite starting estimate up to a sufficiently large absolute $z_0$. The rough bound settles $z>t^{1/50}$ by increasing $C_0$. Otherwise sum (A1) from $z_0$. For $j=1$ the induction hypothesis applies at $t,t/p$ and gives at most
+\[
+ \frac{C_0(1+(50/49)^4)}{(\log t)^4}
+                  \sum_{z_0<p\le z}\frac{(\log(2p))^4}{p-1}.
+\]
+By partial summation the sum is at most $\frac14\log^4(2z)+O(\log^3(2z))$, making this contribution at most $0.6$ times the proposed bound for large $z_0$. For $j\ge2$, $p^j\le\sqrt t$, the bound is at most
+\[
+            \frac{34C_0}{(\log t)^4}
+                  \sum_{p>z_0}\frac{(\log(2p))^4}{p(p-1)},
+\]
+which costs at most another $0.1$ of the bound. For $p^j>\sqrt t$, $j\ge2$, the sum of $p^{-j}$ is $O(t^{-1/4})$ by splitting at $p=t^{1/4}$ and summing geometric series. Use the unrestricted rough bound for $D_{p-}$ to get $O(t^{-1/4}\log(2t))$. After fixing $z_0$ choose $C_0$ to absorb this and the starting estimate.
+
+For $z\le\sqrt t$ sum (A1) again from the empty product. Keep $a_p$ at $j=1$ and use (A2) at $t,t/p$. The higher powers give $O((\log t)^{-4})$ as above, now summing over all primes. Since $\log^4(2p)\ll(\log p)\log^3(2z)$ this gives
+\[
+             |D_z(t)|\ll\frac{1+A_z\log^3(2z)}{(\log t)^4}.              \tag{A3}
+\]
+
+\secname{A3. Concentration for the harmonic measure}
+Let $\nu_z$ assign mass $f(m)/(m\Mert(z)V_z)$ to $\log m$ for all $m$ with no prime factor greater than $z$, including $m=1$. It is a probability measure. Suppose $K$ is nonnegative, measurable, bounded by $M$ and integrable on $[0,\infty)$, and $K(t+s)\le e^sK(t)$ for $t,s\ge0$. We prove
+\[
+        \Mert(z)\nu_z(K)\le e^\gamma\left(M A_z+\int_0^\infty K(t)\,dt\right)
+                                   +O(M).                               \tag{A4}
+\]
+Take independent exponents $J_p$ with probabilities proportional to $f(p^j)p^{-j}$ and write $S_{p-}=\sum_{q<p}J_q\log q$. Then $S_{p-}$ has law $\nu_{p-}$. Including $p$ gives
+\[
+ \Mert(p)\nu_p(K)-\Mert(p-)\nu_{p-}(K)
+ =\frac{\Mert(p-)}{p-1}
+     \{a_p\,\E K(S_{p-})+ f(p)\,\E K(S_{p-}+\log p)\}
+         +O\!\left(\frac{M\log(2p)}{p^2}\right).
+\]
+Indeed expand $v_p^{-1}\sum_{j\ge0} f(p^j)p^{-j}\E K(S_{p-}+j\log p)$ through first order and subtract $\E K(S_{p-})$ before multiplying by $\Mert(p-)$. The difference $\Mert(p-)/(p-1)-e^\gamma w_p$ is $O(1/(p\log^2 p))$. The initial term is $K(0)$. All errors sum to $O(M)$ and the $a_p$ terms cost at most $e^\gamma M A_z$ after this replacement.
+
+For the other terms fix a nondecreasing path $S_{p-}$. Write $T_p=\sum_{q\le p}w_q$, $\epsilon_p=\sup_{q\ge p}|T_q-\log q-c_0|\ll(\log p)^{-2}$, where both indices range over primes. Put
+\[
+        t_p=\log p+S_{p-},\quad
+        d_p=T_p-c_0-\epsilon_p+S_{p-},\quad I_p=(d_p-w_p,d_p].
+\]
+These intervals are disjoint since $-\epsilon_p+S_{p-}$ is nondecreasing. Also $t_p-2\epsilon_p\le d_p\le t_p$. Apart from finitely many initial primes they lie in the nonnegative half-line. For $u\in I_p$ we have $K(u)\ge e^{-w_p-2\epsilon_p}K(t_p)$, hence
+\[
+            w_p K(t_p)\le\int_{I_p}K(u)\,du+M w_p(w_p+2\epsilon_p).
+\]
+Summing proves (A4). Downward jumps of the kernel are allowed.
+
+\secname{A4. Removing the large primes}
+At most one prime above $y$ divides any $n\le x$, with multiplicity one. Therefore
+\[
+ (V_x/V_y)(1+D)=1+D_y(x)-
+             \sum_{y<p\le x}\frac{a_p}{p}\{1+D_y(x/p)\}.                \tag{A5}
+\]
+For any subset $I$ of these primes write $u_p=\log(x/p)$, $U_I=\sum_{p\in I}a_pw_p$ and
+\[
+ K_I(t)=\sum_{p\in I,\ u_p\ge t}a_pw_p e^{t-u_p}.
+\]
+The prime number theorem gives $\sup K_I\le1+O(L^{-2})$, since $xe^{-t}\ge y$ whenever the sum is nonempty. Also $\int K_I\le U_I$ and the growth hypothesis of (A4) holds. For $d\ge0$, expanding the measure gives
+\[
+ \sum_{p\in I}a_pw_p\{1+D_y(e^{u_p-d})\}=
+             \Mert(y)\nu_y(K_I(\,\cdot+d))\le e^\gamma(A_y+U_I)+O(1).    \tag{A6}
+\]
+All integers counted satisfy $m\le e^{u_p-d}<y$. Here the outer coefficients may be kept fixed while the small-prime function varies. For all large primes together at $d=0$ denote the sum by $Z$. Then $0\le Z\le e^\gamma A+O(1)$.
+
+Put $w=(1+A)/L$, $Q=V_x/V_y$. Using $-\log v_p=a_p/p+O(p^{-2})$ we have $Q^{-1}\ll1$ and
+\[
+                  Q=1-\sum_{y<p\le x}a_p/p+O(w^2).
+\]
+In (A5) the subtracted quantity is between zero and $2Z/L$. By (A3) this gives $|D|\ll w$. The bound holds also for any truncated function at its own scale.
+
+\secname{A5. The signed first-order term}
+In fact $D_y(x)=O(w^2)$. Sum (A1) through $y$. The higher powers cost $O(L^{-4})$ by Section A2. For $p\le x^{1/3}$ use (A3) at $x,x/p$ to bound the first powers by
+\[
+       \ll L^{-4}\sum_{p\le x^{1/3}}\frac{a_p}p
+                              (1+A\log^3(2p))\ll w^2 .
+\]
+For $x^{1/3}<p\le y$ use the preceding linear bound for $f_{p-}$ at both arguments, costing $O(w)$ per deviation. The remaining weights sum to at most $3A/L$.
+
+For $1\le t\le y$ put $H=1+\log t$, $r_0=(1+A_y)/H$. If $r_0\le1$ then $\log(V_t/V_y)\ll r_0$ by summing the local logarithms over $t<p\le y$. If $r_0>1$, split at $\exp(H+1+A_y)$. On the first part bound by the ratio of complete Mertens products, $O(1+r_0)$, and on the second use the logarithm bound $O(1)$. Thus $1\le V_t/V_y\le1+O(r_0)$. Combining $1+D_y(t)=(1+D_t(t))V_t/V_y$ with both the rough and the linear bound gives $|D_y(t)|\ll r_0$, including $t<2$. Consequently
+\[
+ \left|\sum_{y<p\le x}\frac{a_p}p
+        \left(1-\frac{\log p}{L}\right)D_y(x/p)\right|
+       \ll\frac{1+A_y}{L}\sum_{y<p\le x}\frac{a_p}p\ll w^2 .
+\]
+Substitute into (A5) and use $Z\ll1+A$ to absorb the error from $Q^{-1}$. We have proved
+\[
+  \boxed{D=(U-Z)/L+O(w^2)},\qquad
+  |D_y(e^u)|\ll(1+A_y)/(1+u)\quad(0\le u\le L/2).                    \tag{A7}
+\]
+
+\topic{Sharpness and fixed functions}
+\secname{Small deficits}
+Equations (A6)--(A7) imply (2) and the upper bound in (3). For (1) only $A\le1$ remains. Then $\sum_{p\le x}a_p/p\le1/\log2$, so $V_x\gg1$. Use the rounding argument of Section A1 with $b=f_x*\mu_{\rm Mob}$. Factor $d=mv$ with $m$ the product of primes occurring exactly once and every prime in $v$ occurring at least twice. Then $|b(d)|\le a(m)=\prod_{p\mid m}a_p$ on the support of $b$, where the primes are at most $x$. Every such $v$ has the form $s^2t^3$ with $t$ squarefree, so there are $O(\sqrt u)$ up to $u$ by summing over $t$. Partial summation gives
+\[
+ |D|\ll\sum_m\frac{a(m)}m\sum_v\frac{1}{v}\min(1,mv/x)
+       \ll\sum_m\frac{a(m)}m\min(1,\sqrt{m/x}).
+\]
+Here $m$ ranges over squarefree integers with primes at most $x$. The $m=1$ term is $x^{-1/2}$. For $m\ge2$ the minimum is $O((\log m)/L)$ by splitting at $\sqrt x$, and $\sum_m a(m)\log m/m\le A\prod_{p\le x}(1+a_p/p)\ll A$. This proves (1).
+
+\secname{A single function with two subsequences}
+Starting at large $x_0$, choose $\log L_j=(\log x_{j-1})^2$, $x_j=e^{L_j}$. At each stage write $x=x_j,L=L_j$. Set $f(p)=0$ for $x_{j-1}<p\le\exp\sqrt L$. Also set $f(p)=0$ on
+\[
+ \begin{cases}
+ (x/L^2,x] &\text{for odd }j,\\
+ (x\exp(-\sqrt L),x/L^2] &\text{for even }j.
+ \end{cases}
+\]
+Set all other prime values to one and extend completely multiplicatively. The stages do not overlap. Then $A_y\sim\sqrt L$. Write $P$ for the allowed primes up to $x_{j-1}$ and $B_P=\prod_{p\in P}(1-1/p)^{-1}$. For $m\le\exp\sqrt L$ we have $f(m)=1$ exactly on the semigroup generated by $P$. Also $1/V_y=\Mert(\exp\sqrt L)/B_P$. The kernel $K$ of (A6) at $d=0$ vanishes beyond $\sqrt L$, so
+\[
+                  Z=\Mert(\exp\sqrt L)\,\E K(\log m),
+\]
+where $m$ has probability $1/(mB_P)$ on that semigroup. Its expected logarithm is $\sum_{p\in P}(\log p)/(p-1)\ll\log x_{j-1}=o(\log L)$. Thus $m\le L$ with probability $1-o(1)$.
+
+For odd $j$, $U=O(\log L)$ and the prime number theorem gives $K(\log m)=1+o(1)$ uniformly for $m\le L$. Hence $Z\sim e^\gamma\sqrt L$, and (A7) gives $LD/A\to-e^\gamma$. For even $j$, $U\sim\sqrt L$ and $K(\log m)\ll m/L^2$ for $m\le L$. Thus $Z=o(\sqrt L)$ and $LD/A\to1/2$. Since $LR=o(U)$ here, the upper coefficient of $U/L$ cannot be decreased.
+
+\secname{The lower coefficient of the large-prime term}
+Let $h=\sqrt L$, $s=\sqrt h$, $z=e^h$ and $T=e^{h+s}$. Take a completely multiplicative function vanishing on primes $p\le z$, $x/T<p\le x/z$ or $x/L^2<p\le x$, and equal to one on other primes. Now $A_y=h+O(1)$ and $U=s+2\log L+O(1)$. In the kernel expansion only $m=1$ and primes $z<m\le T<z^2$ can contribute. Uniformly on these primes $K(\log m)=1-m/T+O(L^{-2})$, while $K(0)=1+O(L^{-2})$. By $\pi(T)/T\ll1/h$ and the reciprocal prime sum,
+\[
+       Z=\Mert(z)\{1+\log(1+s/h)+O(1/h)\}=e^\gamma(h+s)+O(1).
+\]
+Therefore $LD+e^\gamma A=U+O(\log L)\sim U$ and $LR=O(1)$. This excludes any larger coefficient in the lower bound.
+
+\secname{A fixed function throughout the limit}
+Assume $A_t=o(\log t)$ on the full half-line. If $A_t$ is bounded then $U\to0$ by monotonicity, and $Z\ll U$ by the pointwise part of (A7). Thus $LD\to0$. Otherwise $A_t\to\infty$. By (A7) it suffices to prove $\sum_{y<p\le x}a_p w_p |D_y(x/p)|=o(A)$. Fix $0<\epsilon<1$, put $T=\epsilon A$ and $u=\log(x/p)$. For $u\ge T$, $D_{e^u}(e^u)=o(1)$ uniformly by (1). For fixed $B>1$ and large $x$, $BA<\log y$, so
+\[
+  0\le\log(V_{e^T}/V_y)\ll
+      A_{\exp(BA)}/(\epsilon A)+1/B+e^{-T}.
+\]
+First let $x\to\infty$, then $B\to\infty$. This yields $V_{e^T}/V_y=1+o_\epsilon(1)$, hence a contribution $o_\epsilon(A)$.
+
+For $0\le u<T$, partial summation with $A_{\exp(v)}\le v/2$ for large $v$ gives
+\[
+ \log(V_{e^u}/V_{e^T})
+   \le \sum_{e^u<p\le e^T}a_p/p+O(1)
+   \le\tfrac12\log((1+T)/(1+u))+O_f(1).
+\]
+The rough bound gives $|D_y(e^u)|\ll_f\sqrt{(1+T)/(1+u)}$ with a constant independent of $\epsilon$ for sufficiently large $x$. The weights sum to $O(1)$ in every unit interval of $u$, giving a total $O_f(1+T)$. Now let $\epsilon\downarrow0$. In the preceding construction $A_t/\log t\to1$ at $t=\exp\sqrt{L_j}$, explaining the distinction between the two assertions.
+
+\topic{A continuous concentration inequality}
+For measurable $0\le\chi\le1$ on $(0,T]$ take a Poisson random measure with intensity $\chi(u)\,du/u$. Let $S_t$ be the sum of its points up to $t$ and $\nu_t$ the law of this sum. Since $\E S_t=\int_0^t\chi(u)\,du\le t$, the sum is finite almost surely. For any Borel set $E$,
+\[
+                  T\nu_T(E)\le\int_0^T(1-\chi(t))\,dt+|E|.
+\]
+On $[a,T]$ for $a>0$, differentiate $t\nu_t$ using the finite-intensity expansion for the increments after $a$. The derivative of $\nu_t$ is $\chi(t)(\nu_t*\delta_t-\nu_t)/t$ almost everywhere as tested against bounded continuous functions. Apply the product rule and integrate. The initial measure has mass $a$, so letting $a\downarrow0$ and using uniqueness of measures gives
+\[
+ T\nu_T(E)=\int_0^T(1-\chi(t))\nu_t(E)\,dt+
+                 \int_0^T\chi(t)\nu_t(E-t)\,dt.
+\]
+The last term is bounded by the expected time that $t+S_t$ spends in $E$. This path increases by at least the increase in $t$. The preimage of every interval has length at most its length. Taking the infimum over countable interval covers gives the result. The first coefficient is sharp by $\chi=0,E=\{0\}$. To check the second with the first fixed, take $0<a<T$, $\chi=\mathbf1_{(a,T]}$ and $E=\{0\}\cup(a,a+h]$, where $0<h<\min(a,T-a)$. The only possibilities are zero jumps or one jump in the indicated interval. Thus $T\nu_T(E)=a+a\log(1+h/a)=a+h+O(h^2/a)$.
+
+\topic{Comparison with earlier estimates}
+\href{https://doi.org/10.4064/aa-48-3-209-260}{Hildebrand, pp.~210--211 and 259}, studies the normalized mean and asks about a logarithmic weight on the missing prime values. We introduce the signed constants and the full-limit distinction separately.
+
+\href{https://publi.math.unideb.hu/paper/1389/download/10_5486_PMD_2009_4421.pdf\#page=3}{K.-H. Indlekofer, Theorem 1, equation (5)}, already gives an inequality with the logarithmic prime weight. It also includes an integral of the absolute deviation. Here is how to obtain the coarser estimate $D\ll(1+A)/L$ from that inequality using (A1)--(A2). Fix the comparison constant $V_x$ throughout the integral. In (A1) the absolute difference in braces has integral against $dt/t$ on $[1,\infty)$ of order at most $j\log(2p)$. Above $p^{2j}$ this follows by integrating (A2). Below it use the sum of the two nonnegative normalized means. Each integral is at most
+\[
+                 V_{p-}^{-1}\sum_{m\le p^{2j}} f_{p-}(m)/m
+                 \le \Mert(p^{2j})\ll j\log(2p).
+\]
+The initial rounding error has finite integral. Summing (A1) with the coefficients retained gives $\int_1^x|D_x(t)|\,dt/t\ll1+A$. Also $1/V_x\ll1+A$ by splitting at $\exp(1+A)$ and using the complete Mertens product below that cutoff. Apply the cited inequality and account for replacing $t$ by $\lfloor t\rfloor$ in the comparison term. The result controls the absolute error with an unspecified constant. Formula (A7) keeps its sign.
+
+\href{https://arxiv.org/pdf/1709.01315v13\#page=6}{G. Tenenbaum, Corollary 2.2}, assumes a convergence condition including $\sum_p(1-f(p))/p<\infty$ in the present specialization. See also the \href{https://doi.org/10.1007/s11139-020-00297-4}{published correction}, in particular item (iii) concerning the boundary parameter in Theorem 1.2. Our estimates allow the Euler product to approach zero.
+
+The companion study of the \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-227}{positive constant} concerns a separate optimization. The absolute constant in (3) follows from the negative examples alone.
+\end{document}

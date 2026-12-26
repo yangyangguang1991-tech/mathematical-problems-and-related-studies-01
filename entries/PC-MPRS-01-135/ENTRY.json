@@ -1,0 +1,47 @@
+{
+  "id": "PC-MPRS-01-135",
+  "title": "A sharp threshold in the discrete Bleichenbacher theorem",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Extremal problems for logarithmic measure"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "For fixed u the reciprocal sum has unattained supremum 1/u under avoidance. At integer cutoffs the normalized deficit has lower limit sqrt(2)/u.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "1509.02371",
+      "url": "https://arxiv.org/pdf/1509.02371#page=3"
+    },
+    {
+      "name": "utupub.fi",
+      "identifier": "content",
+      "url": "https://www.utupub.fi/server/api/core/bitstreams/08dde9d9-a6ec-4d9f-9877-af8a119047ac/content#page=3"
+    },
+    {
+      "name": "DOI",
+      "identifier": "10.1215/00127094-3120891",
+      "url": "https://doi.org/10.1215/00127094-3120891"
+    },
+    {
+      "name": "math.dartmouth.edu",
+      "identifier": "complexity12.pdf",
+      "url": "https://math.dartmouth.edu/~carlp/PDF/complexity12.pdf#page=29"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

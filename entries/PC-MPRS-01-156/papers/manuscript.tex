@@ -1,0 +1,332 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Difference-set coverage and long words of remainders},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-156}{PC-MPRS-01-156}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Difference-set coverage and long words of remainders\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} A complete set of residue representatives in a difference-set test gives sufficient conditions for balanced coalescence. For contracting blocks we use a rational self-affine tile. For expanding blocks with ratio below two, a direct interval argument and an irrational rotation suffice under arithmetic difference coverage. The latter result needs no common congruence assumption on a subset of the branch constants. Both criteria permit signed constants.
+
+\section*{1. The map and the word criterion}
+Let $L\ge3$, $m\ge2$ be coprime integers. Put $r_0=0$ and let $r_i$ be integers satisfying $r_i\equiv-mi\bmod L$. For $i=x\bmod L$ define
+\[
+ F(x)=(m^{[i\ne0]}x+r_i)/L,\qquad P=\{r_1,\ldots,r_{L-1}\}.
+\]
+The brackets denote indicators. An integer offset $c$ is mergeable if some $x,x+c$ have the same value after the same finite time and the two paths have taken equally many nonzero branches. For a positive integer $u$ let $u_{\perp v}$ denote its largest divisor coprime to $v$. Define
+\[
+        d=\gcd\big((L-1)r_1,r_j-r_1:1\le j<L\big)_{\perp Lm}.
+\]
+Call $d\mid c$ the congruence condition.
+
+For a word $w=(w_0,\ldots,w_{k-1})$ of residues with $s$ nonzero letters, put
+\[
+ N=L^k,\quad M=m^s,\qquad
+ A(w)=\sum_{t=0}^{k-1}L^t m^{\#\{j>t:w_j\ne0\}}r_{w_t},
+ \qquad E_{k,s}=\{A(w):|w|=k,\ \#\{j:w_j\ne0\}=s\}.
+\]
+Then $NF^k(x)=Mx+A(w)$ for starting points following the word. Each word determines a single residue class modulo $N$. At any prefix of length $j$ with $t$ nonzero letters, adding $L^j u$ to the input adds $m^t u$ to the current value. This allows any next residue. In particular a witness can be translated to arbitrarily large positive starts. For fixed $k,s$, the constants are pairwise distinct even modulo $N$ since $A(w)\equiv-Mx\bmod N$.
+
+Two words at equal counts can move an offset $c$ to an integer $v$ exactly when
+\[
+                Nv=Mc+\Delta,\qquad \Delta\in E_{k,s}-E_{k,s}.   \tag{1}
+\]
+Indeed divisibility forces the second input into the correct residue class once the first is chosen. Successive such steps concatenate by the same free choice of the tail. Since $L^i r_j\equiv r_1\bmod d$ for every nonzero branch, $A(w)\bmod d$ depends only on $s$. Thus the congruence condition is necessary for coalescence and persists at equal counts.
+
+These observations follow \href{https://arxiv.org/pdf/2611.39424v1#page=102}{Petojevi\'c and Tamura, Definition 13.36 and Proposition 13.37} and \href{https://arxiv.org/pdf/2611.39424v1#page=106}{Proposition 13.43}. The results below address subfamilies of \href{https://arxiv.org/pdf/2611.39424v1#page=113}{Problem 14.3} and Conjecture 13.44. Where $m^{L-1}<L^L$ and $mj+r_j>1$ for all $j=1,\ldots,L-1$, their Theorem 13.38 also gives almost-sure balanced coalescence for each allowed shift once all allowed offsets have witnesses. The countable intersection covers all such shifts at once for Haar-almost every $L$-adic input. The finite-word statements below do not require positivity.
+
+\section*{2. Three tests}
+Fix $1\le s\le k$. The conclusion of each test is that the mergeable offsets are precisely $d\mathbb Z$.
+
+\textbf{Test A, contracting blocks.} Suppose $M<N$. Let $D$ be a complete set of integer representatives modulo $N$ such that
+\[
+                D-D\subset E_{k,s}-E_{k,s},\qquad
+                G=\gcd(D-D)_{\perp m}.
+\]
+Here the gcd of a set uses absolute values. It suffices that $G=d$. Alternatively assume $L\ge4$, $m\le2L-3$ and, for some prime $p\mid L$, the $r_i$ with $p\nmid i$ are all equal modulo $G$.
+
+\textbf{Test B, arithmetic differences.} Suppose $M<N$ and
+\[
+               g\{1,\ldots,N-1\}\subset E_{k,s}-E_{k,s},\qquad
+                        G=g_{\perp m},\quad g\ge1.                \tag{2}
+\]
+Again $G=d$ suffices. Alternatively assume $L\ge4$, $m\le2L-3$ and there is a set $S$ of nonzero indices with all $r_i$, $i\in S$, equal modulo $G$, such that the complement of $S$ in $\mathbb Z/L\mathbb Z$ contains no pair differing by $g$.
+
+\textbf{Test C, expanding blocks.} Suppose (2) and $N<M<2N$. No additional restriction on the residues is needed.
+
+In all three tests $d\mid G$ and $\gcd(G,Lm)=1$. For Test A this follows by completeness and (1). In (2) also $\gcd(g,L)=1$, because otherwise the multiple with index $N/\gcd(g,N)$ would be nonzero and divisible by $N$, impossible for the difference of two distinct word constants.
+
+\textbf{A necessary one-step test.} The use of long words has a limitation. If two distinct constants of $E_{k,s}$ agree modulo $L^{k-1}$, their two words have identical prefixes of length $k-1$. Indeed the corresponding inputs agree modulo $L^{k-1}$, since their multipliers are equal. The last two residues must then both be nonzero since the words are distinct and have the same count. The difference is $L^{k-1}(r_i-r_j)$. Consequently (2) forces
+\[
+                         g\{1,\ldots,L-1\}\subset P-P.             \tag{3}
+\]
+In particular Test B with $m<L$ can always be applied at length one if it applies at all. Under Test A fix one class modulo $L^{k-1}$ in $D$. Subtract one representative in that class and divide the resulting $L$ numbers by $L^{k-1}$. This gives a complete set modulo $L$ whose differences lie in $P-P$. Its gcd may change. Block length still matters for the ratio $M/N$ and for the common divisor in Test A.
+
+\section*{3. Proof of Test C}
+Write $\theta=M/N\in(1,2)$. From an integer $u$, (1)--(2) allow every integer $v$ with
+\[
+               Nv\equiv Mu\bmod g,\qquad |v-\theta u|<g .        \tag{4}
+\]
+Here the zero difference is allowed. These are the two grid points bracketing $\theta u$ in the new class modulo $g$, or just that point if it lies on the grid. For consecutive source points spaced by $g$, the target class is identical, and the two centers are less than $2g$ apart. Thus no grid point is missed between the outer successors. By induction a consecutive grid segment reaches another whose convex hull contains the dilation by $\theta$ of the old hull.
+
+From any nonzero integer $u$ there is eventually a split into two successors. Otherwise the only steps are exact multiplications by $M/N$, contradicting integrality for all iterates. Hence after some number $t$ of steps a segment with positive length is reached. Take an open interval $(a,b)$ in its hull entirely on one side of zero. At every $n\ge t$ the reachable integers include the whole grid
+\[
+ v\in\theta^{n-t}(a,b),\qquad v\equiv\theta^n u\bmod g,           \tag{5}
+\]
+where the fraction uses the inverse of $N$.
+
+Let $\mathcal B$ be the classes modulo $G$ of all offsets reachable at equal counts from a given $c\ne0$ divisible by $d$. Assume no merger is possible. Every class in $\mathcal B$ then has actual representatives in \emph{every} prescribed class modulo $L^j$ for any fixed $j$. Apply (5) to a representative and let $n$ run through large multiples of the order of $\theta$ modulo $G$ (order one for $G=1$). The grid has spacing coprime to $L$ and unbounded length.
+
+Thus, for any nonzero $i,j\bmod L$, choose a representative with residue $j-i$. A double nonzero step sends the class $b$ to $(mb+r_j-r_i)/L$. This permutes $\mathcal B$ by finiteness and invertibility. The choice $i=j$ gives multiplication by $m/L$, and a double zero step gives division by $L$. Also take the first input on the zero branch and the second at $j\ne0$, obtaining a pair $Y=mX+D_0$ with $D_0=(mu+r_j)/L$. By choosing $u$ modulo $L^2$ prescribe $D_0\equiv-mi\bmod L$ for any $i\ne0$. Taking the next residues $i,0$ returns to equal counts. This gives the permutation
+\[
+                         b\longmapsto (mb+r_j-Lr_i)/L^2 .
+\]
+Comparison with the corresponding pure multiplications makes $\mathcal B$ invariant under translations by $(r_j-r_i)/L$ and $(1-L)r_i/L^2$. These generate $d\mathbb Z/G\mathbb Z$. Hence $\mathcal B$ contains zero.
+
+It remains to obtain the integer zero. Start (5) at a nonzero representative $u$ divisible by $G$. Its grid class is zero modulo $g$ for all large $n$, since $g/G$ divides a sufficiently large power of $M$. Choose $w\ge1$ with $L^w\equiv1\bmod mg$. The words with a single nonzero letter $i$ at opposite ends of a word of length $w+1$ give the nonzero mergeable offset
+\[
+                      v_0=r_i(L^w-1)/m\in g\mathbb Z .
+\]
+Take its sign to match $(a,b)$, by interchanging the words. Every $L^qv_0$, $q\ge0$, is also mergeable by starting with $q$ double zeros. For some arbitrarily large $n$ and an integer $q\ge0$ we have $L^qv_0\in\theta^{n-t}(a,b)$. Indeed $\log_L\theta$ is irrational because $M>1$ is coprime to $L$. Taking logarithms of absolute values reduces the assertion to density of the fractional parts of multiples of this irrational number in an interval of positive length. The required $q$ grows with $n$. This contradicts the assumed failure and proves Test C.
+
+
+\section*{4. A tile for the contracting case}
+Assume Test A and put $\beta=N/M>1$, $U=\mathbb Z[1/M]$, $\Gamma=GU$. Formula (1) can be iterated in the following form. A path of $n$ blocks from $c$ to $v$ exists if
+\[
+       \beta^n Mv-Mc=\sum_{i=0}^{n-1}\beta^i\Delta_i,\qquad
+                                 \Delta_i\in D-D.                 \tag{6}
+\]
+In fact $c_0=c$, $c_{i+1}=(Mc_i+\Delta_i)/N$ are integers. At each step the remaining identity gives $Mc_i+\Delta_i\in NU$, and $NU\cap\mathbb Z=N\mathbb Z$. The final state is $v$.
+
+Translate $D$ to contain zero. Then $D\subset G\mathbb Z$ and $\mathbb Z[\beta]=U$ by B\'ezout's identity. Thus $D$ is a complete set modulo $\beta U=NU$, and the smallest $\beta$-invariant additive subgroup containing $D-D$ is $\Gamma$. The rational number $\beta$ is expanding and its denominator primes are precisely the primes dividing $M$. By \href{https://arxiv.org/pdf/1203.0758#page=6}{Steiner and Thuswaldner, \emph{Rational self-affine tiles}, Theorems 1 and 2}, on the group
+\[
+                     X=\mathbb R\times\prod_{p\mid M}\mathbb Q_p
+\]
+with diagonal embedding of rationals and product Haar measure $\mu$, there is a compact set $K$ of positive measure such that
+\[
+         \beta K=K+D,\quad \beta^n K=K+D_n,\qquad
+              D_n=\sum_{i=0}^{n-1}\beta^iD\subset\Gamma.
+\]
+The translates by $\Gamma$ tile $X$ up to null sets. By the expansion $\sum_{i\ge1}\beta^{-i}a_i$, $a_i\in D$, every finite coordinate of $K$ lies in $M\mathbb Z_p$.
+
+For $b\bmod G$ set
+\[
+ V_b=\{v\in\mathbb Z:v\equiv b\bmod G,\quad
+                         \mu(K\cap(K+Mv))>0\}.
+\]
+This set is finite by compactness at the real place. It is nonempty because the tiles $K+Mb+\Gamma$ cover $K$ up to a null set. For any contributing shift $t=Mb+\gamma$, the finite components force $t/M\in U\cap\bigcap_{p\mid M}\mathbb Z_p=\mathbb Z$, and then $t/M\equiv b\bmod G$. The tiling also gives $V_0=\{0\}$.
+
+Every $v\in V_b$ is reachable from every $c\equiv b\bmod G$. Indeed choose $n$ a large multiple of the order of $\beta\bmod G$. Then $\beta^n Mv-Mc\in\Gamma$. Since $\beta^{-n}Mc\to0$ in $X$, continuity of translation in $L^1$ gives
+\[
+                   \mu(K\cap(K+Mv-\beta^{-n}Mc))>0 .
+\]
+Dilate by $\beta^n$ and take two constituent tiles having positive intersection. Both shifts lie in $\Gamma$, so must be equal. This is exactly (6). In particular, if $G=d$ the proof is complete.
+
+\section*{5. Variation in the reachable residues}
+For $b\ne0\bmod G$ and every integer $Q\ge2$ with $\gcd(Q,GM)=1$, the elements of $V_b$ cannot all coincide modulo $Q$.
+
+Suppose they all coincide with $v_0\in V_b$. The preceding covering argument gives $K\subset K+Mv_0+Q\Gamma$ almost everywhere, since $G$ and $Q$ are coprime. On $X/Q\Gamma$ the periodized indicator $f$ of $K$ is an indicator almost everywhere, with mean $1/Q$ since $[\Gamma:Q\Gamma]=Q$. Translation preserves the integral. Hence $Mv_0$ is a period of $f$ up to a null set.
+
+Let $\{y\}_p$ denote the negative-power part of a $p$-adic expansion. The characters
+\[
+   \chi_\xi(x)=\exp\left(2\pi i\left(\xi x_\infty-
+                   \sum_{p\mid M}\{\xi x_p\}_p\right)\right),
+       \qquad \xi=h/(QGM^j),\quad h\in\mathbb Z,\quad j\ge0
+\]
+are trivial on $Q\Gamma$. For a diagonal rational $y$ the value of $\chi_1(y)$ is one exactly when $y\in U$, by subtracting the negative-power parts. These characters separate points on the quotient. Indeed modulo $Q\Gamma$ take all finite components in $\mathbb Z_p$ by subtracting $QG$ times the sum of the finite fractional parts of $x_p/(QG)$, then put the real component in $[0,QG)$ by an integer multiple of $QG$. If all characters are one, $h=1,j=0$ forces the real component to vanish. For $h=1$ and arbitrary $j$, the finite fractional parts have pairwise coprime denominators. Their sum being integral forces each to vanish. Letting $j$ grow gives zero at every finite place.
+
+Since $f$ is nonconstant, the Stone--Weierstrass theorem gives a nonzero frequency with nonzero integral. Lifting to $K$ gives
+\[
+ \frac1{\mu(K)}\int_K\chi_\xi(x)\,d\mu(x)
+       =\prod_{n\ge1}\left(\frac1N\sum_{a\in D}
+                                 \chi_\xi(\beta^{-n}a)\right)\ne0 . \tag{7}
+\]
+Indeed multiplication by $\beta$ scales Haar measure by $N$ and the $N$ pieces are disjoint up to null sets. Iterate the identity and use $\beta^{-n}K\to\{0\}$.
+
+Write $h=u h'$ with $u>0$ supported on primes dividing $G$ and $\gcd(h',G)=1$. Put $\xi'=h'/(QGM^j)$. Since $D\subset G\mathbb Z$, the order of $\chi_{\xi'}(\beta^{-n}a)$ divides $QN^n$. As $\gcd(u,QN)=1$, the factors for $\xi$ are cyclotomic conjugates of the factors for $\xi'$. Thus none of the latter vanish. For $n\ge j$ the finite parts in the new character give no phase, and the factor is $1+O(\beta^{-n})$. Therefore the product at $\xi'$ is nonzero. Yet $\xi'Mv_0\notin U$ because $G\nmid v_0$, so $\chi_{\xi'}(Mv_0)\ne1$. The asserted period forces this coefficient to vanish, a contradiction.
+
+The restriction on $Q$ matters. For $D=MG\{0,\ldots,N-1\}$ with $G>1$ coprime to $MN$ the finite coordinates of $K$ lie in $M^2\mathbb Z_p$. Every $v\in V_b$ is divisible by $M$. In particular there is no general identity $\gcd(V_b-V_b)=G$.
+
+\section*{6. Proofs of Tests A and B}
+Suppose there is a nonmergeable $c$ divisible by $d$. Let $\mathcal B$ again denote the reachable classes modulo $G$ at equal counts. They are multiples of $d$. In Test A the preceding argument gives $0\notin\mathcal B$. For each $b\in\mathcal B$, every element of $V_b$ is an available offset. In particular for each nonzero $j\bmod L$ one can take an available $u$ with $i=j-u$ not divisible by the specified $p$, and one can also take $L\nmid u$.
+
+For Test B the interval argument (4) works with $0<\theta<1$. After $n$ steps the reachable grid contains the bracketing points about $\theta^n u$ in the class $\theta^n u\bmod g$, including just the point itself if on the grid. This follows by the same no-gap induction, starting from $u$. Choose $n$ a large multiple of the order of $\theta\bmod G$. The class is then the original one modulo $G$ and zero modulo $g/G$, since $g/G$ divides $M^n$. The center has magnitude less than one. Thus if $G\mid u$ we can reach zero, proving the case $G=d$ and excluding zero from $\mathcal B$. Otherwise both $a-g,a$ are available for some $0<a<g$. At least one is nonzero modulo $L$. For any $j\ne0$ at least one of $j-a,j-a+g$ lies in $S$. This is the required choice of $i=j-u$ in Test B.
+
+In either test the permitted first indices $i$ have a common branch constant $\rho\bmod G$. For each $j\ne0$ the permutation
+\[
+                b\longmapsto (mb+r_j-\rho)/L
+\]
+therefore takes $\mathcal B$ into itself, hence onto itself. One choice gives $\alpha b$, where $\alpha=m/L$. Composing with its inverse shows that $\mathcal B$ is a union of whole classes modulo $G'=\gcd(G,r_j-r_1:1\le j<L)$. The projected set $\mathcal B'$ modulo $G'$ excludes zero and is invariant under multiplication by $\alpha$. All nonzero constants now equal $\rho$ modulo $G'$, and $d=\gcd(G',(L-1)\rho)$.
+
+For each class in $\mathcal B'$ take a reachable $u$ nonzero modulo $L$. Choose residues $0,u$ on the two paths. With $Y=mX+D_0$ at the new level, the successive operations of rising, staying by two nonzero choices and dropping back induce, modulo $G'$,
+\[
+ R(u)=(mu+\rho)/L,\qquad T(D)=(mD+(1-m)\rho)/L,\qquad
+ J(D)=(D-\rho)/L .
+\]
+The drop uses residues $-D/m,0$ and needs $L\nmid D$. The endpoint lemma in Section 7 ensures that for every sufficiently large $t$ we can make exactly $t$ stays and then drop. Choose one common threshold for the finitely many classes. The permutations $JT^tR$ and $JT^{t+1}R$ then preserve $\mathcal B'$. Their quotient is
+\[
+                         JTJ^{-1}(x)=\alpha x+(1-L)\rho/L^2 .
+\]
+Hence the translation by $(1-L)\rho/L^2$ preserves $\mathcal B'$. Its multiples generate all multiples of $d$ modulo $G'$, contradicting the exclusion of zero. Both tests follow.
+
+\textbf{Range of the extra multiplier hypothesis.} For $L\ge4$ negative drift $m^{L-1}<L^L$ implies $m\le2L-3$. When $L=4$, coprimality and $7^3>4^4$ suffice. When $L\ge5$, $(2-2/L)^{L-1}\ge(8/5)^{L-1}>L$ by induction from five. No such drift restriction was used in Test C.
+
+\section*{7. The endpoint lemma}
+Assume $L\ge4$, $2\le m\le2L-3$ and $\gcd(m,L)=1$. The integers $r_i\equiv-mi\pmod L$ for $1\le i<L$ can have either sign. If the current two values satisfy $y=mx+D$, choosing a nonzero residue $i$ of $x$ with $j=mi+D\not\equiv0\pmod L$ gives the transition
+
+\[
+D'=(mD+r_j-mr_i)/L.
+\]
+
+Subscripts are taken modulo $L$. Call $h$ exceptional when $r_{mi+h}-mr_i$ is constant modulo $L^2$ over all allowed $i$. At least $L-2$ choices have both indices nonzero.
+
+\textbf{Lemma.} At most one residue $h$ is exceptional. From any fixed integer $D$, for every sufficiently large $n$ there is a path of exactly $n$ transitions ending at a value not divisible by $L$.
+
+\textbf{Two affine maps.}
+
+Let $U$ be the set of nonzero branch constants in $\mathbb Z/L^2\mathbb Z$. There is one element above each nonzero residue modulo $L$, and none above zero. An exceptional residue gives a map $f(z)=mz+A$, with $A\equiv-mh\pmod L$, such that $f(z)\in U$ whenever $z\in U$ and $f(z)$ is nonzero modulo $L$.
+
+Suppose two such maps exist, the second equal to $f+t$ with $L\nmid t$. For every $z\in U$ with $z\not\equiv A,-t\pmod L$, we have $z+t\in U$. Indeed $f$ has a preimage of $z$ modulo $L$ in a nonzero class. Its representative in $U$ maps to $z$ by uniqueness, and the second map gives $z+t$.
+
+Put $e=\gcd(t,L)$. Addition by $t$ has order $L/e$ modulo $L$ and order $T=L^2/\gcd(t,L^2)\ge(L/e)^2$ modulo $L^2$. A full cycle of length $L/e$ in $U$ is therefore impossible. Each nonzero class modulo $e$ would give a full cycle unless it contains $A$, as the class of $-t$ modulo $e$ is zero. Thus $e\le2$.
+
+\textbf{A unit step.}
+
+For $e=1$ scale by $t^{-1}$ and use $t=1$. By swapping the two maps and negating, we may take $b=A\bmod L$ in $[(L-1)/2,L-1]$. The two runs in $U$ are
+
+\[
+[1,b]+u,\qquad [b+1,L-1]+v,\qquad L\mid u,v,
+\]
+
+where intervals are integral and the second one can be empty. Indeed consecutive elements are forced except at the cuts above. Since $f(U)$ avoids the class $b$ and is contained in $U\cup(U-1)$, its two runs are exactly $[0,b-1]+u$ and $[b+1,L-1]+v$. The cardinalities sum to $L-1$ and $f$ is injective.
+
+Assume first $L\ge6$ and $m<L$. Among the consecutive $i$ in $[1,b]$ there is a step where $mi+b$ crosses a multiple of $L$, counting equality at the right endpoint only. If $m+b<L$, use $(m+1)b\ge L$. Otherwise $m+b<2L$ and $(m+1)b\ge2L$, since failure would give $(m-1)b<2(L-b)\le2m$, impossible for $m\ge3,b\ge3$ or $m=2,b\ge4$.
+
+Use $f$ on this pair of source points, or use $f+1$ if the right residue would be zero. Both image residues are nonzero and decrease by $L-m$. The image points in $U$ differ by $m$ modulo $L^2$, so they belong to different runs. The left point is in the second run and the right point in the first. This forces $v=u-L$ modulo $L^2$. Now $U$ has integer representatives of span $L-1$. Remove the possible single input whose image under $f$ is zero modulo $L$. The extreme remaining points are at distance $w$ with $L-3\le w\le L-1$. But $L-1<mw<L^2-(L-1)$ makes their two images in $U$ impossible.
+
+For $L\ge6$ and $L<m\le2L-3$, take the first three points in the first source run. Adjacent images under $f$ differ by $m$ modulo $L^2$, too far apart to lie in the same target run. Thus the first and third have to be in one run. Their difference $2m$ lies strictly between $L-1$ and $L^2-(L-1)$, again impossible.
+
+\textbf{A step of gcd two.}
+
+Here $L=2s$, and $A$ must be odd to break the cycle of odd residues. In step $t$ the odd representatives run from the class $A+t$ to the class $A$, a run of length $s$. The even representatives run from $t$ to $-t$, a run of length $s-1$. The images under $f$ of the odd run lie in the even run or its translate by $-t$, hence in one run of length $s$.
+
+Number these $s$ target positions from zero. The successive position differences are congruent to $m$ modulo $T$ and have magnitude at most $s-1<T/2$. All are therefore equal. Injectivity and the span of the target force this common integer to be $1$ or $-1$. For $s\ge4$ we have $m\le4s-3<s^2-1\le T-1$. For $s=3$ coprimality and $m\le9$ give $m\le7<T-1$, and for $s=2$ we have $T=8$ and $m\le5$. None allows $m\equiv\pm1\pmod T$.
+
+\textbf{Small moduli.}
+
+For $L=4,5$ we use the exhaustive check below. Adding the same multiple of $L$ to every nonzero branch constant changes each tested expression by the same constant. We can therefore fix $r_1=(-m)\bmod L$. The other $L-2$ constants each have $L$ lifts. This gives 657 tables across the seven coprime parameter pairs. For each normalized table and each $h\bmod L$, form the set of all $(r_{mi+h}-mr_i)\bmod L^2$ for $i,mi+h\ne0\bmod L$ and count the singleton sets. The exact enumeration in \texttt{rechecks/coverage.py} gives
+\[
+\begin{array}{c|rrrrrrr}
+ (L,m)&(4,3)&(4,5)&(5,2)&(5,3)&(5,4)&(5,6)&(5,7)\\\hline
+ \text{tables}&16&16&125&125&125&125&125\\
+ \text{maximum}&0&1&1&1&0&1&1 .
+\end{array}
+\]
+The accompanying note \texttt{rigidity.md} includes a standalone copy of this short enumeration.
+
+
+\textbf{The endpoint.}
+
+At a nonexceptional residue, at least two next residues are possible. Avoid the exceptional one until the last step and then avoid zero. Starting at the unique exceptional residue, first leave it if possible. If every path stays there and it is nonzero, the claim already holds.
+
+Suppose instead that every reachable $D$ is a multiple of $L$. Append the same nonzero choices to any two such states. After $n$ steps their difference is multiplied by $(m/L)^n$. Integrality for all $n$ and coprimality force the starting difference to be zero. Thus only one integer is reachable. This would force $r_{mi}-mr_i$ to be constant over all nonzero indices. Since multiplication by $m$ permutes those indices, the positive diameter of their constants would equal $m$ times itself. This proves the lemma in the expanding case as well as the contracting case.
+
+The threshold need not be uniform in $D$. For $L=5,m=2$ take $(r_1,r_2,r_3,r_4)=(3,21,9,-3)$. At residue one every allowed numerator correction equals three. Thus $D=1$ stays at one. For $D=1+5^n z$ with $z\equiv-2^{-n}\pmod5$, the first $n$ steps give $D_j=1+2^j5^{n-j}z$ and step $n$ is forced to give zero modulo five.
+
+\section*{8. Finite tests without a prescribed common residue}
+Retain $M<N$ and the digit condition of Test A. Write
+\[
+      T_0=\left\lfloor\frac{\max D-\min D}{N-M}\right\rfloor.
+\]
+On the integers in $[-T_0,T_0]$ draw all edges (1) with $\Delta\in D-D$. Every integer has a successor by completeness of $D$. The interval is invariant, and every path enters it since $|v|\le(M|c|+\max D-\min D)/N$ with $M<N$. On classes modulo $G$ these steps multiply by the unit $M/N$. Thus every initial offset has a path to a vertex of its own class.
+
+For each class $b$ compute the vertices $W_b$ in this class reachable from every vertex in the class, allowing length zero. These sets contain $V_b$. In fact start from any vertex of the class, which exists by the preceding paragraph. Formula (6) reaches every element of $V_b$ without leaving the interval. Thus a class reached from the given initial offset has all representatives in $W_b$ available.
+
+One finite test is to draw arrows from each class $b$ to every class reachable from some $v\in W_b$ by paths of equal final counts of length at most a fixed budget $J$. In each class one may also draw the arrow multiplying by $M/N$. If every class divisible by $d$ has a path to class zero then every allowed offset merges. The terminal step uses $V_0=\{0\}$. This test permits arbitrary $m$ subject to $M<N$. It has no converse for a fixed budget.
+
+Here is a second test under $L\ge4,\ m\le2L-3$. Suppose a counterexample exists and use its set $\mathcal B$ from Section 6. Initially put $h=G$. Maintain the property that $\mathcal B$ is the full inverse image of its projection modulo $h$, where $d\mid h\mid G$. In particular the projection excludes zero. If $h\mid G'$ with $G'$ as in Section 6, all nonzero constants coincide modulo $h$. Two simultaneous nonzero steps, one on each path, are always possible at equal counts by avoiding at most two residues. This gives multiplication by $\alpha$ on the projection. Section 5 gives representatives nonzero modulo $L$. The last part of Section 6 applies modulo $h$ and contradicts the exclusion of zero.
+
+Otherwise form the following set, with $i,j$ nonzero residues modulo $L$.
+\[
+ \mathcal A_h=
+ \bigcap_{\substack{b\bmod h,\ d\mid b\\ b\ne0}}
+ \ \bigcup_{\substack{u\bmod G\\u\equiv b\bmod h}}
+ \{r_j-r_i\bmod h:\ v\in W_u,\quad j-i\equiv v\bmod L\}.
+\]
+If the intersection has no indexing classes then the projected set is already impossible. Each $\delta\in\mathcal A_h$ gives a permutation $x\mapsto\alpha x+\delta/L$ of the projection because every lift of an included class belongs to $\mathcal B$. Translation by each $(\delta-\delta')/L$ preserves the projection. We can therefore replace $h$ by $\gcd(h,\mathcal A_h-\mathcal A_h)$, leaving it unchanged for an empty difference set. A strict decrease keeps the stated property and $d\mid h$. If the process stops above the required divisibility condition, this test is inconclusive.
+
+\section*{9. Examples}
+\textbf{A tile without an arithmetic interval.} Fix $L\ge5$, $2\le m<L$, $\gcd(L,m)=1$. Take $H>2L$ with $H\equiv2\bmod L$, $g>1$ coprime to $Lm$, and set
+\[
+ Z=\{1,H\}\cup\{1-H,-H,\ldots,-H-(L-5)\},\qquad P=Lq+gZ.
+\]
+The residues of $Z$ are precisely the nonzero ones. Choose any integer $q$ and order $P$ by the branch congruences. All constants are positive for $Lq>g(H+L-5)$. Since $Z-Z$ contains $1,H-1$ and all integers from $H$ through $H+L-5$, it contains $\pm Z$. Thus $D=g(Z\cup\{0\})$ works in Test A with $k=s=1$, $G=g$, $d=\gcd(g,(L-1)q)$. The ratio $G/d$ is unbounded, by taking $g$ prime coprime to $Lm(L-1)$ and $q\equiv1\bmod g$.
+
+There is no single-step coverage as in (2) at any spacing. Such a spacing would equal $gt$ with $(L-1)t\le2H+L-5$, so $t<H-1$. The positive differences below $H-1$ are at most $L-4$. Thus $t\le L-4$, but the first multiple exceeding $L-4$ has index at most $L-3$ and value at most $2(L-4)<H-1$. By the necessary condition in Section 2, longer blocks cannot supply (2) either.
+
+For $(L,m,H,g,q)=(5,2,12,7,17)$ the constants in branch order are $(8,1,169,92)$. For instance
+\[
+ \begin{aligned}
+  1821&\to730\to146\to60\to12\to5,\\
+  1822&\to729\to310\to62\to25\to5
+ \end{aligned}
+\]
+use three nonzero branches each. The conclusion for all shifts uses the tile.
+
+\textbf{Test B.} For $L=11,m=4$ start with $77+7(\{-1\}\cup\{1,\ldots,9\})$ and replace $91$ by $102$. The other nine constants supply all ten required differences at spacing seven. Their indices omit $0,2$, whose difference is not $\pm7\bmod11$. The remaining constants agree modulo seven, and $d=1$.
+
+\textbf{Test C with a long block.} For $L=5,m=12$ take $(r_1,r_2,r_3,r_4)=(8,1,4,2)$. At length one $m/L>2$. At $k=3,s=2$ we have $N=125,M=144$ and
+\[
+               E_{3,2}=(12P+5P)\cup(12P+25P)\cup(60P+25P),
+                  \qquad P=\{1,2,4,8\}.
+\]
+The 48 constants give every difference from 1 to 124, by pairwise subtraction as checked in \texttt{rechecks/coverage.py}. Hence every offset merges for some starting point. This example is outside the negative-drift regime and asserts no almost-sure result. Among examples within that regime one may take $m=L+1$ for $L\ge5$ and $P=Lq+g(\{-1\}\cup\{1,\ldots,L-2\})$ with $\gcd(g,L)=1$. The set supplies (3) and $(1+1/L)^{L-1}<\mathrm e<L$.
+
+\section*{10. The shorter arithmetic interval}
+For completeness we handle $P=H+g\{1,\ldots,L-1\}$, $L\mid H$, $\gcd(g,L)=1$, $2\le m\le L-2$. This case fails (3) at spacing $g$ by one unit. It also cannot satisfy Test A at any length. The one-step set extracted in Section 2 would have $L$ distinct elements in one class modulo $g$ and span at most $(L-2)g$. We give the argument from \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-153}{PC-MPRS-01-153} here without a restriction on the signs or on the common factors of $g$ and $m$.
+
+Let $G=g_{\perp m}$ so $d=\gcd(G,(L-1)H)$. At equal counts enter level one from any nonzero offset by dividing by $L$ on both paths until the offset is nonzero modulo $L$, then taking first residue zero. Preserve levels $k=1,2$ by simultaneous nonzero choices. For $y=m^k x+D$ the next offset is
+\[
+            D'=(mD+r_j-m^k r_i)/L,\qquad j=m^k i+D\bmod L.
+\]
+There are always two distinct successor residues modulo $L$. To see this write $r_i=H+gz_i$, $a=m^k$. Among $1,\ldots,L-1$ at most one $z_i$ is disallowed. Here $L\ge5$ since $m=2,L=4$ is not coprime. If $a\le L-2$, the extreme allowed inputs have separation at least $L-3$ and $a(L-3)>L-2$. Thus $z_j-az_i$ differs on them by a nonzero amount of magnitude below $L^2$. If $a\ge L-1$, use two adjacent allowed inputs, with difference in the expressions of magnitude between $a-(L-2)$ and $a+(L-2)<L^2$. Since $g$ is a unit modulo $L$, the two resulting values of $D'$ differ modulo $L$.
+
+Let $\mathcal C_k$ be the classes of $D$ modulo $G$ reachable at level $k$ using levels zero through two. The permutation
+\[
+               T_k(D)=(mD+(1-m^k)H)/L
+\]
+preserves $\mathcal C_k$. By iterating for a positive multiple of its order and avoiding zero modulo $L$ on the last step, every such class has a reachable representative permitting a rise or drop. Hence $R_1(\mathcal C_1)\subseteq\mathcal C_2$ and $J_2(\mathcal C_2)\subseteq\mathcal C_1$, with
+\[
+               R_1(D)=(mD+H)/L,\qquad J_k(D)=(D-m^{k-1}H)/L .
+\]
+Both inclusions are equalities by injectivity. Thus $J_2T_2J_2^{-1}$ and $T_1$ permute $\mathcal C_1$. Their difference is the constant $(1-L)H/L^2$, so composition with the inverse yields all translations by multiples of $d$. The same holds for $J_1(\mathcal C_1)$ at equal counts. When starting from $d\mid c$, all its elements are multiples of $d$, so this nonempty set contains zero modulo $G$.
+
+Starting at a multiple of $G$, take sufficiently many simultaneous nonzero steps at equal counts. The new offset $u_n$ satisfies $L^nu_n\equiv m^nu_0\bmod g$, so eventually $g\mid u_n$. Exchange the two paths if needed and write the offset as $gz$, $z>0$. With $mz=Lq+r$, $0\le r<L$, use the difference $-rg$ for $r\le L-2$ and $g$ for $r=L-1$. The scaled successors are $q$ and $q+1$ respectively. Both are below $z$ in their cases since $(L-m)z\ge2$. Descent gives zero. This proves the conclusion for the shorter interval and finishes the paper.
+\end{document}

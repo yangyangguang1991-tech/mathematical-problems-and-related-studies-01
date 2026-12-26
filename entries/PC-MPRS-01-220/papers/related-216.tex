@@ -1,0 +1,131 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Exact signs of triangular truncation errors},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-216}{PC-MPRS-01-216}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Exact signs of triangular truncation errors\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For partitions with $k$ distinct part sizes of odd multiplicity we express the error of any even truncation as an integral linear combination of higher signed counts with coefficients of one sign. The odd case has one additional term. We determine the exact first nonzero degree and the eventual sign of each truncation.\par\medskip
+
+
+\section*{The signed counts and their truncations}
+Write $T_j=j(j+1)/2$. In a partition with exactly $k$ distinct sizes, each occurring an odd number $2t_s+1$ of times, assign the sign $(-1)^{\sum_s t_s}$. The signed count has series
+\[
+ A_k(q)=\sum_{1\le s_1<\cdots<s_k}\prod_{i=1}^k\frac{q^{s_i}}{1+q^{2s_i}}
+       =\sum_{n\ge0}a_k(n)q^n,\qquad A_0=1 .
+\]
+For partitions with distinct odd parts and unrestricted even parts write
+\[
+ P(q)=\sum_{n\ge0}p(n)q^n=\prod_{d\ge1,\,d\not\equiv2\bmod4}(1-q^d)^{-1}.
+\]
+This alternative product follows from $1+q^j=(1-q^{2j})/(1-q^j)$ for odd $j$. Put $b_l=\binom{k+l}{k}$. The known triangular expansion is
+\[
+ A_k=P\sum_{l\ge0}(-1)^l b_l\bigl(q^{T_{k+2l}}-q^{T_{k+2l+1}}\bigr).
+ \tag{1}
+\]
+Keep the first $N\ge1$ monomials of the sum, then multiply by $P$ to obtain $F_{k,N}$.
+
+\textbf{Theorem.} For $k\ge0$ the error $E_{k,N}(n)=[q^n](F_{k,N}-A_k)$ satisfies
+\[
+ \operatorname{sgn} E_{k,N}(n)=
+ \begin{cases}
+ 0,&0\le n<T_{k+N},\\
+ +1,&n\ge T_{k+N},\quad N\equiv1,2\pmod4,\\
+ -1,&n\ge T_{k+N},\quad N\equiv3,0\pmod4.
+ \end{cases}
+\]
+More precisely, for $J\ge1$,
+\[
+ F_{k,2J}-A_k=(-1)^{J-1}\sum_{s\ge J}
+      \frac{J}{s}\binom{k+J}{k}\binom{k+2s}{s-J} A_{k+2s}.
+ \tag{2}
+\]
+For $N=2J-1$ add to the right side of (2) the term
+\[
+      (-1)^{J-1} b_{J-1} P(q)q^{T_{k+2J-1}}. \tag{3}
+\]
+For example, for $k=2$ (\href{https://oeis.org/A400616}{A400616}), six monomials give equality through degree 35 and a strict excess from degree 36, initially 10. Four monomials give a first error of $-6$ at degree 21.
+
+\section*{The binomial cancellation}
+The Jacobi triple product gives
+\[
+ (1+u)\sum_{h\ge0}(u+u^{-1})^h A_h
+     =P(q)\sum_{m\in\mathbb Z}u^m q^{m(m-1)/2}.
+\]
+Indeed each factor inside the product on the left has numerator $(1+uq^j)(1+u^{-1}q^j)$ and denominator $1+q^{2j}$. Extract $u^{-b}$ to obtain the known identity
+\[
+      P q^{T_b}=\sum_{h\ge b}
+       \binom h{\lfloor(h-b)/2\rfloor} A_h,\qquad b\ge0 .\tag{4}
+\]
+The first term of $A_h$ is $q^{T_h}$, so each coefficient uses only finite sums. Out-of-range binomial coefficients vanish.
+
+In each pair of monomials of (1) substitute (4). Indices $h$ of the opposite parity to $k$ cancel. The term $A_k$ occurs just once. At $h=k+2s$ with $s\ge1$, the coefficient of $A_h$ in $F_{k,2J}$ is
+\[
+  \sum_{l=0}^{J-1}(-1)^l b_l
+  \left[\binom h{s-l}-\binom h{s-l-1}\right]. \tag{5}
+\]
+Put $B_l=(l/s)b_l\binom h{s-l}$. Then $B_0=0$, $B_l=0$ for $l>s$, and
+\[
+ b_l\left[\binom h{s-l}-\binom h{s-l-1}\right]=B_l+B_{l+1}.
+\]
+For $0\le l\le s$ this reduces to $s(k+2l+1)=l(k+s+l+1)+(k+l+1)(s-l)$. Hence (5) equals $(-1)^{J-1}B_J$, proving (2) and integrality of its weights. Delete the last monomial to obtain (3). Taking the coefficientwise limit proves (1) as well.
+
+By \href{https://arxiv.org/pdf/2611.22720#page=3}{Merca, Theorem 1}, $a_h(n)\ge0$ always, with strict positivity for $h\ge2$ and $n\ge T_h$. In (2) the first summand has index $k+2J\ge2$, so the error has strict sign at every degree from $T_{k+2J}$ onwards. In (3) use $p(n)>0$ for all $n\ge0$, since the product allows ones. This includes $k=0,1$.
+
+\section*{The truncation itself for fixed length}
+Put $U_n=\exp(\pi\sqrt{n/2})$. For fixed $k\ge0,J\ge1$,
+\[
+ \begin{aligned}
+ {}[q^n]F_{k,2J-1}
+   &\sim (-1)^{J-1}\binom{k+J-1}{k}\frac{U_n}{4\sqrt2\, n},\\
+ {}[q^n]F_{k,2J}
+   &\sim (-1)^{J-1}J\binom{k+J}{k}\frac{\pi U_n}{16n^{3/2}}.
+ \end{aligned} \tag{6}
+\]
+Consequently every truncation of length $0$ or $3$ modulo four has eventually negative coefficients. The other two classes are coefficientwise nonnegative by the theorem.
+
+To see (6), set $v=8n-1$ and $x=\pi\sqrt v/4$. In the exact series of \href{https://doi.org/10.1155/2010/630458}{Sills, (1.13)} (see also the \href{https://sites.math.rutgers.edu/~asills/RadType/RadOverptnsIJMMS-Rev.pdf}{author's version, (1.7)}), the denominator-one term is
+\[
+ M(n)=2\sqrt2\,\frac{\cosh x}{v}
+        -\frac{8\sqrt2}{\pi}\frac{\sinh x}{v^{3/2}}.
+\]
+Denominators $d\equiv2\bmod4$ are absent. At other $d\ge2$, the hyperbolic argument is $y=x\sqrt{\gcd(d,4)}/d\le x/2$. The differentiated factor is $4(y\cosh y-\sinh y)/v^{3/2}$. Here $0\le y\cosh y-\sinh y=\int_0^y t\sinh t\,dt\le y^3\cosh(y)/3$. The phase sum has at most $d$ terms of modulus one. Including the factor of order $\sqrt d$, each denominator contributes $O(d^{-3/2}e^{x/2})$. Thus $p(n)=M(n)+O(e^{x/2})$. Differentiating the explicit $M$ and using the mean value theorem between $n-1$ and $n$ gives
+\[
+ p(n)\sim\frac{U_n}{4\sqrt2\,n},\qquad
+ p(n)-p(n-1)\sim\frac{\pi U_n}{16 n^{3/2}}.
+\]
+For odd length the polynomial multiplying $P$ takes value $(-1)^{J-1}b_{J-1}$ at one. For even length divide it by $1-q$. The quotient at one equals $\sum_{l<J}(-1)^l(k+2l+1)b_l=(-1)^{J-1}Jb_J$ since $(k+2l+1)b_l=(l+1)b_{l+1}+lb_l$. Fixed shifts preserve both equivalents, proving (6).
+
+\section*{Relation to earlier results}
+For (1) see \href{https://arxiv.org/html/2409.20400v1#S5}{Amdeberhan, Andrews and Tauraso, Section 5} and \href{https://doi.org/10.1007/s00009-026-03168-2}{Merca, (4.6)}. For (4) see also \href{https://arxiv.org/abs/2505.08035}{Nazaroglu, Pandey and Singh, Theorem 1.5} with parameter zero and positive index. The case $k=0$ is related to the truncated Gauss identity of \href{https://arxiv.org/pdf/1205.4340v2}{Guo and Zeng, Theorem 1.3}.
+
+\href{https://arxiv.org/abs/2609.33770}{Merca's two-block conjecture} concerns positivity for $k=2$, $N\equiv1,2\bmod4$. \href{https://hexagonmath.org/pdf/2610.00469v1#page=2}{Saikia, Theorem 1.4} already gives $F_{2,N}\ge A_2$ coefficientwise for those lengths. His Theorems 1.5 and 1.6 include finite-product refinements. Saikia credits \href{https://doi.org/10.13140/RG.2.2.24605.47846}{S. K. Jha} with announcing a different proof of Conjecture 1.3 (footnote 1 and reference [J26]). The argument here gives explicit integral weights and the exact threshold for all $k$ and all four classes of lengths.
+\end{document}

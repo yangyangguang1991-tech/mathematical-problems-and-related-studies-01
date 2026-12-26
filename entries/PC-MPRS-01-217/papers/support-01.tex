@@ -1,0 +1,77 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={The parity-separated series in A388800},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-217}{PC-MPRS-01-217}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright The parity-separated series in A388800\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} An odd staircase gives the coefficients in A226635. We derive the evaluation in A388800 and characterize algebraic products of the values at positive imaginary quadratic arguments, even when those arguments lie in different fields.\par\medskip
+
+\section*{A staircase and its inverse}
+Let $a(m)$ count partitions of $2m+1$ with distinct odd parts larger than every even part. Fix the number $k$ of odd parts. From the first $k$ parts in decreasing order subtract $2k-1,2k-3,\ldots,1$. The differences are even and weakly decreasing since the odd parts are distinct. At the boundary the last such difference is at least the largest even part. Halve everything and discard zeros. Conversely pad an unrestricted partition with zeros to length at least $k$, double every part and add the same staircase to the first $k$ positions. These operations are inverse, including when the original partition has no even parts.
+
+Since $k=2j+1$, the staircase has weight $(2j+1)^2$. Thus $a(m)=\sum_{j\ge0}p(m-2j(j+1))$, with $p$ the partition function extended by zero to negative indices. With $\Phi_d=\prod_{n\ge1}(1-q^{dn})$, Gauss's identity gives
+\[
+ G(q)=\sum_{m\ge0}a(m)q^m=\frac{\sum_{j\ge0}q^{2j(j+1)}}{\Phi_1}
+     =\frac{\Phi_8^2}{\Phi_1\Phi_4}.
+\]
+This is \href{https://oeis.org/A226635}{A226635}. Compare \href{https://georgeandrews1.github.io/pdf/328.pdf\#page=4}{Andrews, (3.1)} for the two weight parities.
+
+\section*{Special values}
+Take $\tau=iy$, $y>0$, $q=e^{2\pi i\tau}$. Use $\eta=q^{1/24}\Phi_1$ and the theta constants with nome $e^{\pi i\tau}$. Write $\lambda=\theta_2^4/\theta_3^4$. By the product for $\theta_2$, separation of odd indices in $\theta_3$, and $2\eta^3=\theta_2\theta_3\theta_4$,
+\[
+ q^{11/24}G(q)
+ =\frac{\theta_2(4\tau)}{2\eta(\tau)}
+ =\frac{\theta_3(\tau)-\theta_4(\tau)}{4\eta(\tau)}
+ =2^{-5/3}\frac{1-(1-\lambda)^{1/4}}{[\lambda(1-\lambda)]^{1/12}}.             \tag{1}
+\]
+Here $0<\lambda<1$ and all roots are positive. The inversion and duplication identities give $\lambda(i)=1/2$, $\lambda(-1/\tau)=1-\lambda(\tau)$ and
+\[
+ \lambda(2\tau)=\left(\frac{1-\sqrt{1-\lambda(\tau)}}{1+\sqrt{1-\lambda(\tau)}}\right)^2 .
+\]
+Consequently (1) gives a finite radical times an exponential for $y=2^j$, $j\in\mathbb Z$. At $y=1/2$ use $1-\lambda(i/2)=(\sqrt2-1)^4$ to obtain
+\[
+ G(e^{-\pi})=\frac{2^{3/8}}4\,e^{11\pi/24}\sqrt{2-\sqrt2}.
+\]
+This proves the formula in \href{https://oeis.org/A388800}{A388800}. The same evaluation follows by substitution of \href{https://arxiv.org/pdf/1106.2703v3\#page=4}{Mez\H{o}, (13), (15) and (16)}. See also the \href{https://dlmf.nist.gov/20.7}{theta identities} and \href{https://dlmf.nist.gov/23.15}{modular function conventions}.
+
+\section*{Different quadratic fields}
+For $d\in\mathbb Q_{>0}$ put $Y_d=G(e^{-2\pi\sqrt d})$. The value $\lambda(i\sqrt d)$ is algebraic since $j(i\sqrt d)$ is a singular modulus and $j=256(1-\lambda+\lambda^2)^3/(\lambda^2(1-\lambda)^2)$. Hence $Y_d$ is an algebraic multiple of $e^{11\pi\sqrt d/12}$ by (1). For any integers $h_i$,
+\[
+ \prod_i Y_{d_i}^{h_i}\in\overline{\mathbb Q}
+ \quad\Longleftrightarrow\quad \sum_i h_i\sqrt{d_i}=0 .
+\]
+Indeed if the sum is nonzero, the exponential factor is a value of $(-1)^{-11i(\sum_j h_j\sqrt{d_j})/12}$, transcendental by \href{https://www.mathnet.ru/eng/im4924}{Gelfond--Schneider}. The converse is immediate.
+
+Write $\sqrt{d_i}=c_i\sqrt{D_i}$ with $c_i>0$ rational and $D_i$ squarefree. Equivalently $\sum_{D_i=D}h_i c_i=0$ for every $D$. To see independence of the distinct squarefree radicals, adjoin the square roots of the finitely many primes involved. Their square classes are independent by unique factorization. The resulting multiquadratic group changes signs independently, and averaging against the sign character of $\sqrt D$ isolates its coefficient, including $D=1$.
+
+By \href{https://doi.org/10.1070/SM1996v187n09ABEH000158}{Nesterenko, Corollary 6}, each $Y_d$ is also algebraically independent of $\pi$, since its exponential part is a nonzero rational power of $e^{\pi\sqrt D}$. For collections at rational multiples of one parameter, the accompanying paper on the three Plouffe constants gives the full polynomial criterion. The assertion across different squarefree classes here concerns products with integer exponents.
+\end{document}

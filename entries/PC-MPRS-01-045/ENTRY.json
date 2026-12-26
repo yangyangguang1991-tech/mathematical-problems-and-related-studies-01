@@ -1,0 +1,42 @@
+{
+  "id": "PC-MPRS-01-045",
+  "title": "Weighted counts of Carmichael numbers by a maximal divisor",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Carmichael numbers and pseudoprimes"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "A divisor maximal under divisibility specifies the modulus. The argument counts Carmichael numbers with exponential weights in their number of prime factors.",
+  "sources": [
+    {
+      "name": "math.dartmouth.edu",
+      "identifier": "paper25.pdf",
+      "url": "https://math.dartmouth.edu/~carlp/PDF/paper25.pdf#page=11"
+    },
+    {
+      "name": "math.dartmouth.edu",
+      "identifier": "paper32.pdf",
+      "url": "https://math.dartmouth.edu/~carlp/PDF/paper32.pdf#page=4"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A002997",
+      "url": "https://oeis.org/A002997"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

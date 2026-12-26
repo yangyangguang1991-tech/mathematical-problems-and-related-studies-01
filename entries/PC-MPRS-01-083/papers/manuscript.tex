@@ -1,0 +1,235 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Divisibility patterns, weighted levels and sets of multiples},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-083}{PC-MPRS-01-083}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Divisibility patterns, weighted levels and sets of multiples\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We characterize the sequences for which every realized divisibility pattern has positive natural density. The two requirements concern scaled Behrend sets and density after finite deletions. We give an example in which every pattern is periodic but a level of a positive weighted sum has no natural density. We also give criteria for a prescribed level, for convergence for every weight, and for a thin divisor cover when pairwise gcds involve boundedly many primes.\par\medskip
+
+
+\section*{1. Two questions about recurrence}
+In \href{https://users.renyi.hu/~p_erdos/1980-45.pdf\#page=8}{Section 5, p.\ 111}, Erd\H{o}s and Wagstaff ask about positive density of equal values of a weighted divisor sum, and about the stronger information furnished by the individual divisibility tests. We use natural density $d$ unless otherwise indicated. Write $\underline d,\overline d$ for its lower and upper variants and $d_{\log}$ for logarithmic density, obtained by weighting $n\le x$ by $1/n$ and normalizing by the harmonic sum.
+
+For $A\subseteq\mathbb N=\{1,2,\ldots\}$ put
+\[
+ D(n)=\{a\in A:a\mid n\},\quad E_S=\{m:D(m)=S\},\quad
+ F(n)=\sum_{a\in D(n)}w_a,\qquad w_a>0.
+\]
+The original weights are $1/b_i$, with $b_i$ arbitrary positive reals. For integer generators one can drop zero and combine equal absolute values by adding weights. A pattern $S$ is realized if $S=D(n)$ for some positive integer $n$. Property (P) requires $d(E_S)$ to exist and be positive for every realized $S$.
+
+Write $M(B)=\bigcup_{b\in B} b\mathbb N$. Call $B$ Besicovitch if $d(M(B))$ exists, and Behrend if it equals one. Call $A$ pre-taut if no $eC\subseteq A$ exists with $e\ge1$ and $C\subseteq\{2,3,\ldots\}$ Behrend.
+
+\textbf{Theorem 1.} Property (P) is equivalent to the conjunction of
+\begin{enumerate}
+\item $A$ is pre-taut,
+\item each $A\setminus J$ with $J\subseteq A$ finite is Besicovitch.
+\end{enumerate}
+Condition 2 can equivalently be checked on all tails $A\cap(t,\infty)$, $t\ge0$, or on all sets $Q_k$ of least common multiples of $k$ distinct members of $A$, $k\ge1$. For primitive $A$ (no distinct members comparable by divisibility), condition 2 reduces to the Besicovitch property of $A$ alone. For primitive sets omitting 1, pre-tautness is the usual tautness by the characterization recalled by \href{https://arxiv.org/pdf/1802.08309\#page=2}{Keller}. The general statement includes finite sets and the generator 1.
+
+Property (P) ensures positive \emph{lower} density for each realized weighted level. Section 4 shows that the natural density interpretation of the sufficiency assertion on p.\ 111 fails for unrestricted weights. We first prove the pattern criterion, then give exact tests for the weighted question.
+
+\section*{2. A formula for every finite pattern}
+For finite $J$ put $u(J)=\sum_{T\subseteq J}(-1)^{|T|}/\operatorname{lcm}(T)$ with empty lcm equal to one. For arbitrary $B$ put $u(B)=\inf_{J\subseteq B,\ J\ {\rm finite}}u(J)$. By inclusion-exclusion and \href{https://users.renyi.hu/~p_erdos/1936-04.pdf\#page=2}{Davenport and Erd\H{o}s, Theorem 1},
+\[
+ \underline d(M(B))=d_{\log}(M(B))=1-u(B).
+\]
+Equivalently take independent geometric valuations $\Pr(V_p\ge j)=p^{-j}$, $j=0,1,\ldots$, and write $b\mid V$ if $v_p(b)\le V_p$ at all primes. A finite intersection of divisibility events has probability the reciprocal of the lcm. Thus $u(B)$ is the probability of avoiding every $b\in B$.
+
+The inequality $u(B\cup C)\ge u(B)u(C)$ follows by positive correlation of decreasing events. For one coordinate use the product of differences on two independent copies. Induct by conditioning on a coordinate, then pass from finite tests to the limit. Hence a finite Behrend union has a Behrend member. A Behrend set omitting 1 remains Behrend after finite deletions, since a finite set of integers greater than one has positive avoidance probability.
+
+For realized $S$ write $L=\operatorname{lcm}(S)$, so $D(L)=S$. Put $B_L=\{a/(a,L):a\in A,\ a\nmid L\}$, using parentheses for gcd. Factoring out $L$ gives
+\[
+ E_S=L(\mathbb N\setminus M(B_L)),\qquad
+ d_{\log}(E_S)=\Pr(D(V)=S)=u(B_L)/L.                             \tag{1}
+\]
+Indeed $a\mid Lj$ exactly when $a/(a,L)\mid j$. Conditional on $L\mid V$, subtracting $v_p(L)$ from each valuation restores their joint law. For the scaling argument in the thin case see \href{https://arxiv.org/pdf/1303.5617\#page=5}{Sanna, Lemma 2.5} and for related thin support results see \href{https://doi.org/10.1017/S0004972712001128}{Pollack and Sanna}.
+
+If $u(B_L)=0$, grouping by the finitely many $e=(a,L)$ gives some Behrend class of quotients $C$, with $eC\subseteq A$ and $1\notin C$. Conversely suppose such $e,C$ exist. Choose $c\in C$ and take $n=ec\in A$, so $L=n$. Remove the finitely many divisors of $c$ from $C$. Each remaining $c'$ forces an extra divisor $ec'$ of $Lj$ whenever $c'\mid j$, and this remaining set is Behrend. Thus the logarithmic mass in (1) vanishes. This proves that condition 1 is exactly positivity of all realized logarithmic masses.
+
+For finite $J\subseteq A$ let $C(J)=\mathbb N\setminus M(A\setminus J)$. Then
+\[
+ C(J)=\bigsqcup_{S\subseteq J}E_S,\qquad
+ {\bf1}_{E_S}=\sum_{T\subseteq S}(-1)^{|S|-|T|}{\bf1}_{C(T)}.
+\]
+Unrealized patterns contribute zero. The finite identities prove the equivalence of condition 2 and existence of all pattern densities, proving the main assertion.
+
+\textbf{Other tests.} A Besicovitch set of generators gives a set of multiples approximable in upper density by its finite truncations, by the finite approximation formula above. Thus intersections and unions with periodic sets have density. Adding back finitely many generators proves the tail test. For $\tau(n)=|D(n)|$, the identity $\{\tau\ge k\}=M(Q_k)$ shows for a realized $S$ of size $k$ that $E_S=L\mathbb N\setminus M(Q_{k+1})$. Conversely if all pattern densities exist, finite subsums of (1) give $\underline d\{\tau<k\}\ge\Pr(|D(V)|<k)$ since every finite model pattern is realized by its lcm. The complementary multiples set has complementary lower density by finite approximation, giving existence.
+
+For primitive Besicovitch $A$, delete a finite $J$ and put $B=A\setminus J$. Let $\mathcal H$ be the integers supported on primes dividing $\prod_{a\in J}a$. Then $\sum_{h\in\mathcal H}1/h<\infty$. Write $R_Y(C)=M(C)\setminus M(C\cap[1,Y])$. We have
+\[
+ R_Y(B)\subseteq\bigcup_{h\in\mathcal H}hR_Y(A).
+\]
+Indeed for $v\in R_Y(B)$ choose $b\in B$ dividing $v$ and lower the exponents of the specified primes in $v$ to their exponents in $b$. The resulting $w$ is divisible by $b$ and by no member of $J$, since each such divisor would divide $b$. Thus $w\in R_Y(A)$ and $v/w\in\mathcal H$. Truncate the union and bound the remaining upper density by the reciprocal tail. It follows that $\overline d(R_Y(B))\to0$, proving the primitive assertion.
+
+Without primitivity consider $A=\{2\}\cup 2C$ with $C$ primitive, taut, omitting 1 and non-Besicovitch. Such examples are discussed by \href{https://arxiv.org/pdf/2506.10218v2}{Dymek, Kasjan and Ku\l aga-Przymus} in connection with \href{https://doi.org/10.1007/s00605-022-01754-6}{Keller's construction}. Here $M(A)=2\mathbb N$ but $2C$ is non-Besicovitch. A hypothetical scaled Behrend subset $eD$ survives removal of the possible term 2. For odd $e$ the remaining $D$ consists of even numbers, impossible. For even $e$ the scaled set $(e/2)D$ after deletion contradicts tautness of $C$.
+
+\textbf{Tests on the input.} For each $e\ge1$ set $C_e=\{a/e:a\in A,\ e\mid a,\ a>e\}$. Condition 1 says exactly that $u(C_e)>0$ for all $e$. Alternatively, \href{https://hexagonmath.org/pdf/2611.00747v1}{Howe, Huffman, Kohlmeyer and Kruer, Theorem 1.1 and Definition 1.2} require for each $e$ an admissible family of divisor-closed layers disjoint from $C_e$. For condition 2 one can use \href{https://tenenb.perso.math.cnrs.fr/PPP/dens-som.pdf}{Erd\H{o}s, Hall and Tenenbaum, Theorem 0}. For each tail $B$ require
+\[
+ \lim_{\epsilon\downarrow0}\limsup_{x\to\infty}
+ \frac1x\sum_{\substack{b\in B\\x^{1-\epsilon}<b\le x}}
+ \ \sum_{T\subseteq B\cap[1,b)}(-1)^{|T|}
+ \left\lfloor\frac{x}{\operatorname{lcm}(T\cup\{b\})}\right\rfloor=0 .
+\]
+The inner sum counts integers with least $B$-divisor $b$. These criteria retain infinite quantifiers.
+
+\textbf{Progressions.} For $U,a\ge1$, put $g=(a,U)$, $v=U/g$, $r=a/g$ and
+$J=\{b/(b,g):b\in C,\ (b/(b,g),v)=1\}$. Then
+\[
+ d_{\log}\{j:Uj+a\notin M(C)\}=u(J).
+\]
+Indeed $vj+r$ is coprime to $v$, and the remaining divisibility tests on it have their original joint frequencies by the Chinese remainder theorem. Finite truncations suffice since the logarithmic error of truncating $M(C)$ tends to zero, and restriction to $Uj+a$ increases this error by at most a fixed factor (use $1/j\le(U+a)/(Uj+a)$). If $a$ avoids $C$ and $C$ is pre-taut then $1\notin J$, and grouping by $(b,g)$ proves $u(J)>0$. This also proves the conclusion of \href{https://arxiv.org/pdf/1611.08392v2\#page=19}{Bergelson, Ku\l aga-Przymus, Lema\'nczyk and Richter, Lemma 2.24}. The coprimality assertion (2.22) in that version fails for $C=\{4\}$, $a=2$, since $4/(4,2)=2$. With $U=2$ the displayed formula gives $1/2$.
+
+\section*{3. A test for a prescribed weighted value}
+We now answer the frequency question without assuming (P). For any real $t$ define
+\[
+ a_t=\sum_{\substack{S\ {\rm realized}\\\sum_{a\in S}w_a=t}}
+       \frac{u(B_{\operatorname{lcm}(S)})}{\operatorname{lcm}(S)}.
+\]
+For $\circ$ equal to $\ge$ or $>$ let $K_\circ$ consist of the lcms of finite subsets $S\subseteq A$ with $\sum_{a\in S} w_a\circ t$. Write
+\[
+ e_\circ(x)=x^{-1}\#\{n\le x:n\in M(K_\circ),\
+           n\notin M(K_\circ\cap[1,\sqrt x])\}.
+\]
+\textbf{Theorem 2.} The level $F=t$ has positive natural density precisely when $a_t>0$ and $e_{\ge}(x)-e_{>}(x)\to0$. Its logarithmic density is always $a_t$. Under (P), for realized $t$, an equivalent test for positive natural density is
+\[
+ \lim_{Y\to\infty}\overline d\{n:F(n)=t,\ D(n)\not\subseteq[1,Y]\}=0. \tag{2}
+\]
+Thus (P) suffices when only finitely many realized patterns give $t$, or when $w_a$ tends to infinity along $A$.
+
+\textit{Proof.} Write $F(V)=\sum_{a\mid V,\ a\in A}w_a$. The difference of the events $M(K_{\ge})$ and $M(K_{>})$ on integers gives the desired level. In the valuation model the difference means that a finite subset reaches $t$ and no finite subset exceeds it. Strict positivity forces the whole pattern to be finite and have weight $t$. Conversely every such pattern occurs in the difference. Thus finite approximation on both multiples sets and (1) give the logarithmic density and its series, without interchanging a countable sum and a density.
+
+For completeness we prove the required moving truncation assertion. For a set $K$ omitting 1 and $b\in K$ define $h_b(m)$ to indicate that no $c\in K$, $c<b$, divides $bm$. This is periodic, decreases under divisibility and has mean $m_b$. The least-divisor decomposition gives $\sum_b m_b/b=1-u(K)$. For $N\ge1$,
+\[
+ \sum_{m\le N}h_b(m)\ll\frac{N}{\log(2N)}\sum_{m\le N}h_b(m)/m.
+\]
+Indeed split $\log(2N)=\log(2N/m)+\log m$, bound the first term by $2N/m$ and expand the second over prime powers. The latter contribution is bounded by $\sum_{j\le N}h_b(j)\sum_{p^i\le N/j,\ i\ge1}\log p\ll N\sum_{j\le N}h_b(j)/j$ by Chebyshev's estimate. Take $N=x/b$. For $b\le\sqrt x$ the reciprocal sum is at most $m_b\prod_{p\le x}(1-1/p)^{-1}$, by evaluating $h_b$ at $\prod_{p\le x}p^{V_p}$ and retaining only terms up to $N$. The expectation is $m_b$ since all tests use primes at most $x$. By Mertens' theorem the number with least divisor $b$, divided by $x$, is $O(m_b/b)$. Its limit for fixed $b$ is $m_b/b$. Dominated convergence gives limiting proportion $1-u(K)$ with least divisor at most $\sqrt x$. This is immediate if $1\in K$. Applying this to both $K_\circ$ proves the first test. Under (P) the finitely many patterns using only $a\le Y$ and giving $t$ have total density increasing to $a_t$ by (1). Subtraction proves (2).
+
+\textbf{Relation to weak convergence.} Every fixed finite atom of $F(V)$ is supported on finite patterns, up to null sets. Indeed expose the valuations in order of increasing prime and let $Z_k$ be the conditional probability of $F(V)=t$ given the first $k$ coordinates. Then $Z_k\to1$ almost surely on this event by martingale convergence. If a divisor from $A$ with largest prime the $k$th prime is exposed, resetting coordinate $k$ to zero removes a strictly positive term. The suffixes giving $t$ for these two prefixes are disjoint. Since zero has probability at least $1/2$, $Z_{k-1}\le1-Z_k/2$. This can happen only finitely often on the event outside a null set. Almost surely each finite list of valuations supports only finitely many divisors. Hence $\Pr(F(V)=t)=a_t$.
+
+If the ordinary laws converge weakly even on $[0,\infty]$, the limit is the model law. Indeed the logarithmic laws have this limit by finite approximation on strict thresholds, and partial summation identifies any ordinary weak limit. The closed singleton bound gives $\overline d\{F=t\}\le a_t$. Under (P) the reverse lower bound follows by summing over finitely many patterns and taking their supremum. Thus weak convergence together with (P) suffices. For further criteria see the \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-085}{companion paper on divisor maxima}.
+
+\section*{4. Periodic patterns with a nonconvergent level}
+\textbf{Theorem 3.} There are $A$ and strictly positive weights such that every realized $E_S$ is periodic but $F(2)=1$ and $\{F=1\}$ has no natural density. All the weights may be chosen rational and at most one.
+
+Take disjoint finite prime sets $P_1=\{2,3\},P_2,\ldots$ with
+\[
+ \prod_{p\in P_i}(1-1/p)<2^{-i-3}\quad(i\ge2).
+\]
+They exist by divergence of the prime reciprocal sum. Let $T$ consist of all products of one prime from each of $P_1,\ldots,P_k$ for some $k\ge1$. Call a block hit if one of its primes divides the integer tested. The greatest length of an initial run of hits is exactly the greatest length of a product from $T$ dividing it, with zero allowed. It is finite for every integer. Give 2 weight one and every other $a\in T$ weight $2^{-a}$. The latter weights sum to at most $1/4$.
+
+We adjoin disjoint finite sets $B_j$, $j\ge1$, as follows. Choose $X_j>2X_{j-1}$ (start with $X_0=1$) so large that
+\[
+ d(M((X_j/2,X_j]\cap\mathbb N))<2^{-j}/1000 .
+\]
+This is possible by \href{https://ford126.web.illinois.edu/wwwpapers/hxyz.pdf\#page=5}{Ford, Theorem 1(v)}, applied with $y=X_j/2$, $z=2y$ and the counting range tending to infinity. The bound is $O(u^\delta(\log(2/u))^{-3/2})$ with $u=\log 2/\log y$ and absolute $\delta>0$. In this interval take for $B_j$ all odd multiples of 9 hitting the first $j$ blocks and divisible by no member of $\bigcup_{i<j}B_i$. We can require
+\[
+ |B_j|\ge X_j/50 .
+\]
+Indeed the odd multiples of 9 meeting the block conditions have density
+$\frac1{18}\prod_{i=2}^j(1-\prod_{p\in P_i}(1-1/p))\ge(1-1/16)/18$ by independence. Earlier exclusions cost less than $1/1000$ in density. All these tests are fixed and periodic before $X_j$ is chosen. Half the difference of the bounds is greater than $1/50$.
+
+Set $B=\bigcup_j B_j$ and $A=T\cup B$. No member of $B$ lies in $T$ because it is divisible by 9. No two distinct members of $B$ are comparable by divisibility, by the interval and exclusion conditions. For $b\in B$ put
+\[
+ w_b=1-\sum_{a\in T,\ a\mid b}w_a .
+\]
+Since $b$ is odd this is positive, and $F(b)=1$. For an integer with initial run length $k$, its $T$-pattern can be specified by tests on the first $k+1$ blocks, requiring exactly its divisors from products of lengths at most $k$ and no product of length $k+1$. This fixes $k$. Only $B_1,\ldots,B_k$ can then contribute, so the whole pattern class is periodic and has positive density.
+
+The even part of $\{F=1\}$ is precisely $E_{\{2\}}$, a periodic set containing 2. The odd part contains every $B_j$ but is contained in $M(B)$, since odd integers without these extra divisors have weight at most $1/4$. Its upper density is at least $1/50$, whereas its logarithmic density is at most $1/1000$ by finite approximation and the union bound on model probabilities. The logarithmic density exists by Theorem 2 and subtraction of the even part. Thus the whole level has no natural density. This distinction is relevant when several finite patterns have the same sum.
+
+\section*{5. All positive weights}
+Call the tails light if $\lim_{Y\to\infty}\overline d(M(A\cap(Y,\infty)))=0$.
+
+\textbf{Theorem 4.} Light tails are equivalent to weak convergence on the real line to a probability law for every positive weight. They are also equivalent to eventual tightness for the single weight $w_a=a$, or for any one prescribed weight tending to infinity along $A$. When the tails are light we have convergence in total variation for all weights and every realized level has positive mass.
+
+Indeed the pattern truncated at $Y$ has a finite periodic law in the limit. Under the coupling using the same sampled integer, the probability that it differs from the full pattern has limsup at most the upper density defining light tails. Under the model the corresponding error is at most the same bound by finite approximation. Thus the full model pattern is finite almost surely and the empirical pattern laws converge in total variation by the triangle inequality. Passing to weighted sums preserves the bound. All subsets inherit light tails, hence are Besicovitch by periodic approximation. A scaled Behrend subset $eC$ forces tail density at least $1/e$ after any finite deletion. Theorem 1 therefore gives (P), proving positivity. Conversely weak convergence on the line implies eventual tightness. For $w_a=a$, $M(A\cap(Y,\infty))\subseteq\{F>Y\}$. More generally given $K$ choose $Y$ so $a>Y$ forces $w_a>K$. The condition $\lim_{K\to\infty}\limsup_{X\to\infty}X^{-1}\#\{n\le X:F(n)>K\}=0$ then gives light tails. For related pattern truncations and evaporating supports see \href{https://doi.org/10.1017/S0004972712001128}{Pollack and Sanna, Sections 3 and 6}.
+
+One arbitrary bounded weight does not suffice. For all primes with $w_p=2^{-p}$ the tails of the sum converge uniformly to zero, so the model law is the ordinary weak limit. It is atomless since binary expansions using only prime positions are unique and any one digit pattern has probability at most $\prod_p(1-1/p)=0$. Its support has Hausdorff dimension zero, being covered for every $N$ by at most $2^{\pi(N)}$ intervals of length $2^{-N}$, with $\pi(N)=o(N)$.
+
+Whenever all pattern densities exist, (1) gives
+\[
+ \sum_{S\ {\rm realized}}d(E_S)=1-\lim_{Y\to\infty}d(M(A\cap(Y,\infty))).
+\]
+Indeed the right side is the probability of a finite model pattern. In Section 4 the limit subtracted here is positive because all prime blocks are hit with positive model probability. At the other extreme for $A=\{p^2:p\ {\rm prime}\}$ the pattern of 12 has density $\tfrac14\prod_{p\ne2}(1-p^{-2})=2/\pi^2$.
+
+\section*{6. Boundedly many primes in common}
+Let $\omega$ count distinct prime factors. Assume $\omega((a,b))\le r$ for all distinct $a,b\in A$, for a fixed nonnegative integer $r$. Put $\mathcal D=\{e:C_e\text{ is Behrend}\}$. These scaling factors also occur in the literature on \href{https://arxiv.org/abs/2506.10218}{tautification}.
+
+\textbf{Theorem 5.} In this class,
+\[
+ \lim_{Y\to\infty}d(M(A\cap(Y,\infty)))=d(M(\mathcal D)).           \tag{3}
+\]
+In particular (P), pre-tautness and light tails are equivalent.
+
+Every subset of $A$ is Besicovitch by \href{https://tenenb.perso.math.cnrs.fr/PPP/dens-som.pdf\#page=2}{Erd\H{o}s, Hall and Tenenbaum, Theorem 3}. Each $e\in\mathcal D$ divides infinitely many generators, so $\omega(e)\le r$ and the same theorem applies to $\mathcal D$. It suffices to prove that the event $H_A$ of infinitely many $A$-divisors of $V$ agrees almost surely with $\bigcup_{e\in\mathcal D}\{e\mid V\}$. Indeed the left side of (3) is $\Pr(H_A)$ by continuity from above. Conditional on $e\mid V$, the residual valuations have their original law. Since every tail of $C_e$ is Behrend for $e\in\mathcal D$, infinitely many of its elements divide the residual sample almost surely.
+
+For the converse use induction on $r$. Write $A_k$ for the elements coprime to the first $k$ primes. The intersection $\bigcap_k H_{A_k}$ is a tail event, hence has probability zero or one. In the latter case $A\setminus\{1\}$ is Behrend and $1\in\mathcal D$. Otherwise almost every sample in $H_A$ has some prime dividing infinitely many of its $A$-divisors. This is impossible for $r=0$. Since each $V_p$ is finite almost surely, in the remaining case infinitely many share one exponent $v_p(a)=t\ge1$. The set $\{a/p^t:a\in A,\ v_p(a)=t\}$ has pairwise bound $r-1$ and consists of integers coprime to $p$. By induction some scaling factor $e'$ for it divides the sample almost surely on the event of infinitely many such divisors. Then $p^te'\mid V$ and $p^te'\in\mathcal D$. Only countably many $(p,t)$ occur, proving (3).
+
+\textbf{Semiprimes.} For $A\subseteq\{pq:p,q\text{ prime}\}$ put $\alpha_p=\sum_{q:pq\in A}1/q$. At $e=p$, membership in $\mathcal D$ means $\alpha_p=\infty$ by the prime product. Composite $e$ cannot occur. Thus if $A$ is non-Behrend, the tail density is $1-\prod_{\alpha_p=\infty}(1-1/p)$. For $A=\{2p,3p:p\text{ prime}\}$ it is $2/3$.
+
+Here (P) is equivalent to $\alpha_p<\infty$ for every $p$ together with existence of primes $R$ with $\sum_{p\in R}1/p<\infty$ and $\sum_{pq\in A,\ p,q\notin R}1/(pq)<\infty$, counting each product once. The latter criterion for being non-Behrend is due to Ruzsa, recorded in (1.4) of the 1994 paper just cited. Equivalently (P) requires for \emph{each} $z>0$
+\[
+ G(z)=\sum_{\alpha_p>z}1/p+
+ \sum_{\substack{p<q,\ pq\in A\\\alpha_p,\alpha_q\le z}}1/(pq)<\infty .
+\]
+For non-Behrend alone the quantifier is \emph{some} $z>0$ by \href{https://tenenb.perso.math.cnrs.fr/PPP/pq-Behrend.pdf\#page=3}{Ruzsa and Tenenbaum, Theorem 1}. If $\alpha_p=\infty$ then for $0<z<1/p$ every neighbor $q$ has $\alpha_q>z$, forcing divergence. Conversely, given $R$ and finite $\alpha_p$, choose finite $J\subseteq R$ with reciprocal tail below $z/2$. For $p\notin R$ remove from $\alpha_p$ the part from $R\setminus J$. The remainders divided by $p$ sum to at most $\sum_{q\in J}\alpha_q/q+2\sum_{pq\in A,\ p,q\notin R}1/(pq)$. Thus primes with $\alpha_p>z$ have finite reciprocal sum. The edges in the second sum incident to $R$ contribute at most $z\sum_{p\in R}1/p$. The remaining edges already have finite sum. Testing $z=1/j$ for all positive integers $j$ also suffices by the first implication.
+
+\section*{7. A divisor cover and a finite-fiber choice}
+Under the pairwise bound of Section 6 discard 1, which never changes equality of patterns. A cover of $A$ is a set $B$ of integers exceeding one with $A\subseteq M(B)$. Its cost is $\sum_{b\in B}1/b$.
+
+\textbf{Theorem 6.} For $1\notin A$, being non-Behrend is equivalent to having a cover of finite cost. Under the same pairwise bound, (P) is equivalent to being able to choose a divisor $f(a)>1$ of each $a$ such that
+\[
+ \sum_{b\in f(A)}1/b<\infty,\qquad |f^{-1}(b)|<\infty\quad\text{for every }b. \tag{4}
+\]
+The sum counts each selected divisor only once.
+
+\textit{A quantitative cover.} Suppose first that each $a$ has at most $D$ positive divisors, $D\ge2$, and $\rho=1-u(A)<1$. For a finite nonempty $E\subseteq A$ let $P$ consist of its prime factors. On integers supported on $P$ put $h(w)=w^{-1}\prod_{p\in P}(1-1/p)$. For $w$ avoiding $E$ let $G(w)$ be the minimal elements under divisibility of $\{a/(a,w):a\in E\}$. All exceed one and cover $E$. This uses the minimal fragment argument of \href{https://arxiv.org/pdf/2306.12576\#page=2}{Park and Vondr\'ak, Lemma 1}, here for integer divisibility.
+
+Map a pair $(w,b)$ with $b\in G(w)$ to $z=wb$. Its weight $h(w)/b$ is $h(z)$. Choose any one $a_z\in E$ dividing $z$, which exists by construction. Since $a_z/(a_z,w)\mid b$, minimality forces equality. Thus $b$ is a nontrivial divisor of $a_z$ and determines $w$. Each image has at most $D-1$ preimages. Consequently
+\[
+ \sum_{w\notin M(E)}h(w)\sum_{b\in G(w)}1/b
+ \le(D-1)(1-u(E))\le(D-1)\rho.
+\]
+The avoiding mass is at least $1-\rho$, so some cover costs at most $(D-1)\rho/(1-\rho)$. Exhaust $A$ by finite sets and take a diagonal subsequence along which each membership indicator converges. Each $a$ has finitely many divisors, so coverage persists. The same cost bound holds on every finite partial sum, hence in the limit.
+
+\textit{Reduction to bounded divisor counts.} The elements with at least $r+2$ distinct prime factors have finite reciprocal sum. Their first $r+1$ primes form tuples that cannot repeat. If the last prime in this tuple is $p$, a further factor exceeds $p$, giving the bound
+\[
+ \sum_{p\ {\rm prime}}\frac{1}{p^2}
+       \left(1+\sum_{q<p,\ q\ {\rm prime}}1/q\right)^r<\infty.
+\]
+Use these elements themselves, cover nonsquarefree terms by prime squares, and use $D=2^{r+1}$ for the remaining elements. Conversely any finite-cost cover has $u(B)\ge\prod_{b\in B}(1-1/b)>0$ by positive correlation. This proves the first assertion.
+
+\textit{Vanishing cost for tails.} If (P) holds, (3) gives light tails. Given $\epsilon>0$, cover the far tail of the large tuples just considered at cost below $\epsilon/4$. Use $p^2$ for repeated primes $p>P$ with $\sum_{p>P}p^{-2}<\epsilon/4$. For primes $p\le P$ take $p^K$ with $K\ge2$ large enough that $\sum_{p\le P}p^{-K}<\epsilon/4$. Every remaining element has at most $D=K^{r+1}$ divisors. Apply the quantitative bound with $\rho$ bounded above by the model probability of a hit in the full tail. This tends to zero with the cutoff, making the remaining cost less than $\epsilon/4$.
+
+Choose increasing integers $Y_j\to\infty$ with covers of $A\cap(Y_j,\infty)$ costing less than $2^{-j}$. On $Y_j<a\le Y_{j+1}$ choose a divisor from that cover, and choose $a$ itself initially. A fixed divisor $b$ can occur only in blocks where $2^{-j}>1/b$ or in the initial segment. This proves (4). Conversely, for any finite subset of the image one can pass beyond all its preimages. The upper density of the remaining tail of multiples is then bounded by the remaining reciprocal sum. This gives light tails and (P), even without the pairwise bound in this direction.
+
+If all pairwise gcds are at most $G$, any selected $b>G$ can be used only once. By (4), (P) then reduces to $\sum_{a\in A}1/a<\infty$. In contrast, choose disjoint fresh prime blocks $\{q_j\}\cup T_j$ with $q_j>2^{j+1}$ and $\sum_{p\in T_j}1/p\ge q_j$. The set $\bigcup_j q_jT_j$ has divergent reciprocal sum and satisfies (4) by selecting $q_j$. This is the construction of \href{https://arxiv.org/pdf/1509.08010v1}{Bartnicka, Kasjan, Ku\l aga-Przymus and Lema\'nczyk, preprint, Example 4.13}.
+\end{document}

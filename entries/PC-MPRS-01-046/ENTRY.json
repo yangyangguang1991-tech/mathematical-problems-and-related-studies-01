@@ -1,0 +1,77 @@
+{
+  "id": "PC-MPRS-01-046",
+  "title": "The least composite omitted by the extra condition on A294912",
+  "type": "Exposition",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Carmichael numbers and pseudoprimes"
+  ],
+  "status": "Prior work",
+  "verification": [
+    "Expository argument",
+    "Computational checks"
+  ],
+  "summary": "The least composite term of A294912 omitted by the additional factor of three is 186082586691. Two exhaustive enumerations of the relevant strong pseudoprimes agree through one trillion.",
+  "sources": [
+    {
+      "name": "OEIS",
+      "identifier": "A294912",
+      "url": "https://oeis.org/A294912"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A376255",
+      "url": "https://oeis.org/A376255"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A244628",
+      "url": "https://oeis.org/A244628"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A001262",
+      "url": "https://oeis.org/A001262"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A376255",
+      "url": "https://oeis.org/A376255/b376255.txt"
+    },
+    {
+      "name": "cr.yp.to",
+      "identifier": "pomerance-pseudo.pdf",
+      "url": "https://cr.yp.to/bib/1980/pomerance-pseudo.pdf#page=17"
+    },
+    {
+      "name": "shyamsundergupta.com",
+      "identifier": "canyoufind.htm",
+      "url": "https://shyamsundergupta.com/canyoufind.htm"
+    },
+    {
+      "name": "arXiv",
+      "identifier": "1509.00864",
+      "url": "https://arxiv.org/abs/1509.00864"
+    },
+    {
+      "name": "cecm.sfu.ca",
+      "identifier": "Pseudoprimes",
+      "url": "https://www.cecm.sfu.ca/Pseudoprimes/"
+    },
+    {
+      "name": "ntheory.org",
+      "identifier": "pseudoprimes.html",
+      "url": "https://ntheory.org/pseudoprimes.html"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

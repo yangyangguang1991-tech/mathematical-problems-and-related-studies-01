@@ -1,0 +1,30 @@
+{
+  "id": "PC-MPRS-01-071",
+  "title": "Pairing in rational bases in Stephan's problem",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Digits and Diophantine approximation"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "The pairing inequality has finitely many solutions for nonintegral rational bases greater than one and nonzero real algebraic multipliers. A consequence for the complexity of the error word assumes algebraicity.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "2609.19007v2",
+      "url": "https://arxiv.org/pdf/2609.19007v2#page=20"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

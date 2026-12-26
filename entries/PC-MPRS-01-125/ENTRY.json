@@ -1,0 +1,35 @@
+{
+  "id": "PC-MPRS-01-125",
+  "title": "Reflection factors of five-term complex exponential sums",
+  "type": "Extension",
+  "origin": "Extension",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Exponential sums and recurrence zeros"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "The classification treats factors shared by a five-term exponential sum and its conjugate reflection when the factor involves more than one imaginary frequency.",
+  "sources": [
+    {
+      "name": "journals.msp.org",
+      "identifier": "379",
+      "url": "https://journals.msp.org/mscand/article/download/348/347/379#page=18"
+    },
+    {
+      "name": "staff.math.su.se",
+      "identifier": "RealZerosExpSums.pdf",
+      "url": "https://staff.math.su.se/shapiro/Articles/RealZerosExpSums.pdf#page=2"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

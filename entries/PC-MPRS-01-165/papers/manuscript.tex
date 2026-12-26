@@ -1,0 +1,355 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Ranking balanced coalescence probabilities for the binary multiplier map},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-165}{PC-MPRS-01-165} \quad \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-168}{PC-MPRS-01-168}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Ranking balanced coalescence probabilities for the binary multiplier map\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} Among the odd multipliers in a dyadic interval, the largest one uniquely maximizes the probability that adjacent inputs merge with equal odd counts, starting at the first time any merger is possible. Weighting the probabilities by the multiplier gives two ordered groups of Mersenne numbers, followed by the non-Mersenne multipliers. We determine the leading positions within these groups, including changes of order at finite times.
+
+\section*{1. Results and previous work}
+For odd $q\ge3$ iterate $T_q(x)=x/2$ if $x$ is even and $T_q(x)=(qx+1)/2$ otherwise. For $X,Y=X+1$ let $\tau$ be the first time when both values and cumulative odd counts agree. Agreement then persists. Count the initial classes modulo $2^n$ having $\tau\le n$ and divide by $2^n$ to obtain $P_q(n)$. Write $L_q=\lim_nP_q(n)$, $C_q(n)=qP_q(n)$, $C_q=qL_q$ and $M_j=2^j-1$ for $j\ge2$. The multiplier $M_j$ need not be prime.
+
+\textbf{Theorem 1.} In $2^{j-1}\le q<2^j$ all $P_q(n)$ vanish for $n\le j$. For every $n\ge j+1$ the unique maximizer is $M_j$, also the unique maximizer of $L_q$ in that interval. Moreover
+\[
+ P_5(n)<P_7(n)<P_3(n)\quad(n\ge4),\qquad L_5<L_7<L_3.
+\]
+
+\textbf{Theorem 2.} The products $C_{M_j}$ decrease strictly to $1/2$. At every $n\ge3$ the first $n-2$ positions for $C_q(n)$ in decreasing order are
+\[
+ \underbrace{M_2,M_3,\ldots,M_{\lfloor n/2\rfloor}}_{>1/2},
+ \qquad
+ \underbrace{M_{n-1},M_{n-2},\ldots,M_{\lfloor n/2\rfloor+1}}_{<1/2}.
+\]
+Empty lists are omitted. Every $C_q(n)>1/2$ occurs in the first group. All non-Mersenne products are below $1/8$, with a unique maximum at 21 for every $n\ge8$ and in the limit.
+
+\textbf{Theorem 3.} Within the non-Mersenne multipliers, the following tables give the first five in decreasing order. Rows with fewer than five display every positive term. Before time eight there are no positive terms. The final row of each table also applies to the limiting probabilities with the same weighting.
+\[
+\begin{array}{c|l}
+ n &\text{order for }qP_q(n)\\\hline
+ 8\text{--}10&21\\
+ 11\text{--}12&21,51,9,5\\
+ 13&21,51,9,5,17\\
+ 14\text{--}19&21,51,9,5,91\\
+ 20\text{--}24&21,51,5,9,91\\
+ \ge25&21,5,51,9,91
+\end{array}
+\qquad
+\begin{array}{c|l}
+ n &\text{order for }P_q(n)\\\hline
+ 8\text{--}10&21\\
+ 11&21,9,\{5,51\}\text{ tied at the end}\\
+ 12&21,9,5,51\\
+ 13\text{--}26&21,5,9,51,17\\
+ \ge27&5,21,9,51,17
+\end{array}
+\]
+All comparisons except the indicated tie are strict. In particular the two orderings give different winners from time 27 onwards.
+
+
+\textbf{Scope and credit.}
+\href{https://zenodo.org/records/25061681/files/said-duran-2026-qxr-balanced-merging.pdf#page=8}{O.\ J.\ Said Duran}, Theorem A and Corollary B, gives the merger equation and the one-odd-step family. Table 3 includes the count at $q=21,n=36$. See also
+\href{https://arxiv.org/pdf/2611.39424v1#page=106}{Petojevi\'c and Tamura, Proposition 13.43}, and \href{https://mathematics.distributed.systems/problems/open-dynamical-systems-general-offsets.html}{A.\ Coll\'e on general offsets}. Section 4 of the \href{https://rstation.ai/r/collatz/posts/206}{rStation post by cassian\_mahler} gives the order obstruction and the two-term Mersenne expansion. The same post gives estimates at individual multipliers including $L_5<L_7$. We give independent arguments for the bounds needed for ranking.
+
+The three counts $2^nP_q(n)$ for $q=3,5,7$ occur in
+\href{https://oeis.org/A398792}{A398792}, \href{https://oeis.org/A398794}{A398794} and \href{https://oeis.org/A398795}{A398795}. See also \href{https://lefttosolve.com/p/oeis-a398795}{Left to Solve} and \href{https://github.com/lefttosolve2/open-math-agents/pull/171551/files}{the Lean solution} which uses $n=4$ for the existence comparison. We distinguish a witness at one level from a strict ordering at all later levels and at the limit. None of the arguments assumes that all positive integer orbits terminate.
+
+\section*{2. Words, order and the pair kernel}
+If $t_1<\cdots<t_k$ are the odd positions among the first $n$ steps, starting at zero, put $S_X=\sum_i2^{t_i}/q^i$. Substitution gives $2^n T_q^n(X)=q^k(X+S_X)$. Once a prefix of length $n$ is fixed, adding $2^n b$ to the input preserves both words and changes each value by $q^{k_i}b$ with the corresponding count $k_i$. Thus either arm selected from the past has conditionally fair next parity under independent uniform binary input digits. Prescribing that parity determines the next input bit. This proves the class interpretation and $L_q=\Pr(\tau<\infty)$.
+
+At a first merger the last branches must differ by injectivity on a common branch. With $s_i$ the odd positions on the right we need
+\[
+             S_X-S_Y=1,\quad \max(t_k,s_k)=n-1,\quad
+             r=\operatorname{ord}_q(2)\mid |t_k-s_k|.           \tag{1}
+\]
+Indeed multiply the first equation by $q^k$ and reduce modulo $q$. In particular $n\ge r+k$, $r\ge\lceil\log_2(q+1)\rceil$. Equality $n=r+1$ forces $k=1$, which gives $q=2^{t_1}-1$, $s_1=0$ by parity. At time $n-r$ one arm has already attained its final count and leads the other arm strictly. It must be even for all remaining $r$ steps. Specifying its parities fixes at most one continuation per prefix, so
+\[
+                   P_q(T)\le (T-r)_+2^{-r}.                    \tag{2}
+\]
+
+Order the current values $x,y$ by increasing count. Then $y=q^h x+D$ with $h$ the difference of counts. Take $D\ge0$ at ties. Start at $(0,1)$, keeping $o=(0,0)$ absorbing. If $a$ is the parity of $x$, $b=(a+D)\bmod2$ and $g=h+b-a$, substitution gives
+\[
+ (h',D')=\begin{cases}
+ (g,(q^bD+b-q^ga)/2),&g\ge0,\\
+ (1,(1-qD)/2),&g=-1
+ \end{cases}                                                   \tag{3}
+\]
+with absolute offset on ties. At positive height $D$ is coprime to $q$ by induction modulo $q$, so it is nonzero before absorption. Let $P$ denote the kernel averaging the two choices of $a$.
+
+Temporarily allow either order, writing $y=\lambda x+D$ with $\lambda$ an integral power of $q$ allowing negative exponents. Set
+\[
+ Z=\max(D/\lambda,-D),\qquad d=qZ.
+\]
+These are invariant under exchange. Choose the order with $D>0$ before a step. With parities denoted again by $a,b$ and $\lambda'=q^{b-a}\lambda$,
+\[
+           2Z'\ge 2D'/\lambda'=q^a Z-a+b/\lambda'\ge q^a Z-a. \tag{4}
+\]
+If $0<Z<1$, this orientation is already in count order with $h\ge1$ and $d=D/q^{h-1}$. For $a=0$ one has $0<2d'\le d+1/q$ by (3). If $d<1$ then $h\ge2$, and for $a=1$,
+\[
+                2Z'\ge-2D'=q^{h-1+b}(1-d)-b.
+\]
+
+\section*{3. An exponential tail for $q\ge63$}
+On live states use
+\[
+ W(d)=\begin{cases}\eta,&0<d\le3/4,\\1,&3/4<d<2,\\(2/d)^p,&d\ge2.\end{cases}
+\]
+Assign weight one at absorption. We claim $PW\le\rho W$ before absorption for
+\[
+ (p,\eta,\rho)=(1/2,1/3,1/\sqrt2+1/\sqrt q)
+ \quad\text{or, if }q\ge2^{20}-1,\quad(1/3,1/4,16/25).
+\]
+For $d\ge2$ the two lower bounds for $d'$ are $d/2,qd/4$ by (4). For $d\le3/4$ the even branch stays in that interval while on the odd branch $Z'\ge q/8-1/2\ge q/16$. For $3/4<d\le7/5$ the even branch drops into the lowest interval. For $7/5<d<2$ the odd branch gives $Z'>1/5$. Thus in the four ranges the respective upper bounds for twice the expected ratio are
+\[
+ 2^p+(4/q)^p,\quad 1+\eta^{-1}(32/q^2)^p,\quad
+ 1+\eta,\quad 1+(10/q)^p .
+\]
+Each is at most $2\rho$ by substitution. Retaining the weight one after absorption gives a supermartingale and bounds the probability of any future merger by the present weight. Setting the absorbed weight to zero instead gives geometric decay of the expected live weight. Consequently
+\[
+                 0\le L_q-P_q(T)\le (2/q)^p\rho^T.             \tag{5}
+\]
+For exact finite counts propagate integral multiplicities by (3), recording first hits and keeping both branches with their full multiplicity. At depth $t<T$ discard states with $d>2^{T-t}$. By (4) they can at best halve $d$ at each remaining step while $d\ge2$, so they cannot contribute. A hit of multiplicity $w$ at $t$ contributes $w2^{T-t}$ to $2^TP_q(T)$.
+
+\section*{4. Non-Mersenne multipliers from 65537 onwards}
+We give the large-parameter proof to make the finite part of the ranking explicit. Write $m=\lfloor\log_2 q\rfloor\ge16$, $M=2^m$ and $M<q<2M-1$. We claim
+\[
+                            C_q<1/200.                            \tag{6}
+\]
+
+First every hit at time $n$ satisfies $2n>3m+3$. Only $n\le2m$ needs consideration. We have $k\ge2$ by (1). For either word the sum from the $i$th odd term onwards is strictly less than $2^{n-1}/(q^{i-1}(q-1))$ by geometric summation. Thus $t_1<m$ would give $S_X<M/(2q)+M^2/(2q(q-1))\le M/q<1$. Hence $t_1\ge m$, $s_1=0$. Comparing the two remainders after the first term gives
+\[
+           |q+1-2^{t_1}|<2^{n-1}/(q-1)\le M/2 .
+\]
+If $t_1\ge m+1$, then the earlier last odd position must be on $Y$ by (1), since it is at most $n-1-r\le m-2$. Hence $qS_Y<1+2^{m-2}/(q-1)\le5/4$. This contradicts $2M\le qS_X=q+qS_Y$ since $q\le 2M-3$. Therefore $t_1=m$.
+Then
+\[
+      q\mid (q-M)2^{r-m}+1,\qquad q-M\ge 2^{2m-r}.
+\]
+It follows that $2^{n-1}>(q-1)(q-M)\ge 2^{3m-r}$ and $r\le n-2$, proving the claim.
+
+To count later classes, use the following binary coding, also developed in
+\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-154}{PC-MPRS-01-154}. In the positive-offset orientation of (4) predict the parity $a$ by the indicator of $4/5\le d\le3/2$. Record one for an incorrect prediction, zero otherwise, with $e$ the number of ones through the first hit. Each string reconstructs the class and the first-hit strings form a prefix-free set. Put $H=\max(1,d)$. Then
+\[
+                        2^{n-1}\ge q(q/3)^e.                    \tag{7}
+\]
+Indeed $2H'\ge H$ by (4). For an unexpected odd choice with $d>3/2$ we have $2H'\ge(q/3)H$. For an odd choice with $d<4/5$ we have $2H'\ge q(q/5-1)\ge(q/3)^2H$. An unexpected even choice sends $d$ into $(0,4/5)$, where further even choices remain. Pair this error with the next odd choice, necessarily of the preceding type. The pairs are disjoint. The last step must come from $(1,1)$ by (3), with $d=1$, $a=1$ and no error. Multiplication through the penultimate step proves (7).
+
+There is at most one zero-error class over all times. Its contribution to $C_q$ is less than $2^{-(m+1)/2}$ by the time bound. A one-error class has $n\ge2m$ by (7), and there are at most $n-1$ per time. Their combined contribution to $C_q$ is at most $8m/M$. For the rest take $b=m+1$, $s=1-1/b$, $v=(q/3)^s(2^{1/b}-1)>q/(12b)>1$. Then
+\[
+ \sum_{\tau<\infty}2^{-\tau}v^e\le (2q)^{-s}
+\]
+where the sum runs over first-hit strings. Indeed (7) bounds each summand by $(2q)^{-s}$ times the probability of its string under independent digits of odds $v(3/q)^s$ in favor of one. The cylinder probabilities sum to at most one. Thus the contribution of $e\ge2$ is at most $2(12b/q)^2$. Adding the three bounds gives (6) by substituting $m=16$ and observing that each bound decreases when $q$ is replaced by its lower bound $M$.
+
+\section*{5. Intermediate multipliers}
+For each non-Mersenne odd $65\le q<65536$, take
+\[
+ R=\sum_{d_0\in\{2,q\}}
+    \frac{1+\lfloor\sqrt{\lfloor 10^{10}/d_0\rfloor}\rfloor}{10^5},
+ \qquad
+ T=\min\{t\ge1:2qR^{2t}<256^{-2}\}.
+\]
+Thus $R>\rho$ for the first choice of Section 3, and $C_q-C_q(T)<1/256$. Modular doubling either shows $r\ge T$ or finds $r$. If $1024q(T-r)_+<2^r$, (2) suffices. Of 32726 multipliers, 122 require the recursion of Section 3. There are 21817991 expanded states counting the different depths separately. The nonzero results are
+\[
+ \begin{array}{r|r|r}
+ q&T&2^T P_q(T)\\\hline
+ 65&44&2840151\\
+ 85&40&650\\
+ 89&40&8453\\
+ 91&40&67125252\\
+ 129&37&1333\\
+ 257&34&10
+ \end{array}
+\]
+Consequently $C_q<5/1024<1/200$ except at 91. There
+\[
+              1/200<91/2^{14}\le C_{91}(14)\le C_{91}<1/100.
+\]
+For the upper bound use $C_{91}(40)<56/10000$ and add $1/256$. The first class can be checked directly from $X=90$. The calculation in \texttt{ranking.py} uses exact integer comparisons. The supplementary \texttt{finite.py} also implements a shorter comparison at a different precision.
+
+\section*{6. Integer upper bounds for all times at small multipliers}
+The following procedure does not rely on tail truncation. For $q\ge5$ put $V(o)=0$ and $V=\min(1,(3/Z)^{1/4})$ elsewhere. If $Z>3$, then by (4)
+\[
+  PV/V\le \tfrac12(2^{1/4}+(3/7)^{1/4})<1
+\]
+using the respective upper bounds $1.19,0.81$. Elsewhere $PV\le V$ as well. With $S=2^{48}$, let $K>0$ be an integer and $u$ a finitely supported nonnegative integer function with $u(o)=S$. Set
+\[
+ F=\frac{1}{6K}\sum_{i=0}^{5}P^i V,\qquad U=F+u/S.
+\]
+For every live state $s$ with successors $s_0,s_1$ require
+\[
+  u(s_0)+u(s_1)-2u(s)
+        \le \frac{S}{3K}(V(s)-P^6V(s)).                         \tag{8}
+\]
+Then $PU\le U$, since $F-PF=(V-P^6V)/(6K)$, and $U(o)=1$. Thus $L_q\le P^dU(0,1)$ for every $d\ge0$ by iteration and monotone convergence of the probability of absorption. Equation (8) is automatic except at direct predecessors of the support of $u$.
+
+Here is the complete predecessor rule obtained by solving (3). Keep only live states with nonnegative offsets at height zero and offsets coprime to $q$ at positive height. For $(g,w)$ with $g>0$ include
+\[
+ (g,2w),\quad(g+1,2w+q^g)
+\]
+and, if $a=(2w-1)/q$ is integral, also $(g,a+q^{g-1})$ and $(g-1,a)$, taking the absolute offset for this last one at $g=1$. For $(0,w)$ with $w>0$ include
+\[
+ (0,2w),\quad(0,2w/q)\ \text{if integral},\quad (1,1+2w),\quad(1,1-2w).
+\]
+The only live predecessor of $o$ is $(1,1)$.
+
+Compute $J=\lfloor SV\rfloor$ by flooring $3S^4/Z$, taking two integer square roots and capping at $S$. Use $J^+=\min(S,J+1)$, setting both to zero at absorption. Write $B_i(s)$ for the sum of $J^+$ over all $2^i$ descendants with multiplicity. A sufficient integer right side for (8) is
+\[
+ B(s)=\max\left(0,\left\lfloor\frac{64J(s)-B_6(s)}{192K}\right\rfloor\right).
+\]
+The maximum with zero is valid by $PV\le V$. The two upper bounds used are
+\[
+ \begin{aligned}
+ L_q&\le\frac{\sum_{i=0}^5 2^{5-i}B_i(0,1)+192K u(0,1)}{192KS},\\
+ L_q&\le\frac1{2^d KS}
+       \sum_{s\text{ at depth }d}\big(J^+(s)+K u(s)\big).
+ \end{aligned}\tag{9}
+\]
+The second uses $F\le V/K$ at every descendant, counting repeated states repeatedly.
+
+To find a certificate start with $u(o)=S$ and zero elsewhere. Queue the absorbing state. When a state leaves the queue examine every live predecessor $s$ and raise $u(s)$ if needed to
+$\lceil(u(s_0)+u(s_1)-B(s))/2\rceil$. Queue the changed states. Only the finite output and its subsequent complete predecessor test are required. A general termination claim for certificate generation would be unnecessary.
+
+\section*{7. Small parameters and finite comparisons}
+The files \texttt{small.jsonl} and \texttt{mersenne.jsonl} contain certificates verified by \texttt{small.py} and \texttt{finite.py}. For 26 non-Mersenne odd $q<64$, the first inequality of (9) uses $K=12q$, with $K=64,1024$ for $q=5,21$ respectively. The 46223 live corrections require 97224 distinct predecessor checks, summed over multipliers. They give $C_5<1/13$ and $C_{21}<1/8$. For the closer comparisons the supplementary \texttt{ranking.py} generates fresh certificates and checks (8) for every predecessor before evaluating the second inequality of (9). The parameters are
+\[
+\begin{array}{c|rrrrrrr}
+ q&9&11&13&17&21&51&\text{other non-Mersenne }9\le q<64\\\hline
+ K/q&80&160&130&120&88&120&70\\
+ d&12&16&16&16&14&20&15
+\end{array}
+\]
+With Sections 4 and 5 this gives the following strict bounds.
+\[
+\begin{array}{c|l}
+ q&\text{inequality}\\\hline
+ 21&1/9<C_{21}<0.114\\
+ 5&C_5<1/13\\
+ 51&C_{51}<0.02539\\
+ 9&C_9<0.0245\\
+ 91&C_{91}<0.01\\
+ \text{all remaining non-Mersenne }q&C_q<0.005 .
+\end{array}                                                     \tag{10}
+\]
+For the lower bound at 21 the nine first residues $(n,X)$
+\[
+ (8,176),(10,707),(12,784),(14,3139),(14,13808),(16,45328),
+ (16,55235),(17,60539),(17,128304)
+\]
+are disjoint and give $21P_{21}(17)\ge21\cdot694/2^{17}>1/9$. The first already gives $21/256>1/13$. For $q\notin\{5,9,17,21,51\}$ non-Mersenne we also get $L_q<1/5000$, using the individual certificates below 64 and the bounds above otherwise.
+
+To specify the finite comparison part of the calculation, use (3) with the pruning rule after (5). Through time 13 the non-Mersenne possibilities are among the odd divisors of $2^r-1$ with $r\le11$ by $k\ge2$. Check every such candidate. For larger times compute through 28 at $5,9,21,51$, and through 20 at 17 and 91. The program tests the comparisons in the tables of Section 1 on these prefixes by integer cross multiplication. Among the remaining non-Mersenne multipliers below 64 it tests $P_q(20)<1/8192$. Above 64 for non-Mersenne multipliers this follows already from $C_q<1/200$, with $91$ covered by $0.01/91<1/8192$.
+
+Here is how to extend the finite comparisons without extrapolating the data. Use
+\[
+ \begin{aligned}
+ 5P_5(25)&>0.02539,&51P_{51}(11)&>0.0245,&9P_9(14)&>0.01,\\
+ 5P_5(17)&>0.01,&5P_5(14)&>0.005,&91P_{91}(14)&>0.005.
+ \end{aligned}
+\]
+Together with (10) this proves the weighted ordering from 25 onwards, and separates the first five from the rest from time 14. In the unweighted order,
+\[
+ \begin{aligned}
+ P_5(27)&>0.114/21,& P_{21}(8)&>0.0245/9,& P_9(11)&>0.02539/51,\\
+ P_{51}(11)&>0.005/17,& P_{17}(20)&>1/5000,&P_{17}(13)&=1/8192 .
+ \end{aligned}
+\]
+These comparisons suffice from time 27 and separate the fifth position from all others through the transitions. In both cases the same strict gaps persist at the limit.
+
+\section*{8. The first Mersenne classes}
+Set $N=2^j$, $q=N-1$. Then $r=j$. Direct substitution in the two words gives these first hits. Positions start at zero and representatives are taken modulo $2^n$.
+\[
+\begin{array}{r|r|l|l|r}
+ n&X&\text{odd positions on }X&\text{odd positions on }Y&T_q^n(X)\\\hline
+ j+1&N&j&0&N/2\\
+ 2j&N/2&j-1,2j-1&0,j-1&N/2\\
+ 2j+1&N+1&0,2j&1,j&N/2
+\end{array}
+\]
+For instance $T_q(1)=N/2$, $T_q(N+1)=N^2/2$ and $T_q(N/2+1)=N(N+1)/4$. The last branches differ. Thus
+\[
+       C_q\ge C_q(2j+1)\ge
+       f(N):=(N-1)\left(\frac1{2N}+\frac3{2N^2}\right)
+       =\frac12+\frac1N-\frac3{2N^2}.                            \tag{11}
+\]
+Before time $2j$ only the first row can occur. Indeed if $k\ge2$ and $t_1\le j-2$, we obtain $S_X<N/(4q)+N^2/(4q(q-1))=N/(2(N-2))\le1$. If $t_1\ge j-1$ then the second odd positions on the two arms are at least $j$ and $\nu_2(qX+N)\ge j-1$, respectively. This contradicts the earlier last position being at most $2j-2-j=j-2$.
+
+We next prove that for $j\ge20$ the three rows exhaust all first hits through $3j-2$. Suppose $k\ge2$, with the first two odd positions denoted by $t,u$ and $s,v$. Each sum in (1) has remainder after the second term at most $N^3/(8q^2(q-1))<1/6$. In particular
+\[
+ B=2^t/q+2^u/q^2>5/6.
+\]
+If $t=j$ the first row has already occurred. If $t>j$ then $s=0$, $v=\nu_2(qX+N)=j$, giving $S_X-S_Y\ge(2N-1)/q-N/q^2-1/6>1$.
+
+If $t=0$, then $B>5/6$ forces $u\ge2j$. Thus $\nu_2(qX+1)=u$ implies $X\equiv1\bmod4$, so $s=1$. The identity $qY+2=qX+1+N$ gives $v=j$. If $u>2j$ we have $S_X-S_Y\ge-1/q+(2N^2-N)/q^2-1/6>1$. If $u=2j$ the left word already determines the third row.
+
+If $1\le t<j$ then $s=0$ and $v=t$. When $t=j-1$, $B>5/6$ gives $u\ge2j-1$. The possibility $u\ge2j$ gives $S_X-S_Y\ge(N/2-1)/q+(N^2-N/2)/q^2-1/6>1$. At $u=2j-1$ we get the second row. Finally for $1\le t\le j-2$ one has $u\ge2j$ since $N/(4q)+N^2/(2q^2)<5/6$. The earlier last odd position is at most $2j-3$ by (1), so is on $Y$. Its remainder $R_Y$ is at most $N^2/(8q^2(q-1))<1/q$. This gives
+\[
+ S_X-S_Y-1\ge(2^t+1)/q+(1-2^t)/q^2-R_Y>0.
+\]
+Thus $C_q(3j-2)=f(N)$.
+
+\section*{9. Comparing adjacent exponents}
+For $j\ge20$ use the second choice in (5) to obtain
+\[
+ 0\le C_q-f(N)\le2^{(2j+1)/3}(16/25)^{3j-2}
+       <(N-9/2)/N^2=f(N/2)-f(N).
+\]
+After multiplication by $N$ the middle bound is below $1/10$ at $j=20$ since $1000\cdot2^{101}16^{174}<25^{174}$. It decreases by the factor $2^{5/3}(16/25)^3<1$ while $1-9/(2N)$ increases.
+
+For $6\le j\le19$ take $R$ as in Section 5 and set $\Delta=f(N/2)-f(N)$. Take the least positive integer $T$ such that $2qR^{2T}<(2\Delta/3)^2$. In increasing order of $j$ the cutoffs are
+\[
+ 39,\ 36,\ 35,\ 36,\ 37,\ 39,\ 41,\ 44,\ 46,\ 49,\ 51,\ 54,\ 57,\ 60 .
+\]
+The finite counts in \texttt{finite.py} give $G=f(N/2)-C_q(T)>0$ and $G^2>2qR^{2T}$ in each case. This proves $C_q<f(N/2)$ by (5). For $j=3,4,5$ the certificates in Section 7 give
+\[
+\begin{array}{c|r|r|l}
+ q&K&\text{upper bound for }C_q&\text{lower bound for }C_{M_{j-1}}\\\hline
+ 7&12&1.072133493&3\cdot1476/4096\\
+ 15&512&0.587467725&f(8)=77/128\\
+ 31&1024&0.545683520&f(16)=285/512
+\end{array}
+\]
+The first lower bound counts through time 12 without pruning. Together with (11) this proves strict decrease and the limit $1/2$.
+
+\section*{10. Finite Mersenne rankings and the dyadic order}
+For $j+1\le n<2j$ we have $C_{M_j}(n)=1/2-1/(2N)$, strictly increasing with $j$ and at least $3/8$. For $n\ge2j$ the first two rows of Section 8 give $C_{M_j}(n)\ge1/2+1/(2N)-1/N^2>1/2$. If $j\ge4$ and $n\ge2j$, then
+\[
+ C_{M_{j-1}}(n)\ge f(N/2)>C_{M_j}\ge C_{M_j}(n).
+\]
+For $j=3$ and $6\le n\le11$ direct counts give $C_3(6)=54/64>7\cdot413/4096=C_7(12)$. From 12 onwards use Section 9. This proves Theorem 2 since $M_j$ with $j\ge n$ still give zero and (10) separates all non-Mersenne terms.
+
+In each dyadic interval of Theorem 1, (1) excludes a hit at $n\le j$. For non-Mersenne $q$ in that interval,
+\[
+      L_q<1/(8q)\le1/(4N)<1/(2N)=P_{N-1}(j+1).
+\]
+Finally $L_5<1/65<1/16=P_7(4)$, and $L_7\le1.072133493/7<3/16=P_3(4)$. Monotonicity in time proves the two strict comparisons, including at infinity. The proof does not require positivity of $L_q$ at every odd multiplier.
+
+\textbf{Reproduction.} The programs \texttt{small.py} and \texttt{finite.py} read the local certificates in \texttt{support/set-01}. The additional program \texttt{rechecks/ranking.py} imports those modules and performs the more precise checks of Sections 5 and 7, including generation and verification of the additional corrections. Run it from the extracted entry directory with \texttt{python -B rechecks/ranking.py}. All decision tests use integers or rational numbers.
+\end{document}

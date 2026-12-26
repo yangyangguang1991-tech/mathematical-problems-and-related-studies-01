@@ -1,0 +1,42 @@
+{
+  "id": "PC-MPRS-01-021",
+  "title": "Character bounds for fixed-length divisors under square-unit conditions",
+  "type": "Research problem",
+  "origin": "Author-proposed",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Carmichael numbers and pseudoprimes"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "One error bound controls all characters of a given odd prime order and all nonidentity targets. The number of omitted factors may vary in a fixed interval of proportions.",
+  "sources": [
+    {
+      "name": "arXiv",
+      "identifier": "2504.09056v2",
+      "url": "https://arxiv.org/pdf/2504.09056v2#page=17"
+    },
+    {
+      "name": "math.colgate.edu",
+      "identifier": "aap15.pdf",
+      "url": "https://math.colgate.edu/~integers/aap15/aap15.pdf#page=5"
+    },
+    {
+      "name": "OEIS",
+      "identifier": "A394179",
+      "url": "https://oeis.org/A394179"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

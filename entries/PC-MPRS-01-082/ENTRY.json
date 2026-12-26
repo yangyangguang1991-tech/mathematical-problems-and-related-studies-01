@@ -1,0 +1,35 @@
+{
+  "id": "PC-MPRS-01-082",
+  "title": "A unique mode for Bernoulli denominators at primes",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Divisibility and power sums"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed"
+  ],
+  "summary": "Six uniquely maximizes the relative density of Bernoulli denominators divided by the sampled prime. Every other mass is strictly below three quarters of the maximum.",
+  "sources": [
+    {
+      "name": "math.dartmouth.edu",
+      "identifier": "pw2.pdf",
+      "url": "https://math.dartmouth.edu/~carlp/pw2.pdf#page=13"
+    },
+    {
+      "name": "math.dartmouth.edu",
+      "identifier": "pw2.pdf",
+      "url": "https://math.dartmouth.edu/~carlp/pw2.pdf#page=11"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf"
+}

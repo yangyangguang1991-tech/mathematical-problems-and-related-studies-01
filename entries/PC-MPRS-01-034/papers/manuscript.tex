@@ -1,0 +1,175 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={Fixed proportions and endpoints in Conjecture 2b of Granville and Pomerance},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \mbox{\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-034}{PC-MPRS-01-034}}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright Fixed proportions and endpoints in Conjecture 2b of Granville and Pomerance\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} We prove the predicted logarithmic count for each fixed proportion, including the endpoint. With a stronger prime estimate the proportion may tend to zero at a specified rate. We give a weighted formula and an exponential limiting profile in the transition from bounded to unbounded excess above the primorial. The unrestricted variable-proportion interpretation has a counterexample.\par\medskip
+
+\section*{1. Quantifiers and notation}
+Write $C_k(x)$ for the number of Carmichael numbers at most $x$ with exactly $k$ prime factors, and $\log_j$ for the $j$th iterated natural logarithm. Put
+\[
+ L=\log x,\qquad \ell=\log L,\qquad y_0=L/\ell,\qquad
+ P=p_k,\quad \Theta=\sum_{p\le P}\log p,\qquad b=(L-\Theta)/k ,
+\]
+where $p_k$ is the $k$th prime. We distinguish the following readings of \href{https://math.dartmouth.edu/~carlp/PDF/paper125.pdf\#page=4}{Granville and Pomerance, p.~886, Conjecture 2b}. The statement there specifies $0<\delta\le1$ without an explicit fixed-parameter qualifier. Compare the fixed integer used in the discussion on \href{https://math.dartmouth.edu/~carlp/PDF/paper125.pdf\#page=10}{p.~892}.
+
+\textbf{Theorem.} Fix $D\ge0$, $\epsilon>0$ and suppose $|k-\delta y_0|\le D$.
+Uniformly for $\epsilon\le\delta\le1$,
+\[
+ \log C_k(x)=(1-\delta+o(1))L . \tag{1}
+\]
+This assertion uses the prime character sum and wide interval inputs in Parts I and II of the local analytic note. With the additional comparison of \href{https://arxiv.org/pdf/2612.15815v1\#page=2}{Hughes, Theorem 5}, for each fixed $c>0$ we have
+\[
+ \log C_k(x)=L-k\log k+O_{c,D}(k\log_2 k)
+ \qquad(c\log_4 x/\log_3 x\le\delta\le1). \tag{2}
+\]
+In particular (1) holds throughout this enlarged range. The full range of arbitrary $\delta(x)>0$ is impossible, even if $k\to\infty$. Take $k=\lfloor\ell\rfloor$ and $\delta=k/y_0$. By \href{https://math.dartmouth.edu/~carlp/PDF/paper125.pdf\#page=24}{Granville and Pomerance, Theorem 7, p.~906},
+\[
+ C_k(x)\ll x^{2/3}(\log x)^{(2^{k-2}-1)/3}=x^{2/3+o(1)}
+\]
+since $2^k\le L^{\log 2}$. The expanded interpretation would give $x^{1-o(1)}$.
+
+\section*{2. Fixed proportions}
+We recall the completion used below. With $y=k/(\log k)^3$, $Y=y^u$, $u\ge200$ fixed, take the least common multiple of all $p-1$ for $y<p\le Y$ with $P^+(p-1)\le y$. Here $P^+$ denotes the largest prime factor. The logarithm of this modulus is $O_u(y)$ since it has at most $\pi(y)$ prime powers in its factorization. The wide interval result at $Y/33$ gives at least $Y^{1-1/250}$ eligible primes above $\sqrt Y$. Apply \mbox{\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-022}{PC-MPRS-01-022}}, included locally, with trivial progression modulus as in \mbox{\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-015}{PC-MPRS-01-015}}. The enlarged modulus has logarithm $O_u(y+(\log Y)^2)=O_u(y)$, less than $Y^{1/180}$. The pairs add $O_u(\log k)$ prime divisors above $y$. Excluding these divisors, any core of $k-l$ distinct eligible primes below $\sqrt Y$ can be completed by $l=O_u(y)$ primes above $\sqrt Y$. Indeed take the target inverse to the core modulo the enlarged modulus and choose the residual length at the lower end $r=\lceil12(\log D'+\log Y)\rceil$ in the product theorem, with $D'$ its modulus bound and $l=r+\lceil12\log Y\rceil$. The full product is Carmichael by Korselt's criterion, and determines its core. The added logarithmic cost is $O_u(k/(\log k)^2)$.
+
+For any sequence with $\delta\to d>0$ we have $\log k\sim\ell$ and $L/(k\log k)\to t=1/d$. The upper bound
+\[
+ C_k(x)\le \frac{x}{k!}\left(\sum_{p\le x}1/p\right)^k \tag{3}
+\]
+follows by summing over ordered prime factors. If $d<1$ choose $0<\eta<t-1$ and $u>\max(200,2t+2)$. For $z=k^{t-\eta}$ the wide interval result gives $z^{1-o(1)}$ primes in $(2z,33z]$ with predecessor factors at most $z^{1/u}<y$. The interval lies between $y$ and $\sqrt Y$. The exclusions above are negligible. Every choice of $k-l$ of these $M$ available primes fits after completion since $(k-l)\log(33z)+l\log Y<L$. Thus
+\[
+ \log C_k(x)\ge(k-l)\log(M/(k-l))\ge (t-1-\eta+o(1))k\log k.
+\]
+Let $\eta\downarrow0$ and use (3) with Mertens' theorem.
+
+For $d=1$ the factorial bound gives a limsup of zero after division by $L$. The prime number theorem gives $\Theta/k=\log k+\log_2 k-1+o(1)=\ell+\log\delta-1+o(1)$, hence
+\[
+ b=1+(\delta^{-1}-1)\ell-\log\delta+o(1)\ge1+o(1).
+\]
+The minimum estimate of \mbox{\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-015}{PC-MPRS-01-015}} ensures existence since it gives a Carmichael product with logarithm $\Theta+o(k)$. This proves (1) by the subsequence criterion for uniformity. More precisely, when $(\delta^{-1}-1)\ell\to\lambda<\infty$, the fixed-excess result of \mbox{\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-038}{PC-MPRS-01-038}} gives
+\[
+ \frac{\log C_k(x)}k\ \longrightarrow\
+ \min_{s>1}s\left(1+\lambda-\log\frac{\sin(\pi/s)}{\pi/s}\right).
+\]
+The corresponding squarefree rate is due to \href{https://arxiv.org/pdf/2611.21013v1\#page=9}{Webster and Webster, Theorem 3.11}. When $L/(k\log k)$ stays in a compact subinterval of $(1,\infty)$ the estimate of \mbox{\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-049}{PC-MPRS-01-049}} includes the next term for Carmichael products.
+
+\section*{3. A range of vanishing proportions}
+In (2) one has $\log k\sim\ell$ and $L/k\le(2/c)\ell\log_3 x/\log_4 x$ for large $x$. Thus (3) yields the stated upper bound. Set $U=x^{1/k}$. If $U\le k(\log k)^3$, then $L-k\log k=O(k\log_2 k)$ since $k\le y_0+D$ implies $L/k\ge\ell-o(1)$. This also implies $b\ge1+o(1)$ by monotonicity of $\Theta/k$ in $k$ and the estimate at $\lfloor y_0+D\rfloor$. The minimum estimate gives the lower bound in this case.
+
+Suppose $U>k(\log k)^3$. The appendix to \mbox{\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-032}{PC-MPRS-01-032}} contains the shifted-prime estimate of \mbox{\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-019}{PC-MPRS-01-019}}. With $z=U/2$ and sufficiently large fixed $A$ depending on $c$, solve
+\[
+ \log z=A\log w\ \frac{\log_2 w}{\log_3 w}.
+\]
+The right side is eventually increasing and unbounded. At $w=y=k/(\log k)^3$ it is asymptotic to $A\ell\log_3 x/\log_4 x$, so the solution tends to infinity and satisfies $w\le y$. The prime estimate (3) in that appendix with $J=1$ gives at least $z/(\log z)^{O_c(1)}$ primes in $(z/2,z]$ with predecessor factors at most $y$. For $U$ close to $k(\log k)^3$ we need a stronger lower bound than this unspecified power permits. We separate two ranges.
+
+Choose a fixed $H$ so large that the last lower bound exceeds $k\log k$ whenever $U\ge k(\log k)^H$. This is possible since $\log U\le(\log k)^2$ eventually. For $U<k(\log k)^H$, the sieve at the start of Section 4 gives $\gg U/\log U$ eligible primes in $(U/4,U/2]$. In either case we have $\gg U/(\log U)^{O_c(1)}$ choices, with their number divided by $k$ tending to infinity.
+
+Use $u=500$ if $U\le k^{220}$ and $u=200$ otherwise in Section 2. The available interval then lies entirely below $\sqrt Y$ or entirely above $Y$. Include all eligible predecessors in this interval in the initial least common multiple as well. Its prime factors still do not exceed $y$, and its logarithm is
+\[
+ O(\pi(y)\log(YU))=O_c(y\log_2 k)=o(k/\log k).
+\]
+The product theorem still applies with the same lower bound for the pool size. Now $l=O_c(y\log_2 k)$, the exclusions above $y$ still cost $O(\log k)$, and the completing factors add $o(k)$ in the logarithm. The margin from using $U/2$ is sufficient. Since $l\log U=o(k)$ and $\log_2 U=O(\log_2 k)$ the binomial estimate proves (2).
+
+This also gives the precision of \href{https://math.dartmouth.edu/~carlp/PDF/paper125.pdf\#page=4}{Conjecture 3 on p.~886} throughout the portion of (2) with $k\le y_0$. Indeed $y_0\log k=L+O_c(y_0\log\ell)$ and $L/k=o(y_0)$, so
+\[
+ \log C_k(x)=\log(x^{1/k}k^{y_0}/k!)+O_c(y_0\log\ell).
+\]
+This leaves smaller lengths unresolved. In particular the estimates give neither Conjecture 2a for $k=L^{\nu+o(1)}$, $0<\nu<1$ fixed, nor Conjecture 2c for unbounded $k=L^{o(1)}$.
+
+\section*{4. The transition above the primorial}
+We now assume only $b\to\infty$ and $b=o(\log k)$. For fixed $M>0$ the sieve (S) in \mbox{\href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-015}{PC-MPRS-01-015}} applies for $y\le t\le P e^{Mb}$ with modulus one. Explicitly,
+\[
+ \#\{p\le t:P^+(p-1)>y\}\ll\frac{t\log(2t/y)}{(\log y)^2}. \tag{4}
+\]
+To check the extension of range, write $p=jq+1$, $q>y$ prime. Now $j\le t/y=k^{o(1)}$ and $T=t/j$ satisfies $\log T\sim\log k$. The level $T^{1/12}$ in the quadratic sieve remains below $y$. The estimate for a fixed $j$ there is $O(T(j/\varphi(j))^2/(\log y)^2)$, with the same rounding cost $O(T^{1/2})$ absorbed. The final sum $\sum_{j\le t/y}(j/\varphi(j))^2/j\ll\log(2t/y)$ has no restriction on its endpoint. This proves (4), also for the polylogarithmic enlargement of $k$ in Section 3.
+
+Define $v_p=\log(p/P)/b$. For bounded continuous $g$ on $\mathbb R$ let $Z_g$ sum $\exp(\sum_{p\mid N}g(v_p))$ over the products counted by $C_k(x)$. We claim
+\[
+ \frac{\log Z_g}{k}
+ =b+\log b+\min_{s<0}\left(\log J_g(s)-s\right)+o(1),
+ \qquad J_g(s)=\int_0^\infty e^{sv+g(v)}\,dv . \tag{5}
+\]
+There is a unique minimizer since the derivative of $\log J_g$ is a strictly increasing mean with limits zero and infinity as $s$ goes from $-\infty$ to zero. Indeed comparison with the integrals for $g=0$ bounds that mean above and below by positive constants times $1/|s|$. In particular
+\[
+ \log C_k(x)/k=b+\log b+1+o(1). \tag{6}
+\]
+
+\paragraph{Reciprocal sums.}
+For fixed $0\le a<M<\infty$ and continuous $f$ on $[a,M]$ we have
+\[
+ \sum_{a<v_p\le M}\frac{f(v_p)}p
+ =\frac b{\log P}\left(\int_a^M f(v)\,dv+o(1)\right). \tag{7}
+\]
+Partial summation for the prime number theorem gives this on intervals. The endpoint terms are $O(1/\log P)$ and $\log t\sim\log P$ throughout. Step approximation proves the assertion, uniformly for compact families of functions. Requiring $P^+(p-1)\le y$ leaves (7) unchanged by (4), since $\log(2t/y)=O_M(\log_2 k+b)=o(\log k)$. For ordinary primes and $s<0$, the integral and sum with $f=e^{sv+g(v)}$ extend to $M=\infty$. For the sum, on each unit interval $j<v_p\le j+1$, $j\ge0$, partial summation with $\pi(t)\ll t/\log t$ bounds the reciprocal mass by $O(b/\log P)$. The geometric tail then suffices.
+
+\paragraph{Upper bound.}
+For fixed $s<0$ put $\sigma=1-s/b$, $w=1/(bJ_g(s))$ and bound
+\[
+ Z_g\le x^\sigma(wP^\sigma)^{-k}
+ \prod_p(1+w(P/p)^\sigma e^{g(v_p)}).
+\]
+For $p>P$ the logarithmic contribution is at most $(1+o(1))k$ by (7) since $(P/p)^\sigma=(P/p)e^{s v_p}$ and $P/\log P\sim k$. Primes below $\sqrt P$ contribute $o(k)$ by the trivial bound $O(\log P)$ per prime. For the remaining primes at most $P$, on $2^{-j-1}P<p\le2^{-j}P$ there are $O(2^{-j}k)$ primes. Their individual terms in the logarithm are $O(1+j)$ and tend to zero for each fixed $j$ because $w\to0$. Dominated convergence gives $o(k)$. Since $L/k-\log P=b-1+o(1)$, taking logarithms proves the upper estimate with $\log J_g(s)-s$ at every $s<0$.
+
+\paragraph{Lower bound.}
+Fix $0<a<1<M$, and use Section 2 with $u=200$. Choose the $n=k-l$ distinct core primes subject to $a<v_p\le M$, $P^+(p-1)\le y$, and the indicated exclusions from the enlarged modulus. All lie below $\sqrt Y$. Let $S(s)$ be their available one-prime sum with weights $p^{-1}e^{s v_p+g(v_p)}$. By (7) the exclusions are negligible, and $S(s)\log P/b$ tends locally uniformly with two derivatives to $J_{a,M}(s)=\int_a^M e^{sv+g(v)}\,dv$. Choose $s_k$ by
+\[
+ \frac{S'(s_k)}{S(s_k)}
+ =\frac{L-n\log P-k/\sqrt b}{nb}\longrightarrow1 .
+\]
+This is possible by strict monotonicity and bracketing, and $s_k$ tends to the unique solution $s_*$ of $J'_{a,M}(s_*)=J_{a,M}(s_*)$.
+
+Draw the core primes without replacement with probabilities proportional to these weights at $s_k$. Before any draw the fraction of the weight removed is
+\[
+ O_{a,M,g}\left(\frac{k\log P}{b P e^{ab}}\right)=O_{a,M,g}(e^{-ab}/b).
+\]
+Thus the accumulated error of the conditional means of $b v_p$ is $O(ke^{-ab})=o(k/\sqrt b)$. The sum of the centered differences has second moment $O(kb^2)=o(k^2/b)$ by orthogonality. Consequently with probability tending to one the core product $F$ satisfies
+\[
+ L-3k/(2\sqrt b)\le\log F\le L-k/(2\sqrt b).
+\]
+The completing primes fit. On these paths $\sum_{\rm core}v_p=k+o(k)$ and the ordered probability is at most
+\[
+ S(s_k)^{-n}\exp\left(-L+s_k k+\sum_{\rm core}g(v_p)+o(k)\right).
+\]
+Indeed the cumulative logarithmic error in the denominators is $O(ke^{-ab}/b)$. The completion changes the logarithmic weight by $O(l)$ since $g$ is bounded. Dividing by $n!$ and fixing one completion for each core gives
+\[
+ \log Z_g\ge L-s_k k+n\log S(s_k)-\log(n!)-o(k).
+\]
+Use $\log P=\log k+\log_2 k+o(1)$, $l\log k=o(k)$ and Stirling's formula. After subtracting $b+\log b$ from the normalized bound the liminf is at least $\log J_{a,M}(s_*)-s_*$. Let $a\downarrow0$ and $M\to\infty$. On compact subintervals of $s<0$ the truncated integrals and their derivatives converge uniformly. Bracketing the full minimizer gives convergence of $s_*$ and proves (5).
+
+\paragraph{A limiting profile.}
+For a uniformly chosen product counted by $C_k(x)$, and any bounded continuous real $f$ on $\mathbb R$,
+\[
+ \frac1k\sum_{p\mid N}f(v_p)\ \longrightarrow\ \int_0^\infty f(v)e^{-v}\,dv
+\]
+in probability, with an exponentially small probability in $k$ for each fixed positive deviation. Indeed in the upper bound of (5) for $g=\theta f$ take $s=-1$. Subtract (6) and expand $\log J_{\theta f}(-1)$ at zero. The linear term equals $\theta$ times the stated integral and the remainder is $O_f(\theta^2)$. Exponential Markov with both signs of small fixed $\theta$ proves the claim.
+\end{document}

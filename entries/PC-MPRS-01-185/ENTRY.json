@@ -1,0 +1,37 @@
+{
+  "id": "PC-MPRS-01-185",
+  "title": "Question 1.4 of Bundschuh and Väänänen",
+  "type": "Problem",
+  "origin": "Literature",
+  "disciplines": [
+    "Mathematics"
+  ],
+  "subjects": [
+    "Mahler functions and special constants"
+  ],
+  "status": "Proof proposed",
+  "verification": [
+    "Proof proposed",
+    "Computational checks"
+  ],
+  "summary": "The prime-step case follows the cited theorem. Composite steps admit explicit counterexamples. The proposed transcendence degree for the first N cyclotomic products is N minus floor(N/d).",
+  "sources": [
+    {
+      "name": "DOI",
+      "identifier": "10.1017/S1446788714000524",
+      "url": "https://doi.org/10.1017/S1446788714000524"
+    },
+    {
+      "name": "DOI",
+      "identifier": "10.1017/S0004972715001550",
+      "url": "https://doi.org/10.1017/S0004972715001550"
+    }
+  ],
+  "path": "README.md",
+  "article": "papers/manuscript.pdf",
+  "proof": "papers/manuscript.tex",
+  "references_path": "REFERENCES.md",
+  "version": "1.0.0",
+  "pdf": "papers/manuscript.pdf",
+  "code": "run.py"
+}

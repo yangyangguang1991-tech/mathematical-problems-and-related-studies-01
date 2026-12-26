@@ -1,0 +1,150 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,fancyhdr,xcolor,graphicx,xurl}
+\usepackage{geometry}
+\usepackage{microtype}
+\definecolor{pine}{HTML}{125955}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,hypertexnames=false]{hyperref}
+\allowdisplaybreaks
+
+\raggedbottom
+
+\geometry{a4paper,margin=21mm,headheight=15pt,headsep=12pt,footskip=26pt}
+\definecolor{volumeink}{HTML}{174F50}
+\hypersetup{colorlinks=true,urlcolor=volumeink,citecolor=volumeink,linkcolor=volumeink,
+  pdfauthor={Yang-Guang Yang},pdftitle={An orbit criterion for two families of last nonzero digits},
+  pdfsubject={Mathematical Problems and Related Studies, Volume I}}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\small\textcolor{volumeink}{Mathematical Problems and Related Studies, Volume I}}
+\fancyhead[R]{\small Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{5em}
+\linespread{1.08}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\sloppy
+{\small\sffamily\color{volumeink}\raggedright \href{https://github.com/yangyangguang1991-tech/mathematical-problems-and-related-studies-01/tree/v1.0.0/entries/PC-MPRS-01-183}{PC-MPRS-01-183}\par}
+\medskip
+{\LARGE\bfseries\color{volumeink}\raggedright An orbit criterion for two families of last nonzero digits\par}
+\smallskip
+Yang-Guang Yang \quad\href{https://orcid.org/0000-0001-9236-7544}{ORCID 0000-0001-9236-7544}\par
+\medskip
+\noindent\textbf{Abstract.} For a fixed denominator base the two series are algebraically independent, yet a fifth power of the base gives an explicit rational relation. We classify every finite set of such values by a power equivalence on the bases.\par\medskip
+
+Throughout $K=\overline{\mathbb Q}$. The appendices give the general independence results used here. In the periodic calculation take $D=10$, $A=1$ and cutoff zero.
+
+\section*{Two digit sums}
+Let $\delta(n)$ be the last nonzero decimal digit of $n\ge1$ (\href{https://oeis.org/A065881}{A065881}). For integers $b\ge2$, $k\ge0$ define
+\[
+ E_{k,b}=\sum_{n\ge1}\delta(n^{kn+1}) b^{-n},\qquad
+ T_b=\sum_{n\ge1}\delta(S_n)b^{-n},\quad
+ S_n=n^n+(n+1)^n+(n+2)^n .
+\]
+The addition is performed before taking the digit. Small bases give weighted series whose coefficients may exceed $b-1$. Set
+\[
+ D_0(z)=\sum_{n\ge1}\delta(n)z^n,\qquad
+ H_0(z)=\frac{\sum_{j=1}^9 jz^j}{1-z^{10}}.
+\]
+Splitting multiples of ten gives $D_0(z)-D_0(z^{10})=H_0(z)$.
+
+At $z=1/b$ one has
+\[
+ E_{k,b}=D_0(z)+R_k(z),\qquad
+ R_k(z)=\frac{\sum_{j=1}^{100}(\delta(j^{kj+1})-\delta(j))z^j}{1-z^{100}}.
+\]
+Indeed write $n=10^v u$ with $10\nmid u$. No positive power of $u$ is divisible by ten. Positive powers modulo ten have period dividing four, by reduction modulo two and five. If $100\mid n$, the exponent is one modulo four, so the correction vanishes. Otherwise $n\bmod100$ determines both $u\bmod10$ and $n\bmod4$.
+
+The parity of $S_n$ is opposite to that of $n$. For odd $n$ put $u=n+1$. Modulo five the sum is $3u$ for $n\equiv1\bmod4$ and $3u(u^2+2)$ for $n\equiv3\bmod4$. Since $3$ is a nonsquare modulo five, precisely $n=10m-1$ are exceptional, i.e.\ have $10\mid S_n$. At these positions $u=10m$, $n\ge9$ and
+\[
+ \frac{S_n}{2u}=n+\sum_{\substack{3\le j\le n\\ j\ {\rm odd}}}\binom nj u^{j-1}
+                    +\frac{u^{n-1}}{2}\equiv 9\pmod {10}.
+\]
+This quotient is integral and prime to ten. Thus $\delta(S_n)=10-\delta(2m)$. Define a periodic sequence of period $100$ by
+\[
+ w(n)=\begin{cases}
+ 10-(2m\bmod10),& n=10m-1,\\
+ S_n\bmod10,&\text{otherwise}.
+ \end{cases}
+\]
+Here residues lie in $0,\ldots,9$, so $w(50j-1)=10$. At exactly these indices subtract $\delta(j)$ to recover the actual digit. With $R(z)=\sum_{j=1}^{100}w(j)z^j/(1-z^{100})$ we get
+\[
+ T_b= R(z)-bD_0(z^{50})=R(z)+bH_0(z^5)-bD_0(z^5).
+\]
+In particular $T_b+bE_{k,b^5}=R(z)+bH_0(z^5)+bR_k(z^5)$ is rational.
+
+\section*{A complete orbit rule}
+Label $E_{k,b}$ by $b$ and $T_b$ by $b^5$. Identify labels $U,V$ exactly when $U^{10^i}=V^{10^j}$ for some $i,j\ge0$. In any finite family the transcendence degree is the number of distinct classes. Within a class, iteration of the equation for $D_0$ supplies rational affine expressions in any one representative. They generate all polynomial relations over $\mathbb Q$ and over $K$.
+
+Indeed fix a primitive integer base $g$ and write the labels on its ray as $g^m$. Remove every full factor ten from $m$ by the functional equation. The remaining exponents are distinct for distinct classes. We show directly that the seeds $H_0(z^m)$ are independent modulo $U(z)-U(z^{10})$ for these exponents.
+
+Suppose a nonzero combination equals this rational difference, and let $m$ be its largest active exponent. Its poles have orders as roots of unity at most $10m$. The periodic calculation forces $U$ to have only roots of unity as finite poles, all simple. In fact no such pole can have order as a root of unity greater than $m$. Otherwise take one of maximum order $e>m$. It has a tenth root of order $10e$, obtained by choosing a numerator coprime to $10e$ among the lifts of a primitive numerator modulo $e$. At this point the composed term has an uncancelled pole.
+
+Let $\xi$ be primitive of order $10m$. Choose $\eta=\xi^{1+jm}$ such that $\eta^m\ne1$ and $\eta^m\ne\xi^m$. This is possible because the residues $1+jm$ modulo ten take at least two values. If there are only two they are 1 and 6. Both $\xi$ and $\eta$ have the same tenth power of order $m$. Thus both are regular points of $U$, since the order of a tenth root of that point is at least $m$, and equality would require an order coprime to ten. A root of order $m$ would have $m$th power 1, which is excluded for both choices. Smaller seeds are regular at both points because $m$ does not divide a smaller positive exponent.
+
+At a simple pole $x$ compare the normalized residues $\lim_{z\to x}(1-z/x)F(z)$. They coincide for $-U(z^{10})$ at our two points. For $H_0(z^m)$ they equal
+\[
+ \frac{1}{10m}\sum_{j=1}^9 j (x^m)^j=-\frac{1}{m(1-x^m)}
+\]
+and are distinct. This contradiction proves the assertion on seeds. The independence and specialization arguments in the appendices give the value statement, with different primitive integer bases separated there. Eliminating every repeated class proves the ideal assertion. In particular $b$ and $b^5$ always lie in different classes.
+
+\section*{Periodic seeds and finite prefixes}
+For $N\ge1$, $H\ge0$ put
+\[
+ V_N=\left\{\frac{\sum_{j=1}^N t_j z^j}{1-z^N}:t_j\in K\right\},
+ \qquad P_H=\sum_{j=1}^H K z^j,\qquad W_{N,H}=V_N\oplus P_H .
+\]
+The sum is direct since an eventually zero periodic sequence is zero. Write $V_{N/D}=0$ if $D\nmid N$. For any $A\in K^\times$ set $\Delta U=U(z)-A U(z^D)$. Then
+\[
+ W_{N,H}\cap\Delta K(z)
+   =\Delta\left(V_{N/D}\oplus P_{\lfloor H/D\rfloor}\right).
+\]
+To see this, if $\Delta U$ lies in the indicated space, a pole at zero is impossible since composition raises its order. Normalize $U(0)=0$, automatic unless $A=1$. Split off the positive-degree polynomial part at infinity. Its difference has degree $D$ times its degree when nonzero, and the remaining rational part is bounded at infinity and vanishes at zero.
+
+A pole outside $\mu_N$, the group of $N$th roots of unity, would force all its $D$th roots to be poles outside $\mu_N$ by cancellation. Iteration is impossible. A multiple pole forces a corresponding tree of multiple poles since the target has only simple poles. Finally all $D$th roots of any pole must lie in $\mu_N$. Their ratios exhaust $\mu_D$. Hence either there are no poles or $D\mid N$ and all poles lie in $\mu_{N/D}$. Multiplication by $1-z^{N/D}$ gives the asserted representation. The reverse inclusion follows by substitution. The normalized difference map is injective by the lowest nonzero degree.
+
+In coefficient coordinates use one period followed by the $H$ polynomial rows. For $J=N/D$ integral the $j$th periodic certificate column, $1\le j\le J$, has entry
+$\mathbf1_{n\equiv j\bmod J}-A\mathbf1_{n=Dj}$ in row $1\le n\le N$. For the polynomial part take $e_j-Ae_{Dj}$, $1\le j\le\lfloor H/D\rfloor$, in its own rows. If $C$ collects these columns and $B$ contains the seeds, solve $B\lambda=Cu$. Each solution gives a rational certificate $U$ with coordinates $u$, unique for that $\lambda$. The quotient rank is $\operatorname{rank}[C\mid B]-\operatorname{rank} C$. For the entire seed space it equals
+\[
+ N+H-\mathbf1_{D\mid N} N/D-\lfloor H/D\rfloor .
+\]
+
+\section*{Earlier work}
+Single-value transcendence also follows from \href{https://doi.org/10.1017/S1446788714000524}{Bundschuh and V\"a\"an\"anen, Theorem 1.3}. For $D_0$ the numerator $\sum_{j=1}^9 jz^j$ is nonzero at every tenth root of unity, and its coefficients exclude the exceptional numerator for step ten. Their \href{https://hrj.episciences.org/1358/pdf}{Lambert series paper} treats a related orbit question with a different coefficient sequence.
+
+The two March 2026 public records concern \href{https://www.researchgate.net/publication/401857730_A_New_Transcendental_Number_Arising_from_the_Last_Non-Zero_Digits_of_nnn1nn2n}{Mandal's sum of three powers} and \href{https://www.researchgate.net/publication/402174974_On_irrationality_measures_and_transcendence_of_numbers_arising_from_the_digits_of_nkn1}{Chatterjee, Mandal and Manna's powers with exponent $kn+1$}. The latter abstract reports an irrationality exponent bound of at least $4.95$. These records motivate the choice of sequences. We specify parameters and starting indices here and use no theorem from either manuscript. Full texts were unavailable for comparison, so no assertion of priority relative to them is made.
+
+\section*{Appendix A \quad Independence before specialization}
+We include the elimination step to specify exactly the independence criterion used here. Let $K=\overline{\mathbb Q}$, $D\ge2$ and $\sigma f(z)=f(z^D)$. Suppose analytic germs $G_i$ with algebraic Taylor coefficients satisfy
+\[
+ G_i-A_i\sigma G_i=B_i\in K(z),\qquad A_i\in K^\times .
+\]
+For each fixed multiplier $A$, suppose that no nonzero constant linear combination of its seeds belongs to $(1-A\sigma)K(z)$. Then the $G_i$ are algebraically independent over $K(z)$.
+
+Indeed, choose a nonzero relation $P(z,Y)$ with least leading monomial in graded lexicographic order and normalize its leading coefficient to one. Write $u$ for the leading exponent vector and $A^u=\prod_i A_i^{u_i}$. The relation
+\[
+ A^u P\bigl(z^D,((Y_i-B_i)/A_i)_i\bigr)
+\]
+has the same leading term and hence equals $P$. At the top total degree every nonzero coefficient $c_w$ satisfies $c_w=(A^u/A^w)\sigma c_w$. The order at zero must be zero, evaluation there gives $A^w=A^u$, and the power series then gives $c_w\in K$. Choose $j$ with $u_j>0$ and put $v=u-e_j$. Writing $c_v$ for the coefficient of $Y^v$ gives
+\[
+ (1-A_j\sigma)c_v=-\sum_i(v_i+1)c_{v+e_i} B_i.
+\]
+All nonzero summands have $A_i=A_j$, and the coefficient of $B_j$ is $u_j$ up to sign. This contradicts the hypothesis.
+
+Conversely, for germs vanishing at zero, a rational identity $\sum_i t_i B_i=U-A\sigma U$ at a common multiplier gives $\sum_i t_i G_i=U$ whenever $U(0)=0$. The difference has zero constant term and cannot have a lowest nonzero degree. This argument also explains why one must retain the multiplier when computing the rational correction.
+
+\section*{Appendix B \quad Passage to algebraic values}
+We detail the specialization and separation steps. Consider a finite set of pairs $(d,\alpha)$ with $d\ge2$ integral and $0<|\alpha|<1$ algebraic. Group two pairs together when the steps are multiplicatively dependent and the points are multiplicatively dependent. These two dependence tests are separate. For a group let the common primitive step be $q$, so every step is a positive power of $q$. A generator $\beta$ for the points modulo torsion can be oriented so $0<|\beta|<1$, with each point a root of unity times a positive power of $\beta$.
+
+In the applications the normalized functions of a group, with the constant one adjoined, form a linear Mahler system at a common step $D=q^L$. Its matrix and inverse have no poles along $\beta,\beta^D,\ldots$. The additive equations have constant nonzero diagonal entries. Any product equations used in the paper have nonvanishing factors in the open disk. Thus the point is regular. Admissibility in one variable is automatic. By \href{https://adamczewski.perso.math.cnrs.fr/MahlerFiniteAutomata_Final.pdf}{Adamczewski and Faverjon, Corollary 3.5}, the transcendence degree of the values equals that of the functions over $K(z)$. Algebraic shifts and nonzero algebraic factors preserve independence.
+
+For separation across groups one can apply \href{https://arxiv.org/pdf/2611.12396v1\#page=3}{Adamczewski and Faverjon, Theorem 1.1(b)} with coefficient field $K$. Each original value belongs to its indicated Mahler algebra. Indeed the span of the iterates of a component of a finite rational system is finite dimensional over the rational function field, so clearing denominators gives a scalar Mahler equation. Injectivity of the multiplication map from the tensor product implies joint independence of the selected values.
+
+There is also a route using the \href{https://annals.math.princeton.edu/2026/204-2/p01}{published paper} and its \href{https://adamczewski.perso.math.cnrs.fr/MahlerFiniteAutomata_Addendum.pdf}{addendum}. For each primitive step $q$ write all arguments as $\zeta_i\boldsymbol\eta^{u_i}$ by Lemma A.3, with roots of unity $\zeta_i$, multiplicatively independent algebraic coordinates $0<|\eta_j|<1$ and nonzero vectors $u_i$ of nonnegative integers. Dependence of points is precisely proportionality of these vectors. Write $u_i=s_i v$ with $v$ primitive. On each ray perform the same reduction at $\boldsymbol\eta^v$. One may use an arbitrary common multiple of the synchronization lengths, since iterating an invertible system preserves regularity here. If the chosen parameter on a ray differs from the initial generator, the selected values are unchanged after the corresponding algebraic corrections. The associated functions are independent by the one-variable specialization result, or by specializing a putative relation after removing common factors at the point.
+
+Lemma A.5 gives additivity of function transcendence degrees after the monomial substitutions $\mathbf z^v$ on distinct rays. The combined system for $q$ uses $D I$ with a common positive power $D$ of $q$. It has regular orbit at $\boldsymbol\eta$. The matrix is nonsingular, has a positive eigenvector and has no root of unity as eigenvalue. The orbit tends to zero, and no nonzero integer vector $w$ has $(\boldsymbol\eta^w)^{D^k}=1$. Thus the pair is admissible by Theorem 5.10 of the main paper. Apply Corollary 3.5 again. Finally distinct primitive steps give pairwise multiplicatively independent spectral radii, so Theorem 3.8 separates their systems. These arguments require no joint multiplicative independence of three or more distinct primitive steps.
+
+\end{document}
