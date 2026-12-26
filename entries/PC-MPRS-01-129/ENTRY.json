@@ -31,5 +31,9 @@
   "proof": "papers/manuscript.tex",
   "references_path": "REFERENCES.md",
   "version": "1.0.0",
-  "pdf": "papers/manuscript.pdf"
+  "pdf": "papers/manuscript.pdf",
+  "entry_ids": [
+    "PC-MPRS-01-133",
+    "PC-MPRS-01-134"
+  ]
 }

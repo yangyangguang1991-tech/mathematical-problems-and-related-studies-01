@@ -2,6 +2,8 @@
 
 [Volume](README.md) · [Catalog](CATALOG.md) · [Related entries](LINKS.md)
 
+The [related entries index](LINKS.md) lists references under the entry that cites them. The [collection directory](https://yangyangguang1991-tech.github.io/problems-and-conjectures-mathematics-physics-and-computer-science/#browse/entries) lets readers follow each connection in either direction. A connection can indicate a shared example or a supporting result. The [article index](indexes/Articles.md) distinguishes primary papers, extensions and companion papers.
+
 Every study has a permanent identifier. The link in each heading opens the local entry, with its article, source references, calculations and citation. An additional paper can strengthen one result without resolving the full problem.
 
 ## Scope of the claims

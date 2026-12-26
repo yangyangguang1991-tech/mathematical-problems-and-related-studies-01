@@ -51,5 +51,12 @@
     "text": "extension/Note.md",
     "program": "extension/verify120.py",
     "expected": "extension/expected.txt"
-  }
+  },
+  "entry_ids": [
+    "PC-MPRS-01-097",
+    "PC-MPRS-01-100",
+    "PC-MPRS-01-121",
+    "PC-MPRS-01-123",
+    "PC-MPRS-01-126"
+  ]
 }

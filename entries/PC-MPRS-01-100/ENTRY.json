@@ -41,5 +41,16 @@
   "proof": "papers/manuscript.tex",
   "references_path": "REFERENCES.md",
   "version": "1.0.0",
-  "pdf": "papers/manuscript.pdf"
+  "pdf": "papers/manuscript.pdf",
+  "entry_ids": [
+    "PC-MPRS-01-103",
+    "PC-MPRS-01-104",
+    "PC-MPRS-01-109",
+    "PC-MPRS-01-110",
+    "PC-MPRS-01-112",
+    "PC-MPRS-01-115",
+    "PC-MPRS-01-119",
+    "PC-MPRS-01-122",
+    "PC-MPRS-01-127"
+  ]
 }

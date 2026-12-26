@@ -58,5 +58,16 @@
   "references_path": "REFERENCES.md",
   "version": "1.0.0",
   "pdf": "papers/manuscript.pdf",
-  "code": "run.py"
+  "code": "run.py",
+  "entry_ids": [
+    "PC-MPRS-01-022",
+    "PC-MPRS-01-027",
+    "PC-MPRS-01-032",
+    "PC-MPRS-01-034",
+    "PC-MPRS-01-035",
+    "PC-MPRS-01-038",
+    "PC-MPRS-01-039",
+    "PC-MPRS-01-047",
+    "PC-MPRS-01-049"
+  ]
 }

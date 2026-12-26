@@ -37,5 +37,7 @@
       "file": "mathematical-problems-and-related-studies-01-v1.0.0.zip",
       "label": "Complete edition with source files (ZIP)"
     }
-  ]
+  ],
+  "related": "LINKS.md",
+  "article_index": "indexes/Articles.md"
 }

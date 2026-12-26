@@ -43,5 +43,8 @@
     "expected": "extension/expected.txt",
     "diameter": "extension/Widths.md",
     "enumeration": "extension/widths.ps1"
-  }
+  },
+  "entry_ids": [
+    "PC-MPRS-01-011"
+  ]
 }
